@@ -4,6 +4,7 @@
 #include "core/memory/BytePatch.hpp"
 #include "game/backend/FiberPool.hpp"
 #include "game/backend/ScriptMgr.hpp"
+#include "game/backend/ScriptPatches.hpp"
 #include "LuaMenuEvent.hpp"
 
 
@@ -73,6 +74,7 @@ namespace Terminus::LuaJIT
 
 		std::vector<sol::protected_function> m_IndependentGuiCallbacks{};
 		std::vector<std::shared_ptr<BytePatch>> m_BytePatches{};
+		std::vector<std::shared_ptr<ScriptPatches::Patch>> m_ScriptPatches{};
 		std::vector<void*> m_MemAllocs;
 
 		std::unordered_map<eMenuEvent, std::vector<sol::protected_function>> m_MenuEventCallbacks{};

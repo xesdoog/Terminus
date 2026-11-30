@@ -48,32 +48,12 @@ namespace Terminus::LuaJIT
 
 			/*@terminus.function Menu.RegisterEventHandler
 			* param event<eMenuEvent> The event to handle.
-			* param callback<function> The function to execute.		
-			@*/
-
-			/*@terminus.function Menu.RegisterEventHandler
-			* param event<eMenuEvent.HwndProc> The event to handle.
-			* param callback<fun(hWnd: integer, uMsg: integer, wParam: integer, lParam: integer)> The function to execute.		
-			@*/
-
-			/*@terminus.function Menu.RegisterEventHandler
-			* param event<eMenuEvent.PlayerJoin> The event to handle.
-			* param callback<fun(playerName: string, playerId: integer)> The function to execute.		
-			@*/
-
-			/*@terminus.function Menu.RegisterEventHandler
-			* param event<eMenuEvent.PlayerLeave> The event to handle.
-			* param callback<fun(playerName: string)> The function to execute.		
-			@*/
-
-			/*@terminus.function Menu.RegisterEventHandler
-			* param event<eMenuEvent.ScriptedGameEventReceived> The event to handle.
-			* param callback<fun(playerId: integer, eventArgs: { [integer]: integer }): boolean> The function to execute.		
-			@*/
-
-			/*@terminus.function Menu.RegisterEventHandler
-			* param event<eMenuEvent.ChatMessageReceived> The event to handle.
-			* param callback<fun(playerId: integer, chatMsg: string)> The function to execute.		
+			* param callback<function> The function to execute.
+			* overload fun(event: 1, callback: fun(hWnd: integer, uMsg: integer, wParam: integer, lParam: integer))
+			* overload fun(event: 2, callback: fun(playerName: string, playerId: integer))
+			* overload fun(event: 3, callback: fun(playerName: string))
+			* overload fun(event: 4, callback: fun(playerId: integer, eventArgs: { [integer]: integer }): boolean)
+			* overload fun(event: 5, callback: fun(playerId: integer, chatMsg: string))
 			@*/
 			menu["RegisterEventHandler"] = [](int evnt, sol::protected_function func, sol::this_state s) {
 				sol::state_view lua(s);

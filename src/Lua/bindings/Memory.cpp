@@ -134,6 +134,9 @@ namespace Terminus::LuaJIT
 			* method GetAddress
 			* return integer address The pointer's memory address.
 
+			* method SetAddress
+			* param addr<integer>
+
 			* method IsNull
 			* return boolean
 

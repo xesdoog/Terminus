@@ -144,6 +144,11 @@ namespace Terminus
 		}
 	}
 
+	bool ScriptPatches::Patch::IsEnabled() const noexcept
+	{
+		return m_Enabled;
+	}
+
 	void ScriptPatches::Patch::Update()
 	{
 		if (m_Enabled)

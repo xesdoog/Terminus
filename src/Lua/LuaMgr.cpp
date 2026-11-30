@@ -170,6 +170,13 @@ namespace Terminus::LuaJIT
 		LoadModulesImpl();
 	}
 
+	void LuaManager::ForEachImpl(std::function<void(std::shared_ptr<LuaModule>&)> callback)
+	{
+		std::scoped_lock lock(m_LoadedModulesMutex);
+		for (auto& m : m_Modules)
+			callback(m);
+	}
+
 	void LuaManager::UpdateImpl()
 	{
 		while (m_Initialized && g_Running)
@@ -226,12 +233,10 @@ namespace Terminus::LuaJIT
 
 	void LuaManager::TickScriptsImpl()
 	{
-		for (const auto& m : m_Modules)
-		{
+		ForEachImpl([](std::shared_ptr<LuaModule>& m) {
 			if (m->GetLoadState() == LuaModule::RUNNING)
 				m->Tick();
-
 			m->PostTick();
-		}
+		});
 	}
 }

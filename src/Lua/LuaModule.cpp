@@ -110,6 +110,9 @@ namespace Terminus::LuaJIT
 		for (auto& patch : m_BytePatches)
 			patch->Restore();
 
+		for (auto& patch : m_ScriptPatches)
+			patch->Disable();
+
 		for (auto mem : m_MemAllocs)
 			delete[] mem;
 	}
@@ -335,6 +338,7 @@ namespace Terminus::LuaJIT
 	{
 		if (m_LoadState == RUNNING && callback.valid())
 		{
+			std::scoped_lock lock(m_TaskMutex);
 			auto res = callback();
 			if (!res.valid())
 			{

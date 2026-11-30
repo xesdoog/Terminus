@@ -1231,6 +1231,13 @@ namespace Terminus::LuaJIT
 				return ImGui::GetFrameHeightWithSpacing();
 			};
 
+			/*@terminus.function ImGui.GetStyle
+			* return ImGuiStyle
+			@*/
+			imguiTable["GetStyle"] = []() {
+				return ImGui::GetStyle();
+			};
+
 			/*@terminus.function ImGui.GetTime
 			* return number frameTime
 			@*/

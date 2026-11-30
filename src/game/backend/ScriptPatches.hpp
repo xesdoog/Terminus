@@ -53,6 +53,7 @@ namespace Terminus
 			void Enable();
 			void Disable();
 			void Update();
+			bool IsEnabled() const noexcept;
 			bool InScope(joaat_t hash);
 		};
 

@@ -45,8 +45,9 @@ namespace Terminus
 		    -6);
 		Renderer::AddRendererCallBack(
 		    [&] {
-			    for (const auto& m : LuaJIT::LuaManager::GetModules())
+			    LuaJIT::LuaManager::ForEach([](std::shared_ptr<LuaJIT::LuaModule>& m) {
 				    m->DrawIndependentGuis();
+			    });
 		    },
 		    -7);
 	}

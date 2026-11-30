@@ -2,7 +2,7 @@
 
 #include "../LuaLibrary.hpp"
 #include "../LuaModule.hpp"
-#include <script/types.hpp>
+#include "script/types.hpp"
 
 
 namespace Terminus::LuaJIT

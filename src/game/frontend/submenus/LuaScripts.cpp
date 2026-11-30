@@ -21,16 +21,13 @@ namespace Terminus::Submenus
 
 			ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 0.f);
 			ImGui::BeginChild("##scriptLst", ImVec2(100.f, 0.f), ImGuiChildFlags_ResizeX, ImGuiWindowFlags_NoBackground);
-			for (auto& m : LuaJIT::LuaManager::GetModules())
-			{
-				if (m->GetLoadState() != LuaJIT::LuaModule::RUNNING)
-					continue;
-
-				if (ImGui::Selectable(m->GetName().data(), (selectedModule && m == selectedModule)))
-					selectedModule = m;
-
-				ImGui::Separator();
-			}
+			LuaJIT::LuaManager::ForEach([](std::shared_ptr<LuaJIT::LuaModule>& m) {
+				if (m->GetLoadState() == LuaJIT::LuaModule::RUNNING)
+				{
+					if (ImGui::Selectable(m->GetName().data(), (selectedModule && m == selectedModule)))
+						selectedModule = m;
+				}
+			});
 			ImGui::EndChild();
 
 			ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2());
@@ -40,7 +37,7 @@ namespace Terminus::Submenus
 			ImGui::SameLine();
 
 			ImGui::SetNextWindowBgAlpha(0.0f);
-			ImGui::BeginChild("##scritpCb");
+			ImGui::BeginChild("##scriptCb");
 			if (selectedModule && selectedModule->GetLoadState() == LuaJIT::LuaModule::RUNNING)
 			{
 				auto& cb = selectedModule->m_GuiCallback;

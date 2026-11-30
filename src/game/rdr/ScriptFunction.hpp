@@ -73,6 +73,11 @@ namespace Terminus
 			(params.push_back(*reinterpret_cast<std::uint64_t*>(&args)), ...);
 			CallImpl(params);
 		}
+
+		void Invoke(const std::vector<std::uint64_t>& args, void* returnValue = nullptr, std::uint32_t returnSize = 0)
+		{
+			CallImpl(args, returnValue, returnSize);
+		}
 	};
 
 	namespace ScriptFunctions

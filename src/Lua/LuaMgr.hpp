@@ -31,6 +31,7 @@ namespace Terminus::LuaJIT
 		void ReloadAllModulesImpl();
 		void RegisterLibraryImpl(LuaLibrary* library);
 		void RegisterLibrariesImpl(sol::state& L);
+		void ForEachImpl(std::function<void(std::shared_ptr<LuaModule>&)> callback);
 		void UpdateImpl();
 		void TickScriptsImpl();
 
@@ -49,6 +50,11 @@ namespace Terminus::LuaJIT
 		static void Destroy()
 		{
 			GetInstance().DestroyImpl();
+		}
+
+		static void ForEach(std::function<void(std::shared_ptr<LuaModule>&)> callback)
+		{
+			GetInstance().ForEachImpl(callback);
 		}
 
 		static void Update()
