@@ -1750,6 +1750,18 @@ function ImGui.GetFrameHeightWithSpacing() end
 | --- | --- |
 | `number` | frameHeight Frame height with spacing. |
 
+## `GetStyle`
+
+```lua
+function ImGui.GetStyle() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `ImGuiStyle` |  |
+
 ## `GetTime`
 
 ```lua

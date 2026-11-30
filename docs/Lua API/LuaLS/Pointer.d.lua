@@ -25,6 +25,9 @@ function Pointer:Deref() end
 ---@return integer address The pointer's memory address.
 function Pointer:GetAddress() end
 
+---@param addr integer 
+function Pointer:SetAddress(addr) end
+
 ---@return boolean 
 function Pointer:IsNull() end
 

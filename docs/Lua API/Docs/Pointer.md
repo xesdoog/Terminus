@@ -109,6 +109,18 @@ function Pointer:GetAddress() end
 | --- | --- |
 | `integer` | address The pointer's memory address. |
 
+## `SetAddress`
+
+```lua
+function Pointer:SetAddress(addr) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `addr` | `integer` |  |
+
 ## `IsNull`
 
 ```lua

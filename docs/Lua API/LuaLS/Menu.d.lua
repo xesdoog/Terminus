@@ -6,28 +6,13 @@
 ---@class Menu
 Menu = {}
 
+---@overload fun(event: 1, callback: fun(hWnd: integer, uMsg: integer, wParam: integer, lParam: integer))
+---@overload fun(event: 2, callback: fun(playerName: string, playerId: integer))
+---@overload fun(event: 3, callback: fun(playerName: string))
+---@overload fun(event: 4, callback: fun(playerId: integer, eventArgs: { [integer]: integer }): boolean)
+---@overload fun(event: 5, callback: fun(playerId: integer, chatMsg: string))
 ---@param event eMenuEvent The event to handle.
 ---@param callback function The function to execute.
-function Menu.RegisterEventHandler(event, callback) end
-
----@param event eMenuEvent.HwndProc The event to handle.
----@param callback fun(hWnd: integer, uMsg: integer, wParam: integer, lParam: integer) The function to execute.
-function Menu.RegisterEventHandler(event, callback) end
-
----@param event eMenuEvent.PlayerJoin The event to handle.
----@param callback fun(playerName: string, playerId: integer) The function to execute.
-function Menu.RegisterEventHandler(event, callback) end
-
----@param event eMenuEvent.PlayerLeave The event to handle.
----@param callback fun(playerName: string) The function to execute.
-function Menu.RegisterEventHandler(event, callback) end
-
----@param event eMenuEvent.ScriptedGameEventReceived The event to handle.
----@param callback fun(playerId: integer, eventArgs: { [integer]: integer }): boolean The function to execute.
-function Menu.RegisterEventHandler(event, callback) end
-
----@param event eMenuEvent.ChatMessageReceived The event to handle.
----@param callback fun(playerId: integer, chatMsg: string) The function to execute.
 function Menu.RegisterEventHandler(event, callback) end
 
 ---@return Player player The currently selected player in the menu's player list.

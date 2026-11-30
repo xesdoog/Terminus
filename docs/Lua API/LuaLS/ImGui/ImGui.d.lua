@@ -539,6 +539,9 @@ function ImGui.GetFrameHeight() end
 ---@return number frameHeight Frame height with spacing.
 function ImGui.GetFrameHeightWithSpacing() end
 
+---@return ImGuiStyle 
+function ImGui.GetStyle() end
+
 ---@return number frameTime
 function ImGui.GetTime() end
 
