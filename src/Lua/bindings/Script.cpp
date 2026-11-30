@@ -116,7 +116,7 @@ namespace Terminus::LuaJIT
 				This is not a real class, this is just a LuaLS typedef used in `Script.CallScriptFunction`
 			
 			* field [1]<eScrValueType> Type enum
-			* field [2]<any Any value> except `nil`
+			* field [2]<any> Any value except `nil`
 			@*/
 
 			/*@terminus.class ScriptPatch
