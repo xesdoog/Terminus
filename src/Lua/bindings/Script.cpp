@@ -184,9 +184,7 @@ namespace Terminus::LuaJIT
 			* overload fun(scrName: string, pattern: string, retType: 3, argsDefs: { [integer]: ScrFuncArgDescriptor }): boolean
 			* overload fun(scrName: string, pattern: string, retType: 4, argsDefs: { [integer]: ScrFuncArgDescriptor }): string
 			* overload fun(scrName: string, pattern: string, retType: 5, argsDefs: { [integer]: ScrFuncArgDescriptor }): Vector3
-			* overload fun(scrName: string, pattern: string, retType: 6, argsDefs: { [integer]: ScrFuncArgDescriptor }): integer
-			* overload fun(scrName: string, pattern: string, retType: 7, argsDefs: { [integer]: ScrFuncArgDescriptor }): integer
-			* overload fun(scrName: string, pattern: string, retType: 8, argsDefs: { [integer]: ScrFuncArgDescriptor }): Pointer
+			* overload fun(scrName: string, pattern: string, retType: 6, argsDefs: { [integer]: ScrFuncArgDescriptor }): Pointer
 			@*/
 			auto scrTable = L["Script"].get_or_create<sol::table>();
 
