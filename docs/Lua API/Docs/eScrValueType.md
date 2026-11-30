@@ -12,4 +12,4 @@
 | `Bool` | `3` |  |
 | `String` | `4` |  |
 | `Vector3` | `5` |  |
-| `Pointer` | `8` |  |
+| `Pointer` | `6` |  |
