@@ -1,5 +1,3 @@
-#pragma once
-
 #include "../LuaLibrary.hpp"
 #include "../LuaModule.hpp"
 #include "../wrappers/PlayerInventory.hpp"

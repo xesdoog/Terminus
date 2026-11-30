@@ -1,5 +1,3 @@
-#pragma once
-
 #include "../LuaLibrary.hpp"
 #include "../LuaModule.hpp"
 #include "core/memory/ModuleMgr.hpp"
@@ -7,7 +5,7 @@
 #include "core/memory/PatternScanner.hpp"
 #include "core/memory/PointerCalculator.hpp"
 #include "game/pointers/Pointers.hpp"
-#include <util/Joaat.hpp>
+#include "util/Joaat.hpp"
 
 
 namespace Terminus::LuaJIT

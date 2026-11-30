@@ -1,13 +1,11 @@
-#pragma once
-
 #include "../LuaLibrary.hpp"
 #include "../LuaModule.hpp"
 #include "../wrappers/LuaImDrawList.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
+#include "rage/vector.hpp"
+#include "script/types.hpp"
 
-#include <rage/vector.hpp>
 #include <imgui_internal.h>
-#include <script/types.hpp>
 
 
 namespace Terminus::LuaJIT

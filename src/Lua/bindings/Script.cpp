@@ -1,5 +1,3 @@
-#pragma once
-
 #include "../LuaLibrary.hpp"
 #include "../LuaModule.hpp"
 #include "game/rdr/Scripts.hpp"
@@ -7,8 +5,6 @@
 #include "game/backend/ScriptPatches.hpp"
 #include "core/memory/PointerCalculator.hpp"
 #include "script/types.hpp"
-
-#include <bit>
 
 
 namespace Terminus::LuaJIT
@@ -38,7 +34,7 @@ namespace Terminus::LuaJIT
 				if (!val)
 					return false;
 
-				args.push_back(static_cast<uint64_t>(static_cast<int64_t>(*val)));
+				args.push_back(static_cast<int64_t>(*val));
 				return true;
 			}
 			case eScrValueType::Float:
@@ -74,9 +70,9 @@ namespace Terminus::LuaJIT
 				if (!val)
 					return false;
 
-				args.push_back(std::bit_cast<uint32_t>(val->x));
-				args.push_back(std::bit_cast<uint32_t>(val->y));
-				args.push_back(std::bit_cast<uint32_t>(val->z));
+				args.push_back(static_cast<float>(val->x));
+				args.push_back(static_cast<float>(val->y));
+				args.push_back(static_cast<float>(val->z));
 				return true;
 			}
 			case eScrValueType::Pointer:

@@ -1,13 +1,10 @@
-#pragma once
-
 #include "../LuaLibrary.hpp"
 #include "../LuaModule.hpp"
 #include "game/rdr/ScriptGlobal.hpp"
 #include "core/memory/PointerCalculator.hpp"
-
-#include <rage/vector.hpp>
-#include <script/types.hpp>
-#include <script/scrVector.hpp>
+#include "rage/vector.hpp"
+#include "script/types.hpp"
+#include "script/scrVector.hpp"
 
 
 namespace Terminus::LuaJIT

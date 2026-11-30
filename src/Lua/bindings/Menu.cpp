@@ -1,5 +1,3 @@
-#pragma once
-
 #include "../LuaLibrary.hpp"
 #include "../LuaMenuEvent.hpp"
 #include "../LuaModule.hpp"
