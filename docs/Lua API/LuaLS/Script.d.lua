@@ -39,9 +39,7 @@ function Script.MakePatch(scriptName, isMp, pattern, patchBytes) end
 ---@overload fun(scrName: string, pattern: string, retType: 3, argsDefs: { [integer]: ScrFuncArgDescriptor }): boolean
 ---@overload fun(scrName: string, pattern: string, retType: 4, argsDefs: { [integer]: ScrFuncArgDescriptor }): string
 ---@overload fun(scrName: string, pattern: string, retType: 5, argsDefs: { [integer]: ScrFuncArgDescriptor }): Vector3
----@overload fun(scrName: string, pattern: string, retType: 6, argsDefs: { [integer]: ScrFuncArgDescriptor }): integer
----@overload fun(scrName: string, pattern: string, retType: 7, argsDefs: { [integer]: ScrFuncArgDescriptor }): integer
----@overload fun(scrName: string, pattern: string, retType: 8, argsDefs: { [integer]: ScrFuncArgDescriptor }): Pointer
+---@overload fun(scrName: string, pattern: string, retType: 6, argsDefs: { [integer]: ScrFuncArgDescriptor }): Pointer
 ---@param scrName string Name of the script, ex: `"net_camp_dog"`
 ---@param pattern string IDA-style byte signature.
 ---@param retType eScrValueType Return type enum.
