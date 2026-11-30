@@ -103,7 +103,7 @@ namespace Terminus::LuaJIT
 			* field Bool<3>
 			* field String<4>
 			* field Vector3<5>
-			* field Pointer<8>
+			* field Pointer<6>
 			@*/
 			L.new_enum("eScrValueType",
 				"Void",    eScrValueType::Void,
