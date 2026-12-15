@@ -1,6 +1,8 @@
 #include "LuaSettings.hpp"
 #include "Lua/LuaMgr.hpp"
 #include "game/frontend/Menu.hpp"
+#include "game/frontend/fonts/Fonts.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 namespace Terminus::Submenus
 {
@@ -18,7 +20,7 @@ namespace Terminus::Submenus
 		auto& modules         = LuaManager::GetModules();
 		auto& disabledModules = LuaManager::GetDisabledModules();
 
-		if (ImGui::Button("Reload All"))
+		if (ImGui::Button(std::format("{} Reload All", ICON_LC_ROTATE_CW).c_str()))
 			LuaManager::ReloadAllModules();
 		ImGui::Spacing();
 
@@ -109,7 +111,7 @@ namespace Terminus::Submenus
 				auto meta = selectedModule->GetMetadata();
 				ImGui::TableSetupColumn("#k", ImGuiTableColumnFlags_WidthFixed);
 				ImGui::TableSetupColumn("#v", ImGuiTableColumnFlags_WidthStretch);
-				ImGui::PushFont(Terminus::Menu::Font::g_OptionsFont);
+				ImGui::PushFont(Fonts::g_OptionsFont);
 
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);

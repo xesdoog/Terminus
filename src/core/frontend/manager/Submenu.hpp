@@ -33,6 +33,6 @@ namespace Terminus
 	public:
 		std::vector<std::shared_ptr<Category>> m_Categories;
 		std::string m_Name;
-		std::string m_Icon; // currently unused
+		std::string m_Icon; // falls back to a generic 'image' icon if not provided
 	};
 }

@@ -39,7 +39,7 @@ namespace Terminus
 	{
 		if (!value)
 		{
-			ImGui::Selectable("Invalid", false, ImGuiSelectableFlags_Disabled);
+			ImGui::TextDisabled("Invalid");
 			return;
 		}
 
@@ -47,17 +47,17 @@ namespace Terminus
 		{
 		case VariableType::INT:
 		{
-			ImGui::Selectable(std::to_string(*static_cast<int*>(value)).c_str(), false, ImGuiSelectableFlags_Disabled);
+			ImGui::BulletText("%d", *static_cast<int*>(value));
 			break;
 		}
 		case VariableType::BOOL:
 		{
-			ImGui::Selectable(*static_cast<bool*>(value) ? "True" : "False", false, ImGuiSelectableFlags_Disabled);
+			ImGui::BulletText("%s", *static_cast<bool*>(value) ? "True" : "False");
 			break;
 		}
 		case VariableType::FLOAT:
 		{
-			ImGui::Selectable(std::to_string(*static_cast<float*>(value)).c_str(), false, ImGuiSelectableFlags_Disabled);
+			ImGui::BulletText("%.4f", *static_cast<float*>(value));
 			break;
 		}
 		}

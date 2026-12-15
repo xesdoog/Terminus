@@ -19,6 +19,7 @@
 #include "util/teleport.hpp"
 #include "Self.hpp"
 #include "game/rdr/Packet.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 #include <map>
 #include <network/rlGamerHandle.hpp>
@@ -63,7 +64,7 @@ namespace Terminus::Submenus
 	static bool show_player_editor = false;
 	static bool show_new_player    = true;
 
-	void draw_player_db_entry(std::shared_ptr<persistent_player> player, const std::string& lower_search)
+	static void draw_player_db_entry(std::shared_ptr<persistent_player> player, const std::string& lower_search)
 	{
 		std::string name = player->name;
 		std::transform(name.begin(), name.end(), name.begin(), ::tolower);
@@ -86,16 +87,16 @@ namespace Terminus::Submenus
 	}
 
 	Network::Network() :
-	    Submenu::Submenu("Network")
+	    Submenu::Submenu("Network", ICON_LC_NETWORK)
 	{
 		// TODO: this needs a rework
-		auto session              = std::make_shared<Category>("Session");
-		auto spoofing             = std::make_shared<Category>("Spoofing");
-		auto database             = std::make_shared<Category>("Player Database");
-		auto sessionSwitcherGroup = std::make_shared<Group>("Session Switcher");
-		auto teleportGroup        = std::make_shared<Group>("Teleport");
-		auto toxicGroup           = std::make_shared<Group>("Toxic");
-		auto miscGroup            = std::make_shared<Group>("Misc");
+		auto session              = std::make_shared<Category>("Session", ICON_LC_SERVER_COG);
+		auto spoofing             = std::make_shared<Category>("Spoofing", ICON_LC_HAT_GLASSES);
+		auto database             = std::make_shared<Category>("Player Database", ICON_LC_DATABASE);
+		auto sessionSwitcherGroup = std::make_shared<Group>("Session Switcher", ICON_LC_ARROW_LEFT_RIGHT);
+		auto teleportGroup        = std::make_shared<Group>("Teleport", ICON_LC_PERSON_ELLIPSE);
+		auto toxicGroup           = std::make_shared<Group>("Toxic", ICON_LC_FLASK_CONICAL_OFF);
+		auto miscGroup            = std::make_shared<Group>("Misc", ICON_LC_ELLIPSIS);
 		auto infoSpoofingGroup    = std::make_shared<Group>("Info Spoofing");
 		auto blipSpoofingGroup    = std::make_shared<Group>("Blip Spoofing");
 		auto sessionSpoofingGroup = std::make_shared<Group>("Session Spoofing");
@@ -294,7 +295,7 @@ namespace Terminus::Submenus
 		blipSpoofingGroup->AddItem(std::make_shared<BoolCommandItem>("spoofsecondaryicon"_J));
 		blipSpoofingGroup->AddItem(std::make_shared<ConditionalItem>("spoofsecondaryicon"_J, std::make_shared<ListCommandItem>("secondaryicon"_J, "Icon##secondary")));
 
-		auto discriminatorGroup = std::make_shared<Group>("", 1);
+		auto discriminatorGroup = std::make_shared<Group>("Discriminator", ICON_LC_BINARY, 1);
 		sessionSpoofingGroup->AddItem(std::make_shared<BoolCommandItem>("spoofdiscriminator"_J));
 		discriminatorGroup->AddItem(std::make_shared<IntCommandItem>("discriminator"_J));
 		discriminatorGroup->AddItem(std::make_shared<CommandItem>("copydiscriminator"_J, "Copy Current"));
@@ -304,11 +305,9 @@ namespace Terminus::Submenus
 		spoofing->AddItem(blipSpoofingGroup);
 		spoofing->AddItem(sessionSpoofingGroup);
 
-		auto voice = BuildVoiceMenu();
-
 		AddCategory(std::move(session));
 		AddCategory(std::move(spoofing));
-		AddCategory(std::move(voice));
+		AddCategory(std::move(BuildVoiceMenu()));
 		AddCategory(std::move(database));
 	}
 }

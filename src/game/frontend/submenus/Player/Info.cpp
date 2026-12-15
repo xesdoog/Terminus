@@ -7,6 +7,7 @@
 #include "game/features/Features.hpp"
 #include "game/rdr/Natives.hpp"
 #include "game/rdr/Network.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 #include <network/rlGamerInfo.hpp>
 
@@ -21,7 +22,7 @@ namespace Terminus::Submenus
 
 	std::shared_ptr<Category> BuildInfoMenu()
 	{
-		auto menu = std::make_shared<Category>("Info");
+		auto menu = std::make_shared<Category>("Info", ICON_LC_BADGE_INFO);
 
 		auto teleportGroup      = std::make_shared<Group>("Teleport");
 		auto playerOptionsGroup = std::make_shared<Group>("Info");

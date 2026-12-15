@@ -23,4 +23,17 @@ namespace Terminus
 			}
 		}
 	}
+
+	void Button::SetWidth(float width)
+	{
+		m_Size.x = width;
+	}
+
+	float Button::GetRealWidth()
+	{
+		if (!m_Width)
+			m_Width = ImGui::CalcTextSize(m_Name.data()).x + (ImGui::GetStyle().ItemSpacing.x * 2.5);
+
+		return m_Width;
+	}
 }

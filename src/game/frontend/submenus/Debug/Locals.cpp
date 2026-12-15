@@ -5,6 +5,7 @@
 #include "game/backend/Self.hpp"
 #include "game/rdr/ScriptGlobal.hpp"
 #include "game/pointers/Pointers.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 #include <script/scrThread.hpp>
 
@@ -36,7 +37,7 @@ namespace Terminus::Submenus
 
 	std::shared_ptr<Category> BuildLocalsMenu()
 	{
-		auto locals = std::make_unique<Category>("Locals");
+		auto locals = std::make_unique<Category>("Locals", ICON_LC_VARIABLE);
 
 		static bool ensure_vars_loaded = ([] {
 			SavedVariables::Init();
@@ -100,7 +101,7 @@ namespace Terminus::Submenus
 				return;
 		}));
 
-		auto editor = std::make_unique<Group>("Editor");
+		auto editor = std::make_unique<Group>("Editor", ICON_LC_PEN_LINE);
 		editor->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!cur_thread)
 			{
@@ -112,11 +113,11 @@ namespace Terminus::Submenus
 			DrawSavedVariableEdit(cur_local, cur_local.Read(cur_thread));
 		}));
 
-		auto saved = std::make_unique<Group>("Saved");
+		auto saved = std::make_unique<Group>("Saved", ICON_LC_SAVE_CHECK);
 		saved->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!cur_thread)
 			{
-				ImGui::TextDisabled("Invalid");
+				ImGui::TextDisabled("Invalid!");
 				return;
 			}
 
@@ -129,23 +130,25 @@ namespace Terminus::Submenus
 				cur_local.script = script_idf;
 			}
 
-			if (ImGui::BeginListBox("##savedglobals", ImVec2(200, 200)))
+			if (ImGui::BeginListBox("##savedlocals", ImVec2(200, 200)))
 			{
 				for (auto& var : SavedVariables::GetSavedLocals())
 				{
 					if (var.script != script_idf)
 						continue;
 
+					ImGui::PushID(&var);
 					if (ImGui::Selectable(var.name.c_str(), var.name == cur_local.name))
 					{
 						cur_local = var;
 						strncpy(local_name, var.name.c_str(), sizeof(local_name));
 					}
+					ImGui::PopID();
 				}
 				ImGui::EndListBox();
 			}
 			ImGui::SameLine();
-			if (ImGui::BeginListBox("##globalvalues", ImVec2(200, 200)))
+			if (ImGui::BeginListBox("##localvalues", ImVec2(200, 200)))
 			{
 				for (auto& var : SavedVariables::GetSavedLocals())
 				{

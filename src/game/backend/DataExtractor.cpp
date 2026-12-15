@@ -10,48 +10,25 @@
 
 namespace Terminus::Data
 {
-	const char* MODELS_URL = "https://raw.githubusercontent.com/Deadlineem/HorseMenu/refs/heads/master/src/game/rdr/data/models.json";
-
-	std::string GetAppDataPath()
-	{
-		char path[MAX_PATH];
-		if (SHGetFolderPathA(NULL, CSIDL_APPDATA, NULL, 0, path) == S_OK)
-		{
-			std::string result = path;
-			result += "\\Terminus";
-			CreateDirectoryA(result.c_str(), NULL);
-			return result + "\\";
-		}
-		return "";
-	}
-
 	bool DownloadModelsJson()
 	{
-		std::string appDataPath = GetAppDataPath();
-		if (appDataPath.empty())
+		std::error_code ec{};
+		const auto appdata = std::filesystem::path(std::getenv("appdata")) / "Terminus";
+		if (std::filesystem::exists(appdata, ec))
 			return false;
 
-		std::string destPath = appDataPath + "models.json";
+		auto destPath = appdata / "models.json";
+		if (std::filesystem::exists(destPath, ec))
+			return true;
 
-		// Check if file already exists in AppData
-		if (GetFileAttributesA(destPath.c_str()) != INVALID_FILE_ATTRIBUTES)
-			return true; // Already exists
-
-		// Download the file from the URL
-		HRESULT hr = URLDownloadToFileA(NULL, // Callback
-		    MODELS_URL,                       // URL to download
-		    destPath.c_str(),                 // Destination path
-		    0,                                // Reserved
-		    NULL                              // Callback
-		);
-
-		if (hr != S_OK)
+		// TODO: this is bad. We need to extract the data from the game at runtime instead of externally downloading it
+		static const char* URL = "https://raw.githubusercontent.com/xesdoog/Terminus/refs/heads/master/src/game/rdr/data/models.json";
+		if (HRESULT hr = URLDownloadToFileA(NULL, URL, destPath.string().c_str(), 0, NULL); hr != S_OK)
 		{
-			// Download failed, create empty JSON as fallback
 			std::ofstream file(destPath);
 			if (file.is_open())
 			{
-				file << "[]"; // Empty array
+				file << "[]";
 				file.close();
 				return true;
 			}
@@ -61,7 +38,6 @@ namespace Terminus::Data
 		return true;
 	}
 
-	// Keep for backward compatibility
 	bool ExtractModelsJson()
 	{
 		return DownloadModelsJson();

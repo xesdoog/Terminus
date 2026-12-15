@@ -3,14 +3,14 @@
 #include "game/backend/FiberPool.hpp"
 #include "game/backend/Players.hpp"
 #include "game/rdr/Natives.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 namespace Terminus::Submenus
 {
 	std::shared_ptr<Category> BuildKickMenu()
 	{ 
-		auto menu = std::make_shared<Category>("Kick");
-
-		auto kicks   = std::make_shared<Group>("Kicks");
+		auto menu  = std::make_shared<Category>("Kick", ICON_LC_UNPLUG);
+		auto kicks = std::make_shared<Group>("Kicks");
 
 		kicks->AddItem(std::make_shared<PlayerCommandItem>("splitkick"_J));
 		kicks->AddItem(std::make_shared<PlayerCommandItem>("popkick"_J));

@@ -23,8 +23,8 @@ namespace Terminus
 {
 	static DWORD Main(void*)
 	{
-		const auto documents = std::filesystem::path(std::getenv("appdata")) / "Terminus";
-		FileMgr::Init(documents);
+		const auto appdata = std::filesystem::path(std::getenv("appdata")) / "Terminus";
+		FileMgr::Init(appdata);
 
 		LogHelper::Init("Terminus", FileMgr::GetProjectFile("./debug.log"));
 

@@ -4,8 +4,10 @@
 #include "game/backend/PlayerData.hpp"
 #include "game/backend/Players.hpp"
 #include "game/backend/PlayerDatabase.hpp"
+#include "game/backend/Self.hpp"
 #include "game/features/Features.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 #include "Player/Helpful.hpp"
 #include "Player/Info.hpp"
@@ -15,9 +17,11 @@
 
 namespace Terminus::Submenus
 {
+	static bool ignoreSelf;
+
 	struct Tag
 	{
-		std::string Name;
+		const char* Name;
 		ImVec4 Color;
 	};
 
@@ -26,18 +30,26 @@ namespace Terminus::Submenus
 		std::vector<Tag> tags;
 
 		if (player.IsHost())
-			tags.push_back({"HOST", ImGui::Colors::DeepSkyBlue});
+			tags.push_back({ICON_LC_SQUARE_LETTER_H, ImGui::Colors::DeepSkyBlue});
 
 		if (player.IsModder())
-			tags.push_back({"MOD", ImGui::Colors::DeepPink});
+			tags.push_back({ICON_LC_SQUARE_LETTER_M, ImGui::Colors::DeepPink});
 
 		if (player.GetPed() && player.GetPed().IsInvincible())
-			tags.push_back({"GOD", ImGui::Colors::Crimson});
+			tags.push_back({ICON_LC_SHIELD, ImGui::Colors::Crimson});
 
 		if (player.GetPed() && !player.GetPed().IsVisible())
-			tags.push_back({"INVIS", ImGui::Colors::MediumPurple});
+			tags.push_back({ICON_LC_EYE_OFF, ImGui::Colors::MediumPurple});
 
 		return tags;
+	}
+
+	static void DrawSkipSelfCB()
+	{
+		ImGui::Checkbox("Skip Self", &ignoreSelf);
+		if (ImGui::IsItemHovered())
+			ImGui::SetTooltip("Remove yourself from the menu's player list.");
+		ImGui::Separator();
 	}
 
 	static void DrawPlayerList(bool external = true, float offset = 15.0f)
@@ -62,16 +74,18 @@ namespace Terminus::Submenus
 			ImGui::SetNextWindowSize(ImVec2(215, ImGui::GetWindowSize().y));
 			ImGui::Begin("Player List", nullptr, ImGuiWindowFlags_NoDecoration);
 
+			DrawSkipSelfCB();
 			ImGui::Checkbox("Spectate", &Terminus::g_Spectating);
 			for (auto& [id, player] : sortedPlayers)
 			{
+				if (ignoreSelf && id == Terminus::Self::GetPlayer().GetId())
+					continue;
+
 				std::string display_name = player.GetName();
 
 				ImGui::PushID(id);
 				if (ImGui::Selectable(display_name.c_str(), (Terminus::Players::GetSelected() == player)))
-				{
 					Terminus::Players::SetSelected(id);
-				}
 				ImGui::PopID();
 
 				if (player.IsModder() && ImGui::IsItemHovered())
@@ -82,15 +96,14 @@ namespace Terminus::Submenus
 					ImGui::EndTooltip();
 				}
 
-				auto tags = GetPlayerTags(player);
-
+				auto tags             = GetPlayerTags(player);
 				auto old_item_spacing = ImGui::GetStyle().ItemSpacing.x;
 
 				for (auto& tag : tags)
 				{
 					ImGui::SameLine();
 					ImGui::PushStyleColor(ImGuiCol_Text, tag.Color);
-					ImGui::Text(("[" + tag.Name + "]").c_str());
+					ImGui::Text(tag.Name);
 					ImGui::PopStyleColor();
 					ImGui::GetStyle().ItemSpacing.x = 1;
 				}
@@ -101,10 +114,14 @@ namespace Terminus::Submenus
 		}
 		else
 		{
+			DrawSkipSelfCB();
 			if (ImGui::BeginCombo("Players", Terminus::Players::GetSelected().GetName()))
 			{
 				for (auto& [id, player] : sortedPlayers)
 				{
+					if (ignoreSelf && id == Terminus::Self::GetPlayer().GetId())
+						continue;
+
 					if (ImGui::Selectable(player.GetName(), (Terminus::Players::GetSelected() == player)))
 					{
 						Terminus::Players::SetSelected(id);
@@ -116,7 +133,7 @@ namespace Terminus::Submenus
 	}
 
 	Players::Players() :
-	    Submenu::Submenu("Players")
+	    Submenu::Submenu("Players", ICON_LC_USERS_ROUND)
 	{
 		AddCategory(std::move(BuildInfoMenu()));
 		AddCategory(std::move(BuildHelpfulMenu()));

@@ -4,6 +4,7 @@
 #include "core/filemgr/FileMgr.hpp"
 #include "game/backend/Self.hpp"
 #include "game/backend/SavedVariables.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 // TODO: name compares are expensive, but this is way better than the old impl that reads the json file every frame
 
@@ -35,7 +36,7 @@ namespace Terminus::Submenus
 
 	std::shared_ptr<Category> BuildGlobalsMenu()
 	{
-		auto globals = std::make_unique<Category>("Globals");
+		auto globals = std::make_unique<Category>("Globals", ICON_LC_VARIABLE);
 
 		static bool ensure_vars_loaded = ([] {
 			SavedVariables::Init();
@@ -46,23 +47,25 @@ namespace Terminus::Submenus
 
 		static SavedGlobal cur_global{};
 
-		auto editor = std::make_unique<Group>("Editor");
+		auto editor = std::make_unique<Group>("Editor", ICON_LC_PEN_LINE);
 		editor->AddItem(std::make_unique<ImGuiItem>([] {
 			DrawSavedVariable(cur_global);
 			DrawSavedVariableEdit(cur_global, cur_global.Read());
 		}));
 
-		auto saved = std::make_unique<Group>("Saved");
+		auto saved = std::make_unique<Group>("Saved", ICON_LC_SAVE_CHECK);
 		saved->AddItem(std::make_unique<ImGuiItem>([] {
 			if (ImGui::BeginListBox("##savedglobals", ImVec2(200, 200)))
 			{
 				for (auto& var : SavedVariables::GetSavedGlobals())
 				{
+					ImGui::PushID(&var);
 					if (ImGui::Selectable(var.name.c_str(), var.name == cur_global.name))
 					{
 						cur_global = var;
 						strncpy(global_name, var.name.c_str(), sizeof(global_name));
 					}
+					ImGui::PopID();
 				}
 				ImGui::EndListBox();
 			}
@@ -70,9 +73,8 @@ namespace Terminus::Submenus
 			if (ImGui::BeginListBox("##globalvalues", ImVec2(200, 200)))
 			{
 				for (auto& var : SavedVariables::GetSavedGlobals())
-				{
 					DrawSavedVariablePreview(var, var.Read());
-				}
+
 				ImGui::EndListBox();
 			}
 

@@ -1,5 +1,7 @@
 # Terminus
 
+![terminus](./docs/img/terminus.jpg)
+
 A beta-stage mod menu for Red Dead Redemption 2 and Red Dead Online based on [TemplateHellBase](https://github.com/Yimura/TemplateHellBase).
 
 > [!Warning]
@@ -25,7 +27,8 @@ Read the [SETUP](https://github.com/YimMenu/YimMenu/wiki/Setup-your-PC-for-YimMe
 
 Refer to the [Contribution Guidelines](./CONTRIBUTING.md) document.
 
-## TODO
+### TODO
 
 - [ ] Refactor and fix Renderer.
 - [ ] Add Lua tab bindings.
+- [ ] Add themes.

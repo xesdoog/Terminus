@@ -7,9 +7,9 @@
 
 #include <imgui_internal.h>
 
-
 namespace Terminus::LuaJIT
 {
+	// TODO: split this into multiple files
 	class LuaImGuiLib : public LuaLibrary
 	{
 		using LuaLibrary::LuaLibrary;
@@ -106,6 +106,20 @@ namespace Terminus::LuaJIT
 				A basic API that exposes a few ImGui widgets.
 			@*/
 			auto imguiTable = L["ImGui"].get_or_create<sol::table>();
+
+			/*@terminus.function ImGui.PushFont
+			* param font<userdata>
+			@*/
+			imguiTable["PushFont"] = [](ImFont* font) {
+				ImGui::PushFont(font);
+			};
+
+			/*@terminus.function ImGui.PopFont
+			*
+			@*/
+			imguiTable["PopFont"] = []() {
+				ImGui::PopFont();
+			};
 
 			/*@terminus.function ImGui.PushID
 			* param id<integer>
@@ -1243,6 +1257,20 @@ namespace Terminus::LuaJIT
 				return ImGui::GetTime();
 			};
 
+			/*@terminus.function ImGui.GetClipboardText
+			* return string
+			@*/
+			imguiTable["GetClipboardText"] = []() {
+				return ImGui::GetClipboardText();
+			};
+
+			/*@terminus.function ImGui.SetClipboardText
+			* param text<string>
+			@*/
+			imguiTable["SetClipboardText"] = [](const std::string& text) {
+				ImGui::SetClipboardText(text.c_str());
+			};
+
 			/*@terminus.function ImGui.SetWindowSize
 			* param size<Vector2> Window size
 			* param cond<integer?> Optional [ImGuiCond](lua://ImGuiCond)
@@ -1321,6 +1349,20 @@ namespace Terminus::LuaJIT
 			* 
 			@*/
 			imguiTable["PopItemWidth"] = []() {
+				ImGui::PopItemWidth();
+			};
+
+			/*@terminus.function ImGui.PushTextWrapPos
+			* param wrapPos<number>
+			@*/
+			imguiTable["PushTextWrapPos"] = [](float pos) {
+				ImGui::PushTextWrapPos(pos);
+			};
+
+			/*@terminus.function ImGui.PopTextWrapPos
+			* 
+			@*/
+			imguiTable["PopTextWrapPos"] = []() {
 				ImGui::PopItemWidth();
 			};
 

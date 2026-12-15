@@ -13,7 +13,13 @@
 #include "core/memory/BytePatch.hpp"
 #include "game/pointers/Pointers.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
+
+namespace Terminus::Features
+{
+	BoolCommand _RcoveryEnabled("recoveryenabled", "Enable Recovery Features", "Toggle the online recovery feature on/off.");
+}
 
 namespace Terminus::Submenus
 {
@@ -93,30 +99,23 @@ namespace Terminus::Submenus
 	};
 
 	Recovery::Recovery() :
-	    Submenu::Submenu("Recovery")
+	    Submenu::Submenu("Recovery", ICON_LC_HAND_COINS)
 	{
-		auto recovery               = std::make_shared<Category>("Recovery");
-		auto storyMode              = std::make_shared<Category>("Story");
-		auto spawnCollectiblesGroup = std::make_shared<Group>("Spawn Collectibles");
-		auto spawnHerbsGroup        = std::make_shared<Group>("Spawn Herbs");
-		auto recoveryOptions        = std::make_shared<Group>("Options");
-		auto storyRecoveryOptions   = std::make_shared<Group>("Story Mode Options");
+		auto onlineMode = std::make_shared<Category>("Online", ICON_LC_GLOBE);
+		auto storyMode  = std::make_shared<Category>("Story Mode", ICON_LC_SCROLL_TEXT /*weird icon but whatever*/);
 
-		static auto recoveryCommand = Commands::GetCommand<BoolCommand>("recoveryenabled"_J);
-
-		spawnCollectiblesGroup->AddItem(std::make_shared<ImGuiItem>([=] {
-			if (!recoveryCommand->GetState())
+		static auto& recoveryCommand = Terminus::Features::_RcoveryEnabled;
+		onlineMode->AddItem(std::make_shared<BoolCommandItem>("recoveryenabled"_J));
+		onlineMode->AddItem(std::make_shared<ImGuiItem>([=] {
+			if (!recoveryCommand.GetState())
 			{
-				ImGui::Text("Recovery Feature Restricted");
-				ImGui::Text("The recovery/collectibles feature is risky and you might face a ban for using it. You are responsible for what you do with this feature. None of the developers or the YimMenu organization are responsible for any damages to your account.");
-				
-				if (ImGui::Button("Enable Recovery Features"))
-					recoveryCommand->SetState(true);
-
+				ImGui::Spacing();
+				ImGui::TextWrapped("The online recovery feature is risky and you might get banned for using it. Enable it at your own risk.");
 				return;
 			}
 			
-			if (ImGui::BeginCombo("Rewards", rewardsMap[selectedReward]))
+			ImGui::SeparatorText("Rewards");
+			if (ImGui::BeginCombo("##Rewards", rewardsMap[selectedReward]))
 			{
 				for (auto& [type, name] : rewardsMap)
 				{
@@ -126,19 +125,16 @@ namespace Terminus::Submenus
 				ImGui::EndCombo();
 			}
 
-			if (ImGui::Button("Add Selected"))
+			if (ImGui::Button("Claim##rewards"))
 			{
 				FiberPool::Push([] {
 					Rewards::GiveRequestedRewards({selectedReward});
 				});
 			}
-		}));
 
-		spawnHerbsGroup->AddItem(std::make_shared<ImGuiItem>([=] {
-			if (!recoveryCommand->GetState())
-				return;
+			ImGui::SeparatorText("Herbs");
 
-			if (ImGui::BeginCombo("Herbs", herbsMap[selectedHerb]))
+			if (ImGui::BeginCombo("##Herbs", herbsMap[selectedHerb]))
 			{
 				for (auto& [herb, name] : herbsMap)
 				{
@@ -150,7 +146,7 @@ namespace Terminus::Submenus
 
 			ImGui::SliderInt("Amount", &lootTableRewardsAmount, 1, 10);
 
-			if (ImGui::Button("Give Selected"))
+			if (ImGui::Button("Claim##herbs"))
 			{
 				FiberPool::Push([] {
 					if (!Scripts::RequestScript("interactive_campfire"_J))
@@ -163,9 +159,9 @@ namespace Terminus::Submenus
 						ScriptFunctions::GiveLootTableAward.StaticCall(Joaat(selectedHerb), 0);
 				});
 			}
-		}));
 
-		recoveryOptions->AddItem(std::make_shared<ImGuiItem>([] {
+			ImGui::SeparatorText("Misc");
+
 			if (ImGui::Toggle("Infinite Items", &infiniteItems))
 			{
 				if (!Pointers.InfiniteItems)
@@ -180,6 +176,7 @@ namespace Terminus::Submenus
 						infiniteItemsPatch->Apply();
 					else
 					{
+						// shoudl've stored it as a BytePatch in Pointers instead of this whole bs
 						infiniteItemsPatch = std::make_unique<BytePatch>(Pointers.InfiniteItems, std::to_array<uint8_t>({0x90, 0x90, 0x90}));
 						infiniteItemsPatch->Apply();
 					}
@@ -188,22 +185,16 @@ namespace Terminus::Submenus
 					infiniteItemsPatch->Restore();
 			}
 			if (ImGui::IsItemHovered())
-				ImGui::SetTooltip("Items in your inventory become infinite, including treasure maps and trader goods.\n\n[Note]:This toggle will not be saved because it can break missions.");
+				ImGui::SetTooltip("Items in your inventory become infinite, including treasure maps and trader goods.\n\n[Note]: This toggle will not be saved because it can break missions.");
 		}));
 
-		storyRecoveryOptions->AddItem(std::make_shared<CommandItem>("givestorycash"_J));
-		storyRecoveryOptions->AddItem(std::make_shared<CommandItem>("giveallweapons"_J));
-		storyRecoveryOptions->AddItem(std::make_shared<CommandItem>("giveallitems"_J));
-		storyRecoveryOptions->AddItem(std::make_shared<CommandItem>("maxsphonor"_J));
-		storyRecoveryOptions->AddItem(std::make_shared<CommandItem>("minsphonor"_J));
-		
-		recovery->AddItem(spawnCollectiblesGroup);
-		recovery->AddItem(spawnHerbsGroup);
-		recovery->AddItem(recoveryOptions);
+		storyMode->AddItem(std::make_shared<CommandItem>("givestorycash"_J));
+		storyMode->AddItem(std::make_shared<CommandItem>("giveallweapons"_J));
+		storyMode->AddItem(std::make_shared<CommandItem>("giveallitems"_J));
+		storyMode->AddItem(std::make_shared<CommandItem>("maxsphonor"_J));
+		storyMode->AddItem(std::make_shared<CommandItem>("minsphonor"_J));
 
-		storyMode->AddItem(storyRecoveryOptions);
-
-		AddCategory(std::move(recovery));
+		AddCategory(std::move(onlineMode));
 		AddCategory(std::move(storyMode));
 	}
 }

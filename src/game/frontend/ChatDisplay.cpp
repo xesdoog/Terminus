@@ -5,6 +5,7 @@
 #include "game/backend/FiberPool.hpp"
 #include "game/pointers/Pointers.hpp"
 #include "core/frontend/widgets/imgui_colors.h"
+#include "game/frontend/fonts/Fonts.hpp"
 
 
 namespace Terminus
@@ -43,7 +44,7 @@ namespace Terminus
 		ImGui::SetNextWindowSize(ImVec2(*Pointers.ScreenResX - x_pos - 10, *Pointers.ScreenResY - y_pos), ImGuiCond_Always);
 		ImGui::SetNextWindowPos(ImVec2(x_pos, y_pos), ImGuiCond_Always);
 		ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
-		ImGui::PushFont(Menu::Font::g_ChatFont);
+		ImGui::PushFont(Fonts::g_ChatFont);
 
 		ImGui::Begin("##chatwin", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoInputs);
 

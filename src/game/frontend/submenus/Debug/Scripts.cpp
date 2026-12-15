@@ -6,6 +6,8 @@
 #include "game/rdr/data/ScriptNames.hpp"
 #include "game/rdr/data/StackSizes.hpp"
 #include "game/rdr/Natives.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
+
 #include <script/scrThread.hpp>
 #include <script/scriptHandlerNetComponent.hpp>
 
@@ -29,9 +31,9 @@ namespace Terminus::Submenus
 {
 	std::shared_ptr<Category> BuildScriptsMenu()
 	{
-		auto scripts = std::make_unique<Category>("Scripts");
+		auto scripts = std::make_unique<Category>("Scripts", ICON_LC_FILE_CODE);
 
-		auto threads = std::make_unique<Group>("Threads");
+		auto threads = std::make_unique<Group>("Threads", ICON_LC_CPU);
 		threads->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!Pointers.ScriptThreads || Pointers.ScriptThreads->size() == 0)
 			{
@@ -121,7 +123,7 @@ namespace Terminus::Submenus
 			}
 		}));
 
-		auto new_ = std::make_unique<Group>("New");
+		auto new_ = std::make_unique<Group>("New", ICON_LC_FILE_PLAY);
 		new_->AddItem(std::make_unique<ImGuiItem>([] {
 			ImGui::SetNextItemWidth(225.0f);
 			if (ImGui::BeginCombo("Name", s_SelectedNewScriptName))

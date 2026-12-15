@@ -1,11 +1,8 @@
 #include "Menu.hpp"
 
-#include "core/commands/Commands.hpp"
 #include "core/commands/BoolCommand.hpp"
 #include "core/frontend/manager/UIManager.hpp"
 #include "core/renderer/Renderer.hpp"
-#include "game/backend/FiberPool.hpp"
-#include "game/backend/ScriptMgr.hpp"
 #include "game/frontend/fonts/Fonts.hpp"
 #include "game/pointers/Pointers.hpp"
 #include "submenus/Debug.hpp"
@@ -17,15 +14,29 @@
 #include "submenus/World.hpp"
 #include "submenus/Recovery.hpp"
 #include "submenus/LuaScripts.hpp"
-#include "Lua/LuaMenuEvent.hpp"
-#include "Lua/LuaMgr.hpp"
-
+#include "Fonts/IconDefs.hpp"
 
 namespace Terminus
 {
+
 	namespace Features
 	{
-		BoolCommand _MoveableWindow("moveablewindow", "Moveable Window", "Allows you to drag and move the menu.");
+		BoolCommand _MoveableWindow("moveablewindow", "Movable Window", "Allows you to drag and move the menu.");
+		BoolCommand _ResizeableWindow("resizeablewindow", "Resizable Window", "Allows you to drag the edge of the menu to resize it.");
+	}
+
+	static void MergeIcons(ImGuiIO& io, const uint8_t* fontData, int fontSize, float sizePixels)
+	{
+		ImFontConfig cfg;
+		cfg.MergeMode        = true;
+		cfg.PixelSnapH       = true;
+		cfg.GlyphMinAdvanceX = 16.0f;
+		cfg.GlyphOffset.y    = 3.0f;
+
+		std::string name = std::format("LucideIcons {:.1f} px", sizePixels);
+		strcpy(cfg.Name, name.c_str());
+		static const ImWchar ranges[] = {ICON_MIN_LC, ICON_MAX_LC, 0};
+		io.Fonts->AddFontFromMemoryCompressedTTF(fontData, fontSize, sizePixels, &cfg, ranges);
 	}
 
 	void Menu::Init()
@@ -41,8 +52,8 @@ namespace Terminus
 		UIManager::AddSubmenu(std::make_shared<Submenus::World>());
 		UIManager::AddSubmenu(std::make_shared<Submenus::Recovery>());
 		UIManager::AddSubmenu(std::make_shared<Submenus::Settings>());
-		UIManager::AddSubmenu(std::make_shared<Submenus::Debug>());
 		UIManager::AddSubmenu(std::make_shared<Submenus::LuaScripts>());
+		UIManager::AddSubmenu(std::make_shared<Submenus::Debug>());
 
 		Renderer::AddRendererCallBack(
 		    [&] {
@@ -53,33 +64,21 @@ namespace Terminus
 			    if (!Features::_MoveableWindow.GetState())
 				    flags |= ImGuiWindowFlags_NoMove;
 
-			    ImGui::PushFont(Font::g_DefaultFont);
-			    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImU32(ImColor(25, 25, 35)));
+			    if (Features::_ResizeableWindow.GetState())
+				    flags &= ~ImGuiWindowFlags_NoResize;
 
-			    ImGui::SetNextWindowSize(ImVec2((*Pointers.ScreenResX / 3.1), (*Pointers.ScreenResY / 1.5)), ImGuiCond_Once);
+				const ImVec2 minSz((*Pointers.ScreenResX / 4.0), (*Pointers.ScreenResY / 2.5));
+				const ImVec2 maxSz((*Pointers.ScreenResX / 1.8), (*Pointers.ScreenResY - 1));
+
+			    ImGui::SetNextWindowSizeConstraints(minSz, maxSz);
+			    ImGui::SetNextWindowSize(ImVec2((*Pointers.ScreenResX / 2.9), (*Pointers.ScreenResY / 1.5)), ImGuiCond_FirstUseEver);
+			    ImGui::PushFont(Fonts::g_DefaultFont);
+			    ImGui::PushStyleColor(ImGuiCol_WindowBg, IM_COL32(25, 25, 35, 255));
 			    if (ImGui::Begin("Terminus", nullptr, flags))
 			    {
-				    if (ImGui::Button("Unload", ImVec2(120, 0)))
-				    {
-					    if (ScriptMgr::CanTick())
-					    {
-						    FiberPool::Push([] {
-							    Commands::Shutdown();
-							    LuaJIT::LuaManager::DispatchMenuEvent<eMenuEvent::MenuUnloaded>();
-							    g_Running = false;
-						    });
-					    }
-					    else
-					    {
-						    g_Running = false;
-					    }
-				    }
-
 				    UIManager::Draw();
-
 				    ImGui::End();
 			    }
-
 			    ImGui::PopStyleColor();
 			    ImGui::PopFont();
 		    },
@@ -136,19 +135,38 @@ namespace Terminus
 
 		ImFontConfig FontCfg{};
 		FontCfg.FontDataOwnedByAtlas = false;
+		FontCfg.PixelSnapH           = true;
+		FontCfg.OversampleH          = 2;
+		FontCfg.OversampleV          = 2;
+		strcpy(FontCfg.Name, "Main Font");
 
 		IO.Fonts->Clear();
 		const auto fontData = const_cast<std::uint8_t*>(Fonts::MainFont);
-		auto fontSize       = sizeof(Fonts::MainFont);
+		const auto iconData = const_cast<std::uint8_t*>(Fonts::IconsFont);
 
-		Font::g_DefaultFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Font::g_DefaultFontSize, &FontCfg);
-		Font::g_OptionsFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Font::g_OptionsFontSize, &FontCfg);
-		Font::g_ChildTitleFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Font::g_ChildTitleFontSize, &FontCfg);
-		Font::g_ChatFont    = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Font::g_ChatFontSize, &FontCfg);
-		Font::g_OverlayFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Font::g_OverlayFontSize, &FontCfg);
+		auto fontSize = sizeof(Fonts::MainFont);
+		auto iconSize = sizeof(Fonts::IconsFont);
 
-		IO.FontDefault = Font::g_DefaultFont;
-		UIManager::SetOptionsFont(Font::g_OptionsFont);
+		Fonts::g_DefaultFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Fonts::g_DefaultFontSize, &FontCfg);
+		MergeIcons(IO, iconData, iconSize, Fonts::g_DefaultFontSize);
+
+		Fonts::g_OptionsFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Fonts::g_OptionsFontSize, &FontCfg);
+		MergeIcons(IO, iconData, iconSize, Fonts::g_OptionsFontSize);
+
+		Fonts::g_ChildTitleFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Fonts::g_ChildTitleFontSize, &FontCfg);
+		MergeIcons(IO, iconData, iconSize, Fonts::g_ChildTitleFontSize);
+
+		Fonts::g_ChatFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Fonts::g_ChatFontSize, &FontCfg);
+		MergeIcons(IO, iconData, iconSize, Fonts::g_ChatFontSize);
+
+		Fonts::g_OverlayFont = IO.Fonts->AddFontFromMemoryTTF(fontData, fontSize, Fonts::g_OverlayFontSize, &FontCfg);
+		MergeIcons(IO, iconData, iconSize, Fonts::g_OverlayFontSize);
+
+		IO.FontDefault = Fonts::g_DefaultFont;
+		IO.Fonts->AddFontDefault(&FontCfg);
+		IO.Fonts->Build();
+
+		UIManager::SetOptionsFont(Fonts::g_OptionsFont);
 		Renderer::SetFontsUpdated();
 	}
 }

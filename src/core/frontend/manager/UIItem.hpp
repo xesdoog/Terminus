@@ -8,5 +8,8 @@ namespace Terminus
 	{
 	public:
 		virtual void Draw() = 0;
+		virtual void SetWidth(float width) {};
+		virtual float GetRealWidth() { return 0.f; };
+		virtual bool WantsSameWidth() { return false; }
 	};
 }

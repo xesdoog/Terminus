@@ -7,6 +7,7 @@
 #include "game/features/Features.hpp"
 #include "game/frontend/items/Items.hpp"
 #include "game/frontend/Menu.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 #include "Settings/LuaSettings.hpp"
 
 namespace Terminus::Submenus
@@ -35,16 +36,16 @@ namespace Terminus::Submenus
 	};
 
 	Settings::Settings() :
-	    Submenu::Submenu("Settings")
+	    Submenu::Submenu("Settings", ICON_LC_SETTINGS)
 	{
-		auto hotkeys           = std::make_shared<Category>("Hotkeys");
-		auto gui               = std::make_shared<Category>("GUI");
-		auto protections       = std::make_shared<Category>("Protection");
-		auto luaScripts        = std::make_shared<Category>("Lua Scripts");
+		auto hotkeys           = std::make_shared<Category>("Hotkeys", ICON_LC_KEYBOARD);
+		auto gui               = std::make_shared<Category>("GUI", ICON_LC_MONITOR_COG);
+		auto protections       = std::make_shared<Category>("Protection", ICON_LC_SHIELD);
+		auto luaScripts        = std::make_shared<Category>("Lua Scripts", ICON_LC_FILE_CODE);
 
-		auto mainGroup         = std::make_shared<Group>("Main");
-		auto playerEsp         = std::make_shared<Group>("Player ESP", 10);
-		auto pedEsp            = std::make_shared<Group>("Ped ESP", 10);
+		auto mainGroup         = std::make_shared<Group>("Main", ICON_LC_LAYOUT_GRID);
+		auto playerEsp         = std::make_shared<Group>("Player ESP", ICON_LC_RADAR, 10);
+		auto pedEsp            = std::make_shared<Group>("Ped ESP", ICON_LC_RADAR, 10);
 		auto overlay           = std::make_shared<Group>("Overlay");
 		auto context           = std::make_shared<Group>("Context Menu");
 		auto syncGroup         = std::make_shared<Group>("Sync");
@@ -52,6 +53,8 @@ namespace Terminus::Submenus
 		auto scriptEventGroup  = std::make_shared<Group>("Script Events");
 
 		mainGroup->AddItem(std::make_shared<BoolCommandItem>("moveablewindow"_J));
+		mainGroup->AddItem(std::make_shared<BoolCommandItem>("resizeablewindow"_J));
+
 		hotkeys->AddItem(std::make_shared<ImGuiItem>(Hotkeys));
 		luaScripts->AddItem(std::make_shared<ImGuiItem>(RenderLuaSettings));
 

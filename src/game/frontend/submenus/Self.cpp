@@ -9,17 +9,12 @@
 #include "game/backend/Self.hpp"
 #include "game/features/Features.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 #include "game/rdr/Natives.hpp"
 #include "game/rdr/data/Emotes.hpp"
 #include "util/Rewards.hpp"
 
 #include <map>
-
-
-namespace Terminus::Features
-{
-	BoolCommand _RecoveryEnabled("recoveryenabled", "Recovery Enabled", "Is the recovery feature enabled");
-}
 
 namespace Terminus::Submenus
 {
@@ -122,12 +117,12 @@ namespace Terminus::Submenus
 	}
 
 	Self::Self() :
-	    Submenu::Submenu("Self")
+	    Submenu::Submenu("Self", ICON_LC_SHIELD_USER)
 	{
-		auto main          = std::make_shared<Category>("Main");
-		auto globalsGroup  = std::make_shared<Group>("Globals");
-		auto movementGroup = std::make_shared<Group>("Movement");
-		auto toolsGroup    = std::make_shared<Group>("Tools");
+		auto main          = std::make_shared<Category>("Main", ICON_LC_LAYOUT_GRID);
+		auto globalsGroup  = std::make_shared<Group>("Globals", ICON_LC_GLOBE);
+		auto movementGroup = std::make_shared<Group>("Movement", ICON_LC_PERSON_WALKING);
+		auto toolsGroup    = std::make_shared<Group>("Tools", ICON_LC_TOOL_CASE);
 
 		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("godmode"_J));
 		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("neverwanted"_J));
@@ -153,7 +148,6 @@ namespace Terminus::Submenus
 
 		toolsGroup->AddItem(std::make_shared<CommandItem>("suicide"_J));
 		toolsGroup->AddItem(std::make_shared<CommandItem>("clearcrimes"_J));
-
 		toolsGroup->AddItem(std::make_shared<BoolCommandItem>("npcignore"_J));
 		toolsGroup->AddItem(std::make_shared<BoolCommandItem>("eagleeye"_J));
 
@@ -164,9 +158,9 @@ namespace Terminus::Submenus
 
 		static float playerScale = 1;
 		toolsGroup->AddItem(std::make_shared<ImGuiItem>([] {
-			ImGui::Text("Horse Scale");
+			ImGui::Text("Player Scale");
 			ImGui::SetNextItemWidth(100.0f);
-			if (ImGui::InputFloat(" ", &playerScale))
+			if (ImGui::InputFloat("##playerScale", &playerScale))
 				FiberPool::Push([] {
 					Terminus::Self::GetPed().SetScale(playerScale);
 				});
@@ -185,10 +179,10 @@ namespace Terminus::Submenus
 		main->AddItem(movementGroup);
 		AddCategory(std::move(main));
 
-		auto weapons             = std::make_shared<Category>("Weapons");
-		auto weaponsGlobalsGroup = std::make_shared<Group>("Globals");
-		auto aimbotGroup         = std::make_shared<Group>("Aimbot");
-		auto aimbotTargetsGroup  = std::make_shared<Group>("Aimbot Targets");
+		auto weapons             = std::make_shared<Category>("Weapons", ICON_LC_BOW_ARROW);
+		auto weaponsGlobalsGroup = std::make_shared<Group>("Globals", ICON_LC_GLOBE);
+		auto aimbotGroup         = std::make_shared<Group>("Aimbot", ICON_LC_CROSSHAIR);
+		auto aimbotTargetsGroup  = std::make_shared<Group>("Aimbot Targets", ICON_LC_TARGET);
 
 		weaponsGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("infiniteammo"_J));
 		weaponsGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("infiniteclip"_J));
@@ -216,8 +210,8 @@ namespace Terminus::Submenus
 		weapons->AddItem(aimbotGroup);
 		AddCategory(std::move(weapons));
 
-		auto horse             = std::make_shared<Category>("Horse");
-		auto horseGlobalsGroup = std::make_shared<Group>("Globals");
+		auto horse             = std::make_shared<Category>("Horse", ICON_LC_CHESS_KNIGHT);
+		auto horseGlobalsGroup = std::make_shared<Group>("Globals", ICON_LC_GLOBE);
 
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("horsegodmode"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("horsenoragdoll"_J));
@@ -228,7 +222,6 @@ namespace Terminus::Submenus
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("keephorsecoresfilled"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("keephorseagitationlow"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("flaminghooves"_J));
-		horseGlobalsGroup->AddItem(std::make_shared<CommandItem>("tpmounttoself"_J));
 
 		static float horseScale = 1;
 		horseGlobalsGroup->AddItem(std::make_shared<ImGuiItem>([] {
@@ -239,12 +232,14 @@ namespace Terminus::Submenus
 					Terminus::Self::GetMount().SetScale(horseScale);
 				});
 		}));
+
+		horseGlobalsGroup->AddItem(std::make_shared<CommandItem>("tpmounttoself"_J));
 		horse->AddItem(horseGlobalsGroup);
 		AddCategory(std::move(horse));
 
-		auto vehicle             = std::make_shared<Category>("Vehicle");
-		auto vehicleGlobalsGroup = std::make_shared<Group>("Globals");
-		auto vehicleFunGroup     = std::make_shared<Group>("Fun");
+		auto vehicle             = std::make_shared<Category>("Vehicle", ICON_LC_CAR);
+		auto vehicleGlobalsGroup = std::make_shared<Group>("Globals", ICON_LC_GLOBE);
+		auto vehicleFunGroup     = std::make_shared<Group>("Fun", ICON_LC_BALLOON);
 
 		vehicleGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("vehiclegodmode"_J));
 		vehicleGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("vehiclenodetach"_J));
@@ -259,7 +254,7 @@ namespace Terminus::Submenus
 		vehicle->AddItem(vehicleFunGroup);
 		AddCategory(std::move(vehicle));
 
-		auto animations = std::make_shared<Category>("Animations");
+		auto animations = std::make_shared<Category>("Animations", ICON_LC_CLAPPERBOARD);
 
 		animations->AddItem(std::make_shared<ImGuiItem>([] {
 			RenderAnimationsCategory();

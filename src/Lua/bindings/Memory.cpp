@@ -112,9 +112,6 @@ namespace Terminus::LuaJIT
 			* param offset<integer>
 			* return Pointer
 
-			* operator bnot
-			* return Pointer
-
 			* method Add
 			* param offset<integer> The offset to add
 			* return Pointer ptr A new pointer at the new address.

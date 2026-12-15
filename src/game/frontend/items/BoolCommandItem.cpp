@@ -43,8 +43,7 @@ namespace Terminus
 			ImGui::Separator();
 
 			HotkeySetter(m_Command->GetHash()).Draw();
-
-			
+	
 			ImGui::Spacing();
 			if (ImGui::Button("Close") || ((!ImGui::IsWindowHovered() && !ImGui::IsAnyItemHovered()) && ImGui::IsMouseClicked(ImGuiMouseButton_Left)))
 				ImGui::CloseCurrentPopup();

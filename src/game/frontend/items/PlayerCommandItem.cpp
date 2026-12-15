@@ -10,6 +10,7 @@ namespace Terminus
 	    m_Command(Commands::GetCommand<PlayerCommand>(id)),
 		m_LabelOverride(label_override)
 	{
+		m_Name = m_LabelOverride.has_value() ? m_LabelOverride.value().data() : m_Command->GetLabel().data();
 	}
 
 	void PlayerCommandItem::Draw()
@@ -20,7 +21,7 @@ namespace Terminus
 			return;
 		}
 
-		if (ImGui::Button(m_LabelOverride.has_value() ? m_LabelOverride.value().data() : m_Command->GetLabel().data()))
+		if (ImGui::Button(m_Name.data(), m_Size))
 		{
 			FiberPool::Push([this] {
 				if (Players::GetSelected().IsValid())
@@ -32,5 +33,18 @@ namespace Terminus
 		{
 			ImGui::SetTooltip(m_Command->GetDescription().data());
 		}
+	}
+
+	void PlayerCommandItem::SetWidth(float width)
+	{
+		m_Size.x = width;
+	}
+
+	float PlayerCommandItem::GetRealWidth()
+	{
+		if (!m_Width)
+			m_Width = ImGui::CalcTextSize(m_Name.data()).x + (ImGui::GetStyle().ItemSpacing.x * 2.5);
+
+		return m_Width;
 	}
 }

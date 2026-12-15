@@ -4,12 +4,13 @@
 #include "game/backend/Players.hpp"
 #include "game/rdr/Natives.hpp"
 #include "game/rdr/Vehicle.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 namespace Terminus::Submenus
 {
 	std::shared_ptr<Category> BuildHelpfulMenu() 
 	{ 
-		auto menu = std::make_shared<Category>("Helpful");
+		auto menu = std::make_shared<Category>("Helpful", ICON_LC_THUMBS_UP);
 
 		menu->AddItem(std::make_shared<PlayerCommandItem>("spawngoldchest"_J));
 		menu->AddItem(std::make_shared<ImGuiItem>([] {

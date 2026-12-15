@@ -2,6 +2,7 @@
 #include "core/frontend/manager/UIItem.hpp"
 #include "util/Joaat.hpp"
 #include "game/frontend/GUI.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 namespace Terminus
 {
@@ -18,14 +19,18 @@ namespace Terminus
 	class Button : public UIItem
 	{
 	public:
-		explicit Button(const std::string_view& Name, std::function<void()> OnClick, ImVec2 size = {0, 25}, const std::string_view& information = "Empty");
+		explicit Button(const std::string_view& Name, std::function<void()> OnClick, ImVec2 size = {0, 30}, const std::string_view& information = "Empty");
 		void Draw() override;
+		void SetWidth(float width) override;
+		float GetRealWidth() override;
+		bool WantsSameWidth() override { return true; }
 
 	private:
 		std::string_view m_Name;
 		std::string_view m_Information;
 		std::function<void()> m_OnClick;
-		ImVec2 m_Size;
+		ImVec2 m_Size{0, 30};
+		float m_Width{0.f};
 	};
 
 	class CommandItem : public UIItem
@@ -33,10 +38,16 @@ namespace Terminus
 	public:
 		explicit CommandItem(joaat_t id, std::optional<std::string> label_override = std::nullopt);
 		void Draw() override;
+		void SetWidth(float width) override;
+		float GetRealWidth() override;
+		bool WantsSameWidth() override { return true; }
 
 	private:
 		Command* m_Command;
 		std::optional<std::string> m_LabelOverride;
+		std::string m_Name;
+		ImVec2 m_Size{0, 30};
+		float m_Width{0.f};
 	};
 
 	class PlayerCommandItem : public UIItem
@@ -44,10 +55,16 @@ namespace Terminus
 	public:
 		explicit PlayerCommandItem(joaat_t id, std::optional<std::string> label_override = std::nullopt);
 		void Draw() override;
+		void SetWidth(float width) override;
+		float GetRealWidth() override;
+		bool WantsSameWidth() override { return true; }
 
 	private:
 		PlayerCommand* m_Command;
 		std::optional<std::string> m_LabelOverride;
+		std::string m_Name;
+		ImVec2 m_Size{0, 30};
+		float m_Width{0.f};
 	};
 
 	class BoolCommandItem : public UIItem
@@ -145,6 +162,7 @@ namespace Terminus
 	{
 	public:
 		explicit Group(const std::string& name, int items_per_row = 7);
+		explicit Group(const std::string& name, const std::string& icon, int items_per_row = 7);
 		void Draw() override;
 		
 		void AddItem(std::shared_ptr<UIItem>&& item)
@@ -155,6 +173,7 @@ namespace Terminus
 	private:
 		std::string m_Name;
 		int m_ItemsPerRow;
+		float m_MaxSeenWidth{0.0f};
 		std::vector<std::shared_ptr<UIItem>> m_Items;
 	};
 

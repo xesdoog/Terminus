@@ -1,19 +1,25 @@
 #include "Category.hpp"
+#include "game/frontend/items/Items.hpp"
 
 namespace Terminus
 {
 	void Category::Draw()
 	{
 		for (auto& item : m_Items)
-			item->Draw();
-	}
+		{
+			if (!item)
+				continue;
 
-	int Category::GetLength()
-	{
-		if (m_Length.has_value())
-			return m_Length.value();
-		
-		m_Length = std::max(ImGui::CalcTextSize(m_Name.c_str()).x + 25.0f, 75.0f);
-		return m_Length.value();
+			ImGui::PushID(&item);
+			if (typeid(*item) != typeid(Terminus::Group))
+				item->Draw();
+			else
+			{
+				ImGui::BeginChild("##groupScroll", ImVec2(), ImGuiChildFlags_Borders | ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeY);
+				item->Draw();
+				ImGui::EndChild();
+			}
+			ImGui::PopID();
+		}
 	}
 }

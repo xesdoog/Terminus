@@ -12,6 +12,7 @@
 #include "game/rdr/Object.hpp"
 #include "game/rdr/Inventory.hpp"
 #include "game/backend/Self.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 namespace Terminus::Features
 {
@@ -45,13 +46,13 @@ namespace Terminus::Submenus
 	};
 
 	Debug::Debug() :
-	    Submenu::Submenu("Debug")
+	    Submenu::Submenu("Debug", ICON_LC_BUG_PLAY)
 	{
 		AddCategory(BuildGlobalsMenu());
 		AddCategory(BuildLocalsMenu());
 		AddCategory(BuildScriptsMenu());
 
-		auto debug = std::make_shared<Category>("Logging/Misc");
+		auto debug = std::make_shared<Category>("Logging/Misc", ICON_LC_LOGS);
 
 		debug->AddItem(std::make_shared<BoolCommandItem>("logclones"_J));
 		debug->AddItem(std::make_shared<BoolCommandItem>("logoutgoingclones"_J));

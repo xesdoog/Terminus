@@ -6,9 +6,11 @@ namespace Terminus
 	class Category
 	{
 	public:
-		constexpr Category(std::string_view name) :
+		constexpr Category(const std::string& name, const std::string& icon = "") :
 		    m_Name(name)
 		{
+			if (!icon.empty())
+				m_Name = icon + " " + name;
 		}
 
 		void AddItem(std::shared_ptr<UIItem>&& item)
@@ -22,11 +24,9 @@ namespace Terminus
 		}
 
 		void Draw();
-		int GetLength();
 
 	private:
 		std::vector<std::shared_ptr<UIItem>> m_Items;
-		std::optional<int> m_Length;
 
 	public:
 		std::string m_Name;

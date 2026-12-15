@@ -14,29 +14,25 @@ namespace Terminus::Data
 
 			DownloadModelsJson();
 
-			// Load from %APPDATA%\Terminus\models.json
-			std::string appDataPath = GetAppDataPath();
-			std::string filePath = appDataPath + "models.json";
-
-			std::ifstream fileStream(filePath);
-			if (!fileStream.is_open())
-			{
+			std::error_code ec{};
+			const auto projectPath = std::filesystem::path(std::getenv("appdata")) / "Terminus";
+			if (!std::filesystem::exists(projectPath))
 				return result;
-			}
+
+			const auto file = projectPath / "models.json";
+			std::ifstream fileStream(file);
+			if (!fileStream.is_open())
+				return result;
 
 			try
 			{
 				auto json = nlohmann::json::parse(fileStream);
 				result.reserve(json.size());
-
 				for (const auto& item : json)
-				{
 					result.push_back({item["model"].get<std::string>(), item["description"].get<std::string>()});
-				}
 			}
 			catch (...)
 			{
-				// JSON parsing failed
 			}
 
 			return result;

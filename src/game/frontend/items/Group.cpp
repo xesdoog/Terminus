@@ -3,31 +3,51 @@
 #include "core/commands/Commands.hpp"
 #include "game/backend/FiberPool.hpp"
 #include "game/frontend/Menu.hpp"
+#include "game/frontend/fonts/Fonts.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
+#include "core/frontend/widgets/misc.hpp"
 
 namespace Terminus
 {
 	Group::Group(const std::string& name, int items_per_row) :
-	    m_Name(name),
+	    Group(name, ICON_LC_LAYOUT_LIST, items_per_row)
+	{
+	}
+
+	Group::Group(const std::string& name, const std::string& icon, int items_per_row) :
 	    m_ItemsPerRow(items_per_row)
 	{
+		m_Name = icon + " " + name;
 	}
 
 	void Group::Draw()
 	{
 		if (!m_Name.empty())
 		{
-			ImGui::PushFont(Menu::Font::g_ChildTitleFont);
-			ImGui::Text(m_Name.c_str());
-			ImGui::PopFont();
+			ImGui::TextCentered(m_Name.c_str(), Fonts::g_ChildTitleFont);
 			ImGui::Separator();
 			ImGui::Spacing();
 		}
 
-		int item_count = 0;
+		if (!m_MaxSeenWidth)
+		{
+			for (const auto& item : m_Items)
+			{
+				if (!item->WantsSameWidth())
+					continue;
 
+				if (auto width = item->GetRealWidth(); width > m_MaxSeenWidth)
+					m_MaxSeenWidth = std::clamp(0.f, width, 180.f);
+			}
+		}
+
+		int item_count = 0;
 		ImGui::BeginGroup();
 		for (auto& item : m_Items)
 		{
+			if (item->WantsSameWidth() && m_MaxSeenWidth)
+				item->SetWidth(m_MaxSeenWidth);
+
 			item->Draw();
 			item_count++;
 

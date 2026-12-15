@@ -1,12 +1,13 @@
 #include "Toxic.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 namespace Terminus::Submenus
 {
 	std::shared_ptr<Category> BuildToxicMenu()
 	{
-		auto menu = std::make_shared<Category>("Toxic");
+		auto menu = std::make_shared<Category>("Toxic", ICON_LC_FLASK_CONICAL);
 
-		auto general = std::make_shared<Group>("General");
+		auto general = std::make_shared<Group>("General", ICON_LC_GLOBE);
 		general->AddItem(std::make_shared<PlayerCommandItem>("kill"_J));
 		general->AddItem(std::make_shared<PlayerCommandItem>("explode"_J));
 		general->AddItem(std::make_shared<BoolCommandItem>("explodeactive"_J));
@@ -20,7 +21,7 @@ namespace Terminus::Submenus
 		general->AddItem(std::make_shared<PlayerCommandItem>("offensive"_J));
 		general->AddItem(std::make_shared<PlayerCommandItem>("remotebolas"_J));
 
-		auto events = std::make_shared<Group>("Events");
+		auto events = std::make_shared<Group>("Events", ICON_LC_CALENDAR_SYNC);
 		events->AddItem(std::make_shared<PlayerCommandItem>("maxhonor"_J));
 		events->AddItem(std::make_shared<PlayerCommandItem>("minhonor"_J));
 		events->AddItem(std::make_shared<PlayerCommandItem>("startparlay"_J));
@@ -32,11 +33,11 @@ namespace Terminus::Submenus
 		events->AddItem(std::make_shared<ListCommandItem>("mountinstance"_J, "Instance"));
 		events->AddItem(std::make_shared<ListCommandItem>("stablemountevent"_J, "Event"));
 
-		auto mount = std::make_shared<Group>("Mount");
+		auto mount = std::make_shared<Group>("Mount", ICON_LC_CHESS_KNIGHT);
 		mount->AddItem(std::make_shared<PlayerCommandItem>("kickhorse"_J));
 		mount->AddItem(std::make_shared<PlayerCommandItem>("deletehorse"_J));
 
-		auto vehicle = std::make_shared<Group>("Vehicle");
+		auto vehicle = std::make_shared<Group>("Vehicle", ICON_LC_CAR);
 		vehicle->AddItem(std::make_shared<PlayerCommandItem>("deletevehicle"_J));
 
 		menu->AddItem(general);

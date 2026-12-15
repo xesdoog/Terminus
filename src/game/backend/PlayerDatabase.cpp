@@ -1,4 +1,5 @@
 #include "PlayerDatabase.hpp"
+#include "game/backend/Self.hpp"
 #include "Detections.hpp"
 
 namespace Terminus
@@ -25,14 +26,15 @@ namespace Terminus
 	void PlayerDatabase::Load()
 	{
 		m_Selected = nullptr;
-		if (!std::filesystem::exists(m_File))
+		std::error_code ec{};
+		if (!std::filesystem::exists(m_File, ec))
 		{
 			LOG(VERBOSE) << "Player Database Doesn't Exist";
 			std::ofstream file(m_File, std::ios::out | std::ios::trunc);
 			file << "{}" << std::endl;
 			file.close();
 
-			if (!std::filesystem::exists(m_File))
+			if (!std::filesystem::exists(m_File, ec))
 			{
 				LOG(VERBOSE) << "Player Database unable to open!";
 			}
@@ -62,6 +64,9 @@ namespace Terminus
 
 		for (auto& [rid, player] : m_Data)
 		{
+			if (rid == Terminus::Self::GetPlayer().GetRID())
+				continue;
+
 			data[std::to_string(rid)] = player;
 		}
 
@@ -77,11 +82,8 @@ namespace Terminus
 
 	std::shared_ptr<persistent_player> PlayerDatabase::GetPlayer(uint64_t rid)
 	{
-		auto it = m_Data.find(rid);
-		if (it != m_Data.end())
-		{
+		if (auto it = m_Data.find(rid); it != m_Data.end())
 			return it->second;
-		}
 
 		return nullptr;
 	}

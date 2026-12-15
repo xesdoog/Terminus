@@ -110,14 +110,13 @@ namespace Terminus::Submenus
 
 	std::shared_ptr<Category> BuildVoiceMenu()
 	{
-		auto voice = std::make_shared<Category>("Voice");
+		auto voice = std::make_shared<Category>("Voice", ICON_LC_MIC);
 		voice->AddItem(std::make_shared<BoolCommandItem>("hearall"_J));
 		voice->AddItem(std::make_shared<ConditionalItem>("hearall"_J, std::make_shared<BoolCommandItem>("forcesendvc"_J)));
 		voice->AddItem(std::make_shared<BoolCommandItem>("hidevcsender"_J));
 		voice->AddItem(std::make_shared<ImGuiItem>(&ShowVoiceSpoofingMenu));
 		voice->AddItem(std::make_shared<BoolCommandItem>("voicechatoverride"_J));
 		voice->AddItem(std::make_shared<ImGuiItem>(&ShowVoiceFileSelectionMenu));
-
-		return std::move(voice);
+		return voice;
 	}
 }

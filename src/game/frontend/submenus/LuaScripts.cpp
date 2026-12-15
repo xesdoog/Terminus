@@ -2,23 +2,21 @@
 #include "Lua/LuaMgr.hpp"
 #include "Lua/LuaModule.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 
 #include <imgui_internal.h>
 
 // TODO: This is just a test UI. Eventually we will expose a high level API (submenus, categories, commands, items, etc.)
-// For now, modules can register a single draw function and that's it.
 
 namespace Terminus::Submenus
 {
 	static std::shared_ptr<LuaJIT::LuaModule> selectedModule;
 
 	LuaScripts::LuaScripts() :
-	    Submenu::Submenu("Lua Scripts")
+	    Submenu::Submenu("Lua Scripts", ICON_LC_CODE)
 	{
 		auto scripts = std::make_shared<Category>("Scripts");
 		scripts->AddItem(std::make_shared<ImGuiItem>([] {
-			auto& modules = LuaJIT::LuaManager::GetModules();
-
 			ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 0.f);
 			ImGui::BeginChild("##scriptLst", ImVec2(100.f, 0.f), ImGuiChildFlags_ResizeX, ImGuiWindowFlags_NoBackground);
 			LuaJIT::LuaManager::ForEach([](std::shared_ptr<LuaJIT::LuaModule>& m) {

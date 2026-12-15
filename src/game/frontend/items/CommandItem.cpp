@@ -9,6 +9,7 @@ namespace Terminus
 	    m_Command(Commands::GetCommand<Command>(id)),
 	    m_LabelOverride(label_override)
 	{
+		m_Name = m_LabelOverride.has_value() ? m_LabelOverride.value().data() : m_Command->GetLabel().data();
 	}
 
 	void CommandItem::Draw()
@@ -19,7 +20,7 @@ namespace Terminus
 			return;
 		}
 
-		if (ImGui::Button(m_LabelOverride.has_value() ? m_LabelOverride.value().data() : m_Command->GetLabel().data()))
+		if (ImGui::Button(m_Name.data(), m_Size))
 		{
 			FiberPool::Push([this] {
 				m_Command->Call();
@@ -53,5 +54,19 @@ namespace Terminus
 
 			ImGui::EndPopup();
 		}
+	}
+
+	void CommandItem::SetWidth(float width)
+	{
+		if (width > m_Size.x)
+			m_Size.x = width;
+	}
+
+	float CommandItem::GetRealWidth()
+	{
+		if (!m_Width)
+			m_Width = ImGui::CalcTextSize(m_Name.data()).x + (ImGui::GetStyle().FramePadding.x * 2.5f);
+
+		return m_Width;
 	}
 }

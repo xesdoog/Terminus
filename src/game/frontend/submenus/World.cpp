@@ -13,16 +13,21 @@
 #include "game/backend/ScriptMgr.hpp"
 #include "game/backend/Self.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 #include "game/rdr/Natives.hpp"
 #include "game/rdr/Pools.hpp"
 #include "core/commands/BoolCommand.hpp"
+#include "core/frontend/widgets/misc.hpp"
+
 #include <rage/fwBasePool.hpp>
 #include <rage/pools.hpp>
 
 
 namespace Terminus::Submenus
 {
-	void DisplayCurrentDate()
+	static float maxPoolsLabelWidth = 0.f;
+
+	static void DisplayCurrentDate()
 	{
 		auto hours      = CLOCK::GET_CLOCK_HOURS();
 		auto minutes    = CLOCK::GET_CLOCK_MINUTES();
@@ -45,14 +50,31 @@ namespace Terminus::Submenus
 		ImGui::Text("Time: %s", time.c_str());
 	}
 
-	World::World() :
-	    Submenu::Submenu("World")
+	static void DrawPoolInfo(rage::fwBasePool* pool, const char* text)
 	{
-		auto main    = std::make_shared<Category>("Main");
-		auto weather = std::make_shared<Category>("Weather");
-		auto shows   = std::make_shared<Category>("Shows");
-		auto time    = std::make_shared<Category>("Time");
-		auto map = std::make_shared<Category>("Map");
+		if (!pool) return;
+
+		auto total   = pool->m_Size;
+		auto avail   = pool->GetNumFreeSlots();
+		auto current = total - avail;
+
+		const float fraction = total > 0 ? static_cast<float>(current) / static_cast<float>(total) : 0.f;
+		ImGui::BeginGroup();
+		ImGui::Text(text);
+		ImGui::SameLine(maxPoolsLabelWidth);
+		ImGui::ProgressBar(fraction);
+		ImGui::EndGroup();
+		ImGui::Tooltip(std::format("{}/{}", current, total).c_str());
+	}
+
+	World::World() :
+	    Submenu::Submenu("World", ICON_LC_EARTH)
+	{
+		auto main    = std::make_shared<Category>("Main", ICON_LC_LAYOUT_GRID);
+		auto weather = std::make_shared<Category>("Weather", ICON_LC_CLOUD_SUN);
+		auto shows   = std::make_shared<Category>("Shows", ICON_LC_FILM);
+		auto time    = std::make_shared<Category>("Time", ICON_LC_CLOCK);
+		auto map = std::make_shared<Category>("Map", ICON_LC_MAP);
 
 		time->AddItem(std::make_shared<ImGuiItem>([] {
 			static int hour, minute, second;
@@ -107,11 +129,11 @@ namespace Terminus::Submenus
 		}));
 
 
-		auto spawners            = std::make_shared<Category>("Spawners");
-		auto pedSpawnerGroup     = std::make_shared<Group>("Ped Spawner");
-		auto vehicleSpawnerGroup = std::make_shared<Group>("Vehicle Spawner");
-		auto objectSpawnerGroup = std::make_shared<Group>("Object Spawner");
-		auto trainSpawnerGroup   = std::make_shared<Group>("Train Spawner");
+		auto spawners            = std::make_shared<Category>("Spawners", ICON_LC_WAND);
+		auto pedSpawnerGroup     = std::make_shared<Group>("Ped Spawner", ICON_LC_PERSON);
+		auto vehicleSpawnerGroup = std::make_shared<Group>("Vehicle Spawner", ICON_LC_CAR);
+		auto objectSpawnerGroup  = std::make_shared<Group>("Object Spawner", ICON_LC_BOX);
+		auto trainSpawnerGroup   = std::make_shared<Group>("Train Spawner", ICON_LC_TRAIN);
 
 		pedSpawnerGroup->AddItem(std::make_shared<ImGuiItem>([] {
 			RenderPedSpawnerMenu();
@@ -135,67 +157,59 @@ namespace Terminus::Submenus
 		spawners->AddItem(trainSpawnerGroup);
 
 		auto poolCounter = std::make_shared<ImGuiItem>([] {
-			if (GetPedPool())
-				ImGui::Text("%s",
-				    std::format("Peds: {}/{}", GetPedPool()->m_Size - GetPedPool()->GetNumFreeSlots(), GetPedPool()->m_Size)
-				        .data());
-			if (GetVehiclePool())
-				ImGui::Text("%s",
-				    std::format("Vehicles: {}/{}",
-				        GetVehiclePool()->m_Size - GetVehiclePool()->GetNumFreeSlots(),
-				        GetVehiclePool()->m_Size)
-				        .data());
-			if (GetObjectPool())
-				ImGui::Text("%s",
-				    std::format("Objects: {}/{}",
-				        GetObjectPool()->m_Size - GetObjectPool()->GetNumFreeSlots(),
-				        GetObjectPool()->m_Size)
-				        .data());
+			if (!maxPoolsLabelWidth)
+				maxPoolsLabelWidth = ImGui::CalcTextSize("Vehicles:").x + (ImGui::GetStyle().ItemSpacing.x * 2);
+
+			DrawPoolInfo(GetPedPool(), "Peds:");
+			DrawPoolInfo(GetVehiclePool(), "Vehicles:");
+			DrawPoolInfo(GetObjectPool(), "Objects:");
+			
+			ImGui::Separator();
+			ImGui::Spacing();
 		});
 
-		auto killPeds = std::make_shared<Group>("Kill", 1);
-		killPeds->AddItem(std::make_shared<CommandItem>("killallpeds"_J));
-		killPeds->AddItem(std::make_shared<CommandItem>("killallenemies"_J));
+		auto pedsGroup = std::make_shared<Group>("Peds", ICON_LC_USER_GROUP);
+		pedsGroup->AddItem(std::make_shared<CommandItem>("bringpeds"_J));
+		pedsGroup->AddItem(std::make_shared<CommandItem>("delpeds"_J));
+		pedsGroup->AddItem(std::make_shared<CommandItem>("killallpeds"_J));
+		pedsGroup->AddItem(std::make_shared<CommandItem>("killallenemies"_J));
+		pedsGroup->AddItem(std::make_shared<BoolCommandItem>("pedsriot"_J));
+		pedsGroup->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotfriendly"_J)));
+		pedsGroup->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotweapons"_J)));
+		pedsGroup->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotgodmode"_J)));
+		pedsGroup->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotonlyanimals"_J)));
+		pedsGroup->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotonlypeds"_J)));
+
+		auto vehsGroup = std::make_shared<Group>("Vehicles", ICON_LC_CAR);
+		vehsGroup->AddItem(std::make_shared<CommandItem>("bringvehs"_J));
+		vehsGroup->AddItem(std::make_shared<CommandItem>("delvehs"_J));
+
+		auto objsGroup = std::make_shared<Group>("Objects", ICON_LC_BOXES);
+		objsGroup->AddItem(std::make_shared<CommandItem>("bringobjs"_J));
+		objsGroup->AddItem(std::make_shared<CommandItem>("delobjs"_J));
 		
-		auto deleteOpts = std::make_shared<Group>("Delete", 1);
-		deleteOpts->AddItem(std::make_shared<CommandItem>("delpeds"_J));
-		deleteOpts->AddItem(std::make_shared<CommandItem>("delvehs"_J));
-		deleteOpts->AddItem(std::make_shared<CommandItem>("delobjs"_J));
-		
-		auto bringOpts = std::make_shared<Group>("Bring", 1);
-		bringOpts->AddItem(std::make_shared<CommandItem>("bringpeds"_J));
-		bringOpts->AddItem(std::make_shared<CommandItem>("bringvehs"_J));
-		bringOpts->AddItem(std::make_shared<CommandItem>("bringobjs"_J));
-		
-		auto minigames = std::make_shared<Group>("Minigames", 1);
+		auto minigames = std::make_shared<Group>("Minigames", ICON_LC_JOYSTICK, 1);
 		minigames->AddItem(std::make_shared<BoolCommandItem>("undeadnightmare"_J));
 		minigames->AddItem(std::make_shared<ConditionalItem>("undeadnightmare"_J, std::make_shared<BoolCommandItem>("zombieslogging"_J)));
 		minigames->AddItem(std::make_shared<ConditionalItem>("undeadnightmare"_J, std::make_shared<BoolCommandItem>("hardmode"_J)));
 		
-		auto misc = std::make_shared<Group>("Misc");
+		auto misc = std::make_shared<Group>("Misc", ICON_LC_ELLIPSIS);
 		misc->AddItem(std::make_shared<CommandItem>("mapeditor"_J));
 		misc->AddItem(std::make_shared<BoolCommandItem>("disableguardzones"_J));
-		
-		auto eventOverride = std::make_shared<Group>("", 1);
+		misc->AddItem(std::make_shared<BoolCommandItem>("fasttrain"_J));
+		misc->AddItem(std::make_shared<BoolCommandItem>("harrietsybau"_J));
+
+		auto eventOverride = std::make_shared<Group>("Events", ICON_LC_CLOUD_SYNC, 1);
 		eventOverride->AddItem(std::make_shared<BoolCommandItem>("eventoverrideenabled"_J));
 		eventOverride->AddItem(std::make_shared<ConditionalItem>("eventoverrideenabled"_J, std::make_shared<ListCommandItem>("eventoverride"_J)));
 		misc->AddItem(std::move(eventOverride));
 
 		main->AddItem(std::move(poolCounter));
-		main->AddItem(std::move(killPeds));
-		main->AddItem(std::move(deleteOpts));
-		main->AddItem(std::move(bringOpts));
+		main->AddItem(std::move(pedsGroup));
+		main->AddItem(std::move(vehsGroup));
+		main->AddItem(std::move(objsGroup));
 		main->AddItem(std::move(minigames));
 		main->AddItem(std::move(misc));
-
-		main->AddItem(std::make_shared<BoolCommandItem>("harrietsybau"_J));
-		main->AddItem(std::make_shared<BoolCommandItem>("fasttrain"_J));
-		main->AddItem(std::make_shared<BoolCommandItem>("pedsriot"_J));
-		main->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotfriendly"_J)));
-		main->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotweapons"_J)));
-		main->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotgodmode"_J)));
-		main->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotonlyanimals"_J)));
-		main->AddItem(std::make_shared<ConditionalItem>("pedsriot"_J, std::make_shared<BoolCommandItem>("pedsriotonlypeds"_J)));
 
 		shows->AddItem(std::make_shared<ImGuiItem>([] {
 			RenderShowsMenu();

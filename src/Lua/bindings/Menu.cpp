@@ -39,8 +39,6 @@ namespace Terminus::LuaJIT
 			/*@terminus.table Menu
 			* description
 				The main bridge between Lua and the menu.
-
-				Exposes functions to register menu events, UI tabs and callbacks, commands, etc.
 			@*/
 			auto menu = L["Menu"].get_or_create<sol::table>();
 

@@ -5,6 +5,7 @@
 #include "game/backend/SavedLocations.hpp"
 #include "game/backend/Self.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "game/frontend/fonts/IconDefs.hpp"
 #include "util/Math.hpp"
 #include "util/Teleport.hpp"
 
@@ -16,7 +17,7 @@ namespace Terminus::Submenus
 		return rage::fvector3(t.x, t.y, t.z).GetDistance(Self::GetPed().GetPosition());
 	}
 
-	void RenderCustomTeleport()
+	static void RenderCustomTeleport()
 	{
 		ImGui::BeginGroup();
 		static std::string newLocationName{};
@@ -90,9 +91,7 @@ namespace Terminus::Submenus
 
 
 		ImGui::Separator();
-
 		ImGui::Text("Double click to teleport\nShift click to delete");
-
 		ImGui::Spacing();
 
 		static std::string filter{};
@@ -166,15 +165,14 @@ namespace Terminus::Submenus
 		}
 
 		ImGui::EndGroup();
-
 		ImGui::EndGroup();
 	}
 
 	Teleport::Teleport() :
-	    Submenu::Submenu("Teleport")
+	    Submenu::Submenu("Teleport", ICON_LC_PERSON_ELLIPSE)
 	{
-		auto main      = std::make_shared<Category>("Main");
-		auto miscGroup = std::make_shared<Group>("Misc");
+		auto main      = std::make_shared<Category>("Main", ICON_LC_LAYOUT_GRID);
+		auto miscGroup = std::make_shared<Group>("Misc", ICON_LC_ELLIPSIS);
 
 		miscGroup->AddItem(std::make_shared<BoolCommandItem>("autotp"_J));
 		miscGroup->AddItem(std::make_shared<CommandItem>("tptowaypoint"_J));
@@ -185,7 +183,7 @@ namespace Terminus::Submenus
 
 		main->AddItem(miscGroup);
 
-		auto customteleport = std::make_shared<Category>("Saved");
+		auto customteleport = std::make_shared<Category>("Saved", ICON_LC_SAVE_CHECK);
 		customteleport->AddItem(std::make_shared<ImGuiItem>([] {
 			RenderCustomTeleport();
 		}));
