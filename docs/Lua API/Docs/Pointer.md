@@ -27,12 +27,6 @@ Pointer(address)
 ---@operator __sub(integer): Pointer
 ```
 
-### `bnot`
-
-```lua
----@operator __bnot(): Pointer
-```
-
 ## Methods
 
 ## `Add`

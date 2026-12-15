@@ -165,7 +165,7 @@ function Path:Open(mode) end
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `mode` | `openmode?` |  |
+| `mode` | `openmode` |  |
 
 ### Returns
 

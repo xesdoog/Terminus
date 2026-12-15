@@ -3,6 +3,11 @@
 ---@class ImGui
 ImGui = {}
 
+---@param font userdata 
+function ImGui.PushFont(font) end
+
+function ImGui.PopFont() end
+
 ---@param id integer 
 function ImGui.PushID(id) end
 
@@ -545,6 +550,12 @@ function ImGui.GetStyle() end
 ---@return number frameTime
 function ImGui.GetTime() end
 
+---@return string 
+function ImGui.GetClipboardText() end
+
+---@param text string 
+function ImGui.SetClipboardText(text) end
+
 ---@param size Vector2 Window size
 ---@param cond integer? Optional [ImGuiCond](lua://ImGuiCond)
 function ImGui.SetWindowSize(size, cond) end
@@ -582,6 +593,11 @@ function ImGui.SetNextItemWidth(width) end
 function ImGui.PushItemWidth(width) end
 
 function ImGui.PopItemWidth() end
+
+---@param wrapPos number 
+function ImGui.PushTextWrapPos(wrapPos) end
+
+function ImGui.PopTextWrapPos() end
 
 ---@param text string 
 ---@param wrapWidth number? 

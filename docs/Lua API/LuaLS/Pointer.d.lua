@@ -4,7 +4,6 @@
 ---@overload fun(address: integer): Pointer
 ---@operator add(integer): Pointer
 ---@operator sub(integer): Pointer
----@operator bnot(): Pointer
 Pointer = {}
 
 ---@param offset integer The offset to add

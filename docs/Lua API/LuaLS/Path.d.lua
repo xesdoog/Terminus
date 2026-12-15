@@ -40,7 +40,7 @@ function Path:GetParent() end
 ---@return Path 
 function Path:Join(subPath) end
 
----@param mode openmode? 
+---@param mode openmode 
 ---@return file*? File handle or nil
 ---@return string failReason An error message if the operation fails.
 function Path:Open(mode) end

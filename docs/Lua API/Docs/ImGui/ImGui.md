@@ -4,6 +4,24 @@
 
 ## Methods
 
+## `PushFont`
+
+```lua
+function ImGui.PushFont(font) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `font` | `userdata` |  |
+
+## `PopFont`
+
+```lua
+function ImGui.PopFont() end
+```
+
 ## `PushID`
 
 ```lua
@@ -1774,6 +1792,30 @@ function ImGui.GetTime() end
 | --- | --- |
 | `number` | frameTime |
 
+## `GetClipboardText`
+
+```lua
+function ImGui.GetClipboardText() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `string` |  |
+
+## `SetClipboardText`
+
+```lua
+function ImGui.SetClipboardText(text) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `text` | `string` |  |
+
 ## `SetWindowSize`
 
 ```lua
@@ -1895,6 +1937,24 @@ function ImGui.PushItemWidth(width) end
 
 ```lua
 function ImGui.PopItemWidth() end
+```
+
+## `PushTextWrapPos`
+
+```lua
+function ImGui.PushTextWrapPos(wrapPos) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `wrapPos` | `number` |  |
+
+## `PopTextWrapPos`
+
+```lua
+function ImGui.PopTextWrapPos() end
 ```
 
 ## `CalcTextSize`
