@@ -37,7 +37,7 @@ Script developers can place a `meta.json` file next to their `main.lua`. This fi
 To have type hints in your code editor, follow these steps:
 
 1. Install Lua Language Server *([VS Code Extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua), [GitHub repository](https://github.com/LuaLS/lua-language-server))*.
-2. Download the [/LuaLS](./LuaLS/) folder and note down the path where you saved it.
+2. Download the LuaSDK zip from the [Nightly Release](https://github.com/xesdoog/Terminus/releases/tag/nightly) page, extract it somewhere and note down the path.
 3. For Visual Studio Code users, create a `.code-workspace` file in your script folder *(next to your `main.lua` file)* and paste this in it:
 
     ```JSON
@@ -52,7 +52,7 @@ To have type hints in your code editor, follow these steps:
             "Lua.runtime.enableLuaJITExtensions": true,
             "Lua.workspace.checkThirdParty": false,
             "Lua.workspace.library": [
-                "C:\\Path\\To\\LuaLSFolder"
+                "YOUR_PARENT_PATH_HERE\\Terminus-LuaSDK\\LuaLS"
             ],
             "Lua.runtime.builtin": {
                 "debug": "disable"
@@ -63,7 +63,7 @@ To have type hints in your code editor, follow these steps:
 
 ## API Docs
 
-Markdown documentation for the API's bindings are in the [/Docs](./Docs/) folder.
+Markdown documentation for the API's bindings are in the [/Docs](https://github.com/xesdoog/Terminus/tree/master/docs/Lua%20API/Docs) folder.
 
 ## Lua Version Specification
 

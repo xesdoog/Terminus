@@ -6,6 +6,9 @@ on:
     - cron: "0 14 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: nightly
   cancel-in-progress: true
@@ -19,11 +22,19 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - id: should_run
-        name: Check if latest commit date is within the previous 24 hours
+        name: Check For Recent C++ Changes
+        shell: bash
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ -n "$(git rev-list --since="24 hours ago" --all)" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if git log --since="24 hours ago" --format= --name-only HEAD -- '*.cpp' '*.c' '*.h' '*.hpp' | grep -q '[^[:space:]]'; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=false" >> "$GITHUB_OUTPUT"
@@ -55,6 +66,15 @@ jobs:
       - name: Build x64 Release DLL
         run: cmake --build ./build --config RelWithDebInfo --target Terminus
 
+      - name: Package Lua SDK
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path LuaSDK | Out-Null
+          Copy-Item "docs\Lua API\Readme.md" LuaSDK\
+          Copy-Item "docs\Lua API\LuaLS" LuaSDK\ -Recurse
+          Copy-Item "docs\Lua API\Icons" LuaSDK\ -Recurse
+          Compress-Archive -Path "LuaSDK\*" -DestinationPath Terminus-LuaSDK.zip
+
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
@@ -62,6 +82,7 @@ jobs:
           path: |
             build/Terminus.dll
             build/Terminus.pdb
+            Terminus-LuaSDK.zip
 
       - name: Generate Build Info
         id: var
@@ -73,7 +94,7 @@ jobs:
   recreate_release:
     runs-on: ubuntu-latest
     name: Recreate Release
-    needs: build_nightly
+    needs: [check_recent_commit, build_nightly]
     if: needs.check_recent_commit.outputs.should_run == 'true'
 
     steps:
@@ -160,3 +181,4 @@ jobs:
 
           files: |
             Terminus.dll
+            Terminus-LuaSDK.zip
