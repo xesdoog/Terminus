@@ -147,7 +147,7 @@ jobs:
       - name: Echo build sha256
         id: build_sha
         run: |
-          sha256sum Terminus.dll > sha256.checksum
+          sha256sum build/Terminus.dll > sha256.checksum
           echo "build_sha=$(cat sha256.checksum)" >> $GITHUB_OUTPUT
           cat sha256.checksum
 
@@ -180,5 +180,5 @@ jobs:
             ${{ needs.build_nightly.outputs.full_sha }}
 
           files: |
-            Terminus.dll
+            build/Terminus.dll
             Terminus-LuaSDK.zip
