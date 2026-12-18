@@ -3,9 +3,9 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static void LUA_NATIVE_EVENT_SET_DECISION_MAKER(Ped PedIndex, Hash DecisionMakerId)
+	static void LUA_NATIVE_EVENT_SET_DECISION_MAKER(Ped ped, Hash name)
 	{
-		EVENT::SET_DECISION_MAKER(PedIndex, DecisionMakerId);
+		EVENT::SET_DECISION_MAKER(ped, name);
 	}
 
 	static void LUA_NATIVE_EVENT_SET_DECISION_MAKER_TO_DEFAULT(Ped ped)
@@ -15,37 +15,37 @@ namespace Terminus::LuaJIT::Natives
 
 	static ScrHandle LUA_NATIVE_EVENT__CREATE_SHOCKING_EVENT(uintptr_t args)
 	{
-		auto retval = EVENT::_CREATE_SHOCKING_EVENT((Any*)args);
+		auto retval = EVENT::_CREATE_SHOCKING_EVENT(reinterpret_cast<void*>(args));
 		return retval;
 	}
 
-	static int LUA_NATIVE_EVENT_ADD_SHOCKING_EVENT_AT_POSITION(Hash eventType, float posX, float posY, float posZ, float p4, float p5, float p6, float p7, float p8, int p9, int p10)
+	static ScrHandle LUA_NATIVE_EVENT_ADD_SHOCKING_EVENT_AT_POSITION(Hash eventType, float x, float y, float z, float p4, float p5, float p6, float p7, float p8, int p9, int p10)
 	{
-		auto retval = EVENT::ADD_SHOCKING_EVENT_AT_POSITION(eventType, posX, posY, posZ, p4, p5, p6, p7, p8, p9, p10);
+		auto retval = EVENT::ADD_SHOCKING_EVENT_AT_POSITION(eventType, x, y, z, p4, p5, p6, p7, p8, p9, p10);
 		return retval;
 	}
 
-	static int LUA_NATIVE_EVENT_ADD_SHOCKING_EVENT_FOR_ENTITY(Hash eventType, Entity ent, float p2, float p3, float p4, float p5, float p6, float p7, bool p8, bool p9, int p10, int p11)
+	static ScrHandle LUA_NATIVE_EVENT_ADD_SHOCKING_EVENT_FOR_ENTITY(Hash eventType, Entity entity, float p2, float p3, float p4, float p5, float p6, float p7, bool p8, bool p9, int p10, int p11)
 	{
-		auto retval = EVENT::ADD_SHOCKING_EVENT_FOR_ENTITY(eventType, ent, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+		auto retval = EVENT::ADD_SHOCKING_EVENT_FOR_ENTITY(eventType, entity, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_EVENT_IS_SHOCKING_EVENT_IN_SPHERE(Hash eventType, float posX, float posY, float posZ, float radius)
+	static bool LUA_NATIVE_EVENT_IS_SHOCKING_EVENT_IN_SPHERE(Hash eventType, float x, float y, float z, float radius)
 	{
-		auto retval = (bool)EVENT::IS_SHOCKING_EVENT_IN_SPHERE(eventType, posX, posY, posZ, radius);
-		return retval;
+		auto retval = EVENT::IS_SHOCKING_EVENT_IN_SPHERE(eventType, x, y, z, radius);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_EVENT_REMOVE_SHOCKING_EVENT(int shockingEventId)
+	static bool LUA_NATIVE_EVENT_REMOVE_SHOCKING_EVENT(ScrHandle event)
 	{
-		auto retval = (bool)EVENT::REMOVE_SHOCKING_EVENT(shockingEventId);
-		return retval;
+		auto retval = EVENT::REMOVE_SHOCKING_EVENT(event);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_EVENT_REMOVE_ALL_SHOCKING_EVENTS(bool scriptCreatedOnly)
+	static void LUA_NATIVE_EVENT_REMOVE_ALL_SHOCKING_EVENTS(bool p0)
 	{
-		EVENT::REMOVE_ALL_SHOCKING_EVENTS(scriptCreatedOnly);
+		EVENT::REMOVE_ALL_SHOCKING_EVENTS(p0);
 	}
 
 	static void LUA_NATIVE_EVENT__REMOVE_ALL_SHOCKING_EVENTS_IN_AREA(float x, float y, float z, float radius, bool p4)
@@ -133,8 +133,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_EVENT__0x26054EB81AC0893B(Object object)
 	{
-		auto retval = (bool)EVENT::_0x26054EB81AC0893B(object);
-		return retval;
+		auto retval = EVENT::_0x26054EB81AC0893B(object);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_EVENT__SET_EVENT_TRACKER_FOR_PED(Ped ped, sol::stack_object eventName, int p2)
@@ -162,8 +162,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_EVENT__IS_EVENT_TRACKER_ACTIVE(sol::stack_object eventName, Hash shockingEvent)
 	{
-		auto retval = (bool)EVENT::_IS_EVENT_TRACKER_ACTIVE(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr, shockingEvent);
-		return retval;
+		auto retval = EVENT::_IS_EVENT_TRACKER_ACTIVE(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr, shockingEvent);
+		return (bool)retval;
 	}
 
 	static Entity LUA_NATIVE_EVENT__EVENT_GET_SOURCE_ENTITY_FROM_EVENT(Entity entity, Hash eventType, int p2, int p3)
@@ -178,10 +178,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_EVENT__0x1D1B448D719415AB(Ped ped)
+	static bool LUA_NATIVE_EVENT__0x1D1B448D719415AB(Ped ped)
 	{
 		auto retval = EVENT::_0x1D1B448D719415AB(ped);
-		return retval;
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_EVENT__0x83D43F0FD5276E4D(Entity entity, int p1)

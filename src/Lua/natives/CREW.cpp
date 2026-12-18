@@ -5,26 +5,26 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_CREW_NETWORK_FIND_GAMERS_IN_CREW(int crewId)
 	{
-		auto retval = (bool)CREW::NETWORK_FIND_GAMERS_IN_CREW(crewId);
-		return retval;
+		auto retval = CREW::NETWORK_FIND_GAMERS_IN_CREW(crewId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_CREW_NETWORK_CLAN_SERVICE_IS_VALID()
 	{
-		auto retval = (bool)CREW::NETWORK_CLAN_SERVICE_IS_VALID();
-		return retval;
+		auto retval = CREW::NETWORK_CLAN_SERVICE_IS_VALID();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_CREW_NETWORK_CLAN_PLAYER_IS_ACTIVE(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)CREW::NETWORK_CLAN_PLAYER_IS_ACTIVE((Any*)gamerHandle);
-		return retval;
+		auto retval = CREW::NETWORK_CLAN_PLAYER_IS_ACTIVE(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_CREW_NETWORK_CLAN_PLAYER_GET_DESC(uintptr_t memberInfo, int sizeOfData, uintptr_t gamerHandle)
+	static bool LUA_NATIVE_CREW_NETWORK_CLAN_PLAYER_GET_DESC(uintptr_t clanDesc, int bufferSize, uintptr_t gamerHandle)
 	{
-		auto retval = (bool)CREW::NETWORK_CLAN_PLAYER_GET_DESC((Any*)memberInfo, sizeOfData, (Any*)gamerHandle);
-		return retval;
+		auto retval = CREW::NETWORK_CLAN_PLAYER_GET_DESC(reinterpret_cast<void*>(clanDesc), bufferSize, reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_CREW_NETWORK_CLAN_GET_LOCAL_MEMBERSHIPS_COUNT()
@@ -33,45 +33,45 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_CREW_NETWORK_CLAN_GET_MEMBERSHIP_DESC(uintptr_t memberInfo, int membershipIndex)
+	static bool LUA_NATIVE_CREW_NETWORK_CLAN_GET_MEMBERSHIP_DESC(uintptr_t memberDesc, int p1)
 	{
-		auto retval = (bool)CREW::NETWORK_CLAN_GET_MEMBERSHIP_DESC((Any*)memberInfo, membershipIndex);
-		return retval;
+		auto retval = CREW::NETWORK_CLAN_GET_MEMBERSHIP_DESC(reinterpret_cast<void*>(memberDesc), p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_CREW__0x58D378AF2C8765B7(Any p0)
 	{
-		auto retval = (bool)CREW::_0x58D378AF2C8765B7(p0);
-		return retval;
+		auto retval = CREW::_0x58D378AF2C8765B7(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_CREW__NETWORK_CLAN_INVITE_PLAYER(Any p0)
 	{
-		auto retval = (bool)CREW::_NETWORK_CLAN_INVITE_PLAYER(p0);
-		return retval;
+		auto retval = CREW::_NETWORK_CLAN_INVITE_PLAYER(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_CREW__NETWORK_ACCEPT_CLAN_INVITE(int crewInviteIndex)
 	{
-		auto retval = (bool)CREW::_NETWORK_ACCEPT_CLAN_INVITE(crewInviteIndex);
-		return retval;
+		auto retval = CREW::_NETWORK_ACCEPT_CLAN_INVITE(crewInviteIndex);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_CREW_NETWORK_CLAN_REQUEST_EMBLEM(int clanId)
+	static bool LUA_NATIVE_CREW_NETWORK_CLAN_REQUEST_EMBLEM(Any p0)
 	{
-		auto retval = (bool)CREW::NETWORK_CLAN_REQUEST_EMBLEM(clanId);
-		return retval;
+		auto retval = CREW::NETWORK_CLAN_REQUEST_EMBLEM(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_CREW_NETWORK_CLAN_IS_EMBLEM_READY(int clanId, uintptr_t outTXDName)
+	static bool LUA_NATIVE_CREW_NETWORK_CLAN_IS_EMBLEM_READY(Any p0, uintptr_t p1)
 	{
-		auto retval = (bool)CREW::NETWORK_CLAN_IS_EMBLEM_READY(clanId, (Any*)outTXDName);
-		return retval;
+		auto retval = CREW::NETWORK_CLAN_IS_EMBLEM_READY(p0, reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_CREW_NETWORK_CLAN_RELEASE_EMBLEM(int clanId)
+	static void LUA_NATIVE_CREW_NETWORK_CLAN_RELEASE_EMBLEM(Any p0)
 	{
-		CREW::NETWORK_CLAN_RELEASE_EMBLEM(clanId);
+		CREW::NETWORK_CLAN_RELEASE_EMBLEM(p0);
 	}
 
 	static Any LUA_NATIVE_CREW_NETWORK_GET_PRIMARY_CLAN_DATA_CLEAR()
@@ -80,28 +80,28 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_CREW_NETWORK_GET_PRIMARY_CLAN_DATA_START(uintptr_t gamerHandleData, int nGamerHandles)
+	static bool LUA_NATIVE_CREW_NETWORK_GET_PRIMARY_CLAN_DATA_START(uintptr_t p0, Any p1)
 	{
-		auto retval = (bool)CREW::NETWORK_GET_PRIMARY_CLAN_DATA_START((Any*)gamerHandleData, nGamerHandles);
-		return retval;
+		auto retval = CREW::NETWORK_GET_PRIMARY_CLAN_DATA_START(reinterpret_cast<void*>(p0), p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_CREW_NETWORK_GET_PRIMARY_CLAN_DATA_PENDING()
 	{
-		auto retval = (bool)CREW::NETWORK_GET_PRIMARY_CLAN_DATA_PENDING();
-		return retval;
+		auto retval = CREW::NETWORK_GET_PRIMARY_CLAN_DATA_PENDING();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_CREW_NETWORK_GET_PRIMARY_CLAN_DATA_SUCCESS()
 	{
-		auto retval = (bool)CREW::NETWORK_GET_PRIMARY_CLAN_DATA_SUCCESS();
-		return retval;
+		auto retval = CREW::NETWORK_GET_PRIMARY_CLAN_DATA_SUCCESS();
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_CREW_NETWORK_GET_PRIMARY_CLAN_DATA_NEW(uintptr_t hGamer, uintptr_t memberInfo)
+	static bool LUA_NATIVE_CREW_NETWORK_GET_PRIMARY_CLAN_DATA_NEW(uintptr_t p0, uintptr_t p1)
 	{
-		auto retval = (bool)CREW::NETWORK_GET_PRIMARY_CLAN_DATA_NEW((Any*)hGamer, (Any*)memberInfo);
-		return retval;
+		auto retval = CREW::NETWORK_GET_PRIMARY_CLAN_DATA_NEW(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_CREW__NETWORK_CLAN_SET_ACTIVE(Any p0)

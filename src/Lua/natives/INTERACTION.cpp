@@ -8,9 +8,9 @@ namespace Terminus::LuaJIT::Natives
 		INTERACTION::SET_MOUSE_CURSOR_THIS_FRAME();
 	}
 
-	static void LUA_NATIVE_INTERACTION_SET_MOUSE_CURSOR_STYLE(int style)
+	static void LUA_NATIVE_INTERACTION_SET_MOUSE_CURSOR_STYLE(int spriteId)
 	{
-		INTERACTION::SET_MOUSE_CURSOR_STYLE(style);
+		INTERACTION::SET_MOUSE_CURSOR_STYLE(spriteId);
 	}
 
 	static void LUA_NATIVE_INTERACTION__SET_ALLOW_FIRST_PERSON_MOUSE_CAMERA_MOVEMENT()
@@ -20,20 +20,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_INTERACTION__POINTER_IS_BEING_MOVED()
 	{
-		auto retval = (bool)INTERACTION::_POINTER_IS_BEING_MOVED();
-		return retval;
+		auto retval = INTERACTION::_POINTER_IS_BEING_MOVED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_INTERACTION__POINTER_IS_LEFT_BUTTON_HELD()
 	{
-		auto retval = (bool)INTERACTION::_POINTER_IS_LEFT_BUTTON_HELD();
-		return retval;
+		auto retval = INTERACTION::_POINTER_IS_LEFT_BUTTON_HELD();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_INTERACTION__POINTER_IS_LEFT_BUTTON_JUST_RELEASED()
 	{
-		auto retval = (bool)INTERACTION::_POINTER_IS_LEFT_BUTTON_JUST_RELEASED();
-		return retval;
+		auto retval = INTERACTION::_POINTER_IS_LEFT_BUTTON_JUST_RELEASED();
+		return (bool)retval;
 	}
 
 	void RegisterNatives_INTERACTION(sol::state& L)

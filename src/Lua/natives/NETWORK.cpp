@@ -5,8 +5,8 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_SIGNED_ONLINE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_SIGNED_ONLINE();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_SIGNED_ONLINE();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_NP_UNAVAILABLE_REASON()
@@ -17,62 +17,68 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_VALID_ROS_CREDENTIALS()
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_VALID_ROS_CREDENTIALS();
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_VALID_ROS_CREDENTIALS();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_CLOUD_AVAILABLE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_CLOUD_AVAILABLE();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_CLOUD_AVAILABLE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_SOCIAL_CLUB_ACCOUNT()
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_SOCIAL_CLUB_ACCOUNT();
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_SOCIAL_CLUB_ACCOUNT();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_HOST()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_HOST();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_HOST();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_HAVE_ONLINE_PRIVILEGES()
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAVE_ONLINE_PRIVILEGES();
-		return retval;
+		auto retval = NETWORK::NETWORK_HAVE_ONLINE_PRIVILEGES();
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_CHECK_USER_CONTENT_PRIVILEGES(int nGamerIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_CHECK_USER_CONTENT_PRIVILEGES(int p0)
 	{
-		auto retval = (bool)NETWORK::NETWORK_CHECK_USER_CONTENT_PRIVILEGES(nGamerIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_CHECK_USER_CONTENT_PRIVILEGES(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_CHECK_COMMUNICATION_PRIVILEGES(int nGamerIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_CHECK_COMMUNICATION_PRIVILEGES(int p0)
 	{
-		auto retval = (bool)NETWORK::NETWORK_CHECK_COMMUNICATION_PRIVILEGES(nGamerIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_CHECK_COMMUNICATION_PRIVILEGES(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_CAN_VIEW_GAMER_USER_CONTENT(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::NETWORK_CAN_VIEW_GAMER_USER_CONTENT((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::NETWORK_CAN_VIEW_GAMER_USER_CONTENT(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xF23A6D6C11D8EC15(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::_0xF23A6D6C11D8EC15((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::_0xF23A6D6C11D8EC15(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0x3E8CCE6769DB5F34(int p0)
 	{
 		auto retval = NETWORK::_0x3E8CCE6769DB5F34(p0);
 		return retval;
+	}
+
+	static bool LUA_NATIVE_NETWORK__0xDBDF80673BBA3D65(int p0)
+	{
+		auto retval = NETWORK::_0xDBDF80673BBA3D65(p0);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_SHOW_ACCOUNT_UPGRADE_UI()
@@ -82,20 +88,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PROMOTION_ENABLED()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PROMOTION_ENABLED();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PROMOTION_ENABLED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_CUSTOM_UPSELL_ENABLED()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_CUSTOM_UPSELL_ENABLED();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_CUSTOM_UPSELL_ENABLED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SHOULD_SHOW_PROMOTION_DLG()
 	{
-		auto retval = (bool)NETWORK::NETWORK_SHOULD_SHOW_PROMOTION_DLG();
-		return retval;
+		auto retval = NETWORK::NETWORK_SHOULD_SHOW_PROMOTION_DLG();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0xFC6FCF4C03F1BBF6()
@@ -120,19 +126,19 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_0xE5FF65CFF5160752();
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_NETWORK_NETWORK_CAN_ACCESS_MULTIPLAYER(int nAccessCode)
+	static std::tuple<bool, int> LUA_NATIVE_NETWORK_NETWORK_CAN_ACCESS_MULTIPLAYER(int loadingState)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)NETWORK::NETWORK_CAN_ACCESS_MULTIPLAYER(&nAccessCode);
-		std::get<1>(return_values) = nAccessCode;
-
+		auto retval = NETWORK::NETWORK_CAN_ACCESS_MULTIPLAYER(&loadingState);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = loadingState;
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_CHECK_ACCESS_AND_ALERT_IF_FAIL()
 	{
-		auto retval = (bool)NETWORK::NETWORK_CHECK_ACCESS_AND_ALERT_IF_FAIL();
-		return retval;
+		auto retval = NETWORK::NETWORK_CHECK_ACCESS_AND_ALERT_IF_FAIL();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__NETWORK_GET_GLOBAL_ENTITY_FLAGS(Entity entity)
@@ -154,26 +160,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_HAS_COMPLETED_MP_INTRO_FLOW_ON_CURRENT_SLOT()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_HAS_COMPLETED_MP_INTRO_FLOW_ON_CURRENT_SLOT();
-		return retval;
+		auto retval = NETWORK::_NETWORK_HAS_COMPLETED_MP_INTRO_FLOW_ON_CURRENT_SLOT();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SET_COMPLETED_MP_INTRO_FLOW_ON_CURRENT_SLOT(bool completed)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SET_COMPLETED_MP_INTRO_FLOW_ON_CURRENT_SLOT(completed);
-		return retval;
+		auto retval = NETWORK::NETWORK_SET_COMPLETED_MP_INTRO_FLOW_ON_CURRENT_SLOT(completed);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xD7D0DF27CB1765B5(int p0)
 	{
-		auto retval = (bool)NETWORK::_0xD7D0DF27CB1765B5(p0);
-		return retval;
+		auto retval = NETWORK::_0xD7D0DF27CB1765B5(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SET_MP_MISSION_FLAG_ON_CURRENT_SLOT(bool enabled, int flagIndex)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SET_MP_MISSION_FLAG_ON_CURRENT_SLOT(enabled, flagIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_SET_MP_MISSION_FLAG_ON_CURRENT_SLOT(enabled, flagIndex);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x3E74A687A73979C6(bool p0)
@@ -183,61 +189,61 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_IS_PRIVATE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_IS_PRIVATE();
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_IS_PRIVATE();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_SESSION_GET_SESSION_ID(uintptr_t sessionId)
 	{
-		NETWORK::_NETWORK_SESSION_GET_SESSION_ID((Any*)sessionId);
+		NETWORK::_NETWORK_SESSION_GET_SESSION_ID(reinterpret_cast<void*>(sessionId));
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_ARE_SESSION_IDS_EQUAL(uintptr_t sessionId1, uintptr_t sessionId2)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_ARE_SESSION_IDS_EQUAL((Any*)sessionId1, (Any*)sessionId2);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_ARE_SESSION_IDS_EQUAL(reinterpret_cast<void*>(sessionId1), reinterpret_cast<void*>(sessionId2));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_REQUEST_SESSION_SEAMLESS(int flags, int seamlessType, uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_REQUEST_SESSION_SEAMLESS(flags, seamlessType, (Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_REQUEST_SESSION_SEAMLESS(flags, seamlessType, reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_REQUEST_SESSION_SEAMLESS(int flags, int seamlessType, int userHash, uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_REQUEST_SESSION_SEAMLESS(flags, seamlessType, userHash, (Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_REQUEST_SESSION_SEAMLESS(flags, seamlessType, userHash, reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_REQUEST_SESSION_COMPETITIVE(int flags, int matchType, int userHash, int p3, uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_REQUEST_SESSION_COMPETITIVE(flags, matchType, userHash, p3, (Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_REQUEST_SESSION_COMPETITIVE(flags, matchType, userHash, p3, reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_REQUEST_SESSION_PRIVATE(int flags, int numPlayers, int userHash, uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_REQUEST_SESSION_PRIVATE(flags, numPlayers, userHash, (Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_REQUEST_SESSION_PRIVATE(flags, numPlayers, userHash, reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_REQUEST_SESSION_ON_CALL(int flags, int category, uintptr_t p2, int userHash, uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_REQUEST_SESSION_ON_CALL(flags, category, (Any*)p2, userHash, (Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_REQUEST_SESSION_ON_CALL(flags, category, reinterpret_cast<void*>(p2), userHash, reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_REQUEST_SESSION_NOMINATED(int flags, int userHash, int p2, uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_REQUEST_SESSION_NOMINATED(flags, userHash, p2, (Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_REQUEST_SESSION_NOMINATED(flags, userHash, p2, reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_IS_SESSION_REQUEST_ID_VALID(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_IS_SESSION_REQUEST_ID_VALID((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_IS_SESSION_REQUEST_ID_VALID(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_SESSION_GET_SESSION_TYPE()
@@ -254,87 +260,87 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_IS_ANY_REQUEST_IN_PROGRESS()
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_IS_ANY_REQUEST_IN_PROGRESS();
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_IS_ANY_REQUEST_IN_PROGRESS();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xAFA14F98327791CE(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::_0xAFA14F98327791CE((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::_0xAFA14F98327791CE(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_IS_REQUEST_IN_PROGRESS(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_IS_REQUEST_IN_PROGRESS((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_IS_REQUEST_IN_PROGRESS(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_IS_REQUEST_IN_PROGRESS_BY_QUEUE_GROUP(int queueGroup)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_IS_REQUEST_IN_PROGRESS_BY_QUEUE_GROUP(queueGroup);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_IS_REQUEST_IN_PROGRESS_BY_QUEUE_GROUP(queueGroup);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_CANCEL_REQUEST(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_CANCEL_REQUEST((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_CANCEL_REQUEST(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0xA6F1BAABFF6AD7B9(uintptr_t p0)
 	{
-		NETWORK::_0xA6F1BAABFF6AD7B9((Any*)p0);
+		NETWORK::_0xA6F1BAABFF6AD7B9(reinterpret_cast<void*>(p0));
 	}
 
 	static std::tuple<int, int> LUA_NATIVE_NETWORK__NETWORK_SESSION_GET_SESSION_REQUEST_RESULT(uintptr_t sessionRequestId, int p1)
 	{
-		std::tuple<int, int> return_values;
-		std::get<0>(return_values) = NETWORK::_NETWORK_SESSION_GET_SESSION_REQUEST_RESULT((Any*)sessionRequestId, &p1);
+		auto retval = NETWORK::_NETWORK_SESSION_GET_SESSION_REQUEST_RESULT(reinterpret_cast<void*>(sessionRequestId), &p1);
+		std::tuple<int, int> return_values{};
+		std::get<0>(return_values) = retval;
 		std::get<1>(return_values) = p1;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_IS_REQUEST_PENDING_TRANSITION(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_IS_REQUEST_PENDING_TRANSITION((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_IS_REQUEST_PENDING_TRANSITION(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_TRANSITION_TO_SESSION(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_TRANSITION_TO_SESSION((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_TRANSITION_TO_SESSION(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_IS_NSRR_SUCCESS(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_IS_NSRR_SUCCESS((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_IS_NSRR_SUCCESS(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_LEFT_QUEUE_OR_REQUESTED_SESSION(uintptr_t sessionRequestId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_LEFT_QUEUE_OR_REQUESTED_SESSION((Any*)sessionRequestId);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_LEFT_QUEUE_OR_REQUESTED_SESSION(reinterpret_cast<void*>(sessionRequestId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_LEAVE_SESSION()
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_LEAVE_SESSION();
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_LEAVE_SESSION();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_IS_TRANSITIONING()
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_IS_TRANSITIONING();
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_IS_TRANSITIONING();
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_NETWORK__0xFD4272A137703449()
+	static void LUA_NATIVE_NETWORK__NETWORK_SESSION_SHUTDOWN()
 	{
-		NETWORK::_0xFD4272A137703449();
+		NETWORK::_NETWORK_SESSION_SHUTDOWN();
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_SESSION_PLAYLIST_GO_TO_NEXT_CONTENT()
@@ -357,14 +363,13 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_0x71FA2D1880C48032(p0);
 	}
 
-	static std::tuple<int, int, int> LUA_NATIVE_NETWORK_NETWORK_GET_GLOBAL_MULTIPLAYER_CLOCK(int nHour, int nMinute, int nSecond)
+	static std::tuple<int, int, int> LUA_NATIVE_NETWORK_NETWORK_GET_GLOBAL_MULTIPLAYER_CLOCK(int hours, int minutes, int seconds)
 	{
-		std::tuple<int, int, int> return_values;
-		NETWORK::NETWORK_GET_GLOBAL_MULTIPLAYER_CLOCK(&nHour, &nMinute, &nSecond);
-		std::get<0>(return_values) = nHour;
-		std::get<1>(return_values) = nMinute;
-		std::get<2>(return_values) = nSecond;
-
+		NETWORK::NETWORK_GET_GLOBAL_MULTIPLAYER_CLOCK(&hours, &minutes, &seconds);
+		std::tuple<int, int, int> return_values{};
+		std::get<0>(return_values) = hours;
+		std::get<1>(return_values) = minutes;
+		std::get<2>(return_values) = seconds;
 		return return_values;
 	}
 
@@ -375,18 +380,18 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_CLOCK_TIME_OVERRIDDEN()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_CLOCK_TIME_OVERRIDDEN();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_CLOCK_TIME_OVERRIDDEN();
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, int, int, int> LUA_NATIVE_NETWORK_NETWORK_GET_GLOBAL_CLOCK(int hour, int minute, int second)
 	{
-		std::tuple<bool, int, int, int> return_values;
-		std::get<0>(return_values) = (bool)NETWORK::NETWORK_GET_GLOBAL_CLOCK(&hour, &minute, &second);
+		auto retval = NETWORK::NETWORK_GET_GLOBAL_CLOCK(&hour, &minute, &second);
+		std::tuple<bool, int, int, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = hour;
 		std::get<2>(return_values) = minute;
 		std::get<3>(return_values) = second;
-
 		return return_values;
 	}
 
@@ -407,25 +412,25 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x0E54D4DA6018FF8E()
 	{
-		auto retval = (bool)NETWORK::_0x0E54D4DA6018FF8E();
-		return retval;
+		auto retval = NETWORK::_0x0E54D4DA6018FF8E();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_FINDING_GAMERS()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_FINDING_GAMERS();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_FINDING_GAMERS();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_DID_FIND_GAMERS_SUCCEED()
 	{
-		auto retval = (bool)NETWORK::NETWORK_DID_FIND_GAMERS_SUCCEED();
-		return retval;
+		auto retval = NETWORK::NETWORK_DID_FIND_GAMERS_SUCCEED();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0x7BCA0A3972708436(uintptr_t outData, int p1)
 	{
-		auto retval = NETWORK::_0x7BCA0A3972708436((Any*)outData, p1);
+		auto retval = NETWORK::_0x7BCA0A3972708436(reinterpret_cast<void*>(outData), p1);
 		return retval;
 	}
 
@@ -436,25 +441,25 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_GET_GAMER_SESSION_FROM_HANDLE(uintptr_t data, int count)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_GET_GAMER_SESSION_FROM_HANDLE((Any*)data, count);
-		return retval;
+		auto retval = NETWORK::_NETWORK_GET_GAMER_SESSION_FROM_HANDLE(reinterpret_cast<void*>(data), count);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_HAS_CURRENT_GET_GAMER_STATUS_STARTED()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_HAS_CURRENT_GET_GAMER_STATUS_STARTED();
-		return retval;
+		auto retval = NETWORK::_NETWORK_HAS_CURRENT_GET_GAMER_STATUS_STARTED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_DID_GET_GAMER_STATUS_SUCCEED()
 	{
-		auto retval = (bool)NETWORK::NETWORK_DID_GET_GAMER_STATUS_SUCCEED();
-		return retval;
+		auto retval = NETWORK::NETWORK_DID_GET_GAMER_STATUS_SUCCEED();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__NETWORK_GET_GAMER_STATUS(uintptr_t gamerHandle, int p1)
 	{
-		auto retval = NETWORK::_NETWORK_GET_GAMER_STATUS((Any*)gamerHandle, p1);
+		auto retval = NETWORK::_NETWORK_GET_GAMER_STATUS(reinterpret_cast<void*>(gamerHandle), p1);
 		return retval;
 	}
 
@@ -463,57 +468,57 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::NETWORK_CLEAR_GET_GAMER_STATUS();
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_SCRIPT_READY_FOR_EVENTS(bool bReady)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_SCRIPT_READY_FOR_EVENTS(bool toggle)
 	{
-		NETWORK::NETWORK_SET_SCRIPT_READY_FOR_EVENTS(bReady);
+		NETWORK::NETWORK_SET_SCRIPT_READY_FOR_EVENTS(toggle);
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x316FD416C432C761()
 	{
-		auto retval = (bool)NETWORK::_0x316FD416C432C761();
-		return retval;
+		auto retval = NETWORK::_0x316FD416C432C761();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x062842D61D0D53FD()
 	{
-		auto retval = (bool)NETWORK::_0x062842D61D0D53FD();
-		return retval;
+		auto retval = NETWORK::_0x062842D61D0D53FD();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_GAME_IN_PROGRESS()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_GAME_IN_PROGRESS();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_GAME_IN_PROGRESS();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_SESSION_ACTIVE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_SESSION_ACTIVE();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_SESSION_ACTIVE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_IN_SESSION()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_IN_SESSION();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_IN_SESSION();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_IN_SESSION_LOBBY()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_IN_SESSION_LOBBY();
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_IN_SESSION_LOBBY();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_SESSION_STARTED()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_SESSION_STARTED();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_SESSION_STARTED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_CAN_SESSION_END()
 	{
-		auto retval = (bool)NETWORK::NETWORK_CAN_SESSION_END();
-		return retval;
+		auto retval = NETWORK::NETWORK_CAN_SESSION_END();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_GAME_MODE()
@@ -524,14 +529,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_ADD_SESSION_FLAGS(int flags)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_ADD_SESSION_FLAGS(flags);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_ADD_SESSION_FLAGS(flags);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_SESSION_REMOVE_SESSION_FLAGS(int flags)
 	{
-		auto retval = (bool)NETWORK::NETWORK_SESSION_REMOVE_SESSION_FLAGS(flags);
-		return retval;
+		auto retval = NETWORK::NETWORK_SESSION_REMOVE_SESSION_FLAGS(flags);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_SESSION_GET_SESSION_FLAGS()
@@ -542,14 +547,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_SET_PLAYER_FLAGS(int flags)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_SET_PLAYER_FLAGS(flags);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_SET_PLAYER_FLAGS(flags);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SESSION_REMOVE_PLAYER_FLAGS(int flags)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SESSION_REMOVE_PLAYER_FLAGS(flags);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SESSION_REMOVE_PLAYER_FLAGS(flags);
+		return (bool)retval;
 	}
 
 	static Player LUA_NATIVE_NETWORK__NETWORK_GET_SESSION_HOST()
@@ -566,14 +571,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x18B94666CF610AEB()
 	{
-		auto retval = (bool)NETWORK::_0x18B94666CF610AEB();
-		return retval;
+		auto retval = NETWORK::_0x18B94666CF610AEB();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x981146E5C9CE9250(int inviteIndex)
 	{
-		auto retval = (bool)NETWORK::_0x981146E5C9CE9250(inviteIndex);
-		return retval;
+		auto retval = NETWORK::_0x981146E5C9CE9250(inviteIndex);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0xBF8276E51761F9DA()
@@ -584,20 +589,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0xDCA4A74135E1DEA5(Any p0)
 	{
-		auto retval = (bool)NETWORK::_0xDCA4A74135E1DEA5(p0);
-		return retval;
+		auto retval = NETWORK::_0xDCA4A74135E1DEA5(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_PENDING_INVITE_FAILURE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_PENDING_INVITE_FAILURE();
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_PENDING_INVITE_FAILURE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_CAN_RECEIVE_INVITE_FROM_HANDLE(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_CAN_RECEIVE_INVITE_FROM_HANDLE((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::_NETWORK_CAN_RECEIVE_INVITE_FROM_HANDLE(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x704F92B3AF20D857(bool setting)
@@ -617,14 +622,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SEND_SESSION_INVITE(uintptr_t gamerHandle, sol::stack_object contentId, uintptr_t data, int dataSize, int p4, int flags)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SEND_SESSION_INVITE((Any*)gamerHandle, contentId.is<const char*>() ? contentId.as<const char*>() : nullptr, (Any*)data, dataSize, p4, flags);
-		return retval;
+		auto retval = NETWORK::_NETWORK_SEND_SESSION_INVITE(reinterpret_cast<void*>(gamerHandle), contentId.is<const char*>() ? contentId.as<const char*>() : nullptr, reinterpret_cast<void*>(data), dataSize, p4, flags);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xD1FFB246F4E088AC(int p0)
 	{
-		auto retval = (bool)NETWORK::_0xD1FFB246F4E088AC(p0);
-		return retval;
+		auto retval = NETWORK::_0xD1FFB246F4E088AC(p0);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0x27B1AE4D8C652F08(int p0)
@@ -653,8 +658,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x16EFB123C4451032(int p0, uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::_0x16EFB123C4451032(p0, (Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::_0x16EFB123C4451032(p0, reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static const char* LUA_NATIVE_NETWORK__0xE79BA3BC265895DA(int p0)
@@ -677,19 +682,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_ACCEPT_RS_INVITE(int p0)
 	{
-		auto retval = (bool)NETWORK::NETWORK_ACCEPT_RS_INVITE(p0);
-		return retval;
+		auto retval = NETWORK::NETWORK_ACCEPT_RS_INVITE(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x3AA0CDC63696166D(int p0)
 	{
-		auto retval = (bool)NETWORK::_0x3AA0CDC63696166D(p0);
-		return retval;
+		auto retval = NETWORK::_0x3AA0CDC63696166D(p0);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_REQUEST_JOIN(Any p0)
+	static int LUA_NATIVE_NETWORK_NETWORK_REQUEST_JOIN(uintptr_t gamerHandle)
 	{
-		auto retval = NETWORK::NETWORK_REQUEST_JOIN(p0);
+		auto retval = NETWORK::NETWORK_REQUEST_JOIN(reinterpret_cast<void*>(gamerHandle));
 		return retval;
 	}
 
@@ -701,20 +706,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0xA2837A5E21FB5A58(Any p0)
 	{
-		auto retval = (bool)NETWORK::_0xA2837A5E21FB5A58(p0);
-		return retval;
+		auto retval = NETWORK::_0xA2837A5E21FB5A58(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xE39600E50D608693(Any p0, Any p1)
 	{
-		auto retval = (bool)NETWORK::_0xE39600E50D608693(p0, p1);
-		return retval;
+		auto retval = NETWORK::_0xE39600E50D608693(p0, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xD7BAD4062074B9C1(Any p0)
 	{
-		auto retval = (bool)NETWORK::_0xD7BAD4062074B9C1(p0);
-		return retval;
+		auto retval = NETWORK::_0xD7BAD4062074B9C1(p0);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0xCA58D4FD20D70F24(Any p0)
@@ -725,14 +730,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0xC028B3F52C707C49(Any p0)
 	{
-		auto retval = (bool)NETWORK::_0xC028B3F52C707C49(p0);
-		return retval;
+		auto retval = NETWORK::_0xC028B3F52C707C49(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLATFORM_INVITE_PENDING()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLATFORM_INVITE_PENDING();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLATFORM_INVITE_PENDING();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x5B9C6AC118FD4774()
@@ -748,8 +753,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_ACTION_PLATFORM_INVITE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_ACTION_PLATFORM_INVITE();
-		return retval;
+		auto retval = NETWORK::NETWORK_ACTION_PLATFORM_INVITE();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_CLEAR_PLATFORM_INVITE()
@@ -764,48 +769,48 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_ARE_ONLINE_NOTIFICATIONS_SHOWN_IN_STORY_MODE()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_ARE_ONLINE_NOTIFICATIONS_SHOWN_IN_STORY_MODE();
-		return retval;
+		auto retval = NETWORK::_NETWORK_ARE_ONLINE_NOTIFICATIONS_SHOWN_IN_STORY_MODE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_IN_PLATFORM_PARTY()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_IN_PLATFORM_PARTY();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_IN_PLATFORM_PARTY();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_ARE_PLAYERS_IN_SAME_PLATFORM_PARTY(uintptr_t gamerHandle1, uintptr_t gamerHandle2)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_ARE_PLAYERS_IN_SAME_PLATFORM_PARTY((Any*)gamerHandle1, (Any*)gamerHandle2);
-		return retval;
+		auto retval = NETWORK::_NETWORK_ARE_PLAYERS_IN_SAME_PLATFORM_PARTY(reinterpret_cast<void*>(gamerHandle1), reinterpret_cast<void*>(gamerHandle2));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_IN_PLATFORM_PARTY_CHAT()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_IN_PLATFORM_PARTY_CHAT();
+		auto retval = NETWORK::NETWORK_IS_IN_PLATFORM_PARTY_CHAT();
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_NETWORK_NETWORK_SEED_RANDOM_NUMBER_GENERATOR(int seed)
+	{
+		NETWORK::NETWORK_SEED_RANDOM_NUMBER_GENERATOR(seed);
+	}
+
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_RANDOM_INT_RANGED(int rangeStart, int rangeEnd)
+	{
+		auto retval = NETWORK::NETWORK_GET_RANDOM_INT_RANGED(rangeStart, rangeEnd);
 		return retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SEED_RANDOM_NUMBER_GENERATOR(int nSeed)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_THIS_SCRIPT_IS_NETWORK_SCRIPT(int maxNumMissionParticipants, bool p1, int instanceId)
 	{
-		NETWORK::NETWORK_SEED_RANDOM_NUMBER_GENERATOR(nSeed);
-	}
-
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_RANDOM_INT_RANGED(int nMinimum, int nMaximum)
-	{
-		auto retval = NETWORK::NETWORK_GET_RANDOM_INT_RANGED(nMinimum, nMaximum);
-		return retval;
-	}
-
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_THIS_SCRIPT_IS_NETWORK_SCRIPT(int MaxNumPlayers, bool activeInSinglePlayer, int InstanceId)
-	{
-		NETWORK::NETWORK_SET_THIS_SCRIPT_IS_NETWORK_SCRIPT(MaxNumPlayers, activeInSinglePlayer, InstanceId);
+		NETWORK::NETWORK_SET_THIS_SCRIPT_IS_NETWORK_SCRIPT(maxNumMissionParticipants, p1, instanceId);
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT()
 	{
-		auto retval = (bool)NETWORK::NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT();
-		return retval;
+		auto retval = NETWORK::NETWORK_GET_THIS_SCRIPT_IS_NETWORK_SCRIPT();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_MAX_NUM_PARTICIPANTS()
@@ -826,55 +831,55 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_REGISTER_HOST_BROADCAST_VARIABLES(uintptr_t Address, int Size, sol::stack_object DebugName)
+	static void LUA_NATIVE_NETWORK_NETWORK_REGISTER_HOST_BROADCAST_VARIABLES(Any p0, Any p1, Any p2)
 	{
-		NETWORK::NETWORK_REGISTER_HOST_BROADCAST_VARIABLES((Any*)Address, Size, DebugName.is<const char*>() ? DebugName.as<const char*>() : nullptr);
+		NETWORK::NETWORK_REGISTER_HOST_BROADCAST_VARIABLES(p0, p1, p2);
 	}
 
 	static std::tuple<int, int> LUA_NATIVE_NETWORK__NETWORK_GET_SIZE_OF_HOST_BROADCAST_DATA_STORAGE(int p0)
 	{
-		std::tuple<int, int> return_values;
-		std::get<0>(return_values) = NETWORK::_NETWORK_GET_SIZE_OF_HOST_BROADCAST_DATA_STORAGE(&p0);
+		auto retval = NETWORK::_NETWORK_GET_SIZE_OF_HOST_BROADCAST_DATA_STORAGE(&p0);
+		std::tuple<int, int> return_values{};
+		std::get<0>(return_values) = retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_REGISTER_PLAYER_BROADCAST_VARIABLES(uintptr_t Address, int Size, sol::stack_object DebugName)
+	static void LUA_NATIVE_NETWORK_NETWORK_REGISTER_PLAYER_BROADCAST_VARIABLES(Any p0, Any p1, Any p2)
 	{
-		NETWORK::NETWORK_REGISTER_PLAYER_BROADCAST_VARIABLES((Any*)Address, Size, DebugName.is<const char*>() ? DebugName.as<const char*>() : nullptr);
+		NETWORK::NETWORK_REGISTER_PLAYER_BROADCAST_VARIABLES(p0, p1, p2);
 	}
 
 	static std::tuple<int, int> LUA_NATIVE_NETWORK__NETWORK_GET_SIZE_OF_PLAYER_BROADCAST_DATA_STORAGE(int p0)
 	{
-		std::tuple<int, int> return_values;
-		std::get<0>(return_values) = NETWORK::_NETWORK_GET_SIZE_OF_PLAYER_BROADCAST_DATA_STORAGE(&p0);
+		auto retval = NETWORK::_NETWORK_GET_SIZE_OF_PLAYER_BROADCAST_DATA_STORAGE(&p0);
+		std::tuple<int, int> return_values{};
+		std::get<0>(return_values) = retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_RECEIVED_HOST_BROADCAST_DATA()
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_RECEIVED_HOST_BROADCAST_DATA();
+		auto retval = NETWORK::NETWORK_HAS_RECEIVED_HOST_BROADCAST_DATA();
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_PLAYER_INDEX(Player player)
+	{
+		auto retval = NETWORK::NETWORK_GET_PLAYER_INDEX(player);
 		return retval;
 	}
 
-	static Player LUA_NATIVE_NETWORK_NETWORK_GET_PLAYER_INDEX(int Participant)
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_PARTICIPANT_INDEX(int index)
 	{
-		auto retval = NETWORK::NETWORK_GET_PLAYER_INDEX(Participant);
+		auto retval = NETWORK::NETWORK_GET_PARTICIPANT_INDEX(index);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_PARTICIPANT_INDEX(Player Plr)
+	static Player LUA_NATIVE_NETWORK_NETWORK_GET_PLAYER_INDEX_FROM_PED(Ped ped)
 	{
-		auto retval = NETWORK::NETWORK_GET_PARTICIPANT_INDEX(Plr);
-		return retval;
-	}
-
-	static Player LUA_NATIVE_NETWORK_NETWORK_GET_PLAYER_INDEX_FROM_PED(Ped PedIndex)
-	{
-		auto retval = NETWORK::NETWORK_GET_PLAYER_INDEX_FROM_PED(PedIndex);
+		auto retval = NETWORK::NETWORK_GET_PLAYER_INDEX_FROM_PED(ped);
 		return retval;
 	}
 
@@ -884,10 +889,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_CONNECTED(Player Plr)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_CONNECTED(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLAYER_CONNECTED(Plr);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLAYER_CONNECTED(player);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_TOTAL_NUM_PLAYERS()
@@ -896,39 +901,39 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PARTICIPANT_ACTIVE(int Participant)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PARTICIPANT_ACTIVE(int p0)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PARTICIPANT_ACTIVE(Participant);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PARTICIPANT_ACTIVE(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_ACTIVE(Player Plr)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_ACTIVE(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLAYER_ACTIVE(Plr);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLAYER_ACTIVE(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_A_PARTICIPANT(Player Plr)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_A_PARTICIPANT(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLAYER_A_PARTICIPANT(Plr);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLAYER_A_PARTICIPANT(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_HOST_OF_THIS_SCRIPT()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_HOST_OF_THIS_SCRIPT();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_HOST_OF_THIS_SCRIPT();
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_HOST_OF_THIS_SCRIPT()
+	static Player LUA_NATIVE_NETWORK_NETWORK_GET_HOST_OF_THIS_SCRIPT()
 	{
 		auto retval = NETWORK::NETWORK_GET_HOST_OF_THIS_SCRIPT();
 		return retval;
 	}
 
-	static Player LUA_NATIVE_NETWORK_NETWORK_GET_HOST_OF_SCRIPT(sol::stack_object scriptName, int instanceId, int p2)
+	static Player LUA_NATIVE_NETWORK_NETWORK_GET_HOST_OF_SCRIPT(sol::stack_object scriptName, int p1, int p2)
 	{
-		auto retval = NETWORK::NETWORK_GET_HOST_OF_SCRIPT(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, instanceId, p2);
+		auto retval = NETWORK::NETWORK_GET_HOST_OF_SCRIPT(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, p1, p2);
 		return retval;
 	}
 
@@ -943,22 +948,22 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::NETWORK_SET_MISSION_FINISHED();
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_SCRIPT_ACTIVE(sol::stack_object scriptName, int instanceId, bool localOnly, int p3)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_SCRIPT_ACTIVE(sol::stack_object scriptName, int p1, bool p2, int p3)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_SCRIPT_ACTIVE(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, instanceId, localOnly, p3);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_SCRIPT_ACTIVE(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, p1, p2, p3);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_SCRIPT_ACTIVE_BY_HASH(Hash scriptHash, int p1, bool p2, int p3)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_SCRIPT_ACTIVE_BY_HASH(scriptHash, p1, p2, p3);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_SCRIPT_ACTIVE_BY_HASH(scriptHash, p1, p2, p3);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_THREAD_ACTIVE(int threadId)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_THREAD_ACTIVE(threadId);
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_THREAD_ACTIVE(threadId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__NETWORK_GET_INSTANCE_ID_OF_THREAD(int threadId)
@@ -967,9 +972,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_NUM_SCRIPT_PARTICIPANTS(sol::stack_object scriptName, int instanceId, Hash positionHash)
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_NUM_SCRIPT_PARTICIPANTS(sol::stack_object scriptName, int instanceId, Hash position)
 	{
-		auto retval = NETWORK::NETWORK_GET_NUM_SCRIPT_PARTICIPANTS(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, instanceId, positionHash);
+		auto retval = NETWORK::NETWORK_GET_NUM_SCRIPT_PARTICIPANTS(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, instanceId, position);
 		return retval;
 	}
 
@@ -979,10 +984,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_A_PARTICIPANT_ON_SCRIPT(Player Plr, sol::stack_object scriptName, int instanceId)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_A_PARTICIPANT_ON_SCRIPT(Player p0, uintptr_t p1, Any p2)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLAYER_A_PARTICIPANT_ON_SCRIPT(Plr, scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, instanceId);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLAYER_A_PARTICIPANT_ON_SCRIPT(p0, reinterpret_cast<void*>(p1), p2);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_PREVENT_SCRIPT_HOST_MIGRATION()
@@ -992,11 +997,11 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_FEATURE_SUPPORTED(int featureId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_FEATURE_SUPPORTED(featureId);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_FEATURE_SUPPORTED(featureId);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_PARTICIPANT_ID()
+	static Player LUA_NATIVE_NETWORK_PARTICIPANT_ID()
 	{
 		auto retval = NETWORK::PARTICIPANT_ID();
 		return retval;
@@ -1008,158 +1013,158 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static std::tuple<Player, Hash> LUA_NATIVE_NETWORK_NETWORK_GET_DESTROYER_OF_NETWORK_ID(int NetworkId, Hash TypeOfWeapon)
+	static std::tuple<int, Hash> LUA_NATIVE_NETWORK_NETWORK_GET_DESTROYER_OF_NETWORK_ID(int netId, Hash weaponHash)
 	{
-		std::tuple<Player, Hash> return_values;
-		std::get<0>(return_values) = NETWORK::NETWORK_GET_DESTROYER_OF_NETWORK_ID(NetworkId, &TypeOfWeapon);
-		std::get<1>(return_values) = TypeOfWeapon;
-
+		auto retval = NETWORK::NETWORK_GET_DESTROYER_OF_NETWORK_ID(netId, &weaponHash);
+		std::tuple<int, Hash> return_values{};
+		std::get<0>(return_values) = retval;
+		std::get<1>(return_values) = weaponHash;
 		return return_values;
 	}
 
 	static Player LUA_NATIVE_NETWORK__0x6CF82A7F65A5AD5F(Ped ped, uintptr_t p1)
 	{
-		auto retval = NETWORK::_0x6CF82A7F65A5AD5F(ped, (Any*)p1);
+		auto retval = NETWORK::_0x6CF82A7F65A5AD5F(ped, reinterpret_cast<void*>(p1));
 		return retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x236321F1178A5446(Player player, Ped ped, uintptr_t p2)
 	{
-		auto retval = (bool)NETWORK::_0x236321F1178A5446(player, ped, (Any*)p2);
-		return retval;
+		auto retval = NETWORK::_0x236321F1178A5446(player, ped, reinterpret_cast<void*>(p2));
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_NETWORK_NETWORK_GET_ASSISTED_DAMAGE_OF_ENTITY(Player playerIndexDamager, Entity entityDamaged, int damageDealt)
+	static std::tuple<bool, int> LUA_NATIVE_NETWORK_NETWORK_GET_ASSISTED_DAMAGE_OF_ENTITY(Player player, Entity entity, int p2)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)NETWORK::NETWORK_GET_ASSISTED_DAMAGE_OF_ENTITY(playerIndexDamager, entityDamaged, &damageDealt);
-		std::get<1>(return_values) = damageDealt;
-
+		auto retval = NETWORK::NETWORK_GET_ASSISTED_DAMAGE_OF_ENTITY(player, entity, &p2);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p2;
 		return return_values;
 	}
 
-	static std::tuple<Entity, Hash> LUA_NATIVE_NETWORK_NETWORK_GET_ENTITY_KILLER_OF_PLAYER(Player Plr, Hash TypeOfWeapon)
+	static std::tuple<Entity, Hash> LUA_NATIVE_NETWORK_NETWORK_GET_ENTITY_KILLER_OF_PLAYER(Player player, Hash weaponHash)
 	{
-		std::tuple<Entity, Hash> return_values;
-		std::get<0>(return_values) = NETWORK::NETWORK_GET_ENTITY_KILLER_OF_PLAYER(Plr, &TypeOfWeapon);
-		std::get<1>(return_values) = TypeOfWeapon;
-
+		auto retval = NETWORK::NETWORK_GET_ENTITY_KILLER_OF_PLAYER(player, &weaponHash);
+		std::tuple<Entity, Hash> return_values{};
+		std::get<0>(return_values) = retval;
+		std::get<1>(return_values) = weaponHash;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_RESURRECT_LOCAL_PLAYER(float PosX, float PosY, float PosZ, float Heading, int p4, bool p5, Any p6, bool p7)
+	static void LUA_NATIVE_NETWORK_NETWORK_RESURRECT_LOCAL_PLAYER(float x, float y, float z, float heading, int p4, bool p5, Any p6, bool p7)
 	{
-		NETWORK::NETWORK_RESURRECT_LOCAL_PLAYER(PosX, PosY, PosZ, Heading, p4, p5, p6, p7);
+		NETWORK::NETWORK_RESURRECT_LOCAL_PLAYER(x, y, z, heading, p4, p5, p6, p7);
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_RESURRECT_LOCAL_PLAYER_2(uintptr_t args)
 	{
-		NETWORK::_NETWORK_RESURRECT_LOCAL_PLAYER_2((Any*)args);
+		NETWORK::_NETWORK_RESURRECT_LOCAL_PLAYER_2(reinterpret_cast<void*>(args));
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_LOCAL_PLAYER_INVINCIBLE_TIME(int invincibilityTime)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_LOCAL_PLAYER_INVINCIBLE_TIME(int time)
 	{
-		NETWORK::NETWORK_SET_LOCAL_PLAYER_INVINCIBLE_TIME(invincibilityTime);
+		NETWORK::NETWORK_SET_LOCAL_PLAYER_INVINCIBLE_TIME(time);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_LOCAL_PLAYER_SYNC_LOOK_AT(bool bSyncLookAt)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_LOCAL_PLAYER_SYNC_LOOK_AT(bool toggle)
 	{
-		NETWORK::NETWORK_SET_LOCAL_PLAYER_SYNC_LOOK_AT(bSyncLookAt);
+		NETWORK::NETWORK_SET_LOCAL_PLAYER_SYNC_LOOK_AT(toggle);
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_ENTITY_BEEN_REGISTERED_WITH_THIS_THREAD(Entity EntityIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_ENTITY_BEEN_REGISTERED_WITH_THIS_THREAD(Entity entity)
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_ENTITY_BEEN_REGISTERED_WITH_THIS_THREAD(EntityIndex);
+		auto retval = NETWORK::NETWORK_HAS_ENTITY_BEEN_REGISTERED_WITH_THIS_THREAD(entity);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_NETWORK_ID_FROM_ENTITY(Entity entity)
+	{
+		auto retval = NETWORK::NETWORK_GET_NETWORK_ID_FROM_ENTITY(entity);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_NETWORK_ID_FROM_ENTITY(Entity EntityIndex)
+	static Entity LUA_NATIVE_NETWORK_NETWORK_GET_ENTITY_FROM_NETWORK_ID(int netId)
 	{
-		auto retval = NETWORK::NETWORK_GET_NETWORK_ID_FROM_ENTITY(EntityIndex);
+		auto retval = NETWORK::NETWORK_GET_ENTITY_FROM_NETWORK_ID(netId);
 		return retval;
 	}
 
-	static Entity LUA_NATIVE_NETWORK_NETWORK_GET_ENTITY_FROM_NETWORK_ID(int NetworkId)
+	static bool LUA_NATIVE_NETWORK_NETWORK_GET_ENTITY_IS_NETWORKED(Entity entity)
 	{
-		auto retval = NETWORK::NETWORK_GET_ENTITY_FROM_NETWORK_ID(NetworkId);
-		return retval;
+		auto retval = NETWORK::NETWORK_GET_ENTITY_IS_NETWORKED(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_GET_ENTITY_IS_NETWORKED(Entity entityIndex)
+	static void LUA_NATIVE_NETWORK_NETWORK_REGISTER_ENTITY_AS_NETWORKED(Entity entity)
 	{
-		auto retval = (bool)NETWORK::NETWORK_GET_ENTITY_IS_NETWORKED(entityIndex);
-		return retval;
+		NETWORK::NETWORK_REGISTER_ENTITY_AS_NETWORKED(entity);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_REGISTER_ENTITY_AS_NETWORKED(Entity entityIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_DOES_NETWORK_ID_EXIST(int netID)
 	{
-		NETWORK::NETWORK_REGISTER_ENTITY_AS_NETWORKED(entityIndex);
+		auto retval = NETWORK::NETWORK_DOES_NETWORK_ID_EXIST(netID);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_DOES_NETWORK_ID_EXIST(int NetworkId)
+	static bool LUA_NATIVE_NETWORK__0x950ACD8F05B7B9DF(Entity entity)
 	{
-		auto retval = (bool)NETWORK::NETWORK_DOES_NETWORK_ID_EXIST(NetworkId);
-		return retval;
+		auto retval = NETWORK::_0x950ACD8F05B7B9DF(entity);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_NETWORK__0x950ACD8F05B7B9DF(Any p0)
+	static bool LUA_NATIVE_NETWORK_NETWORK_REQUEST_CONTROL_OF_NETWORK_ID(int netId)
 	{
-		auto retval = NETWORK::_0x950ACD8F05B7B9DF(p0);
-		return retval;
+		auto retval = NETWORK::NETWORK_REQUEST_CONTROL_OF_NETWORK_ID(netId);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_REQUEST_CONTROL_OF_NETWORK_ID(int NetworkId)
+	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_CONTROL_OF_NETWORK_ID(int netId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_REQUEST_CONTROL_OF_NETWORK_ID(NetworkId);
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_CONTROL_OF_NETWORK_ID(netId);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_CONTROL_OF_NETWORK_ID(int NetworkId)
+	static bool LUA_NATIVE_NETWORK_NETWORK_REQUEST_CONTROL_OF_ENTITY(Entity entity)
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_CONTROL_OF_NETWORK_ID(NetworkId);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_NETWORK_NETWORK_REQUEST_CONTROL_OF_ENTITY(Entity entityIndex)
-	{
-		auto retval = (bool)NETWORK::NETWORK_REQUEST_CONTROL_OF_ENTITY(entityIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_REQUEST_CONTROL_OF_ENTITY(entity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_REQUEST_CONTROL_OF_ANIM_SCENE(AnimScene animScene)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_REQUEST_CONTROL_OF_ANIM_SCENE(animScene);
-		return retval;
+		auto retval = NETWORK::_NETWORK_REQUEST_CONTROL_OF_ANIM_SCENE(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_REQUEST_CONTROL_OF_PICKUP_PLACEMENT(Any p0)
 	{
-		auto retval = (bool)NETWORK::NETWORK_REQUEST_CONTROL_OF_PICKUP_PLACEMENT(p0);
-		return retval;
+		auto retval = NETWORK::NETWORK_REQUEST_CONTROL_OF_PICKUP_PLACEMENT(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_CONTROL_OF_ENTITY(Entity entityIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_CONTROL_OF_ENTITY(Entity entity)
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_CONTROL_OF_ENTITY(entityIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_CONTROL_OF_ENTITY(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_CONTROL_OF_PICKUP(Pickup pickupIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_CONTROL_OF_PICKUP(Pickup pickup)
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_CONTROL_OF_PICKUP(pickupIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_CONTROL_OF_PICKUP(pickup);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_HAS_CONTROL_OF_ANIM_SCENE(AnimScene animScene)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_HAS_CONTROL_OF_ANIM_SCENE(animScene);
-		return retval;
+		auto retval = NETWORK::_NETWORK_HAS_CONTROL_OF_ANIM_SCENE(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_CONTROL_OF_PICKUP_PLACEMENT(Any p0)
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_CONTROL_OF_PICKUP_PLACEMENT(p0);
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_CONTROL_OF_PICKUP_PLACEMENT(p0);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0xF260AF6F43953316(ScrHandle handle)
@@ -1168,21 +1173,21 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_VEH_TO_NET(Vehicle vehID)
+	static int LUA_NATIVE_NETWORK_VEH_TO_NET(Vehicle vehicle)
 	{
-		auto retval = NETWORK::VEH_TO_NET(vehID);
+		auto retval = NETWORK::VEH_TO_NET(vehicle);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_PED_TO_NET(Ped pedID)
+	static int LUA_NATIVE_NETWORK_PED_TO_NET(Ped ped)
 	{
-		auto retval = NETWORK::PED_TO_NET(pedID);
+		auto retval = NETWORK::PED_TO_NET(ped);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_OBJ_TO_NET(Object objID)
+	static int LUA_NATIVE_NETWORK_OBJ_TO_NET(Object object)
 	{
-		auto retval = NETWORK::OBJ_TO_NET(objID);
+		auto retval = NETWORK::OBJ_TO_NET(object);
 		return retval;
 	}
 
@@ -1192,27 +1197,27 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Vehicle LUA_NATIVE_NETWORK_NET_TO_VEH(int netID)
+	static Vehicle LUA_NATIVE_NETWORK_NET_TO_VEH(int netHandle)
 	{
-		auto retval = NETWORK::NET_TO_VEH(netID);
+		auto retval = NETWORK::NET_TO_VEH(netHandle);
 		return retval;
 	}
 
-	static Ped LUA_NATIVE_NETWORK_NET_TO_PED(int netID)
+	static Ped LUA_NATIVE_NETWORK_NET_TO_PED(int netHandle)
 	{
-		auto retval = NETWORK::NET_TO_PED(netID);
+		auto retval = NETWORK::NET_TO_PED(netHandle);
 		return retval;
 	}
 
-	static Object LUA_NATIVE_NETWORK_NET_TO_OBJ(int netID)
+	static Object LUA_NATIVE_NETWORK_NET_TO_OBJ(int netHandle)
 	{
-		auto retval = NETWORK::NET_TO_OBJ(netID);
+		auto retval = NETWORK::NET_TO_OBJ(netHandle);
 		return retval;
 	}
 
-	static Entity LUA_NATIVE_NETWORK_NET_TO_ENT(int netID)
+	static Entity LUA_NATIVE_NETWORK_NET_TO_ENT(int netHandle)
 	{
-		auto retval = NETWORK::NET_TO_ENT(netID);
+		auto retval = NETWORK::NET_TO_ENT(netHandle);
 		return retval;
 	}
 
@@ -1241,84 +1246,84 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_NETWORK_NETWORK_GET_LOCAL_HANDLE(uintptr_t gamerHandle)
 	{
-		NETWORK::NETWORK_GET_LOCAL_HANDLE((Any*)gamerHandle);
+		NETWORK::NETWORK_GET_LOCAL_HANDLE(reinterpret_cast<void*>(gamerHandle));
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_HANDLE_FROM_PLAYER(Player playerIndex, uintptr_t gamerHandle)
+	static void LUA_NATIVE_NETWORK_NETWORK_HANDLE_FROM_PLAYER(Player player, uintptr_t gamerHandle)
 	{
-		NETWORK::NETWORK_HANDLE_FROM_PLAYER(playerIndex, (Any*)gamerHandle);
+		NETWORK::NETWORK_HANDLE_FROM_PLAYER(player, reinterpret_cast<void*>(gamerHandle));
 	}
 
-	static Hash LUA_NATIVE_NETWORK_NETWORK_HASH_FROM_PLAYER_HANDLE(Player playerIndex)
+	static Hash LUA_NATIVE_NETWORK_NETWORK_HASH_FROM_PLAYER_HANDLE(Player player)
 	{
-		auto retval = NETWORK::NETWORK_HASH_FROM_PLAYER_HANDLE(playerIndex);
+		auto retval = NETWORK::NETWORK_HASH_FROM_PLAYER_HANDLE(player);
 		return retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_HANDLE_FROM_FRIEND(int friendIndex, uintptr_t gamerHandle)
 	{
-		NETWORK::NETWORK_HANDLE_FROM_FRIEND(friendIndex, (Any*)gamerHandle);
+		NETWORK::NETWORK_HANDLE_FROM_FRIEND(friendIndex, reinterpret_cast<void*>(gamerHandle));
 	}
 
 	static const char* LUA_NATIVE_NETWORK_NETWORK_GET_GAMERTAG_FROM_HANDLE(uintptr_t gamerHandle)
 	{
-		auto retval = NETWORK::NETWORK_GET_GAMERTAG_FROM_HANDLE((Any*)gamerHandle);
+		auto retval = NETWORK::NETWORK_GET_GAMERTAG_FROM_HANDLE(reinterpret_cast<void*>(gamerHandle));
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_DISPLAYNAMES_FROM_HANDLES_START(uintptr_t gamerHandles, int count)
+	static int LUA_NATIVE_NETWORK_NETWORK_DISPLAYNAMES_FROM_HANDLES_START(uintptr_t p0, Any p1)
 	{
-		auto retval = NETWORK::NETWORK_DISPLAYNAMES_FROM_HANDLES_START((Any*)gamerHandles, count);
+		auto retval = NETWORK::NETWORK_DISPLAYNAMES_FROM_HANDLES_START(reinterpret_cast<void*>(p0), p1);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_DISPLAYNAMES_FROM_HANDLES(int requestId, Any displayNames, int count)
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_DISPLAYNAMES_FROM_HANDLES(Any p0, Any p1, Any p2)
 	{
-		auto retval = NETWORK::NETWORK_GET_DISPLAYNAMES_FROM_HANDLES(requestId, displayNames, count);
+		auto retval = NETWORK::NETWORK_GET_DISPLAYNAMES_FROM_HANDLES(p0, p1, p2);
 		return retval;
 	}
 
 	static std::tuple<bool, char> LUA_NATIVE_NETWORK__NETWORK_GET_DISPLAY_NAME_FROM_HANDLE(uintptr_t gamerHandle, char displayName)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)NETWORK::_NETWORK_GET_DISPLAY_NAME_FROM_HANDLE((Any*)gamerHandle, &displayName);
+		auto retval = NETWORK::_NETWORK_GET_DISPLAY_NAME_FROM_HANDLE(reinterpret_cast<void*>(gamerHandle), &displayName);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = displayName;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_ARE_HANDLES_THE_SAME(uintptr_t gamerHandle1, uintptr_t gamerHandle2)
 	{
-		auto retval = (bool)NETWORK::NETWORK_ARE_HANDLES_THE_SAME((Any*)gamerHandle1, (Any*)gamerHandle2);
-		return retval;
+		auto retval = NETWORK::NETWORK_ARE_HANDLES_THE_SAME(reinterpret_cast<void*>(gamerHandle1), reinterpret_cast<void*>(gamerHandle2));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_HANDLE_VALID(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_HANDLE_VALID((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_HANDLE_VALID(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static Player LUA_NATIVE_NETWORK_NETWORK_GET_PLAYER_FROM_GAMER_HANDLE(uintptr_t gamerHandle)
 	{
-		auto retval = NETWORK::NETWORK_GET_PLAYER_FROM_GAMER_HANDLE((Any*)gamerHandle);
+		auto retval = NETWORK::NETWORK_GET_PLAYER_FROM_GAMER_HANDLE(reinterpret_cast<void*>(gamerHandle));
 		return retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_GAMER_IN_MY_SESSION(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_GAMER_IN_MY_SESSION((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_GAMER_IN_MY_SESSION(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_SHOW_PROFILE_UI(uintptr_t gamerHandle)
 	{
-		NETWORK::NETWORK_SHOW_PROFILE_UI((Any*)gamerHandle);
+		NETWORK::NETWORK_SHOW_PROFILE_UI(reinterpret_cast<void*>(gamerHandle));
 	}
 
 	static void LUA_NATIVE_NETWORK__0x5759160AC17C13CE(uintptr_t gamerHandle, sol::stack_object message)
 	{
-		NETWORK::_0x5759160AC17C13CE((Any*)gamerHandle, message.is<const char*>() ? message.as<const char*>() : nullptr);
+		NETWORK::_0x5759160AC17C13CE(reinterpret_cast<void*>(gamerHandle), message.is<const char*>() ? message.as<const char*>() : nullptr);
 	}
 
 	static int LUA_NATIVE_NETWORK__0xF302AB9D978352EE(Entity entity)
@@ -1335,8 +1340,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0xA47D48D06AA5A188()
 	{
-		auto retval = (bool)NETWORK::_0xA47D48D06AA5A188();
-		return retval;
+		auto retval = NETWORK::_0xA47D48D06AA5A188();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_TOTAL_NUM_FRIENDS()
@@ -1363,8 +1368,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_GET_CURRENT_FRIEND_PAGE_DATA(uintptr_t p0)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_GET_CURRENT_FRIEND_PAGE_DATA((Any*)p0);
-		return retval;
+		auto retval = NETWORK::_NETWORK_GET_CURRENT_FRIEND_PAGE_DATA(reinterpret_cast<void*>(p0));
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0xB389289F031F059A()
@@ -1375,80 +1380,80 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_CAN_REFRESH_FRIEND_PAGE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_CAN_REFRESH_FRIEND_PAGE();
-		return retval;
+		auto retval = NETWORK::NETWORK_CAN_REFRESH_FRIEND_PAGE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_REFRESH_CURRENT_FRIEND_PAGE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_REFRESH_CURRENT_FRIEND_PAGE();
-		return retval;
+		auto retval = NETWORK::NETWORK_REFRESH_CURRENT_FRIEND_PAGE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xDA1BFED8582F61F0()
 	{
-		auto retval = (bool)NETWORK::_0xDA1BFED8582F61F0();
-		return retval;
+		auto retval = NETWORK::_0xDA1BFED8582F61F0();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x232E1EB23CDB313C()
 	{
-		auto retval = (bool)NETWORK::_0x232E1EB23CDB313C();
-		return retval;
+		auto retval = NETWORK::_0x232E1EB23CDB313C();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x3E4A16BC669E71B3()
 	{
-		auto retval = (bool)NETWORK::_0x3E4A16BC669E71B3();
-		return retval;
+		auto retval = NETWORK::_0x3E4A16BC669E71B3();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_FRIEND_HANDLE_ONLINE(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_FRIEND_HANDLE_ONLINE((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_FRIEND_HANDLE_ONLINE(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_FRIEND_HANDLE_IN_SAME_TITLE(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_FRIEND_HANDLE_IN_SAME_TITLE((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_FRIEND_HANDLE_IN_SAME_TITLE(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static const char* LUA_NATIVE_NETWORK__NETWORK_GET_GAMERTAG_FROM_FRIEND(uintptr_t gamerHandle)
 	{
-		auto retval = NETWORK::_NETWORK_GET_GAMERTAG_FROM_FRIEND((Any*)gamerHandle);
+		auto retval = NETWORK::_NETWORK_GET_GAMERTAG_FROM_FRIEND(reinterpret_cast<void*>(gamerHandle));
 		return retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_FRIEND(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_FRIEND((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_FRIEND(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PENDING_FRIEND(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PENDING_FRIEND((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PENDING_FRIEND(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_ADD_FRIEND(uintptr_t gamerHandle, sol::stack_object message)
 	{
-		auto retval = (bool)NETWORK::NETWORK_ADD_FRIEND((Any*)gamerHandle, message.is<const char*>() ? message.as<const char*>() : nullptr);
-		return retval;
+		auto retval = NETWORK::NETWORK_ADD_FRIEND(reinterpret_cast<void*>(gamerHandle), message.is<const char*>() ? message.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_REMOVE_FRIEND(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_REMOVE_FRIEND((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::_NETWORK_REMOVE_FRIEND(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_CAN_ADD_FRIEND(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_CAN_ADD_FRIEND((Any*)gamerHandle);
-		return retval;
+		auto retval = NETWORK::_NETWORK_CAN_ADD_FRIEND(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_SET_PLAYER_IS_PASSIVE(bool toggle)
@@ -1456,14 +1461,14 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::NETWORK_SET_PLAYER_IS_PASSIVE(toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_FRIENDLY_FIRE_OPTION(bool friendlyFire)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_FRIENDLY_FIRE_OPTION(bool toggle)
 	{
-		NETWORK::NETWORK_SET_FRIENDLY_FIRE_OPTION(friendlyFire);
+		NETWORK::NETWORK_SET_FRIENDLY_FIRE_OPTION(toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_RICH_PRESENCE(int id, uintptr_t data, int sizeOfData, int numFields)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_RICH_PRESENCE(int p0, uintptr_t p1, int p2, int p3)
 	{
-		NETWORK::NETWORK_SET_RICH_PRESENCE(id, (Any*)data, sizeOfData, numFields);
+		NETWORK::NETWORK_SET_RICH_PRESENCE(p0, reinterpret_cast<void*>(p1), p2, p3);
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_TIMEOUT_TIME()
@@ -1479,8 +1484,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x880A7202301E282B(uintptr_t p0, uintptr_t p1, float x, float y, float z, float p5, Any p6)
 	{
-		auto retval = (bool)NETWORK::_0x880A7202301E282B((Any*)p0, (Any*)p1, x, y, z, p5, p6);
-		return retval;
+		auto retval = NETWORK::_0x880A7202301E282B(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), x, y, z, p5, p6);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_NETWORK__0xC964FCD3D1720697()
@@ -1515,14 +1520,14 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_0xD78A26024BB13E08(player);
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_NETWORK_ID_EXISTS_ON_ALL_MACHINES(int NetworkId, bool ExistsOnAll)
+	static void LUA_NATIVE_NETWORK_SET_NETWORK_ID_EXISTS_ON_ALL_MACHINES(int netId, bool toggle)
 	{
-		NETWORK::SET_NETWORK_ID_EXISTS_ON_ALL_MACHINES(NetworkId, ExistsOnAll);
+		NETWORK::SET_NETWORK_ID_EXISTS_ON_ALL_MACHINES(netId, toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_NETWORK_ID_ALWAYS_EXISTS_FOR_PLAYER(int NetworkId, Player PlayerId, bool AlwaysExistsForPlayer)
+	static void LUA_NATIVE_NETWORK_SET_NETWORK_ID_ALWAYS_EXISTS_FOR_PLAYER(int netId, Player player, bool toggle)
 	{
-		NETWORK::SET_NETWORK_ID_ALWAYS_EXISTS_FOR_PLAYER(NetworkId, PlayerId, AlwaysExistsForPlayer);
+		NETWORK::SET_NETWORK_ID_ALWAYS_EXISTS_FOR_PLAYER(netId, player, toggle);
 	}
 
 	static void LUA_NATIVE_NETWORK_SET_NETWORK_ID_STOP_CLONING(int networkId, bool bStopCloning)
@@ -1535,9 +1540,9 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::NETWORK_SET_ENTITY_REMAINS_WHEN_UNNETWORKED(entity, toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_ENTITY_ONLY_EXISTS_FOR_PARTICIPANTS(Entity EntityIndex, bool Exists)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_ENTITY_ONLY_EXISTS_FOR_PARTICIPANTS(Entity entity, bool toggle)
 	{
-		NETWORK::NETWORK_SET_ENTITY_ONLY_EXISTS_FOR_PARTICIPANTS(EntityIndex, Exists);
+		NETWORK::NETWORK_SET_ENTITY_ONLY_EXISTS_FOR_PARTICIPANTS(entity, toggle);
 	}
 
 	static void LUA_NATIVE_NETWORK__0xE31A04513237DC89(Entity entity)
@@ -1545,15 +1550,15 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_0xE31A04513237DC89(entity);
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_NETWORK_ID_VISIBLE_IN_CUTSCENE(int NetworkId, bool Visible, bool RemotelyVisible, Any p3)
+	static void LUA_NATIVE_NETWORK_SET_NETWORK_ID_VISIBLE_IN_CUTSCENE(Any p0, Any p1, Any p2, Any p3)
 	{
-		NETWORK::SET_NETWORK_ID_VISIBLE_IN_CUTSCENE(NetworkId, Visible, RemotelyVisible, p3);
+		NETWORK::SET_NETWORK_ID_VISIBLE_IN_CUTSCENE(p0, p1, p2, p3);
 	}
 
-	static bool LUA_NATIVE_NETWORK_IS_NETWORK_ID_OWNED_BY_PARTICIPANT(int NetworkId)
+	static bool LUA_NATIVE_NETWORK_IS_NETWORK_ID_OWNED_BY_PARTICIPANT(int netId)
 	{
-		auto retval = (bool)NETWORK::IS_NETWORK_ID_OWNED_BY_PARTICIPANT(NetworkId);
-		return retval;
+		auto retval = NETWORK::IS_NETWORK_ID_OWNED_BY_PARTICIPANT(netId);
+		return (bool)retval;
 	}
 
 	static Player LUA_NATIVE_NETWORK__NETWORK_GET_PLAYER_OWNER_OF_NETWORK_ID(int netId)
@@ -1562,9 +1567,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_LOCAL_PLAYER_VISIBLE_IN_CUTSCENE(bool LocallyVisible, bool RemotelyVisible, int instanceId)
+	static void LUA_NATIVE_NETWORK_SET_LOCAL_PLAYER_VISIBLE_IN_CUTSCENE(bool local, bool remote, int instanceId)
 	{
-		NETWORK::SET_LOCAL_PLAYER_VISIBLE_IN_CUTSCENE(LocallyVisible, RemotelyVisible, instanceId);
+		NETWORK::SET_LOCAL_PLAYER_VISIBLE_IN_CUTSCENE(local, remote, instanceId);
 	}
 
 	static void LUA_NATIVE_NETWORK_PREVENT_MIGRATION_OF_ENTITIES_IN_FAST_INSTANCE_FOR_LOCAL_PLAYER(bool toggle)
@@ -1572,24 +1577,24 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::PREVENT_MIGRATION_OF_ENTITIES_IN_FAST_INSTANCE_FOR_LOCAL_PLAYER(toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_LOCAL_PLAYER_INVISIBLE_LOCALLY(bool bIncludePlayersVehicle)
+	static void LUA_NATIVE_NETWORK_SET_LOCAL_PLAYER_INVISIBLE_LOCALLY(bool p0)
 	{
-		NETWORK::SET_LOCAL_PLAYER_INVISIBLE_LOCALLY(bIncludePlayersVehicle);
+		NETWORK::SET_LOCAL_PLAYER_INVISIBLE_LOCALLY(p0);
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_PLAYER_INVISIBLE_LOCALLY(Player PlayerId, bool bIncludePlayersVehicle)
+	static void LUA_NATIVE_NETWORK_SET_PLAYER_INVISIBLE_LOCALLY(Player player, bool toggle)
 	{
-		NETWORK::SET_PLAYER_INVISIBLE_LOCALLY(PlayerId, bIncludePlayersVehicle);
+		NETWORK::SET_PLAYER_INVISIBLE_LOCALLY(player, toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_PLAYER_VISIBLE_LOCALLY(Player PlayerId, bool bIncludePlayersVehicle)
+	static void LUA_NATIVE_NETWORK_SET_PLAYER_VISIBLE_LOCALLY(Player player, bool toggle)
 	{
-		NETWORK::SET_PLAYER_VISIBLE_LOCALLY(PlayerId, bIncludePlayersVehicle);
+		NETWORK::SET_PLAYER_VISIBLE_LOCALLY(player, toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_ENTITY_VISIBLE_IN_CUTSCENE(Entity EntityIndex, bool Visible, bool RemotelyVisible, int p3)
+	static void LUA_NATIVE_NETWORK_SET_ENTITY_VISIBLE_IN_CUTSCENE(Entity entity, bool p1, bool p2, int p3)
 	{
-		NETWORK::SET_ENTITY_VISIBLE_IN_CUTSCENE(EntityIndex, Visible, RemotelyVisible, p3);
+		NETWORK::SET_ENTITY_VISIBLE_IN_CUTSCENE(entity, p1, p2, p3);
 	}
 
 	static void LUA_NATIVE_NETWORK__SET_DOOR_NETWORKED(Hash doorHash)
@@ -1602,27 +1607,27 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_SET_DOOR_UNNETWORKED(p0, toggle);
 	}
 
-	static bool LUA_NATIVE_NETWORK_IS_DAMAGE_TRACKER_ACTIVE_ON_NETWORK_ID(int NetworkId)
+	static bool LUA_NATIVE_NETWORK_IS_DAMAGE_TRACKER_ACTIVE_ON_NETWORK_ID(int netID)
 	{
-		auto retval = (bool)NETWORK::IS_DAMAGE_TRACKER_ACTIVE_ON_NETWORK_ID(NetworkId);
-		return retval;
+		auto retval = NETWORK::IS_DAMAGE_TRACKER_ACTIVE_ON_NETWORK_ID(netID);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_ACTIVATE_DAMAGE_TRACKER_ON_NETWORK_ID(int NetworkId, bool ActivateTracker)
+	static void LUA_NATIVE_NETWORK_ACTIVATE_DAMAGE_TRACKER_ON_NETWORK_ID(int netID, bool toggle)
 	{
-		NETWORK::ACTIVATE_DAMAGE_TRACKER_ON_NETWORK_ID(NetworkId, ActivateTracker);
+		NETWORK::ACTIVATE_DAMAGE_TRACKER_ON_NETWORK_ID(netID, toggle);
 	}
 
-	static bool LUA_NATIVE_NETWORK_IS_SPHERE_VISIBLE_TO_ANOTHER_MACHINE(float PosX, float PosY, float PosZ, float minRadius, float maxRadius)
+	static bool LUA_NATIVE_NETWORK_IS_SPHERE_VISIBLE_TO_ANOTHER_MACHINE(Any p0, Any p1, Any p2, Any p3, Any p4)
 	{
-		auto retval = (bool)NETWORK::IS_SPHERE_VISIBLE_TO_ANOTHER_MACHINE(PosX, PosY, PosZ, minRadius, maxRadius);
-		return retval;
+		auto retval = NETWORK::IS_SPHERE_VISIBLE_TO_ANOTHER_MACHINE(p0, p1, p2, p3, p4);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_IS_SPHERE_VISIBLE_TO_PLAYER(Player PlayerId, float PosX, float PosY, float PosZ, float minRadius, float maxRadius)
+	static bool LUA_NATIVE_NETWORK_IS_SPHERE_VISIBLE_TO_PLAYER(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5)
 	{
-		auto retval = (bool)NETWORK::IS_SPHERE_VISIBLE_TO_PLAYER(PlayerId, PosX, PosY, PosZ, minRadius, maxRadius);
-		return retval;
+		auto retval = NETWORK::IS_SPHERE_VISIBLE_TO_PLAYER(p0, p1, p2, p3, p4, p5);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0xD42C543F73233041(bool p0)
@@ -1630,9 +1635,9 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_0xD42C543F73233041(p0);
 	}
 
-	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_MISSION_OBJECTS(int NumObjectsToReserve)
+	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_MISSION_OBJECTS(int amount)
 	{
-		NETWORK::RESERVE_NETWORK_MISSION_OBJECTS(NumObjectsToReserve);
+		NETWORK::RESERVE_NETWORK_MISSION_OBJECTS(amount);
 	}
 
 	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_CLIENT_MISSION_OBJECTS(int amount)
@@ -1640,9 +1645,9 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::RESERVE_NETWORK_CLIENT_MISSION_OBJECTS(amount);
 	}
 
-	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_MISSION_PEDS(int NumPedsToReserve)
+	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_MISSION_PEDS(int amount)
 	{
-		NETWORK::RESERVE_NETWORK_MISSION_PEDS(NumPedsToReserve);
+		NETWORK::RESERVE_NETWORK_MISSION_PEDS(amount);
 	}
 
 	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_CLIENT_MISSION_PEDS(int amount)
@@ -1650,9 +1655,9 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::RESERVE_NETWORK_CLIENT_MISSION_PEDS(amount);
 	}
 
-	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_MISSION_VEHICLES(int NumVehiclesToReserve)
+	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_MISSION_VEHICLES(int amount)
 	{
-		NETWORK::RESERVE_NETWORK_MISSION_VEHICLES(NumVehiclesToReserve);
+		NETWORK::RESERVE_NETWORK_MISSION_VEHICLES(amount);
 	}
 
 	static void LUA_NATIVE_NETWORK_RESERVE_NETWORK_MISSION_PICKUPS(int amount)
@@ -1660,51 +1665,51 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::RESERVE_NETWORK_MISSION_PICKUPS(amount);
 	}
 
-	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_OBJECTS(int NumObjectsToRegister)
+	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_OBJECTS(int amount)
 	{
-		auto retval = (bool)NETWORK::CAN_REGISTER_MISSION_OBJECTS(NumObjectsToRegister);
-		return retval;
+		auto retval = NETWORK::CAN_REGISTER_MISSION_OBJECTS(amount);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_PEDS(int NumPedsToRegister)
+	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_PEDS(int amount)
 	{
-		auto retval = (bool)NETWORK::CAN_REGISTER_MISSION_PEDS(NumPedsToRegister);
-		return retval;
+		auto retval = NETWORK::CAN_REGISTER_MISSION_PEDS(amount);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_VEHICLES(int NumVehiclesToRegister)
+	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_VEHICLES(int amount)
 	{
-		auto retval = (bool)NETWORK::CAN_REGISTER_MISSION_VEHICLES(NumVehiclesToRegister);
-		return retval;
+		auto retval = NETWORK::CAN_REGISTER_MISSION_VEHICLES(amount);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_PICKUPS(int amount)
 	{
-		auto retval = (bool)NETWORK::CAN_REGISTER_MISSION_PICKUPS(amount);
+		auto retval = NETWORK::CAN_REGISTER_MISSION_PICKUPS(amount);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_ENTITIES(int ped_amt, int vehicle_amt, int object_amt, int pickup_amt)
+	{
+		auto retval = NETWORK::CAN_REGISTER_MISSION_ENTITIES(ped_amt, vehicle_amt, object_amt, pickup_amt);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_NETWORK_GET_NUM_RESERVED_MISSION_OBJECTS(bool p0)
+	{
+		auto retval = NETWORK::GET_NUM_RESERVED_MISSION_OBJECTS(p0);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_CAN_REGISTER_MISSION_ENTITIES(int NumPedsToRegister, int NumVehiclesToRegister, int NumObjectsToRegister, int NumPickupsToRegister)
+	static int LUA_NATIVE_NETWORK_GET_NUM_RESERVED_MISSION_PEDS(bool p0)
 	{
-		auto retval = (bool)NETWORK::CAN_REGISTER_MISSION_ENTITIES(NumPedsToRegister, NumVehiclesToRegister, NumObjectsToRegister, NumPickupsToRegister);
+		auto retval = NETWORK::GET_NUM_RESERVED_MISSION_PEDS(p0);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_GET_NUM_RESERVED_MISSION_OBJECTS(bool bForAllScripts)
+	static int LUA_NATIVE_NETWORK_GET_NUM_RESERVED_MISSION_VEHICLES(bool p0)
 	{
-		auto retval = NETWORK::GET_NUM_RESERVED_MISSION_OBJECTS(bForAllScripts);
-		return retval;
-	}
-
-	static int LUA_NATIVE_NETWORK_GET_NUM_RESERVED_MISSION_PEDS(bool bForAllScripts)
-	{
-		auto retval = NETWORK::GET_NUM_RESERVED_MISSION_PEDS(bForAllScripts);
-		return retval;
-	}
-
-	static int LUA_NATIVE_NETWORK_GET_NUM_RESERVED_MISSION_VEHICLES(bool bForAllScripts)
-	{
-		auto retval = NETWORK::GET_NUM_RESERVED_MISSION_VEHICLES(bForAllScripts);
+		auto retval = NETWORK::GET_NUM_RESERVED_MISSION_VEHICLES(p0);
 		return retval;
 	}
 
@@ -1714,21 +1719,21 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_GET_NUM_CREATED_MISSION_OBJECTS(bool bForAllScripts)
+	static int LUA_NATIVE_NETWORK_GET_NUM_CREATED_MISSION_OBJECTS(bool p0)
 	{
-		auto retval = NETWORK::GET_NUM_CREATED_MISSION_OBJECTS(bForAllScripts);
+		auto retval = NETWORK::GET_NUM_CREATED_MISSION_OBJECTS(p0);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_GET_NUM_CREATED_MISSION_PEDS(bool bForAllScripts)
+	static int LUA_NATIVE_NETWORK_GET_NUM_CREATED_MISSION_PEDS(bool p0)
 	{
-		auto retval = NETWORK::GET_NUM_CREATED_MISSION_PEDS(bForAllScripts);
+		auto retval = NETWORK::GET_NUM_CREATED_MISSION_PEDS(p0);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_GET_NUM_CREATED_MISSION_VEHICLES(bool bForAllScripts)
+	static int LUA_NATIVE_NETWORK_GET_NUM_CREATED_MISSION_VEHICLES(bool p0)
 	{
-		auto retval = NETWORK::GET_NUM_CREATED_MISSION_VEHICLES(bForAllScripts);
+		auto retval = NETWORK::GET_NUM_CREATED_MISSION_VEHICLES(p0);
 		return retval;
 	}
 
@@ -1740,34 +1745,32 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<int, int, int, int, int, int> LUA_NATIVE_NETWORK__GET_RESERVED_MISSION_ENTITIES_FOR_THREAD(int threadId, int pedMax, int vehicleMax, int unkMax, int pedMin, int vehicleMin, int unkMin)
 	{
-		std::tuple<int, int, int, int, int, int> return_values;
 		NETWORK::_GET_RESERVED_MISSION_ENTITIES_FOR_THREAD(threadId, &pedMax, &vehicleMax, &unkMax, &pedMin, &vehicleMin, &unkMin);
+		std::tuple<int, int, int, int, int, int> return_values{};
 		std::get<0>(return_values) = pedMax;
 		std::get<1>(return_values) = vehicleMax;
 		std::get<2>(return_values) = unkMax;
 		std::get<3>(return_values) = pedMin;
 		std::get<4>(return_values) = vehicleMin;
 		std::get<5>(return_values) = unkMin;
-
 		return return_values;
 	}
 
-	static std::tuple<int, int, int, int> LUA_NATIVE_NETWORK_GET_RESERVED_MISSION_ENTITIES_IN_AREA(float locationX, float locationY, float locationZ, bool includeLocalScripts, int numReservedPeds, int numReservedVehicles, int numReservedObjects, int numReservedPickups)
+	static std::tuple<int, int, int, int> LUA_NATIVE_NETWORK_GET_RESERVED_MISSION_ENTITIES_IN_AREA(float x, float y, float z, bool p3, int peds, int vehicles, int objects, int pickups)
 	{
-		std::tuple<int, int, int, int> return_values;
-		NETWORK::GET_RESERVED_MISSION_ENTITIES_IN_AREA(locationX, locationY, locationZ, includeLocalScripts, &numReservedPeds, &numReservedVehicles, &numReservedObjects, &numReservedPickups);
-		std::get<0>(return_values) = numReservedPeds;
-		std::get<1>(return_values) = numReservedVehicles;
-		std::get<2>(return_values) = numReservedObjects;
-		std::get<3>(return_values) = numReservedPickups;
-
+		NETWORK::GET_RESERVED_MISSION_ENTITIES_IN_AREA(x, y, z, p3, &peds, &vehicles, &objects, &pickups);
+		std::tuple<int, int, int, int> return_values{};
+		std::get<0>(return_values) = peds;
+		std::get<1>(return_values) = vehicles;
+		std::get<2>(return_values) = objects;
+		std::get<3>(return_values) = pickups;
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x5F328FC909F0E0FF(int p0, int p1, int p2, int p3)
 	{
-		auto retval = (bool)NETWORK::_0x5F328FC909F0E0FF(p0, p1, p2, p3);
-		return retval;
+		auto retval = NETWORK::_0x5F328FC909F0E0FF(p0, p1, p2, p3);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_GET_MAX_NUM_NETWORK_OBJECTS()
@@ -1796,8 +1799,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x75FC34A2BA345BD1(Entity entity, Player player, uintptr_t p2)
 	{
-		auto retval = (bool)NETWORK::_0x75FC34A2BA345BD1(entity, player, (Any*)p2);
-		return retval;
+		auto retval = NETWORK::_0x75FC34A2BA345BD1(entity, player, reinterpret_cast<void*>(p2));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x979765465A6F25FC(Entity entity, bool p1)
@@ -1879,31 +1882,31 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_HAS_NETWORK_TIME_STARTED()
 	{
-		auto retval = (bool)NETWORK::HAS_NETWORK_TIME_STARTED();
+		auto retval = NETWORK::HAS_NETWORK_TIME_STARTED();
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_NETWORK_GET_TIME_OFFSET(int timeA, int timeB)
+	{
+		auto retval = NETWORK::GET_TIME_OFFSET(timeA, timeB);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_GET_TIME_OFFSET(int Time1, int Offset)
+	static bool LUA_NATIVE_NETWORK_IS_TIME_LESS_THAN(int timeA, int timeB)
 	{
-		auto retval = NETWORK::GET_TIME_OFFSET(Time1, Offset);
-		return retval;
+		auto retval = NETWORK::IS_TIME_LESS_THAN(timeA, timeB);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_IS_TIME_LESS_THAN(int Time1, int Time2)
+	static bool LUA_NATIVE_NETWORK_IS_TIME_MORE_THAN(int timeA, int timeB)
 	{
-		auto retval = (bool)NETWORK::IS_TIME_LESS_THAN(Time1, Time2);
-		return retval;
+		auto retval = NETWORK::IS_TIME_MORE_THAN(timeA, timeB);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_IS_TIME_MORE_THAN(int Time1, int Time2)
+	static int LUA_NATIVE_NETWORK_GET_TIME_DIFFERENCE(int timeA, int timeB)
 	{
-		auto retval = (bool)NETWORK::IS_TIME_MORE_THAN(Time1, Time2);
-		return retval;
-	}
-
-	static int LUA_NATIVE_NETWORK_GET_TIME_DIFFERENCE(int Time1, int Time2)
-	{
-		auto retval = NETWORK::GET_TIME_DIFFERENCE(Time1, Time2);
+		auto retval = NETWORK::GET_TIME_DIFFERENCE(timeA, timeB);
 		return retval;
 	}
 
@@ -1913,14 +1916,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_CONVERT_POSIX_TIME(int nContentIndex, uintptr_t sDate)
+	static void LUA_NATIVE_NETWORK_CONVERT_POSIX_TIME(int posixTime, uintptr_t timeStructure)
 	{
-		NETWORK::CONVERT_POSIX_TIME(nContentIndex, (Any*)sDate);
+		NETWORK::CONVERT_POSIX_TIME(posixTime, reinterpret_cast<void*>(timeStructure));
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SET_IN_SPECTATOR_MODE(bool InSpectatorMode, Player playerIndex)
+	static void LUA_NATIVE_NETWORK_NETWORK_SET_IN_SPECTATOR_MODE(bool toggle, Ped playerPed)
 	{
-		NETWORK::NETWORK_SET_IN_SPECTATOR_MODE(InSpectatorMode, playerIndex);
+		NETWORK::NETWORK_SET_IN_SPECTATOR_MODE(toggle, playerPed);
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_SET_IN_STATIC_SPECTATOR_MODE(bool toggle, float x, float y, float z)
@@ -1930,14 +1933,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_IN_SPECTATOR_MODE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_IN_SPECTATOR_MODE();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_IN_SPECTATOR_MODE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_PLAYER_IN_SPECTATOR_MODE(Player player)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_PLAYER_IN_SPECTATOR_MODE(player);
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_PLAYER_IN_SPECTATOR_MODE(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_SET_IN_MP_CUTSCENE(bool p0, bool p1, int p2, bool p3)
@@ -1947,14 +1950,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_IN_MP_CUTSCENE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_IN_MP_CUTSCENE();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_IN_MP_CUTSCENE();
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_IN_MP_CUTSCENE(Player playerIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_IN_MP_CUTSCENE(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLAYER_IN_MP_CUTSCENE(playerIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLAYER_IN_MP_CUTSCENE(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x34BC1E79546BA543(bool p0)
@@ -1969,19 +1972,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x26A867C0B7A456D1(Entity entity)
 	{
-		auto retval = (bool)NETWORK::_0x26A867C0B7A456D1(entity);
-		return retval;
+		auto retval = NETWORK::_0x26A867C0B7A456D1(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_SET_LOCAL_PLAYER_AS_GHOST(bool bSet)
+	static void LUA_NATIVE_NETWORK_SET_LOCAL_PLAYER_AS_GHOST(bool toggle)
 	{
-		NETWORK::SET_LOCAL_PLAYER_AS_GHOST(bSet);
+		NETWORK::SET_LOCAL_PLAYER_AS_GHOST(toggle);
 	}
 
-	static bool LUA_NATIVE_NETWORK_IS_ENTITY_A_GHOST(Entity EntityIndex)
+	static bool LUA_NATIVE_NETWORK_IS_ENTITY_A_GHOST(Entity entity)
 	{
-		auto retval = (bool)NETWORK::IS_ENTITY_A_GHOST(EntityIndex);
-		return retval;
+		auto retval = NETWORK::IS_ENTITY_A_GHOST(entity);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__SET_PLAYER_VISIBILITY_TO_LOCAL_PLAYER_DISABLED(Player player, bool disabled)
@@ -1996,8 +1999,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_IS_OBJECT_REASSIGNMENT_IN_PROGRESS()
 	{
-		auto retval = (bool)NETWORK::IS_OBJECT_REASSIGNMENT_IN_PROGRESS();
-		return retval;
+		auto retval = NETWORK::IS_OBJECT_REASSIGNMENT_IN_PROGRESS();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__0x039AD6B57D5179FF()
@@ -2020,7 +2023,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_NETWORK__NETWORK_DEBUG_REQUEST_ENTITY_POSITION(uintptr_t p0)
 	{
-		NETWORK::_NETWORK_DEBUG_REQUEST_ENTITY_POSITION((Any*)p0);
+		NETWORK::_NETWORK_DEBUG_REQUEST_ENTITY_POSITION(reinterpret_cast<void*>(p0));
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_NETWORK_ID_FROM_ROPE_ID(int ropeId)
@@ -2152,8 +2155,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x67CCDF74C4DF7169()
 	{
-		auto retval = (bool)NETWORK::_0x67CCDF74C4DF7169();
-		return retval;
+		auto retval = NETWORK::_0x67CCDF74C4DF7169();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0xC8B6D18E22484643()
@@ -2174,8 +2177,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_SPAWN_CONFIG_SEARCH_IN_PROGRESS()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_SPAWN_CONFIG_SEARCH_IN_PROGRESS();
-		return retval;
+		auto retval = NETWORK::_NETWORK_SPAWN_CONFIG_SEARCH_IN_PROGRESS();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x61BFBAA795E712AD()
@@ -2190,7 +2193,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_NETWORK__0x691E4DE5309EAEFC(Any p0, uintptr_t p1)
 	{
-		NETWORK::_0x691E4DE5309EAEFC(p0, (Any*)p1);
+		NETWORK::_0x691E4DE5309EAEFC(p0, reinterpret_cast<void*>(p1));
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_START_SOLO_TUTORIAL_SESSION()
@@ -2205,20 +2208,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_IN_TUTORIAL_SESSION()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_IN_TUTORIAL_SESSION();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_IN_TUTORIAL_SESSION();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_TUTORIAL_SESSION_CHANGE_PENDING()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_TUTORIAL_SESSION_CHANGE_PENDING();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_TUTORIAL_SESSION_CHANGE_PENDING();
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_ARE_PLAYERS_IN_SAME_TUTORIAL_SESSION(Player FirstPlayerIndex, Player SecondPlayerIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_ARE_PLAYERS_IN_SAME_TUTORIAL_SESSION(Player player, int index)
 	{
-		auto retval = (bool)NETWORK::NETWORK_ARE_PLAYERS_IN_SAME_TUTORIAL_SESSION(FirstPlayerIndex, SecondPlayerIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_ARE_PLAYERS_IN_SAME_TUTORIAL_SESSION(player, index);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_ALLOW_ALL_ENTITY_FADING_FOR_INSTANCES(bool toggle)
@@ -2252,15 +2255,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_CONCEAL_PLAYER(Player PlayerIndex, bool Conceal)
+	static void LUA_NATIVE_NETWORK_NETWORK_CONCEAL_PLAYER(Player player, bool toggle)
 	{
-		NETWORK::NETWORK_CONCEAL_PLAYER(PlayerIndex, Conceal);
+		NETWORK::NETWORK_CONCEAL_PLAYER(player, toggle);
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_CONCEALED(Player PlayerIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_CONCEALED(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLAYER_CONCEALED(PlayerIndex);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLAYER_CONCEALED(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x40FEDB13870042F1()
@@ -2280,8 +2283,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_TUNABLE_CLOUD_REQUEST_PENDING()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_TUNABLE_CLOUD_REQUEST_PENDING();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_TUNABLE_CLOUD_REQUEST_PENDING();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_GET_TUNABLE_CLOUD_CRC()
@@ -2292,23 +2295,23 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_DOES_TUNABLE_EXIST(Hash tunableContext, Hash tunableName)
 	{
-		auto retval = (bool)NETWORK::NETWORK_DOES_TUNABLE_EXIST(tunableContext, tunableName);
-		return retval;
+		auto retval = NETWORK::NETWORK_DOES_TUNABLE_EXIST(tunableContext, tunableName);
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_NETWORK_NETWORK_ACCESS_TUNABLE_INT(Hash tunableContext, Hash tunableName, int value)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)NETWORK::NETWORK_ACCESS_TUNABLE_INT(tunableContext, tunableName, &value);
+		auto retval = NETWORK::NETWORK_ACCESS_TUNABLE_INT(tunableContext, tunableName, &value);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = value;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_ACCESS_TUNABLE_BOOL(Hash tunableContext, Hash tunableName)
 	{
-		auto retval = (bool)NETWORK::NETWORK_ACCESS_TUNABLE_BOOL(tunableContext, tunableName);
-		return retval;
+		auto retval = NETWORK::NETWORK_ACCESS_TUNABLE_BOOL(tunableContext, tunableName);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_NETWORK_TRY_ACCESS_TUNABLE_INT_HASH(Hash tunableContext, Hash tunableName, int defaultValue)
@@ -2325,8 +2328,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_TRY_ACCESS_TUNABLE_BOOL_HASH(Hash tunableContext, Hash tunableName, bool defaultValue)
 	{
-		auto retval = (bool)NETWORK::NETWORK_TRY_ACCESS_TUNABLE_BOOL_HASH(tunableContext, tunableName, defaultValue);
-		return retval;
+		auto retval = NETWORK::NETWORK_TRY_ACCESS_TUNABLE_BOOL_HASH(tunableContext, tunableName, defaultValue);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x894B5ECAB45D2342(int netHandle, Any p1)
@@ -2334,39 +2337,39 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_0x894B5ECAB45D2342(netHandle, p1);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_DISABLE_PROXIMITY_MIGRATION(int NetworkId)
+	static void LUA_NATIVE_NETWORK_NETWORK_DISABLE_PROXIMITY_MIGRATION(int netID)
 	{
-		NETWORK::NETWORK_DISABLE_PROXIMITY_MIGRATION(NetworkId);
+		NETWORK::NETWORK_DISABLE_PROXIMITY_MIGRATION(netID);
 	}
 
 	static bool LUA_NATIVE_NETWORK__COMMERCE_STORE_IS_OPEN()
 	{
-		auto retval = (bool)NETWORK::_COMMERCE_STORE_IS_OPEN();
-		return retval;
+		auto retval = NETWORK::_COMMERCE_STORE_IS_OPEN();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__COMMERCE_STORE_IS_ENABLED()
 	{
-		auto retval = (bool)NETWORK::_COMMERCE_STORE_IS_ENABLED();
-		return retval;
+		auto retval = NETWORK::_COMMERCE_STORE_IS_ENABLED();
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_CLOUD_HAS_REQUEST_COMPLETED(int nRequestID)
+	static bool LUA_NATIVE_NETWORK_CLOUD_HAS_REQUEST_COMPLETED(int id)
 	{
-		auto retval = (bool)NETWORK::CLOUD_HAS_REQUEST_COMPLETED(nRequestID);
-		return retval;
+		auto retval = NETWORK::CLOUD_HAS_REQUEST_COMPLETED(id);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_CLOUD_DID_REQUEST_SUCCEED(int nRequestID)
+	static bool LUA_NATIVE_NETWORK_CLOUD_DID_REQUEST_SUCCEED(int id)
 	{
-		auto retval = (bool)NETWORK::CLOUD_DID_REQUEST_SUCCEED(nRequestID);
-		return retval;
+		auto retval = NETWORK::CLOUD_DID_REQUEST_SUCCEED(id);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__GET_LAUNCH_PARAM_EXISTS(sol::stack_object paramName)
 	{
-		auto retval = (bool)NETWORK::_GET_LAUNCH_PARAM_EXISTS(paramName.is<const char*>() ? paramName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = NETWORK::_GET_LAUNCH_PARAM_EXISTS(paramName.is<const char*>() ? paramName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static const char* LUA_NATIVE_NETWORK_GET_LAUNCH_PARAM_VALUE(sol::stack_object paramName)
@@ -2403,26 +2406,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_UGC_IS_REQUEST_PENDING(int ugcRequestId)
 	{
-		auto retval = (bool)NETWORK::UGC_IS_REQUEST_PENDING(ugcRequestId);
-		return retval;
+		auto retval = NETWORK::UGC_IS_REQUEST_PENDING(ugcRequestId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_UGC_HAS_REQUEST_FINISHED(int ugcRequestId)
 	{
-		auto retval = (bool)NETWORK::UGC_HAS_REQUEST_FINISHED(ugcRequestId);
-		return retval;
+		auto retval = NETWORK::UGC_HAS_REQUEST_FINISHED(ugcRequestId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_UGC_DID_REQUEST_SUCCEED(int ugcRequestId)
 	{
-		auto retval = (bool)NETWORK::UGC_DID_REQUEST_SUCCEED(ugcRequestId);
-		return retval;
+		auto retval = NETWORK::UGC_DID_REQUEST_SUCCEED(ugcRequestId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0xCD53E6CBF609C012(int ugcRequestId)
 	{
-		auto retval = (bool)NETWORK::_0xCD53E6CBF609C012(ugcRequestId);
-		return retval;
+		auto retval = NETWORK::_0xCD53E6CBF609C012(ugcRequestId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__UGC_QUERY_BY_CONTENT_TYPE(int p0, int maxGet, sol::stack_object contentTypeName, int p3, int p4, int p5)
@@ -2445,8 +2448,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__UGC_IS_BOOK_MARKED(sol::stack_object contentId)
 	{
-		auto retval = (bool)NETWORK::_UGC_IS_BOOK_MARKED(contentId.is<const char*>() ? contentId.as<const char*>() : nullptr);
-		return retval;
+		auto retval = NETWORK::_UGC_IS_BOOK_MARKED(contentId.is<const char*>() ? contentId.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_UGC_CLEAR_QUERY_RESULTS(int ugcRequestId)
@@ -2456,8 +2459,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_UGC_QUERY_WAS_FORCE_CANCELLED(int ugcRequestId)
 	{
-		auto retval = (bool)NETWORK::UGC_QUERY_WAS_FORCE_CANCELLED(ugcRequestId);
-		return retval;
+		auto retval = NETWORK::UGC_QUERY_WAS_FORCE_CANCELLED(ugcRequestId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK_UGC_QUERY_GET_CONTENT_NUM(int ugcRequestId)
@@ -2468,7 +2471,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static Any LUA_NATIVE_NETWORK__UGC_QUERY_GET_CREATOR_HANDLE(Any p0, int index, uintptr_t gamerHandle)
 	{
-		auto retval = NETWORK::_UGC_QUERY_GET_CREATOR_HANDLE(p0, index, (Any*)gamerHandle);
+		auto retval = NETWORK::_UGC_QUERY_GET_CREATOR_HANDLE(p0, index, reinterpret_cast<void*>(gamerHandle));
 		return retval;
 	}
 
@@ -2510,7 +2513,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_NETWORK__UGC_QUERY_GET_DATE(Any p0, int index, uintptr_t p2)
 	{
-		NETWORK::_UGC_QUERY_GET_DATE(p0, index, (Any*)p2);
+		NETWORK::_UGC_QUERY_GET_DATE(p0, index, reinterpret_cast<void*>(p2));
 	}
 
 	static int LUA_NATIVE_NETWORK__UGC_QUERY_GET_POSIX_UPDATED_DATE(Any p0, Any p1)
@@ -2539,8 +2542,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__UGC_QUERY_GET_PUBLISHED(Any p0, Any p1)
 	{
-		auto retval = (bool)NETWORK::_UGC_QUERY_GET_PUBLISHED(p0, p1);
-		return retval;
+		auto retval = NETWORK::_UGC_QUERY_GET_PUBLISHED(p0, p1);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_NETWORK__UGC_QUERY_GET_RATING(Any p0, int index, int p2)
@@ -2557,62 +2560,62 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_UGC_QUERY_GET_CONTENT_HAS_PLAYER_RECORD(Any p0, int index)
 	{
-		auto retval = (bool)NETWORK::UGC_QUERY_GET_CONTENT_HAS_PLAYER_RECORD(p0, index);
-		return retval;
+		auto retval = NETWORK::UGC_QUERY_GET_CONTENT_HAS_PLAYER_RECORD(p0, index);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__UGC_QUERY_GET_BOOK_MARKED(Any p0, int index)
 	{
-		auto retval = (bool)NETWORK::_UGC_QUERY_GET_BOOK_MARKED(p0, index);
-		return retval;
+		auto retval = NETWORK::_UGC_QUERY_GET_BOOK_MARKED(p0, index);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__UGC_HAS_PRIVILEGE()
 	{
-		auto retval = (bool)NETWORK::_UGC_HAS_PRIVILEGE();
+		auto retval = NETWORK::_UGC_HAS_PRIVILEGE();
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_NETWORK_UGC_REQUEST_CONTENT_DATA_FROM_PARAMS(sol::stack_object contentTypeName, sol::stack_object contentId, int fileId, int fileVersion, int languageId)
+	{
+		auto retval = NETWORK::UGC_REQUEST_CONTENT_DATA_FROM_PARAMS(contentTypeName.is<const char*>() ? contentTypeName.as<const char*>() : nullptr, contentId.is<const char*>() ? contentId.as<const char*>() : nullptr, fileId, fileVersion, languageId);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_UGC_REQUEST_CONTENT_DATA_FROM_PARAMS(sol::stack_object szContentType, sol::stack_object szContentID, int nFileID, int nFileVersion, int nLanguage)
+	static int LUA_NATIVE_NETWORK_UGC_REQUEST_CACHED_DESCRIPTION(Hash description)
 	{
-		auto retval = NETWORK::UGC_REQUEST_CONTENT_DATA_FROM_PARAMS(szContentType.is<const char*>() ? szContentType.as<const char*>() : nullptr, szContentID.is<const char*>() ? szContentID.as<const char*>() : nullptr, nFileID, nFileVersion, nLanguage);
+		auto retval = NETWORK::UGC_REQUEST_CACHED_DESCRIPTION(description);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_UGC_REQUEST_CACHED_DESCRIPTION(Hash nHash)
+	static bool LUA_NATIVE_NETWORK_UGC_IS_DESCRIPTION_REQUEST_IN_PROGRESS(Hash description)
 	{
-		auto retval = NETWORK::UGC_REQUEST_CACHED_DESCRIPTION(nHash);
+		auto retval = NETWORK::UGC_IS_DESCRIPTION_REQUEST_IN_PROGRESS(description);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_NETWORK_UGC_HAS_DESCRIPTION_REQUEST_FINISHED(Hash description)
+	{
+		auto retval = NETWORK::UGC_HAS_DESCRIPTION_REQUEST_FINISHED(description);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_NETWORK_UGC_DID_DESCRIPTION_REQUEST_SUCCEED(Hash description)
+	{
+		auto retval = NETWORK::UGC_DID_DESCRIPTION_REQUEST_SUCCEED(description);
+		return (bool)retval;
+	}
+
+	static const char* LUA_NATIVE_NETWORK_UGC_GET_CACHED_DESCRIPTION(Hash description, int length)
+	{
+		auto retval = NETWORK::UGC_GET_CACHED_DESCRIPTION(description, length);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_UGC_IS_DESCRIPTION_REQUEST_IN_PROGRESS(Hash nHash)
+	static bool LUA_NATIVE_NETWORK_UGC_RELEASE_CACHED_DESCRIPTION(Hash description)
 	{
-		auto retval = (bool)NETWORK::UGC_IS_DESCRIPTION_REQUEST_IN_PROGRESS(nHash);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_NETWORK_UGC_HAS_DESCRIPTION_REQUEST_FINISHED(Hash nHash)
-	{
-		auto retval = (bool)NETWORK::UGC_HAS_DESCRIPTION_REQUEST_FINISHED(nHash);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_NETWORK_UGC_DID_DESCRIPTION_REQUEST_SUCCEED(Hash nHash)
-	{
-		auto retval = (bool)NETWORK::UGC_DID_DESCRIPTION_REQUEST_SUCCEED(nHash);
-		return retval;
-	}
-
-	static const char* LUA_NATIVE_NETWORK_UGC_GET_CACHED_DESCRIPTION(Hash nHash, int nMaxLength)
-	{
-		auto retval = NETWORK::UGC_GET_CACHED_DESCRIPTION(nHash, nMaxLength);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_NETWORK_UGC_RELEASE_CACHED_DESCRIPTION(Hash nHash)
-	{
-		auto retval = (bool)NETWORK::UGC_RELEASE_CACHED_DESCRIPTION(nHash);
-		return retval;
+		auto retval = NETWORK::UGC_RELEASE_CACHED_DESCRIPTION(description);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_UGC_RELEASE_ALL_CACHED_DESCRIPTIONS()
@@ -2620,15 +2623,15 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::UGC_RELEASE_ALL_CACHED_DESCRIPTIONS();
 	}
 
-	static void LUA_NATIVE_NETWORK_UGC_SET_QUERY_DATA_FROM_OFFLINE(bool bFromOffline)
+	static void LUA_NATIVE_NETWORK_UGC_SET_QUERY_DATA_FROM_OFFLINE(bool p0)
 	{
-		NETWORK::UGC_SET_QUERY_DATA_FROM_OFFLINE(bFromOffline);
+		NETWORK::UGC_SET_QUERY_DATA_FROM_OFFLINE(p0);
 	}
 
-	static bool LUA_NATIVE_NETWORK_UGC_IS_LANGUAGE_SUPPORTED(int nLanguage)
+	static bool LUA_NATIVE_NETWORK_UGC_IS_LANGUAGE_SUPPORTED(int languageId)
 	{
-		auto retval = (bool)NETWORK::UGC_IS_LANGUAGE_SUPPORTED(nLanguage);
-		return retval;
+		auto retval = NETWORK::UGC_IS_LANGUAGE_SUPPORTED(languageId);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_NETWORK__0xD4022C7286B0DFA2(sol::stack_object p0, int p1, int p2)
@@ -2639,26 +2642,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_PERSONA_PHOTO_WRITE_SC_PROFILE(sol::stack_object texture, int personaPhotoType, int formatIndex)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_PERSONA_PHOTO_WRITE_SC_PROFILE(texture.is<const char*>() ? texture.as<const char*>() : nullptr, personaPhotoType, formatIndex);
-		return retval;
+		auto retval = NETWORK::_NETWORK_PERSONA_PHOTO_WRITE_SC_PROFILE(texture.is<const char*>() ? texture.as<const char*>() : nullptr, personaPhotoType, formatIndex);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_PERSONA_PHOTO_WRITE_LOCAL(sol::stack_object texture, int playerSlot, int p2, int personaPhotoLocalCacheType)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_PERSONA_PHOTO_WRITE_LOCAL(texture.is<const char*>() ? texture.as<const char*>() : nullptr, playerSlot, p2, personaPhotoLocalCacheType);
-		return retval;
+		auto retval = NETWORK::_NETWORK_PERSONA_PHOTO_WRITE_LOCAL(texture.is<const char*>() ? texture.as<const char*>() : nullptr, playerSlot, p2, personaPhotoLocalCacheType);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_PREVIOUS_UPLOAD_PENDING()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_PREVIOUS_UPLOAD_PENDING();
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_PREVIOUS_UPLOAD_PENDING();
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_NETWORK__0xCC4E72C339461ED1()
+	static bool LUA_NATIVE_NETWORK__0xCC4E72C339461ED1()
 	{
 		auto retval = NETWORK::_0xCC4E72C339461ED1();
-		return retval;
+		return (bool)retval;
 	}
 
 	static const char* LUA_NATIVE_NETWORK__REQUEST_PEDSHOT_TEXTURE_LOCAL_BACKUP_DOWNLOAD(int player, int personaPhotoLocalCacheType)
@@ -2669,37 +2672,37 @@ namespace Terminus::LuaJIT::Natives
 
 	static const char* LUA_NATIVE_NETWORK__REQUEST_PEDSHOT_TEXTURE_LOCAL_DOWNLOAD(uintptr_t gamerHandle, int p1)
 	{
-		auto retval = NETWORK::_REQUEST_PEDSHOT_TEXTURE_LOCAL_DOWNLOAD((Any*)gamerHandle, p1);
+		auto retval = NETWORK::_REQUEST_PEDSHOT_TEXTURE_LOCAL_DOWNLOAD(reinterpret_cast<void*>(gamerHandle), p1);
 		return retval;
 	}
 
 	static const char* LUA_NATIVE_NETWORK__REQUEST_PEDSHOT_TEXTURE_MULTIPLAYER_DOWNLOAD(uintptr_t gamerHandle, int p1)
 	{
-		auto retval = NETWORK::_REQUEST_PEDSHOT_TEXTURE_MULTIPLAYER_DOWNLOAD((Any*)gamerHandle, p1);
+		auto retval = NETWORK::_REQUEST_PEDSHOT_TEXTURE_MULTIPLAYER_DOWNLOAD(reinterpret_cast<void*>(gamerHandle), p1);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__TEXTURE_DOWNLOAD_TEXTURE_NAME_IS_VALID(sol::stack_object name)
 	{
-		auto retval = (bool)NETWORK::_TEXTURE_DOWNLOAD_TEXTURE_NAME_IS_VALID(name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = NETWORK::_TEXTURE_DOWNLOAD_TEXTURE_NAME_IS_VALID(name.is<const char*>() ? name.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_TEXTURE_DOWNLOAD_REQUEST(uintptr_t gamerHandle, sol::stack_object cloudPath, sol::stack_object textureName, bool useCacheWithoutCloudChecks)
+	static int LUA_NATIVE_NETWORK_TEXTURE_DOWNLOAD_REQUEST(uintptr_t gamerHandle, sol::stack_object filePath, sol::stack_object name, bool p3)
 	{
-		auto retval = NETWORK::TEXTURE_DOWNLOAD_REQUEST((Any*)gamerHandle, cloudPath.is<const char*>() ? cloudPath.as<const char*>() : nullptr, textureName.is<const char*>() ? textureName.as<const char*>() : nullptr, useCacheWithoutCloudChecks);
+		auto retval = NETWORK::TEXTURE_DOWNLOAD_REQUEST(reinterpret_cast<void*>(gamerHandle), filePath.is<const char*>() ? filePath.as<const char*>() : nullptr, name.is<const char*>() ? name.as<const char*>() : nullptr, p3);
 		return retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__MUGSHOT_TEXTURE_DOWNLOAD_REQUEST(uintptr_t gamerHandle, int p1, sol::stack_object name, bool p3)
 	{
-		auto retval = NETWORK::_MUGSHOT_TEXTURE_DOWNLOAD_REQUEST((Any*)gamerHandle, p1, name.is<const char*>() ? name.as<const char*>() : nullptr, p3);
+		auto retval = NETWORK::_MUGSHOT_TEXTURE_DOWNLOAD_REQUEST(reinterpret_cast<void*>(gamerHandle), p1, name.is<const char*>() ? name.as<const char*>() : nullptr, p3);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_UGC_TEXTURE_DOWNLOAD_REQUEST(sol::stack_object contentID, int nFileID, int nFileVersion, int nLanguage, sol::stack_object textureName, bool useCacheWithoutCloudChecks)
+	static int LUA_NATIVE_NETWORK_UGC_TEXTURE_DOWNLOAD_REQUEST(uintptr_t p0, Any p1, Any p2, Any p3, uintptr_t p4, bool p5)
 	{
-		auto retval = NETWORK::UGC_TEXTURE_DOWNLOAD_REQUEST(contentID.is<const char*>() ? contentID.as<const char*>() : nullptr, nFileID, nFileVersion, nLanguage, textureName.is<const char*>() ? textureName.as<const char*>() : nullptr, useCacheWithoutCloudChecks);
+		auto retval = NETWORK::UGC_TEXTURE_DOWNLOAD_REQUEST(reinterpret_cast<void*>(p0), p1, p2, p3, reinterpret_cast<void*>(p4), p5);
 		return retval;
 	}
 
@@ -2709,9 +2712,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_TEXTURE_DOWNLOAD_RELEASE(int textureDownloadHandle)
+	static void LUA_NATIVE_NETWORK_TEXTURE_DOWNLOAD_RELEASE(int textureDownloadId)
 	{
-		NETWORK::TEXTURE_DOWNLOAD_RELEASE(textureDownloadHandle);
+		NETWORK::TEXTURE_DOWNLOAD_RELEASE(textureDownloadId);
 	}
 
 	static void LUA_NATIVE_NETWORK__TEXTURE_DOWNLOAD_RELEASE_BY_NAME(sol::stack_object name)
@@ -2719,15 +2722,15 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_TEXTURE_DOWNLOAD_RELEASE_BY_NAME(name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static const char* LUA_NATIVE_NETWORK_TEXTURE_DOWNLOAD_GET_NAME(int textureDownloadHandle)
+	static const char* LUA_NATIVE_NETWORK_TEXTURE_DOWNLOAD_GET_NAME(int textureDownloadId)
 	{
-		auto retval = NETWORK::TEXTURE_DOWNLOAD_GET_NAME(textureDownloadHandle);
+		auto retval = NETWORK::TEXTURE_DOWNLOAD_GET_NAME(textureDownloadId);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_GET_STATUS_OF_TEXTURE_DOWNLOAD(int textureDownloadHandle)
+	static int LUA_NATIVE_NETWORK_GET_STATUS_OF_TEXTURE_DOWNLOAD(int textureDownloadId)
 	{
-		auto retval = NETWORK::GET_STATUS_OF_TEXTURE_DOWNLOAD(textureDownloadHandle);
+		auto retval = NETWORK::GET_STATUS_OF_TEXTURE_DOWNLOAD(textureDownloadId);
 		return retval;
 	}
 
@@ -2739,8 +2742,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__PEDMUGSHOT_TAKE()
 	{
-		auto retval = (bool)NETWORK::_PEDMUGSHOT_TAKE();
-		return retval;
+		auto retval = NETWORK::_PEDMUGSHOT_TAKE();
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_NETWORK__PEDMUGSHOT_REQUEST_SEND()
@@ -2756,19 +2759,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_HAVE_ROS_BANNED_PRIV()
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAVE_ROS_BANNED_PRIV();
-		return retval;
+		auto retval = NETWORK::NETWORK_HAVE_ROS_BANNED_PRIV();
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_ROS_PRIVILEGE(int privilegeId)
+	static bool LUA_NATIVE_NETWORK_NETWORK_HAS_ROS_PRIVILEGE(int index)
 	{
-		auto retval = (bool)NETWORK::NETWORK_HAS_ROS_PRIVILEGE(privilegeId);
-		return retval;
+		auto retval = NETWORK::NETWORK_HAS_ROS_PRIVILEGE(index);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_START_USER_CONTENT_PERMISSIONS_CHECK(uintptr_t hGamer)
+	static int LUA_NATIVE_NETWORK_NETWORK_START_USER_CONTENT_PERMISSIONS_CHECK(uintptr_t gamerHandle)
 	{
-		auto retval = NETWORK::NETWORK_START_USER_CONTENT_PERMISSIONS_CHECK((Any*)hGamer);
+		auto retval = NETWORK::NETWORK_START_USER_CONTENT_PERMISSIONS_CHECK(reinterpret_cast<void*>(gamerHandle));
 		return retval;
 	}
 
@@ -2779,19 +2782,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_AUTO_SESSION_IS_ALLOWED_TO_MERGE()
 	{
-		auto retval = (bool)NETWORK::NETWORK_AUTO_SESSION_IS_ALLOWED_TO_MERGE();
-		return retval;
+		auto retval = NETWORK::NETWORK_AUTO_SESSION_IS_ALLOWED_TO_MERGE();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_AUTO_SESSION_SET_ALLOWED_TO_MERGE(bool toggle, uintptr_t p1, int p2)
 	{
-		NETWORK::_NETWORK_AUTO_SESSION_SET_ALLOWED_TO_MERGE(toggle, (Any*)p1, p2);
+		NETWORK::_NETWORK_AUTO_SESSION_SET_ALLOWED_TO_MERGE(toggle, reinterpret_cast<void*>(p1), p2);
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_AUTO_SESSION_IS_AUTO_WARP_DISABLED()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_AUTO_SESSION_IS_AUTO_WARP_DISABLED();
-		return retval;
+		auto retval = NETWORK::_NETWORK_AUTO_SESSION_IS_AUTO_WARP_DISABLED();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_AUTO_SESSION_SET_AUTO_WARP_ENABLED(bool toggle)
@@ -2801,35 +2804,35 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, int> LUA_NATIVE_NETWORK_NETWORK_AUTO_SESSION_CAN_SPLIT_SESSION(int p0)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)NETWORK::NETWORK_AUTO_SESSION_CAN_SPLIT_SESSION(&p0);
+		auto retval = NETWORK::NETWORK_AUTO_SESSION_CAN_SPLIT_SESSION(&p0);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_AUTO_SESSION_SPLIT_SESSION(int playersToTake, int maxInstancePlayers, int sessionFlags, int bucketId)
 	{
-		auto retval = (bool)NETWORK::NETWORK_AUTO_SESSION_SPLIT_SESSION(playersToTake, maxInstancePlayers, sessionFlags, bucketId);
-		return retval;
+		auto retval = NETWORK::NETWORK_AUTO_SESSION_SPLIT_SESSION(playersToTake, maxInstancePlayers, sessionFlags, bucketId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_AUTO_SESSION_IS_PROCESSING_SESSION_SPLIT()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_AUTO_SESSION_IS_PROCESSING_SESSION_SPLIT();
-		return retval;
+		auto retval = NETWORK::_NETWORK_AUTO_SESSION_IS_PROCESSING_SESSION_SPLIT();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_AUTO_SESSION_SPLIT_SESSION_SUCCESSFUL()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_AUTO_SESSION_SPLIT_SESSION_SUCCESSFUL();
-		return retval;
+		auto retval = NETWORK::_NETWORK_AUTO_SESSION_SPLIT_SESSION_SUCCESSFUL();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_AUTO_SESSION_IS_INSTANCED_SESSION()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_AUTO_SESSION_IS_INSTANCED_SESSION();
-		return retval;
+		auto retval = NETWORK::_NETWORK_AUTO_SESSION_IS_INSTANCED_SESSION();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_AUTO_SESSION_FINISH_INSTANCE()
@@ -2860,8 +2863,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x9E5A47744C0F0376(int p0)
 	{
-		auto retval = (bool)NETWORK::_0x9E5A47744C0F0376(p0);
-		return retval;
+		auto retval = NETWORK::_0x9E5A47744C0F0376(p0);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0xD3B6EBC6C3D77D44(int p0)
@@ -2896,31 +2899,31 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_AUTO_SESSION_IS_OBJECT_CREATION_PAUSED()
 	{
-		auto retval = (bool)NETWORK::NETWORK_AUTO_SESSION_IS_OBJECT_CREATION_PAUSED();
-		return retval;
+		auto retval = NETWORK::NETWORK_AUTO_SESSION_IS_OBJECT_CREATION_PAUSED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__0x0B6B4507AC5EA8B8()
 	{
-		auto retval = (bool)NETWORK::_0x0B6B4507AC5EA8B8();
-		return retval;
+		auto retval = NETWORK::_0x0B6B4507AC5EA8B8();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_RESETTING_POPULATION()
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_RESETTING_POPULATION();
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_RESETTING_POPULATION();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_RESET_POPULATION(bool p0, int p1)
 	{
-		auto retval = (bool)NETWORK::NETWORK_RESET_POPULATION(p0, p1);
-		return retval;
+		auto retval = NETWORK::NETWORK_RESET_POPULATION(p0, p1);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_DISABLE_LEAVE_REMOTE_PED_BEHIND(bool flag)
+	static void LUA_NATIVE_NETWORK_NETWORK_DISABLE_LEAVE_REMOTE_PED_BEHIND(bool toggle)
 	{
-		NETWORK::NETWORK_DISABLE_LEAVE_REMOTE_PED_BEHIND(flag);
+		NETWORK::NETWORK_DISABLE_LEAVE_REMOTE_PED_BEHIND(toggle);
 	}
 
 	static void LUA_NATIVE_NETWORK__0x3034C77C79A58880(bool p0)
@@ -2928,14 +2931,14 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_0x3034C77C79A58880(p0);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_ALLOW_REMOTE_ATTACHMENT_MODIFICATION(Entity EntityIndex, bool CanModify)
+	static void LUA_NATIVE_NETWORK_NETWORK_ALLOW_REMOTE_ATTACHMENT_MODIFICATION(Entity entity, bool toggle)
 	{
-		NETWORK::NETWORK_ALLOW_REMOTE_ATTACHMENT_MODIFICATION(EntityIndex, CanModify);
+		NETWORK::NETWORK_ALLOW_REMOTE_ATTACHMENT_MODIFICATION(entity, toggle);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_SHOW_CHAT_RESTRICTION_MSC(Player localGamerIndex)
+	static void LUA_NATIVE_NETWORK_NETWORK_SHOW_CHAT_RESTRICTION_MSC(Player player)
 	{
-		NETWORK::NETWORK_SHOW_CHAT_RESTRICTION_MSC(localGamerIndex);
+		NETWORK::NETWORK_SHOW_CHAT_RESTRICTION_MSC(player);
 	}
 
 	static void LUA_NATIVE_NETWORK_NETWORK_SHOW_PSN_UGC_RESTRICTION()
@@ -2943,45 +2946,45 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::NETWORK_SHOW_PSN_UGC_RESTRICTION();
 	}
 
-	static bool LUA_NATIVE_NETWORK_NETWORK_IS_CONNECTED_VIA_RELAY(Player PlayerIndex)
+	static bool LUA_NATIVE_NETWORK_NETWORK_IS_CONNECTED_VIA_RELAY(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_CONNECTED_VIA_RELAY(PlayerIndex);
+		auto retval = NETWORK::NETWORK_IS_CONNECTED_VIA_RELAY(player);
+		return (bool)retval;
+	}
+
+	static float LUA_NATIVE_NETWORK_NETWORK_GET_AVERAGE_LATENCY(Player player)
+	{
+		auto retval = NETWORK::NETWORK_GET_AVERAGE_LATENCY(player);
 		return retval;
 	}
 
-	static float LUA_NATIVE_NETWORK_NETWORK_GET_AVERAGE_LATENCY(Player PlayerIndex)
+	static float LUA_NATIVE_NETWORK_NETWORK_GET_AVERAGE_PING(Player player)
 	{
-		auto retval = NETWORK::NETWORK_GET_AVERAGE_LATENCY(PlayerIndex);
+		auto retval = NETWORK::NETWORK_GET_AVERAGE_PING(player);
 		return retval;
 	}
 
-	static float LUA_NATIVE_NETWORK_NETWORK_GET_AVERAGE_PING(Player PlayerIndex)
+	static float LUA_NATIVE_NETWORK_NETWORK_GET_AVERAGE_PACKET_LOSS(Player player)
 	{
-		auto retval = NETWORK::NETWORK_GET_AVERAGE_PING(PlayerIndex);
+		auto retval = NETWORK::NETWORK_GET_AVERAGE_PACKET_LOSS(player);
 		return retval;
 	}
 
-	static float LUA_NATIVE_NETWORK_NETWORK_GET_AVERAGE_PACKET_LOSS(Player PlayerIndex)
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_NUM_UNACKED_RELIABLES(Player player)
 	{
-		auto retval = NETWORK::NETWORK_GET_AVERAGE_PACKET_LOSS(PlayerIndex);
+		auto retval = NETWORK::NETWORK_GET_NUM_UNACKED_RELIABLES(player);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_NUM_UNACKED_RELIABLES(Player PlayerIndex)
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_UNRELIABLE_RESEND_COUNT(Player player)
 	{
-		auto retval = NETWORK::NETWORK_GET_NUM_UNACKED_RELIABLES(PlayerIndex);
+		auto retval = NETWORK::NETWORK_GET_UNRELIABLE_RESEND_COUNT(player);
 		return retval;
 	}
 
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_UNRELIABLE_RESEND_COUNT(Player PlayerIndex)
+	static int LUA_NATIVE_NETWORK_NETWORK_GET_HIGHEST_RELIABLE_RESEND_COUNT(Player player)
 	{
-		auto retval = NETWORK::NETWORK_GET_UNRELIABLE_RESEND_COUNT(PlayerIndex);
-		return retval;
-	}
-
-	static int LUA_NATIVE_NETWORK_NETWORK_GET_HIGHEST_RELIABLE_RESEND_COUNT(Player PlayerIndex)
-	{
-		auto retval = NETWORK::NETWORK_GET_HIGHEST_RELIABLE_RESEND_COUNT(PlayerIndex);
+		auto retval = NETWORK::NETWORK_GET_HIGHEST_RELIABLE_RESEND_COUNT(player);
 		return retval;
 	}
 
@@ -2997,14 +3000,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_PLAYER_INDEX_VALID(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_PLAYER_INDEX_VALID(player);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_PLAYER_INDEX_VALID(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__GET_PLAYER_WAYPOINT_IS_ACTIVE(Player player)
 	{
-		auto retval = (bool)NETWORK::_GET_PLAYER_WAYPOINT_IS_ACTIVE(player);
-		return retval;
+		auto retval = NETWORK::_GET_PLAYER_WAYPOINT_IS_ACTIVE(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x455156F47DC6B78C(bool p0)
@@ -3017,9 +3020,9 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK::_SET_LOCAL_PLAYER_DAMAGE_MULTIPLIER_FOR_PLAYER(player, damageMultiplier);
 	}
 
-	static void LUA_NATIVE_NETWORK_NETWORK_TRIGGER_DAMAGE_EVENT_FOR_ZERO_DAMAGE(Entity EntityIndex, bool shouldTrigger)
+	static void LUA_NATIVE_NETWORK_NETWORK_TRIGGER_DAMAGE_EVENT_FOR_ZERO_DAMAGE(Entity entity, bool p1)
 	{
-		NETWORK::NETWORK_TRIGGER_DAMAGE_EVENT_FOR_ZERO_DAMAGE(EntityIndex, shouldTrigger);
+		NETWORK::NETWORK_TRIGGER_DAMAGE_EVENT_FOR_ZERO_DAMAGE(entity, p1);
 	}
 
 	static void LUA_NATIVE_NETWORK__0x5CD3AAD8FF9ED121(Any p0)
@@ -3050,8 +3053,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x862C5040F4888741(Player player1, Player player2)
 	{
-		auto retval = (bool)NETWORK::_0x862C5040F4888741(player1, player2);
-		return retval;
+		auto retval = NETWORK::_0x862C5040F4888741(player1, player2);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x2CD41AC000E6F611()
@@ -3066,7 +3069,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_NETWORK__0x7E300B5B86AB1D1A(uintptr_t p0, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10, int p11, int p12, int p13, int p14)
 	{
-		NETWORK::_0x7E300B5B86AB1D1A((Any*)p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14);
+		NETWORK::_0x7E300B5B86AB1D1A(reinterpret_cast<void*>(p0), p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14);
 	}
 
 	static int LUA_NATIVE_NETWORK_GET_UNIQUE_INT_FOR_PLAYER(Player player)
@@ -3082,14 +3085,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_TRACKED_PLAYER_VISIBLE(Player player, Player trackedPlayer)
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_TRACKED_PLAYER_VISIBLE(player, trackedPlayer);
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_TRACKED_PLAYER_VISIBLE(player, trackedPlayer);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_IS_AIM_CAM_ACTIVE(Player player)
 	{
-		auto retval = (bool)NETWORK::NETWORK_IS_AIM_CAM_ACTIVE(player);
-		return retval;
+		auto retval = NETWORK::NETWORK_IS_AIM_CAM_ACTIVE(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_ALERT(Hash ctx, Hash lh, int ec, int h)
@@ -3125,14 +3128,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__GET_SOCIAL_MATCHMAKING_ALLOWED()
 	{
-		auto retval = (bool)NETWORK::_GET_SOCIAL_MATCHMAKING_ALLOWED();
-		return retval;
+		auto retval = NETWORK::_GET_SOCIAL_MATCHMAKING_ALLOWED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_AWARD_HAS_REACHED_MAXCLAIM(Any p0)
 	{
-		auto retval = (bool)NETWORK::NETWORK_AWARD_HAS_REACHED_MAXCLAIM(p0);
-		return retval;
+		auto retval = NETWORK::NETWORK_AWARD_HAS_REACHED_MAXCLAIM(p0);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_NETWORK__0x271F95E55C663B8B(Any p0, Any p1)
@@ -3190,8 +3193,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK__0x273E04A3A7AD1F2D()
 	{
-		auto retval = (bool)NETWORK::_0x273E04A3A7AD1F2D();
-		return retval;
+		auto retval = NETWORK::_0x273E04A3A7AD1F2D();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__NETWORK_ADD_PLAYER_TO_RECENT_GAMERS_LIST(Player player, int p1)
@@ -3201,20 +3204,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_REQUEST_RECENT_GAMER_NAMES(int p0, int playerCount)
 	{
-		auto retval = (bool)NETWORK::NETWORK_REQUEST_RECENT_GAMER_NAMES(p0, playerCount);
-		return retval;
+		auto retval = NETWORK::NETWORK_REQUEST_RECENT_GAMER_NAMES(p0, playerCount);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_IS_RECENT_GAMER_NAMES_REQUEST_IN_PROGRESS()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_IS_RECENT_GAMER_NAMES_REQUEST_IN_PROGRESS();
-		return retval;
+		auto retval = NETWORK::_NETWORK_IS_RECENT_GAMER_NAMES_REQUEST_IN_PROGRESS();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETWORK__NETWORK_DID_RECENT_GAMER_NAMES_REQUEST_SUCCEED()
 	{
-		auto retval = (bool)NETWORK::_NETWORK_DID_RECENT_GAMER_NAMES_REQUEST_SUCCEED();
-		return retval;
+		auto retval = NETWORK::_NETWORK_DID_RECENT_GAMER_NAMES_REQUEST_SUCCEED();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETWORK__NETWORK_GET_NUM_RECENT_GAMERS()
@@ -3225,8 +3228,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETWORK_NETWORK_GET_RECENT_GAMER_NAMES(int p0, int p1, uintptr_t outData, int dataSize)
 	{
-		auto retval = (bool)NETWORK::NETWORK_GET_RECENT_GAMER_NAMES(p0, p1, (Any*)outData, dataSize);
-		return retval;
+		auto retval = NETWORK::NETWORK_GET_RECENT_GAMER_NAMES(p0, p1, reinterpret_cast<void*>(outData), dataSize);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_NETWORK__0x49CF17A564918E8D()
@@ -3280,6 +3283,7 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK.set_function("NETWORK_CAN_VIEW_GAMER_USER_CONTENT", LUA_NATIVE_NETWORK_NETWORK_CAN_VIEW_GAMER_USER_CONTENT);
 		NETWORK.set_function("_0xF23A6D6C11D8EC15", LUA_NATIVE_NETWORK__0xF23A6D6C11D8EC15);
 		NETWORK.set_function("_0x3E8CCE6769DB5F34", LUA_NATIVE_NETWORK__0x3E8CCE6769DB5F34);
+		NETWORK.set_function("_0xDBDF80673BBA3D65", LUA_NATIVE_NETWORK__0xDBDF80673BBA3D65);
 		NETWORK.set_function("NETWORK_SHOW_ACCOUNT_UPGRADE_UI", LUA_NATIVE_NETWORK_NETWORK_SHOW_ACCOUNT_UPGRADE_UI);
 		NETWORK.set_function("NETWORK_IS_PROMOTION_ENABLED", LUA_NATIVE_NETWORK_NETWORK_IS_PROMOTION_ENABLED);
 		NETWORK.set_function("NETWORK_IS_CUSTOM_UPSELL_ENABLED", LUA_NATIVE_NETWORK_NETWORK_IS_CUSTOM_UPSELL_ENABLED);
@@ -3323,7 +3327,7 @@ namespace Terminus::LuaJIT::Natives
 		NETWORK.set_function("NETWORK_SESSION_LEFT_QUEUE_OR_REQUESTED_SESSION", LUA_NATIVE_NETWORK_NETWORK_SESSION_LEFT_QUEUE_OR_REQUESTED_SESSION);
 		NETWORK.set_function("NETWORK_SESSION_LEAVE_SESSION", LUA_NATIVE_NETWORK_NETWORK_SESSION_LEAVE_SESSION);
 		NETWORK.set_function("NETWORK_SESSION_IS_TRANSITIONING", LUA_NATIVE_NETWORK_NETWORK_SESSION_IS_TRANSITIONING);
-		NETWORK.set_function("_0xFD4272A137703449", LUA_NATIVE_NETWORK__0xFD4272A137703449);
+		NETWORK.set_function("_NETWORK_SESSION_SHUTDOWN", LUA_NATIVE_NETWORK__NETWORK_SESSION_SHUTDOWN);
 		NETWORK.set_function("_NETWORK_SESSION_PLAYLIST_GO_TO_NEXT_CONTENT", LUA_NATIVE_NETWORK__NETWORK_SESSION_PLAYLIST_GO_TO_NEXT_CONTENT);
 		NETWORK.set_function("_NETWORK_SESSION_PLAYLIST_GET_UPCOMING_CONTENT", LUA_NATIVE_NETWORK__NETWORK_SESSION_PLAYLIST_GET_UPCOMING_CONTENT);
 		NETWORK.set_function("NETWORK_DISABLE_REALTIME_MULTIPLAYER", LUA_NATIVE_NETWORK_NETWORK_DISABLE_REALTIME_MULTIPLAYER);

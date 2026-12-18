@@ -3,56 +3,56 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static void LUA_NATIVE_STREAMING_REQUEST_MODEL(Hash ModelIndex, bool p1)
+	static void LUA_NATIVE_STREAMING_REQUEST_MODEL(Hash model, bool p1)
 	{
-		STREAMING::REQUEST_MODEL(ModelIndex, p1);
+		STREAMING::REQUEST_MODEL(model, p1);
 	}
 
-	static bool LUA_NATIVE_STREAMING_HAS_MODEL_LOADED(Hash ModelIndex)
+	static bool LUA_NATIVE_STREAMING_HAS_MODEL_LOADED(Hash model)
 	{
-		auto retval = (bool)STREAMING::HAS_MODEL_LOADED(ModelIndex);
-		return retval;
+		auto retval = STREAMING::HAS_MODEL_LOADED(model);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_MODEL_AS_NO_LONGER_NEEDED(Hash ModelIndex)
+	static void LUA_NATIVE_STREAMING_SET_MODEL_AS_NO_LONGER_NEEDED(Hash model)
 	{
-		STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED(ModelIndex);
+		STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED(model);
 	}
 
-	static bool LUA_NATIVE_STREAMING_IS_MODEL_IN_CDIMAGE(Hash ModelIndex)
+	static bool LUA_NATIVE_STREAMING_IS_MODEL_IN_CDIMAGE(Hash model)
 	{
-		auto retval = (bool)STREAMING::IS_MODEL_IN_CDIMAGE(ModelIndex);
-		return retval;
+		auto retval = STREAMING::IS_MODEL_IN_CDIMAGE(model);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_STREAMING_IS_MODEL_VALID(Hash modelHash)
+	static bool LUA_NATIVE_STREAMING_IS_MODEL_VALID(Hash model)
 	{
-		auto retval = (bool)STREAMING::IS_MODEL_VALID(modelHash);
-		return retval;
+		auto retval = STREAMING::IS_MODEL_VALID(model);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING_IS_MODEL_A_PED(Hash model)
 	{
-		auto retval = (bool)STREAMING::IS_MODEL_A_PED(model);
-		return retval;
+		auto retval = STREAMING::IS_MODEL_A_PED(model);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_STREAMING_IS_MODEL_A_VEHICLE(Hash ModelHashKey)
+	static bool LUA_NATIVE_STREAMING_IS_MODEL_A_VEHICLE(Hash model)
 	{
-		auto retval = (bool)STREAMING::IS_MODEL_A_VEHICLE(ModelHashKey);
-		return retval;
+		auto retval = STREAMING::IS_MODEL_A_VEHICLE(model);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING__IS_MODEL_AN_OBJECT(Hash model)
 	{
-		auto retval = (bool)STREAMING::_IS_MODEL_AN_OBJECT(model);
-		return retval;
+		auto retval = STREAMING::_IS_MODEL_AN_OBJECT(model);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING__HAS_COLLISION_LOADED_AT_COORD(float x, float y, float z)
 	{
-		auto retval = (bool)STREAMING::_HAS_COLLISION_LOADED_AT_COORD(x, y, z);
-		return retval;
+		auto retval = STREAMING::_HAS_COLLISION_LOADED_AT_COORD(x, y, z);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING__0x80B3E0597366ADF1()
@@ -60,9 +60,9 @@ namespace Terminus::LuaJIT::Natives
 		STREAMING::_0x80B3E0597366ADF1();
 	}
 
-	static void LUA_NATIVE_STREAMING_REQUEST_COLLISION_AT_COORD(float VecCoorsX, float VecCoorsY, float VecCoorsZ)
+	static void LUA_NATIVE_STREAMING_REQUEST_COLLISION_AT_COORD(float x, float y, float z)
 	{
-		STREAMING::REQUEST_COLLISION_AT_COORD(VecCoorsX, VecCoorsY, VecCoorsZ);
+		STREAMING::REQUEST_COLLISION_AT_COORD(x, y, z);
 	}
 
 	static void LUA_NATIVE_STREAMING__REQUEST_METADATA_AT_COORD(float x, float y, float z)
@@ -70,42 +70,42 @@ namespace Terminus::LuaJIT::Natives
 		STREAMING::_REQUEST_METADATA_AT_COORD(x, y, z);
 	}
 
-	static void LUA_NATIVE_STREAMING_REQUEST_COLLISION_FOR_MODEL(Hash ModelIndex)
+	static void LUA_NATIVE_STREAMING_REQUEST_COLLISION_FOR_MODEL(Hash model)
 	{
-		STREAMING::REQUEST_COLLISION_FOR_MODEL(ModelIndex);
+		STREAMING::REQUEST_COLLISION_FOR_MODEL(model);
 	}
 
-	static bool LUA_NATIVE_STREAMING_HAS_COLLISION_FOR_MODEL_LOADED(Hash ModelIndex)
+	static bool LUA_NATIVE_STREAMING_HAS_COLLISION_FOR_MODEL_LOADED(Hash model)
 	{
-		auto retval = (bool)STREAMING::HAS_COLLISION_FOR_MODEL_LOADED(ModelIndex);
-		return retval;
+		auto retval = STREAMING::HAS_COLLISION_FOR_MODEL_LOADED(model);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING_REQUEST_ADDITIONAL_COLLISION_AT_COORD(float VecX, float VecY, float VecZ)
+	static void LUA_NATIVE_STREAMING_REQUEST_ADDITIONAL_COLLISION_AT_COORD(float x, float y, float z)
 	{
-		STREAMING::REQUEST_ADDITIONAL_COLLISION_AT_COORD(VecX, VecY, VecZ);
+		STREAMING::REQUEST_ADDITIONAL_COLLISION_AT_COORD(x, y, z);
 	}
 
-	static bool LUA_NATIVE_STREAMING_DOES_ANIM_DICT_EXIST(sol::stack_object animSetName)
+	static bool LUA_NATIVE_STREAMING_DOES_ANIM_DICT_EXIST(sol::stack_object animDict)
 	{
-		auto retval = (bool)STREAMING::DOES_ANIM_DICT_EXIST(animSetName.is<const char*>() ? animSetName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = STREAMING::DOES_ANIM_DICT_EXIST(animDict.is<const char*>() ? animDict.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING_REQUEST_ANIM_DICT(sol::stack_object animDictionaryName)
+	static void LUA_NATIVE_STREAMING_REQUEST_ANIM_DICT(sol::stack_object animDict)
 	{
-		STREAMING::REQUEST_ANIM_DICT(animDictionaryName.is<const char*>() ? animDictionaryName.as<const char*>() : nullptr);
+		STREAMING::REQUEST_ANIM_DICT(animDict.is<const char*>() ? animDict.as<const char*>() : nullptr);
 	}
 
-	static bool LUA_NATIVE_STREAMING_HAS_ANIM_DICT_LOADED(sol::stack_object animDictionaryName)
+	static bool LUA_NATIVE_STREAMING_HAS_ANIM_DICT_LOADED(sol::stack_object animDict)
 	{
-		auto retval = (bool)STREAMING::HAS_ANIM_DICT_LOADED(animDictionaryName.is<const char*>() ? animDictionaryName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = STREAMING::HAS_ANIM_DICT_LOADED(animDict.is<const char*>() ? animDict.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING_REMOVE_ANIM_DICT(sol::stack_object animDictionaryName)
+	static void LUA_NATIVE_STREAMING_REMOVE_ANIM_DICT(sol::stack_object animDict)
 	{
-		STREAMING::REMOVE_ANIM_DICT(animDictionaryName.is<const char*>() ? animDictionaryName.as<const char*>() : nullptr);
+		STREAMING::REMOVE_ANIM_DICT(animDict.is<const char*>() ? animDict.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_STREAMING_REQUEST_MOVE_NETWORK_DEF(sol::stack_object name)
@@ -115,8 +115,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_HAS_MOVE_NETWORK_DEF_LOADED(sol::stack_object name)
 	{
-		auto retval = (bool)STREAMING::HAS_MOVE_NETWORK_DEF_LOADED(name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = STREAMING::HAS_MOVE_NETWORK_DEF_LOADED(name.is<const char*>() ? name.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING_REMOVE_MOVE_NETWORK_DEF(sol::stack_object name)
@@ -124,20 +124,20 @@ namespace Terminus::LuaJIT::Natives
 		STREAMING::REMOVE_MOVE_NETWORK_DEF(name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_STREAMING_REQUEST_CLIP_SET(sol::stack_object animSetName)
+	static void LUA_NATIVE_STREAMING_REQUEST_CLIP_SET(sol::stack_object clipSet)
 	{
-		STREAMING::REQUEST_CLIP_SET(animSetName.is<const char*>() ? animSetName.as<const char*>() : nullptr);
+		STREAMING::REQUEST_CLIP_SET(clipSet.is<const char*>() ? clipSet.as<const char*>() : nullptr);
 	}
 
-	static bool LUA_NATIVE_STREAMING_HAS_CLIP_SET_LOADED(sol::stack_object animSetName)
+	static bool LUA_NATIVE_STREAMING_HAS_CLIP_SET_LOADED(sol::stack_object clipSet)
 	{
-		auto retval = (bool)STREAMING::HAS_CLIP_SET_LOADED(animSetName.is<const char*>() ? animSetName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = STREAMING::HAS_CLIP_SET_LOADED(clipSet.is<const char*>() ? clipSet.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING_REMOVE_CLIP_SET(sol::stack_object animSetName)
+	static void LUA_NATIVE_STREAMING_REMOVE_CLIP_SET(sol::stack_object clipSet)
 	{
-		STREAMING::REMOVE_CLIP_SET(animSetName.is<const char*>() ? animSetName.as<const char*>() : nullptr);
+		STREAMING::REMOVE_CLIP_SET(clipSet.is<const char*>() ? clipSet.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_STREAMING__REQUEST_CLIP_SET_BY_HASH(Hash clipSetHash)
@@ -167,16 +167,16 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_STREAMING__REQUEST_SCENARIO_TYPE(Hash scenarioType, int p1, Any p2, Any p3)
+	static int LUA_NATIVE_STREAMING__REQUEST_SCENARIO_TYPE(Hash scenarioType, int p1, Hash entityModel, Hash conditionalAnim)
 	{
-		auto retval = STREAMING::_REQUEST_SCENARIO_TYPE(scenarioType, p1, p2, p3);
+		auto retval = STREAMING::_REQUEST_SCENARIO_TYPE(scenarioType, p1, entityModel, conditionalAnim);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING__HAS_SCENARIO_TYPE_LOADED(Hash scenarioType, bool p1)
 	{
-		auto retval = (bool)STREAMING::_HAS_SCENARIO_TYPE_LOADED(scenarioType, p1);
-		return retval;
+		auto retval = STREAMING::_HAS_SCENARIO_TYPE_LOADED(scenarioType, p1);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_STREAMING__REMOVE_SCENARIO_ASSET(Hash scenarioType)
@@ -205,11 +205,11 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, Vector3, float> LUA_NATIVE_STREAMING__GET_IPL_BOUNDING_SPHERE(Hash iplHash, Vector3 position, float radius)
 	{
-		std::tuple<bool, Vector3, float> return_values;
-		std::get<0>(return_values) = (bool)STREAMING::_GET_IPL_BOUNDING_SPHERE(iplHash, &position, &radius);
+		auto retval = STREAMING::_GET_IPL_BOUNDING_SPHERE(iplHash, &position, &radius);
+		std::tuple<bool, Vector3, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = position;
 		std::get<2>(return_values) = radius;
-
 		return return_values;
 	}
 
@@ -235,30 +235,30 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_IS_IPL_ACTIVE_HASH(Hash iplHash)
 	{
-		auto retval = (bool)STREAMING::IS_IPL_ACTIVE_HASH(iplHash);
-		return retval;
+		auto retval = STREAMING::IS_IPL_ACTIVE_HASH(iplHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING_IS_IPL_ACTIVE_BY_HASH(Hash iplHash)
 	{
-		auto retval = (bool)STREAMING::IS_IPL_ACTIVE_BY_HASH(iplHash);
-		return retval;
+		auto retval = STREAMING::IS_IPL_ACTIVE_BY_HASH(iplHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING__IS_POSITION_INSIDE_IPL_STREAMING_EXTENTS(Hash iplHash, float x, float y, float z)
 	{
-		auto retval = (bool)STREAMING::_IS_POSITION_INSIDE_IPL_STREAMING_EXTENTS(iplHash, x, y, z);
-		return retval;
+		auto retval = STREAMING::_IS_POSITION_INSIDE_IPL_STREAMING_EXTENTS(iplHash, x, y, z);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING__0xDEEE1F265B7ECEF5()
+	static void LUA_NATIVE_STREAMING__REMOVE_ALL_IPLS()
 	{
-		STREAMING::_0xDEEE1F265B7ECEF5();
+		STREAMING::_REMOVE_ALL_IPLS();
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_GAME_PAUSES_FOR_STREAMING(bool bAllowPause)
+	static void LUA_NATIVE_STREAMING_SET_GAME_PAUSES_FOR_STREAMING(bool toggle)
 	{
-		STREAMING::SET_GAME_PAUSES_FOR_STREAMING(bAllowPause);
+		STREAMING::SET_GAME_PAUSES_FOR_STREAMING(toggle);
 	}
 
 	static int LUA_NATIVE_STREAMING_GET_NUMBER_OF_STREAMING_REQUESTS()
@@ -274,8 +274,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_HAS_PTFX_ASSET_LOADED()
 	{
-		auto retval = (bool)STREAMING::HAS_PTFX_ASSET_LOADED();
-		return retval;
+		auto retval = STREAMING::HAS_PTFX_ASSET_LOADED();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING_REMOVE_PTFX_ASSET()
@@ -290,8 +290,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_HAS_NAMED_PTFX_ASSET_LOADED(Hash fxNameHash)
 	{
-		auto retval = (bool)STREAMING::HAS_NAMED_PTFX_ASSET_LOADED(fxNameHash);
-		return retval;
+		auto retval = STREAMING::HAS_NAMED_PTFX_ASSET_LOADED(fxNameHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING_REMOVE_NAMED_PTFX_ASSET(Hash fxNameHash)
@@ -321,30 +321,30 @@ namespace Terminus::LuaJIT::Natives
 		STREAMING::CLEAR_FOCUS();
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_FOCUS_POS_AND_VEL(float posX, float posY, float posZ, float velX, float velY, float velZ)
+	static void LUA_NATIVE_STREAMING_SET_FOCUS_POS_AND_VEL(float x, float y, float z, float offsetX, float offsetY, float offsetZ)
 	{
-		STREAMING::SET_FOCUS_POS_AND_VEL(posX, posY, posZ, velX, velY, velZ);
+		STREAMING::SET_FOCUS_POS_AND_VEL(x, y, z, offsetX, offsetY, offsetZ);
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_FOCUS_ENTITY(Entity entityIndex)
+	static void LUA_NATIVE_STREAMING_SET_FOCUS_ENTITY(Entity entity)
 	{
-		STREAMING::SET_FOCUS_ENTITY(entityIndex);
+		STREAMING::SET_FOCUS_ENTITY(entity);
 	}
 
-	static bool LUA_NATIVE_STREAMING_IS_ENTITY_FOCUS(Entity entityIndex)
+	static bool LUA_NATIVE_STREAMING_IS_ENTITY_FOCUS(Entity entity)
 	{
-		auto retval = (bool)STREAMING::IS_ENTITY_FOCUS(entityIndex);
-		return retval;
+		auto retval = STREAMING::IS_ENTITY_FOCUS(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_MAPDATACULLBOX_ENABLED(sol::stack_object boxName, bool bEnabled)
+	static void LUA_NATIVE_STREAMING_SET_MAPDATACULLBOX_ENABLED(sol::stack_object name, bool toggle)
 	{
-		STREAMING::SET_MAPDATACULLBOX_ENABLED(boxName.is<const char*>() ? boxName.as<const char*>() : nullptr, bEnabled);
+		STREAMING::SET_MAPDATACULLBOX_ENABLED(name.is<const char*>() ? name.as<const char*>() : nullptr, toggle);
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_ALL_MAPDATA_CULLED(bool bCulled)
+	static void LUA_NATIVE_STREAMING_SET_ALL_MAPDATA_CULLED(Any p0)
 	{
-		STREAMING::SET_ALL_MAPDATA_CULLED(bCulled);
+		STREAMING::SET_ALL_MAPDATA_CULLED(p0);
 	}
 
 	static void LUA_NATIVE_STREAMING__0xF01D21DF39554115(Any p0)
@@ -354,14 +354,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_LOAD_SCENE_START(float posX, float posY, float posZ, float offsetX, float offsetY, float offsetZ, float radius, int p7)
 	{
-		auto retval = (bool)STREAMING::LOAD_SCENE_START(posX, posY, posZ, offsetX, offsetY, offsetZ, radius, p7);
-		return retval;
+		auto retval = STREAMING::LOAD_SCENE_START(posX, posY, posZ, offsetX, offsetY, offsetZ, radius, p7);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING_LOAD_SCENE_START_SPHERE(float x, float y, float z, float radius, Any p4)
 	{
-		auto retval = (bool)STREAMING::LOAD_SCENE_START_SPHERE(x, y, z, radius, p4);
-		return retval;
+		auto retval = STREAMING::LOAD_SCENE_START_SPHERE(x, y, z, radius, p4);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING_LOAD_SCENE_STOP()
@@ -371,26 +371,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_IS_LOAD_SCENE_ACTIVE()
 	{
-		auto retval = (bool)STREAMING::IS_LOAD_SCENE_ACTIVE();
-		return retval;
+		auto retval = STREAMING::IS_LOAD_SCENE_ACTIVE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING_IS_LOAD_SCENE_LOADED()
 	{
-		auto retval = (bool)STREAMING::IS_LOAD_SCENE_LOADED();
-		return retval;
+		auto retval = STREAMING::IS_LOAD_SCENE_LOADED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING_IS_RENDERED_SCENE_LOADED()
 	{
-		auto retval = (bool)STREAMING::IS_RENDERED_SCENE_LOADED();
-		return retval;
+		auto retval = STREAMING::IS_RENDERED_SCENE_LOADED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STREAMING_IS_PLAYER_SWITCH_IN_PROGRESS()
 	{
-		auto retval = (bool)STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS();
-		return retval;
+		auto retval = STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING_SET_SCENE_STREAMING_TRACKS_CAM_POS_THIS_FRAME()
@@ -398,9 +398,9 @@ namespace Terminus::LuaJIT::Natives
 		STREAMING::SET_SCENE_STREAMING_TRACKS_CAM_POS_THIS_FRAME();
 	}
 
-	static void LUA_NATIVE_STREAMING_IPL_GROUP_SWAP_START(sol::stack_object iplGroupBefore, sol::stack_object iplGroupAfter)
+	static void LUA_NATIVE_STREAMING_IPL_GROUP_SWAP_START(sol::stack_object iplName1, sol::stack_object iplName2)
 	{
-		STREAMING::IPL_GROUP_SWAP_START(iplGroupBefore.is<const char*>() ? iplGroupBefore.as<const char*>() : nullptr, iplGroupAfter.is<const char*>() ? iplGroupAfter.as<const char*>() : nullptr);
+		STREAMING::IPL_GROUP_SWAP_START(iplName1.is<const char*>() ? iplName1.as<const char*>() : nullptr, iplName2.is<const char*>() ? iplName2.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_STREAMING_IPL_GROUP_SWAP_CANCEL()
@@ -410,8 +410,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_IPL_GROUP_SWAP_IS_READY()
 	{
-		auto retval = (bool)STREAMING::IPL_GROUP_SWAP_IS_READY();
-		return retval;
+		auto retval = STREAMING::IPL_GROUP_SWAP_IS_READY();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING_IPL_GROUP_SWAP_FINISH()
@@ -421,13 +421,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_IPL_GROUP_SWAP_IS_ACTIVE()
 	{
-		auto retval = (bool)STREAMING::IPL_GROUP_SWAP_IS_ACTIVE();
-		return retval;
+		auto retval = STREAMING::IPL_GROUP_SWAP_IS_ACTIVE();
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_STREAMING_PREFETCH_SRL(sol::stack_object cutsceneName)
+	static void LUA_NATIVE_STREAMING_PREFETCH_SRL(sol::stack_object srl)
 	{
-		STREAMING::PREFETCH_SRL(cutsceneName.is<const char*>() ? cutsceneName.as<const char*>() : nullptr);
+		STREAMING::PREFETCH_SRL(srl.is<const char*>() ? srl.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_STREAMING__0xAE00387E53B1E9FC()
@@ -447,8 +447,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STREAMING_IS_SRL_LOADED()
 	{
-		auto retval = (bool)STREAMING::IS_SRL_LOADED();
-		return retval;
+		auto retval = STREAMING::IS_SRL_LOADED();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STREAMING_BEGIN_SRL()
@@ -461,24 +461,24 @@ namespace Terminus::LuaJIT::Natives
 		STREAMING::END_SRL();
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_SRL_TIME(float time)
+	static void LUA_NATIVE_STREAMING_SET_SRL_TIME(float p0)
 	{
-		STREAMING::SET_SRL_TIME(time);
+		STREAMING::SET_SRL_TIME(p0);
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_SRL_READAHEAD_TIMES(int prestreamMap, int prestreamAssets, int playbackMap, int playbackAssets)
+	static void LUA_NATIVE_STREAMING_SET_SRL_READAHEAD_TIMES(int p0, int p1, int p2, int p3)
 	{
-		STREAMING::SET_SRL_READAHEAD_TIMES(prestreamMap, prestreamAssets, playbackMap, playbackAssets);
+		STREAMING::SET_SRL_READAHEAD_TIMES(p0, p1, p2, p3);
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_SRL_LONG_JUMP_MODE(bool enableLongJumpMode)
+	static void LUA_NATIVE_STREAMING_SET_SRL_LONG_JUMP_MODE(bool p0)
 	{
-		STREAMING::SET_SRL_LONG_JUMP_MODE(enableLongJumpMode);
+		STREAMING::SET_SRL_LONG_JUMP_MODE(p0);
 	}
 
-	static void LUA_NATIVE_STREAMING_SET_HD_AREA(float positionX, float positionY, float positionZ, float radius)
+	static void LUA_NATIVE_STREAMING_SET_HD_AREA(float x, float y, float z, float radius)
 	{
-		STREAMING::SET_HD_AREA(positionX, positionY, positionZ, radius);
+		STREAMING::SET_HD_AREA(x, y, z, radius);
 	}
 
 	static void LUA_NATIVE_STREAMING_CLEAR_HD_AREA()
@@ -579,10 +579,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_STREAMING__0x99F92061EFE908BA()
+	static bool LUA_NATIVE_STREAMING__0x99F92061EFE908BA()
 	{
 		auto retval = STREAMING::_0x99F92061EFE908BA();
-		return retval;
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_STREAMING__0x05DD384F39DE1C8C(Any p0, Any p1)
@@ -682,7 +682,7 @@ namespace Terminus::LuaJIT::Natives
 		STREAMING.set_function("IS_IPL_ACTIVE_HASH", LUA_NATIVE_STREAMING_IS_IPL_ACTIVE_HASH);
 		STREAMING.set_function("IS_IPL_ACTIVE_BY_HASH", LUA_NATIVE_STREAMING_IS_IPL_ACTIVE_BY_HASH);
 		STREAMING.set_function("_IS_POSITION_INSIDE_IPL_STREAMING_EXTENTS", LUA_NATIVE_STREAMING__IS_POSITION_INSIDE_IPL_STREAMING_EXTENTS);
-		STREAMING.set_function("_0xDEEE1F265B7ECEF5", LUA_NATIVE_STREAMING__0xDEEE1F265B7ECEF5);
+		STREAMING.set_function("_REMOVE_ALL_IPLS", LUA_NATIVE_STREAMING__REMOVE_ALL_IPLS);
 		STREAMING.set_function("SET_GAME_PAUSES_FOR_STREAMING", LUA_NATIVE_STREAMING_SET_GAME_PAUSES_FOR_STREAMING);
 		STREAMING.set_function("GET_NUMBER_OF_STREAMING_REQUESTS", LUA_NATIVE_STREAMING_GET_NUMBER_OF_STREAMING_REQUESTS);
 		STREAMING.set_function("REQUEST_PTFX_ASSET", LUA_NATIVE_STREAMING_REQUEST_PTFX_ASSET);

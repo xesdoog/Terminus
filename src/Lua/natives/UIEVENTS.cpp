@@ -5,20 +5,20 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_UIEVENTS_EVENTS_UI_IS_PENDING(Hash hash)
 	{
-		auto retval = (bool)UIEVENTS::EVENTS_UI_IS_PENDING(hash);
-		return retval;
+		auto retval = UIEVENTS::EVENTS_UI_IS_PENDING(hash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIEVENTS_EVENTS_UI_GET_MESSAGE(Hash hash, uintptr_t eventData)
 	{
-		auto retval = (bool)UIEVENTS::EVENTS_UI_GET_MESSAGE(hash, (Any*)eventData);
-		return retval;
+		auto retval = UIEVENTS::EVENTS_UI_GET_MESSAGE(hash, reinterpret_cast<void*>(eventData));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIEVENTS_EVENTS_UI_PEEK_MESSAGE(Hash hash, uintptr_t eventData)
 	{
-		auto retval = (bool)UIEVENTS::EVENTS_UI_PEEK_MESSAGE(hash, (Any*)eventData);
-		return retval;
+		auto retval = UIEVENTS::EVENTS_UI_PEEK_MESSAGE(hash, reinterpret_cast<void*>(eventData));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UIEVENTS_EVENTS_UI_POP_MESSAGE(Hash hash)

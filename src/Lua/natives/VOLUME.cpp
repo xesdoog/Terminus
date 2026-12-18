@@ -128,14 +128,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME_DOES_VOLUME_EXIST(Volume volume)
 	{
-		auto retval = (bool)VOLUME::DOES_VOLUME_EXIST(volume);
-		return retval;
+		auto retval = VOLUME::DOES_VOLUME_EXIST(volume);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOLUME_IS_POINT_IN_VOLUME(Volume volume, float x, float y, float z)
 	{
-		auto retval = (bool)VOLUME::IS_POINT_IN_VOLUME(volume, x, y, z);
-		return retval;
+		auto retval = VOLUME::IS_POINT_IN_VOLUME(volume, x, y, z);
+		return (bool)retval;
 	}
 
 	static Vector3 LUA_NATIVE_VOLUME_GET_VOLUME_COORDS(Volume volume)
@@ -146,8 +146,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME_SET_VOLUME_COORDS(Volume volume, float posX, float posY, float posZ)
 	{
-		auto retval = (bool)VOLUME::SET_VOLUME_COORDS(volume, posX, posY, posZ);
-		return retval;
+		auto retval = VOLUME::SET_VOLUME_COORDS(volume, posX, posY, posZ);
+		return (bool)retval;
 	}
 
 	static Vector3 LUA_NATIVE_VOLUME_GET_VOLUME_ROTATION(Volume volume)
@@ -158,8 +158,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME_SET_VOLUME_ROTATION(Volume volume, float rotX, float rotY, float rotZ)
 	{
-		auto retval = (bool)VOLUME::SET_VOLUME_ROTATION(volume, rotX, rotY, rotZ);
-		return retval;
+		auto retval = VOLUME::SET_VOLUME_ROTATION(volume, rotX, rotY, rotZ);
+		return (bool)retval;
 	}
 
 	static Vector3 LUA_NATIVE_VOLUME_GET_VOLUME_SCALE(Volume volume)
@@ -170,17 +170,16 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME_SET_VOLUME_SCALE(Volume volume, float scaleX, float scaleY, float scaleZ)
 	{
-		auto retval = (bool)VOLUME::SET_VOLUME_SCALE(volume, scaleX, scaleY, scaleZ);
-		return retval;
+		auto retval = VOLUME::SET_VOLUME_SCALE(volume, scaleX, scaleY, scaleZ);
+		return (bool)retval;
 	}
 
 	static std::tuple<Vector3, Vector3> LUA_NATIVE_VOLUME__GET_VOLUME_BOUNDS(Volume volume, Vector3 min, Vector3 max)
 	{
-		std::tuple<Vector3, Vector3> return_values;
 		VOLUME::_GET_VOLUME_BOUNDS(volume, &min, &max);
+		std::tuple<Vector3, Vector3> return_values{};
 		std::get<0>(return_values) = min;
 		std::get<1>(return_values) = max;
-
 		return return_values;
 	}
 
@@ -189,9 +188,9 @@ namespace Terminus::LuaJIT::Natives
 		VOLUME::_0x748C5F51A18CB8F0(p0);
 	}
 
-	static Any LUA_NATIVE_VOLUME__0x2B32B11520626229(Any p0, Any p1, Any p2, Any p3, Any p4)
+	static int LUA_NATIVE_VOLUME__GET_VOLUME_AMOUNT_OF_INDEXED_ITEMS(float x, float y, float z, float radius, ItemSet itemSet)
 	{
-		auto retval = VOLUME::_0x2B32B11520626229(p0, p1, p2, p3, p4);
+		auto retval = VOLUME::_GET_VOLUME_AMOUNT_OF_INDEXED_ITEMS(x, y, z, radius, itemSet);
 		return retval;
 	}
 
@@ -272,8 +271,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME__IS_AGGREGATE_VOLUME(Volume volume)
 	{
-		auto retval = (bool)VOLUME::_IS_AGGREGATE_VOLUME(volume);
-		return retval;
+		auto retval = VOLUME::_IS_AGGREGATE_VOLUME(volume);
+		return (bool)retval;
 	}
 
 	static Volume LUA_NATIVE_VOLUME__CREATE_VOLUME_LOCK(float x, float y, float z, float radius, int flag, Any p5)
@@ -290,8 +289,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME__IS_VOLUME_LOCK_REQUEST_VALID_2(int volLockRequestId)
 	{
-		auto retval = (bool)VOLUME::_IS_VOLUME_LOCK_REQUEST_VALID_2(volLockRequestId);
-		return retval;
+		auto retval = VOLUME::_IS_VOLUME_LOCK_REQUEST_VALID_2(volLockRequestId);
+		return (bool)retval;
 	}
 
 	static Vector3 LUA_NATIVE_VOLUME__0xC4019CF9AE8E931A(int volLockRequestId)
@@ -322,7 +321,7 @@ namespace Terminus::LuaJIT::Natives
 		VOLUME::_0xB440F4E35393FC39(volume, p1);
 	}
 
-	static void LUA_NATIVE_VOLUME__0xD460135C98940274(Volume volume, Any p1)
+	static void LUA_NATIVE_VOLUME__0xD460135C98940274(Volume volume, float p1)
 	{
 		VOLUME::_0xD460135C98940274(volume, p1);
 	}
@@ -346,14 +345,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME_DOES_VOLUME_COLLIDE_WITH_ANY_VOLUME_LOCK(float x, float y, float z, float radius, bool p4, int p5, int p6)
 	{
-		auto retval = (bool)VOLUME::DOES_VOLUME_COLLIDE_WITH_ANY_VOLUME_LOCK(x, y, z, radius, p4, p5, p6);
-		return retval;
+		auto retval = VOLUME::DOES_VOLUME_COLLIDE_WITH_ANY_VOLUME_LOCK(x, y, z, radius, p4, p5, p6);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOLUME__IS_POINT_NEAR_VOLUME_LOCK_CENTER(float x, float y, float z, float radius, int p4, int p5, int flags)
 	{
-		auto retval = (bool)VOLUME::_IS_POINT_NEAR_VOLUME_LOCK_CENTER(x, y, z, radius, p4, p5, flags);
-		return retval;
+		auto retval = VOLUME::_IS_POINT_NEAR_VOLUME_LOCK_CENTER(x, y, z, radius, p4, p5, flags);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_VOLUME__0x51E52C9687FCDEEC(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6)
@@ -364,7 +363,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static int LUA_NATIVE_VOLUME__FIND_VOLUME_LOCK_REQUEST_ID_WITH_ARGS(uintptr_t args)
 	{
-		auto retval = VOLUME::_FIND_VOLUME_LOCK_REQUEST_ID_WITH_ARGS((Any*)args);
+		auto retval = VOLUME::_FIND_VOLUME_LOCK_REQUEST_ID_WITH_ARGS(reinterpret_cast<void*>(args));
 		return retval;
 	}
 
@@ -390,8 +389,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOLUME__ADD_ENTRY_VOLUME_LOCK(uintptr_t args)
 	{
-		auto retval = (bool)VOLUME::_ADD_ENTRY_VOLUME_LOCK((Any*)args);
-		return retval;
+		auto retval = VOLUME::_ADD_ENTRY_VOLUME_LOCK(reinterpret_cast<void*>(args));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VOLUME__0xC61E2FD926DBB406()
@@ -407,14 +406,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static int LUA_NATIVE_VOLUME_REQUEST_VOLUME_LOCK_WITH_ARGS(uintptr_t args)
 	{
-		auto retval = VOLUME::REQUEST_VOLUME_LOCK_WITH_ARGS((Any*)args);
+		auto retval = VOLUME::REQUEST_VOLUME_LOCK_WITH_ARGS(reinterpret_cast<void*>(args));
 		return retval;
 	}
 
 	static bool LUA_NATIVE_VOLUME_IS_VOLUME_LOCK_REQUEST_VALID(int volLockRequestId)
 	{
-		auto retval = (bool)VOLUME::IS_VOLUME_LOCK_REQUEST_VALID(volLockRequestId);
-		return retval;
+		auto retval = VOLUME::IS_VOLUME_LOCK_REQUEST_VALID(volLockRequestId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_VOLUME_GET_VOLUME_LOCK_REQUEST_STATUS(int volLockRequestId)
@@ -490,7 +489,7 @@ namespace Terminus::LuaJIT::Natives
 		VOLUME.set_function("SET_VOLUME_SCALE", LUA_NATIVE_VOLUME_SET_VOLUME_SCALE);
 		VOLUME.set_function("_GET_VOLUME_BOUNDS", LUA_NATIVE_VOLUME__GET_VOLUME_BOUNDS);
 		VOLUME.set_function("_0x748C5F51A18CB8F0", LUA_NATIVE_VOLUME__0x748C5F51A18CB8F0);
-		VOLUME.set_function("_0x2B32B11520626229", LUA_NATIVE_VOLUME__0x2B32B11520626229);
+		VOLUME.set_function("_GET_VOLUME_AMOUNT_OF_INDEXED_ITEMS", LUA_NATIVE_VOLUME__GET_VOLUME_AMOUNT_OF_INDEXED_ITEMS);
 		VOLUME.set_function("_0x40F769D31A00D5A0", LUA_NATIVE_VOLUME__0x40F769D31A00D5A0);
 		VOLUME.set_function("_0xD882C5B3991575B7", LUA_NATIVE_VOLUME__0xD882C5B3991575B7);
 		VOLUME.set_function("_0xB469CFD9E065EB99", LUA_NATIVE_VOLUME__0xB469CFD9E065EB99);

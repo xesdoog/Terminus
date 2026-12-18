@@ -3,33 +3,33 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static void LUA_NATIVE_DATAFILE_DATAFILE_WATCH_REQUEST_ID(int nCloudRequestID)
+	static void LUA_NATIVE_DATAFILE_DATAFILE_WATCH_REQUEST_ID(int id)
 	{
-		DATAFILE::DATAFILE_WATCH_REQUEST_ID(nCloudRequestID);
+		DATAFILE::DATAFILE_WATCH_REQUEST_ID(id);
 	}
 
-	static bool LUA_NATIVE_DATAFILE_DATAFILE_HAS_LOADED_FILE_DATA(int nCloudRequestID)
+	static bool LUA_NATIVE_DATAFILE_DATAFILE_HAS_LOADED_FILE_DATA(Any p0)
 	{
-		auto retval = (bool)DATAFILE::DATAFILE_HAS_LOADED_FILE_DATA(nCloudRequestID);
-		return retval;
+		auto retval = DATAFILE::DATAFILE_HAS_LOADED_FILE_DATA(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_DATAFILE_DATAFILE_HAS_VALID_FILE_DATA(int nCloudRequestID)
+	static bool LUA_NATIVE_DATAFILE_DATAFILE_HAS_VALID_FILE_DATA(Any p0)
 	{
-		auto retval = (bool)DATAFILE::DATAFILE_HAS_VALID_FILE_DATA(nCloudRequestID);
-		return retval;
+		auto retval = DATAFILE::DATAFILE_HAS_VALID_FILE_DATA(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_DATAFILE_DATAFILE_SELECT_ACTIVE_FILE(int nCloudRequestID, int datafileIndex)
+	static bool LUA_NATIVE_DATAFILE_DATAFILE_SELECT_ACTIVE_FILE(Any p0, Any p1)
 	{
-		auto retval = (bool)DATAFILE::DATAFILE_SELECT_ACTIVE_FILE(nCloudRequestID, datafileIndex);
-		return retval;
+		auto retval = DATAFILE::DATAFILE_SELECT_ACTIVE_FILE(p0, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_DATAFILE_DATAFILE_DELETE_REQUESTED_FILE(int nCloudRequestID)
+	static bool LUA_NATIVE_DATAFILE_DATAFILE_DELETE_REQUESTED_FILE(Any p0)
 	{
-		auto retval = (bool)DATAFILE::DATAFILE_DELETE_REQUESTED_FILE(nCloudRequestID);
-		return retval;
+		auto retval = DATAFILE::DATAFILE_DELETE_REQUESTED_FILE(p0);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_DATAFILE_UGC2_SET_PLAYER_DATA(Any p0, Any p1, Any p2, Any p3)
@@ -44,84 +44,84 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_DATAFILE_DATAFILE_CREATE(int datafileIndex)
+	static void LUA_NATIVE_DATAFILE_DATAFILE_CREATE(int index)
 	{
-		DATAFILE::DATAFILE_CREATE(datafileIndex);
+		DATAFILE::DATAFILE_CREATE(index);
 	}
 
-	static void LUA_NATIVE_DATAFILE_DATAFILE_DELETE(int datafileIndex)
+	static void LUA_NATIVE_DATAFILE_DATAFILE_DELETE(int index)
 	{
-		DATAFILE::DATAFILE_DELETE(datafileIndex);
+		DATAFILE::DATAFILE_DELETE(index);
 	}
 
-	static uintptr_t LUA_NATIVE_DATAFILE_DATAFILE_GET_FILE_DICT(int datafileIndex)
+	static uintptr_t LUA_NATIVE_DATAFILE_DATAFILE_GET_FILE_DICT(int index)
 	{
-		auto retval = DATAFILE::DATAFILE_GET_FILE_DICT(datafileIndex);
-		return (uintptr_t)retval;
+		auto retval = DATAFILE::DATAFILE_GET_FILE_DICT(index);
+		return reinterpret_cast<uintptr_t>(retval);
 	}
 
 	static bool LUA_NATIVE_DATAFILE_DATADICT_IS_DICT_VALID(uintptr_t fileDict)
 	{
-		auto retval = (bool)DATAFILE::DATADICT_IS_DICT_VALID((Any*)fileDict);
-		return retval;
+		auto retval = DATAFILE::DATADICT_IS_DICT_VALID(reinterpret_cast<void*>(fileDict));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_DATAFILE_DATADICT_IS_ARRAY_VALID(uintptr_t fileDict)
 	{
-		auto retval = (bool)DATAFILE::DATADICT_IS_ARRAY_VALID((Any*)fileDict);
+		auto retval = DATAFILE::DATADICT_IS_ARRAY_VALID(reinterpret_cast<void*>(fileDict));
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_DATAFILE_DATADICT_SET_INT(uintptr_t objectData, sol::stack_object key, int value)
+	{
+		DATAFILE::DATADICT_SET_INT(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr, value);
+	}
+
+	static bool LUA_NATIVE_DATAFILE_DATADICT_GET_BOOL(uintptr_t objectData, sol::stack_object key)
+	{
+		auto retval = DATAFILE::DATADICT_GET_BOOL(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_DATAFILE_DATADICT_GET_INT(uintptr_t objectData, sol::stack_object key)
+	{
+		auto retval = DATAFILE::DATADICT_GET_INT(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static void LUA_NATIVE_DATAFILE_DATADICT_SET_INT(uintptr_t dict, sol::stack_object name, int value)
+	static float LUA_NATIVE_DATAFILE_DATADICT_GET_FLOAT(uintptr_t objectData, sol::stack_object key)
 	{
-		DATAFILE::DATADICT_SET_INT((Any*)dict, name.is<const char*>() ? name.as<const char*>() : nullptr, value);
-	}
-
-	static bool LUA_NATIVE_DATAFILE_DATADICT_GET_BOOL(uintptr_t dict, sol::stack_object name)
-	{
-		auto retval = (bool)DATAFILE::DATADICT_GET_BOOL((Any*)dict, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		auto retval = DATAFILE::DATADICT_GET_FLOAT(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static int LUA_NATIVE_DATAFILE_DATADICT_GET_INT(uintptr_t dict, sol::stack_object name)
+	static const char* LUA_NATIVE_DATAFILE_DATADICT_GET_STRING(uintptr_t objectData, sol::stack_object key)
 	{
-		auto retval = DATAFILE::DATADICT_GET_INT((Any*)dict, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		auto retval = DATAFILE::DATADICT_GET_STRING(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static float LUA_NATIVE_DATAFILE_DATADICT_GET_FLOAT(uintptr_t dict, sol::stack_object name)
+	static Vector3 LUA_NATIVE_DATAFILE_DATADICT_GET_VECTOR(uintptr_t objectData, sol::stack_object key)
 	{
-		auto retval = DATAFILE::DATADICT_GET_FLOAT((Any*)dict, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		auto retval = DATAFILE::DATADICT_GET_VECTOR(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static const char* LUA_NATIVE_DATAFILE_DATADICT_GET_STRING(uintptr_t dict, sol::stack_object name)
+	static uintptr_t LUA_NATIVE_DATAFILE_DATADICT_GET_DICT(uintptr_t objectData, sol::stack_object key)
 	{
-		auto retval = DATAFILE::DATADICT_GET_STRING((Any*)dict, name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = DATAFILE::DATADICT_GET_DICT(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
+		return reinterpret_cast<uintptr_t>(retval);
 	}
 
-	static Vector3 LUA_NATIVE_DATAFILE_DATADICT_GET_VECTOR(uintptr_t dict, sol::stack_object name)
+	static uintptr_t LUA_NATIVE_DATAFILE_DATADICT_GET_ARRAY(uintptr_t objectData, sol::stack_object key)
 	{
-		auto retval = DATAFILE::DATADICT_GET_VECTOR((Any*)dict, name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = DATAFILE::DATADICT_GET_ARRAY(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
+		return reinterpret_cast<uintptr_t>(retval);
 	}
 
-	static uintptr_t LUA_NATIVE_DATAFILE_DATADICT_GET_DICT(uintptr_t parent, sol::stack_object name)
+	static int LUA_NATIVE_DATAFILE_DATADICT_GET_TYPE(uintptr_t objectData, sol::stack_object key)
 	{
-		auto retval = DATAFILE::DATADICT_GET_DICT((Any*)parent, name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return (uintptr_t)retval;
-	}
-
-	static uintptr_t LUA_NATIVE_DATAFILE_DATADICT_GET_ARRAY(uintptr_t parent, sol::stack_object name)
-	{
-		auto retval = DATAFILE::DATADICT_GET_ARRAY((Any*)parent, name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return (uintptr_t)retval;
-	}
-
-	static int LUA_NATIVE_DATAFILE_DATADICT_GET_TYPE(uintptr_t dict, sol::stack_object name)
-	{
-		auto retval = DATAFILE::DATADICT_GET_TYPE((Any*)dict, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		auto retval = DATAFILE::DATADICT_GET_TYPE(reinterpret_cast<void*>(objectData), key.is<const char*>() ? key.as<const char*>() : nullptr);
 		return retval;
 	}
 
@@ -150,58 +150,58 @@ namespace Terminus::LuaJIT::Natives
 		DATAFILE::_0x7681B677400C7071(p0, p1, p2, p3, p4);
 	}
 
-	static bool LUA_NATIVE_DATAFILE_DATAARRAY_GET_BOOL(uintptr_t arr, int index)
+	static bool LUA_NATIVE_DATAFILE_DATAARRAY_GET_BOOL(uintptr_t arrayData, int arrayIndex)
 	{
-		auto retval = (bool)DATAFILE::DATAARRAY_GET_BOOL((Any*)arr, index);
+		auto retval = DATAFILE::DATAARRAY_GET_BOOL(reinterpret_cast<void*>(arrayData), arrayIndex);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_DATAFILE_DATAARRAY_GET_INT(uintptr_t arrayData, int arrayIndex)
+	{
+		auto retval = DATAFILE::DATAARRAY_GET_INT(reinterpret_cast<void*>(arrayData), arrayIndex);
 		return retval;
 	}
 
-	static int LUA_NATIVE_DATAFILE_DATAARRAY_GET_INT(uintptr_t arr, int index)
+	static float LUA_NATIVE_DATAFILE_DATAARRAY_GET_FLOAT(uintptr_t arrayData, int arrayIndex)
 	{
-		auto retval = DATAFILE::DATAARRAY_GET_INT((Any*)arr, index);
+		auto retval = DATAFILE::DATAARRAY_GET_FLOAT(reinterpret_cast<void*>(arrayData), arrayIndex);
 		return retval;
 	}
 
-	static float LUA_NATIVE_DATAFILE_DATAARRAY_GET_FLOAT(uintptr_t arr, int index)
+	static const char* LUA_NATIVE_DATAFILE_DATAARRAY_GET_STRING(uintptr_t arrayData, int arrayIndex)
 	{
-		auto retval = DATAFILE::DATAARRAY_GET_FLOAT((Any*)arr, index);
+		auto retval = DATAFILE::DATAARRAY_GET_STRING(reinterpret_cast<void*>(arrayData), arrayIndex);
 		return retval;
 	}
 
-	static const char* LUA_NATIVE_DATAFILE_DATAARRAY_GET_STRING(uintptr_t arr, int index)
+	static Vector3 LUA_NATIVE_DATAFILE_DATAARRAY_GET_VECTOR(uintptr_t arrayData, int arrayIndex)
 	{
-		auto retval = DATAFILE::DATAARRAY_GET_STRING((Any*)arr, index);
+		auto retval = DATAFILE::DATAARRAY_GET_VECTOR(reinterpret_cast<void*>(arrayData), arrayIndex);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_DATAFILE_DATAARRAY_GET_VECTOR(uintptr_t arr, int index)
+	static uintptr_t LUA_NATIVE_DATAFILE_DATAARRAY_GET_DICT(uintptr_t arrayData, int arrayIndex)
 	{
-		auto retval = DATAFILE::DATAARRAY_GET_VECTOR((Any*)arr, index);
+		auto retval = DATAFILE::DATAARRAY_GET_DICT(reinterpret_cast<void*>(arrayData), arrayIndex);
+		return reinterpret_cast<uintptr_t>(retval);
+	}
+
+	static int LUA_NATIVE_DATAFILE_DATAARRAY_GET_COUNT(uintptr_t arrayData)
+	{
+		auto retval = DATAFILE::DATAARRAY_GET_COUNT(reinterpret_cast<void*>(arrayData));
 		return retval;
 	}
 
-	static uintptr_t LUA_NATIVE_DATAFILE_DATAARRAY_GET_DICT(uintptr_t parent, int index)
+	static int LUA_NATIVE_DATAFILE_DATAARRAY_GET_TYPE(uintptr_t arrayData, int arrayIndex)
 	{
-		auto retval = DATAFILE::DATAARRAY_GET_DICT((Any*)parent, index);
-		return (uintptr_t)retval;
-	}
-
-	static int LUA_NATIVE_DATAFILE_DATAARRAY_GET_COUNT(uintptr_t arr)
-	{
-		auto retval = DATAFILE::DATAARRAY_GET_COUNT((Any*)arr);
+		auto retval = DATAFILE::DATAARRAY_GET_TYPE(reinterpret_cast<void*>(arrayData), arrayIndex);
 		return retval;
 	}
 
-	static int LUA_NATIVE_DATAFILE_DATAARRAY_GET_TYPE(uintptr_t arr, int index)
+	static bool LUA_NATIVE_DATAFILE__0x4F9E3ED7617123AC(Hash fileHash)
 	{
-		auto retval = DATAFILE::DATAARRAY_GET_TYPE((Any*)arr, index);
-		return retval;
-	}
-
-	static Any LUA_NATIVE_DATAFILE__0x4F9E3ED7617123AC(Any p0)
-	{
-		auto retval = DATAFILE::_0x4F9E3ED7617123AC(p0);
-		return retval;
+		auto retval = DATAFILE::_0x4F9E3ED7617123AC(fileHash);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_DATAFILE__0xCA56DD6AB7A39F64(Any p0)
@@ -223,14 +223,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_DATAFILE_PARSEDDATA_IS_FILE_VALID(int fileHandle)
 	{
-		auto retval = (bool)DATAFILE::PARSEDDATA_IS_FILE_VALID(fileHandle);
-		return retval;
+		auto retval = DATAFILE::PARSEDDATA_IS_FILE_VALID(fileHandle);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_DATAFILE_PARSEDDATA_IS_FILE_LOADED(int fileHandle)
 	{
-		auto retval = (bool)DATAFILE::PARSEDDATA_IS_FILE_LOADED(fileHandle);
-		return retval;
+		auto retval = DATAFILE::PARSEDDATA_IS_FILE_LOADED(fileHandle);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_DATAFILE__0x3168BA5D6DECE323()
@@ -246,10 +246,10 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, int> LUA_NATIVE_DATAFILE_PARSEDDATA_RQ_FILLOUT_NODE(int p0, uintptr_t p1)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::PARSEDDATA_RQ_FILLOUT_NODE(&p0, (Any*)p1);
+		auto retval = DATAFILE::PARSEDDATA_RQ_FILLOUT_NODE(&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
@@ -273,102 +273,105 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, Hash> LUA_NATIVE_DATAFILE_PARSEDDATA_RQ_FILLOUT_HASH(Hash p0, uintptr_t p1)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::PARSEDDATA_RQ_FILLOUT_HASH(&p0, (Any*)p1);
+		auto retval = DATAFILE::PARSEDDATA_RQ_FILLOUT_HASH(&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, char> LUA_NATIVE_DATAFILE__PARSEDDATA_RQ_FILLOUT_STRING_63(char p0, uintptr_t p1)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::_PARSEDDATA_RQ_FILLOUT_STRING_63(&p0, (Any*)p1);
+		auto retval = DATAFILE::_PARSEDDATA_RQ_FILLOUT_STRING_63(&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, char> LUA_NATIVE_DATAFILE_PARSEDDATA_RQ_FILLOUT_STRING_127(char p0, uintptr_t p1)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::PARSEDDATA_RQ_FILLOUT_STRING_127(&p0, (Any*)p1);
+		auto retval = DATAFILE::PARSEDDATA_RQ_FILLOUT_STRING_127(&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, Vector3> LUA_NATIVE_DATAFILE__PARSEDDATA_RQ_FILLOUT_VECTOR(Vector3 p0, uintptr_t p1)
 	{
-		std::tuple<bool, Vector3> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::_PARSEDDATA_RQ_FILLOUT_VECTOR(&p0, (Any*)p1);
+		auto retval = DATAFILE::_PARSEDDATA_RQ_FILLOUT_VECTOR(&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, Vector3> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, float> LUA_NATIVE_DATAFILE__PARSEDDATA_RQ_FILLOUT_FLOAT(float p0, uintptr_t p1)
 	{
-		std::tuple<bool, float> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::_PARSEDDATA_RQ_FILLOUT_FLOAT(&p0, (Any*)p1);
+		auto retval = DATAFILE::_PARSEDDATA_RQ_FILLOUT_FLOAT(&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_DATAFILE__PARSEDDATA_RQ_FILLOUT_INT(int p0, uintptr_t p1)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::_PARSEDDATA_RQ_FILLOUT_INT(&p0, (Any*)p1);
+		auto retval = DATAFILE::_PARSEDDATA_RQ_FILLOUT_INT(&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, bool> LUA_NATIVE_DATAFILE__PARSEDDATA_RQ_FILLOUT_BOOL(bool p0, uintptr_t p1)
 	{
-		std::tuple<bool, bool> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::_PARSEDDATA_RQ_FILLOUT_BOOL((BOOL*)&p0, (Any*)p1);
+		auto retval = DATAFILE::_PARSEDDATA_RQ_FILLOUT_BOOL((BOOL*)&p0, reinterpret_cast<void*>(p1));
+		std::tuple<bool, bool> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
 	static void LUA_NATIVE_DATAFILE__PARSEDDATA_GET_FILE(uintptr_t p0)
 	{
-		DATAFILE::_PARSEDDATA_GET_FILE((Any*)p0);
+		DATAFILE::_PARSEDDATA_GET_FILE(reinterpret_cast<void*>(p0));
 	}
 
 	static bool LUA_NATIVE_DATAFILE__PARSEDDATA_GET_ENTRIES(uintptr_t p0)
 	{
-		auto retval = (bool)DATAFILE::_PARSEDDATA_GET_ENTRIES((Any*)p0);
-		return retval;
+		auto retval = DATAFILE::_PARSEDDATA_GET_ENTRIES(reinterpret_cast<void*>(p0));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_DATAFILE__PARSEDDATA_GET_FLOAT(uintptr_t p0, uintptr_t p1, Hash p2)
 	{
-		auto retval = (bool)DATAFILE::_PARSEDDATA_GET_FLOAT((Any*)p0, (Any*)p1, p2);
-		return retval;
+		auto retval = DATAFILE::_PARSEDDATA_GET_FLOAT(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_DATAFILE__PARSEDDATA_GET_INT(uintptr_t p0, uintptr_t p1, Hash p2)
 	{
-		auto retval = (bool)DATAFILE::_PARSEDDATA_GET_INT((Any*)p0, (Any*)p1, p2);
-		return retval;
+		auto retval = DATAFILE::_PARSEDDATA_GET_INT(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_DATAFILE__PARSEDDATA_GET_SECTION(uintptr_t p0, uintptr_t p1, Hash section)
+	static std::tuple<bool, Hash> LUA_NATIVE_DATAFILE__PARSEDDATA_GET_SECTION(Hash p0, uintptr_t p1, Hash section)
 	{
-		auto retval = (bool)DATAFILE::_PARSEDDATA_GET_SECTION((Any*)p0, (Any*)p1, section);
-		return retval;
+		auto retval = DATAFILE::_PARSEDDATA_GET_SECTION(&p0, reinterpret_cast<void*>(p1), section);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p0;
+		return return_values;
 	}
 
 	static std::tuple<bool, bool> LUA_NATIVE_DATAFILE__PARSEDDATA_GET_BOOL(bool p0, uintptr_t p1, Hash p2)
 	{
-		std::tuple<bool, bool> return_values;
-		std::get<0>(return_values) = (bool)DATAFILE::_PARSEDDATA_GET_BOOL((BOOL*)&p0, (Any*)p1, p2);
+		auto retval = DATAFILE::_PARSEDDATA_GET_BOOL((BOOL*)&p0, reinterpret_cast<void*>(p1), p2);
+		std::tuple<bool, bool> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 

@@ -37,8 +37,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x3D2674828A4E6B3C()
 	{
-		auto retval = (bool)LAW::_0x3D2674828A4E6B3C();
-		return retval;
+		auto retval = LAW::_0x3D2674828A4E6B3C();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_LAW__0xC5EB2755FA25F1E9(bool p0)
@@ -110,8 +110,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x9EF07CFBB19A9733()
 	{
-		auto retval = (bool)LAW::_0x9EF07CFBB19A9733();
-		return retval;
+		auto retval = LAW::_0x9EF07CFBB19A9733();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_LAW__SET_LAW_DISABLED(bool toggle)
@@ -141,13 +141,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW_IS_LAW_INCIDENT_ACTIVE(Player player)
 	{
-		auto retval = (bool)LAW::IS_LAW_INCIDENT_ACTIVE(player);
-		return retval;
+		auto retval = LAW::IS_LAW_INCIDENT_ACTIVE(player);
+		return (bool)retval;
 	}
 
-	static Hash LUA_NATIVE_LAW__0x148E7AC8141C9E64(Player player)
+	static Hash LUA_NATIVE_LAW__GET_CRIME_DISPATCH_TYPE_FOR_PLAYER(Player player)
 	{
-		auto retval = LAW::_0x148E7AC8141C9E64(player);
+		auto retval = LAW::_GET_CRIME_DISPATCH_TYPE_FOR_PLAYER(player);
 		return retval;
 	}
 
@@ -158,19 +158,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__LAW_WITNESS_RESPONSE_TASK(Ped pedGroup1, Ped ped, Ped pedGroup2, float x, float y, float z, Hash crimeType)
 	{
-		auto retval = (bool)LAW::_LAW_WITNESS_RESPONSE_TASK(pedGroup1, ped, pedGroup2, x, y, z, crimeType);
-		return retval;
+		auto retval = LAW::_LAW_WITNESS_RESPONSE_TASK(pedGroup1, ped, pedGroup2, x, y, z, crimeType);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_LAW__0x018F30D762E62DF8(Ped ped, uintptr_t p1)
 	{
-		auto retval = LAW::_0x018F30D762E62DF8(ped, (Any*)p1);
+		auto retval = LAW::_0x018F30D762E62DF8(ped, reinterpret_cast<void*>(p1));
 		return retval;
 	}
 
 	static Any LUA_NATIVE_LAW__0x318F0F9A4426CFA2(Ped ped, uintptr_t p1)
 	{
-		auto retval = LAW::_0x318F0F9A4426CFA2(ped, (Any*)p1);
+		auto retval = LAW::_0x318F0F9A4426CFA2(ped, reinterpret_cast<void*>(p1));
 		return retval;
 	}
 
@@ -192,20 +192,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW_ARE_WITNESSES_ACTIVE(Player player)
 	{
-		auto retval = (bool)LAW::ARE_WITNESSES_ACTIVE(player);
-		return retval;
+		auto retval = LAW::ARE_WITNESSES_ACTIVE(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__ARE_WITNESSES_PENDING(Player player)
 	{
-		auto retval = (bool)LAW::_ARE_WITNESSES_PENDING(player);
-		return retval;
+		auto retval = LAW::_ARE_WITNESSES_PENDING(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__ARE_INVESTIGATORS_ACTIVE(Player player, bool areInvestigatorsActive, Any p2)
 	{
-		auto retval = (bool)LAW::_ARE_INVESTIGATORS_ACTIVE(player, areInvestigatorsActive, p2);
-		return retval;
+		auto retval = LAW::_ARE_INVESTIGATORS_ACTIVE(player, areInvestigatorsActive, p2);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_LAW__0x522F74636DF10201(Player player, ItemSet itemSet)
@@ -230,14 +230,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__ARE_ANY_LAW_PEDS_INVESTIGATING()
 	{
-		auto retval = (bool)LAW::_ARE_ANY_LAW_PEDS_INVESTIGATING();
-		return retval;
+		auto retval = LAW::_ARE_ANY_LAW_PEDS_INVESTIGATING();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__ARE_LAW_PEDS_ENABLED_FOR_TRAIN()
 	{
-		auto retval = (bool)LAW::_ARE_LAW_PEDS_ENABLED_FOR_TRAIN();
-		return retval;
+		auto retval = LAW::_ARE_LAW_PEDS_ENABLED_FOR_TRAIN();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_LAW__0x82F11E1296996574(int p0)
@@ -252,14 +252,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x0EAF918F751F27BA(Ped ped)
 	{
-		auto retval = (bool)LAW::_0x0EAF918F751F27BA(ped);
-		return retval;
+		auto retval = LAW::_0x0EAF918F751F27BA(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__0xC0DF161950FB101E(Ped ped)
 	{
-		auto retval = (bool)LAW::_0xC0DF161950FB101E(ped);
-		return retval;
+		auto retval = LAW::_0xC0DF161950FB101E(ped);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_LAW__0xE4D6E45F491A66CB(Player player, int p1)
@@ -322,14 +322,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x89E005B1662F6E48(Player player, int p1, int p2)
 	{
-		auto retval = (bool)LAW::_0x89E005B1662F6E48(player, p1, p2);
-		return retval;
+		auto retval = LAW::_0x89E005B1662F6E48(player, p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__0x3738B784DDD35CC6(Player player, int p1, int p2)
 	{
-		auto retval = (bool)LAW::_0x3738B784DDD35CC6(player, p1, p2);
-		return retval;
+		auto retval = LAW::_0x3738B784DDD35CC6(player, p1, p2);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_LAW__0x0BDFEBCF40A5F7E3(Hash crimeType)
@@ -369,9 +369,9 @@ namespace Terminus::LuaJIT::Natives
 		LAW::_0xDCF12B89624AAC96(p0);
 	}
 
-	static void LUA_NATIVE_LAW__0xDDCE8E960D1DE240(bool p0)
+	static void LUA_NATIVE_LAW__SET_CANT_LOSE_LAW_THIS_RESPONSE(bool enabled)
 	{
-		LAW::_0xDDCE8E960D1DE240(p0);
+		LAW::_SET_CANT_LOSE_LAW_THIS_RESPONSE(enabled);
 	}
 
 	static void LUA_NATIVE_LAW__0xDEA083C16BB91345()
@@ -386,20 +386,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x9D5C9A5A3321B128(Player player)
 	{
-		auto retval = (bool)LAW::_0x9D5C9A5A3321B128(player);
-		return retval;
+		auto retval = LAW::_0x9D5C9A5A3321B128(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__0x0F230DE0DDBE3649(Player player)
 	{
-		auto retval = (bool)LAW::_0x0F230DE0DDBE3649(player);
-		return retval;
+		auto retval = LAW::_0x0F230DE0DDBE3649(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_LAW__0x9945A3E2528A02E8(Player player)
+	static bool LUA_NATIVE_LAW__HAS_PLAYER_BEEN_FOUND_BY_LAW_ACTIVE_SEARCH(Player player)
 	{
-		auto retval = (bool)LAW::_0x9945A3E2528A02E8(player);
-		return retval;
+		auto retval = LAW::_HAS_PLAYER_BEEN_FOUND_BY_LAW_ACTIVE_SEARCH(player);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_LAW__GET_TIME_SINCE_LAST_SEEN_BY_LAW(Player player)
@@ -425,14 +425,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x856CE8FDE2416602(Ped ped)
 	{
-		auto retval = (bool)LAW::_0x856CE8FDE2416602(ped);
-		return retval;
+		auto retval = LAW::_0x856CE8FDE2416602(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__0x7351DA734F989F4E(Entity entity)
 	{
-		auto retval = (bool)LAW::_0x7351DA734F989F4E(entity);
-		return retval;
+		auto retval = LAW::_0x7351DA734F989F4E(entity);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_LAW__GET_BOUNTY_HUNTER_GLOBAL_COOLDOWN(Hash p0)
@@ -463,29 +463,29 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x40851BCC33ACD9AB(Ped ped)
 	{
-		auto retval = (bool)LAW::_0x40851BCC33ACD9AB(ped);
-		return retval;
+		auto retval = LAW::_0x40851BCC33ACD9AB(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_LAW__0xF46108C50A22B029()
+	static bool LUA_NATIVE_LAW__IS_PLAYER_SEARCHED()
 	{
-		auto retval = (bool)LAW::_0xF46108C50A22B029();
-		return retval;
+		auto retval = LAW::_IS_PLAYER_SEARCHED();
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_LAW__0x7803436E68C32B26()
+	static void LUA_NATIVE_LAW__FORCE_PLAYER_SEARCH()
 	{
-		LAW::_0x7803436E68C32B26();
+		LAW::_FORCE_PLAYER_SEARCH();
 	}
 
-	static void LUA_NATIVE_LAW__0xC310239ACCCF5579()
+	static void LUA_NATIVE_LAW__FORCE_PLAYER_SEARCH_THIS_FRAME()
 	{
-		LAW::_0xC310239ACCCF5579();
+		LAW::_FORCE_PLAYER_SEARCH_THIS_FRAME();
 	}
 
-	static void LUA_NATIVE_LAW__0x29CD4896ECB66C12()
+	static void LUA_NATIVE_LAW__STOP_PLAYER_SEARCH()
 	{
-		LAW::_0x29CD4896ECB66C12();
+		LAW::_STOP_PLAYER_SEARCH();
 	}
 
 	static void LUA_NATIVE_LAW__0xE94B5E938619712E()
@@ -507,7 +507,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_LAW__0xCBFB4951F2E3934C(Player player, uintptr_t data)
 	{
-		LAW::_0xCBFB4951F2E3934C(player, (Any*)data);
+		LAW::_0xCBFB4951F2E3934C(player, reinterpret_cast<void*>(data));
 	}
 
 	static void LUA_NATIVE_LAW__SET_PED_LAW_BEHAVIOUR(Ped ped, int behaviour)
@@ -527,7 +527,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static Any LUA_NATIVE_LAW__0xC687A23E166DCF68(uintptr_t p0)
 	{
-		auto retval = LAW::_0xC687A23E166DCF68((Any*)p0);
+		auto retval = LAW::_0xC687A23E166DCF68(reinterpret_cast<void*>(p0));
 		return retval;
 	}
 
@@ -538,25 +538,22 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x26934083D3F2579C(Player player)
 	{
-		auto retval = (bool)LAW::_0x26934083D3F2579C(player);
-		return retval;
+		auto retval = LAW::_0x26934083D3F2579C(player);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, Hash> LUA_NATIVE_LAW_GET_PLAYER_REGISTERED_CRIME(Player player, int p1, Hash crimeType)
+	static bool LUA_NATIVE_LAW_GET_PLAYER_REGISTERED_CRIME(Player player, int index, uintptr_t outData)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)LAW::GET_PLAYER_REGISTERED_CRIME(player, p1, &crimeType);
-		std::get<1>(return_values) = crimeType;
-
-		return return_values;
+		auto retval = LAW::GET_PLAYER_REGISTERED_CRIME(player, index, reinterpret_cast<void*>(outData));
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, Hash> LUA_NATIVE_LAW__0xB527099D1E1EED49(Player player, int p1, Hash crimeType)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)LAW::_0xB527099D1E1EED49(player, p1, &crimeType);
+		auto retval = LAW::_0xB527099D1E1EED49(player, p1, &crimeType);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = crimeType;
-
 		return return_values;
 	}
 
@@ -592,8 +589,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0xC7DC5A0A7DF608CB(int flag)
 	{
-		auto retval = (bool)LAW::_0xC7DC5A0A7DF608CB(flag);
-		return retval;
+		auto retval = LAW::_0xC7DC5A0A7DF608CB(flag);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_LAW_SET_DISABLE_DISTURBANCE_CRIMES(Player player, bool p1)
@@ -628,20 +625,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_LAW__0x0DBACA9C38C9A686(sol::stack_object name)
 	{
-		auto retval = (bool)LAW::_0x0DBACA9C38C9A686(name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = LAW::_0x0DBACA9C38C9A686(name.is<const char*>() ? name.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__IS_GUARD_PED_INVESTIGATING(Ped ped)
 	{
-		auto retval = (bool)LAW::_IS_GUARD_PED_INVESTIGATING(ped);
-		return retval;
+		auto retval = LAW::_IS_GUARD_PED_INVESTIGATING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_LAW__CREATE_GUARD_ZONE_FOR_ENTITY(sol::stack_object guardZoneName, Entity entity, float x, float y, float z)
 	{
-		auto retval = (bool)LAW::_CREATE_GUARD_ZONE_FOR_ENTITY(guardZoneName.is<const char*>() ? guardZoneName.as<const char*>() : nullptr, entity, x, y, z);
-		return retval;
+		auto retval = LAW::_CREATE_GUARD_ZONE_FOR_ENTITY(guardZoneName.is<const char*>() ? guardZoneName.as<const char*>() : nullptr, entity, x, y, z);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_LAW__SET_GUARD_ZONE_VOLUME_REGISTRATION_START(sol::stack_object name, Volume volume)
@@ -709,7 +706,7 @@ namespace Terminus::LuaJIT::Natives
 		LAW.set_function("_0x5E6F375CA101C108", LUA_NATIVE_LAW__0x5E6F375CA101C108);
 		LAW.set_function("_SET_LAW_RBS_VOLUME", LUA_NATIVE_LAW__SET_LAW_RBS_VOLUME);
 		LAW.set_function("IS_LAW_INCIDENT_ACTIVE", LUA_NATIVE_LAW_IS_LAW_INCIDENT_ACTIVE);
-		LAW.set_function("_0x148E7AC8141C9E64", LUA_NATIVE_LAW__0x148E7AC8141C9E64);
+		LAW.set_function("_GET_CRIME_DISPATCH_TYPE_FOR_PLAYER", LUA_NATIVE_LAW__GET_CRIME_DISPATCH_TYPE_FOR_PLAYER);
 		LAW.set_function("_0xEDFC6C1FD1C964F5", LUA_NATIVE_LAW__0xEDFC6C1FD1C964F5);
 		LAW.set_function("_LAW_WITNESS_RESPONSE_TASK", LUA_NATIVE_LAW__LAW_WITNESS_RESPONSE_TASK);
 		LAW.set_function("_0x018F30D762E62DF8", LUA_NATIVE_LAW__0x018F30D762E62DF8);
@@ -749,12 +746,12 @@ namespace Terminus::LuaJIT::Natives
 		LAW.set_function("_0xBD944A3D36E992DE", LUA_NATIVE_LAW__0xBD944A3D36E992DE);
 		LAW.set_function("_0x987BE590FB9D41E5", LUA_NATIVE_LAW__0x987BE590FB9D41E5);
 		LAW.set_function("_0xDCF12B89624AAC96", LUA_NATIVE_LAW__0xDCF12B89624AAC96);
-		LAW.set_function("_0xDDCE8E960D1DE240", LUA_NATIVE_LAW__0xDDCE8E960D1DE240);
+		LAW.set_function("_SET_CANT_LOSE_LAW_THIS_RESPONSE", LUA_NATIVE_LAW__SET_CANT_LOSE_LAW_THIS_RESPONSE);
 		LAW.set_function("_0xDEA083C16BB91345", LUA_NATIVE_LAW__0xDEA083C16BB91345);
 		LAW.set_function("_0x9C8A2BF37E966464", LUA_NATIVE_LAW__0x9C8A2BF37E966464);
 		LAW.set_function("_0x9D5C9A5A3321B128", LUA_NATIVE_LAW__0x9D5C9A5A3321B128);
 		LAW.set_function("_0x0F230DE0DDBE3649", LUA_NATIVE_LAW__0x0F230DE0DDBE3649);
-		LAW.set_function("_0x9945A3E2528A02E8", LUA_NATIVE_LAW__0x9945A3E2528A02E8);
+		LAW.set_function("_HAS_PLAYER_BEEN_FOUND_BY_LAW_ACTIVE_SEARCH", LUA_NATIVE_LAW__HAS_PLAYER_BEEN_FOUND_BY_LAW_ACTIVE_SEARCH);
 		LAW.set_function("_GET_TIME_SINCE_LAST_SEEN_BY_LAW", LUA_NATIVE_LAW__GET_TIME_SINCE_LAST_SEEN_BY_LAW);
 		LAW.set_function("_0x9B4C564BFA7CFF37", LUA_NATIVE_LAW__0x9B4C564BFA7CFF37);
 		LAW.set_function("_SET_ALLOW_DISABLED_LAW_RESPONSES", LUA_NATIVE_LAW__SET_ALLOW_DISABLED_LAW_RESPONSES);
@@ -767,10 +764,10 @@ namespace Terminus::LuaJIT::Natives
 		LAW.set_function("_PAUSE_BOUNTY_HUNTER_COOLDOWN", LUA_NATIVE_LAW__PAUSE_BOUNTY_HUNTER_COOLDOWN);
 		LAW.set_function("_0xE9AC8466ABE484BB", LUA_NATIVE_LAW__0xE9AC8466ABE484BB);
 		LAW.set_function("_0x40851BCC33ACD9AB", LUA_NATIVE_LAW__0x40851BCC33ACD9AB);
-		LAW.set_function("_0xF46108C50A22B029", LUA_NATIVE_LAW__0xF46108C50A22B029);
-		LAW.set_function("_0x7803436E68C32B26", LUA_NATIVE_LAW__0x7803436E68C32B26);
-		LAW.set_function("_0xC310239ACCCF5579", LUA_NATIVE_LAW__0xC310239ACCCF5579);
-		LAW.set_function("_0x29CD4896ECB66C12", LUA_NATIVE_LAW__0x29CD4896ECB66C12);
+		LAW.set_function("_IS_PLAYER_SEARCHED", LUA_NATIVE_LAW__IS_PLAYER_SEARCHED);
+		LAW.set_function("_FORCE_PLAYER_SEARCH", LUA_NATIVE_LAW__FORCE_PLAYER_SEARCH);
+		LAW.set_function("_FORCE_PLAYER_SEARCH_THIS_FRAME", LUA_NATIVE_LAW__FORCE_PLAYER_SEARCH_THIS_FRAME);
+		LAW.set_function("_STOP_PLAYER_SEARCH", LUA_NATIVE_LAW__STOP_PLAYER_SEARCH);
 		LAW.set_function("_0xE94B5E938619712E", LUA_NATIVE_LAW__0xE94B5E938619712E);
 		LAW.set_function("_0x7FC667F6DDFBCDCC", LUA_NATIVE_LAW__0x7FC667F6DDFBCDCC);
 		LAW.set_function("_0x9C5BD8C562565CE6", LUA_NATIVE_LAW__0x9C5BD8C562565CE6);

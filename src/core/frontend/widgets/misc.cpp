@@ -1,6 +1,7 @@
 #include "misc.hpp"
 #include "game/frontend/fonts/Fonts.hpp"
 #include "game/frontend/fonts/IconDefs.hpp"
+#include "util/Helpers.hpp"
 
 namespace ImGui
 {
@@ -79,4 +80,14 @@ namespace ImGui
 		if (font)
 			PopFont();
 	}
+
+	bool SearchBar(const char* label, char* searchBuffer, ImGuiInputTextFlags flags)
+	{
+		Terminus::Helpers::CharToLower(searchBuffer);
+		PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(16, 8));
+		bool out = InputTextWithHint("##SearchBox", Terminus::ICON_LC_SEARCH, searchBuffer, sizeof(searchBuffer), flags);
+		PopStyleVar();
+		return out;
+	}
 }
+

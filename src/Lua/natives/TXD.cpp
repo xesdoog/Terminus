@@ -5,8 +5,8 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_TXD_DOES_STREAMED_TXD_EXIST(Hash txdHash)
 	{
-		auto retval = (bool)TXD::DOES_STREAMED_TXD_EXIST(txdHash);
-		return retval;
+		auto retval = TXD::DOES_STREAMED_TXD_EXIST(txdHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_TXD_REQUEST_STREAMED_TXD(Hash txdHash, bool p1)
@@ -16,8 +16,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_TXD_HAS_STREAMED_TXD_LOADED(Hash txdHash)
 	{
-		auto retval = (bool)TXD::HAS_STREAMED_TXD_LOADED(txdHash);
-		return retval;
+		auto retval = TXD::HAS_STREAMED_TXD_LOADED(txdHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_TXD_SET_STREAMED_TXD_AS_NO_LONGER_NEEDED(Hash txdHash)
@@ -27,24 +27,24 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_TXD_DOES_STREAMED_TEXTURE_DICT_EXIST(sol::stack_object textureDict)
 	{
-		auto retval = (bool)TXD::DOES_STREAMED_TEXTURE_DICT_EXIST(textureDict.is<const char*>() ? textureDict.as<const char*>() : nullptr);
-		return retval;
+		auto retval = TXD::DOES_STREAMED_TEXTURE_DICT_EXIST(textureDict.is<const char*>() ? textureDict.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_TXD_REQUEST_STREAMED_TEXTURE_DICT(sol::stack_object TxdName, bool bPriority)
+	static void LUA_NATIVE_TXD_REQUEST_STREAMED_TEXTURE_DICT(sol::stack_object textureDict, bool p1)
 	{
-		TXD::REQUEST_STREAMED_TEXTURE_DICT(TxdName.is<const char*>() ? TxdName.as<const char*>() : nullptr, bPriority);
+		TXD::REQUEST_STREAMED_TEXTURE_DICT(textureDict.is<const char*>() ? textureDict.as<const char*>() : nullptr, p1);
 	}
 
-	static bool LUA_NATIVE_TXD_HAS_STREAMED_TEXTURE_DICT_LOADED(sol::stack_object TxdName)
+	static bool LUA_NATIVE_TXD_HAS_STREAMED_TEXTURE_DICT_LOADED(sol::stack_object textureDict)
 	{
-		auto retval = (bool)TXD::HAS_STREAMED_TEXTURE_DICT_LOADED(TxdName.is<const char*>() ? TxdName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = TXD::HAS_STREAMED_TEXTURE_DICT_LOADED(textureDict.is<const char*>() ? textureDict.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_TXD_SET_STREAMED_TEXTURE_DICT_AS_NO_LONGER_NEEDED(sol::stack_object TxdName)
+	static void LUA_NATIVE_TXD_SET_STREAMED_TEXTURE_DICT_AS_NO_LONGER_NEEDED(sol::stack_object textureDict)
 	{
-		TXD::SET_STREAMED_TEXTURE_DICT_AS_NO_LONGER_NEEDED(TxdName.is<const char*>() ? TxdName.as<const char*>() : nullptr);
+		TXD::SET_STREAMED_TEXTURE_DICT_AS_NO_LONGER_NEEDED(textureDict.is<const char*>() ? textureDict.as<const char*>() : nullptr);
 	}
 
 	void RegisterNatives_TXD(sol::state& L)

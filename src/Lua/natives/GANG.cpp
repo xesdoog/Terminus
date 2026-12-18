@@ -5,26 +5,26 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_GANG_NETWORK_IS_GANG_ID_VALID(Any gangId)
 	{
-		auto retval = (bool)GANG::NETWORK_IS_GANG_ID_VALID(gangId);
-		return retval;
+		auto retval = GANG::NETWORK_IS_GANG_ID_VALID(gangId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG_NETWORK_IS_GANG_IN_SESSION(Any gangId)
 	{
-		auto retval = (bool)GANG::NETWORK_IS_GANG_IN_SESSION(gangId);
-		return retval;
+		auto retval = GANG::NETWORK_IS_GANG_IN_SESSION(gangId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG_NETWORK_IS_GANG_ACTIVE(Any gangId)
 	{
-		auto retval = (bool)GANG::NETWORK_IS_GANG_ACTIVE(gangId);
-		return retval;
+		auto retval = GANG::NETWORK_IS_GANG_ACTIVE(gangId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG__NETWORK_IS_GANG_OPEN(Any gangId)
 	{
-		auto retval = (bool)GANG::_NETWORK_IS_GANG_OPEN(gangId);
-		return retval;
+		auto retval = GANG::_NETWORK_IS_GANG_OPEN(gangId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_GANG__NETWORK_GET_GANG_PRIVACY()
@@ -40,8 +40,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GANG__NETWORK_SET_GANG_PRIVACY(int privacyType)
 	{
-		auto retval = (bool)GANG::_NETWORK_SET_GANG_PRIVACY(privacyType);
-		return retval;
+		auto retval = GANG::_NETWORK_SET_GANG_PRIVACY(privacyType);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GANG__NETWORK_LEAVE_GANG(bool disband)
@@ -56,32 +56,32 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GANG__NETWORK_REQUEST_GANG_JOIN(Any gangId)
 	{
-		auto retval = (bool)GANG::_NETWORK_REQUEST_GANG_JOIN(gangId);
-		return retval;
+		auto retval = GANG::_NETWORK_REQUEST_GANG_JOIN(gangId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG_NETWORK_IS_GANG_LEADER(Player player)
 	{
-		auto retval = (bool)GANG::NETWORK_IS_GANG_LEADER(player);
-		return retval;
+		auto retval = GANG::NETWORK_IS_GANG_LEADER(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG__NETWORK_IS_GANG_MEMBER(Any gangId, Player player)
 	{
-		auto retval = (bool)GANG::_NETWORK_IS_GANG_MEMBER(gangId, player);
-		return retval;
+		auto retval = GANG::_NETWORK_IS_GANG_MEMBER(gangId, player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG_NETWORK_IS_IN_SAME_GANG(Player player1, Player player2)
 	{
-		auto retval = (bool)GANG::NETWORK_IS_IN_SAME_GANG(player1, player2);
-		return retval;
+		auto retval = GANG::NETWORK_IS_IN_SAME_GANG(player1, player2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG__NETWORK_IS_IN_MY_GANG(Player player)
 	{
-		auto retval = (bool)GANG::_NETWORK_IS_IN_MY_GANG(player);
-		return retval;
+		auto retval = GANG::_NETWORK_IS_IN_MY_GANG(player);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_GANG_NETWORK_GET_NUM_GANG_MEMBERS(Any gangId)
@@ -98,8 +98,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GANG__NETWORK_SET_GANG_SIZE(int size)
 	{
-		auto retval = (bool)GANG::_NETWORK_SET_GANG_SIZE(size);
-		return retval;
+		auto retval = GANG::_NETWORK_SET_GANG_SIZE(size);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_GANG_NETWORK_GET_GANG_ID(Player player)
@@ -110,14 +110,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static int LUA_NATIVE_GANG__NETWORK_GET_GANG_MEMBERS(Any gangId, uintptr_t memberHandles)
 	{
-		auto retval = GANG::_NETWORK_GET_GANG_MEMBERS(gangId, (Any*)memberHandles);
+		auto retval = GANG::_NETWORK_GET_GANG_MEMBERS(gangId, reinterpret_cast<void*>(memberHandles));
 		return retval;
 	}
 
 	static bool LUA_NATIVE_GANG__0xDA801F7F6A5278D3(Player player)
 	{
-		auto retval = (bool)GANG::_0xDA801F7F6A5278D3(player);
-		return retval;
+		auto retval = GANG::_0xDA801F7F6A5278D3(player);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_GANG__0x2F7EB8B6F6AFE79C(Any p0)
@@ -140,14 +140,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GANG__NETWORK_GET_GANG_LEADER_HANDLE(Any gangId, uintptr_t gamerHandle)
 	{
-		auto retval = (bool)GANG::_NETWORK_GET_GANG_LEADER_HANDLE(gangId, (Any*)gamerHandle);
-		return retval;
+		auto retval = GANG::_NETWORK_GET_GANG_LEADER_HANDLE(gangId, reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GANG__0x6102830F764B3DE1(Player player)
 	{
-		auto retval = (bool)GANG::_0x6102830F764B3DE1(player);
-		return retval;
+		auto retval = GANG::_0x6102830F764B3DE1(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GANG__0xB38C256498748413()

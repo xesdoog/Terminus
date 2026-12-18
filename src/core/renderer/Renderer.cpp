@@ -2,6 +2,7 @@
 
 #include "core/memory/ModuleMgr.hpp"
 #include "core/memory/PatternScanner.hpp"
+#include "core/frontend/themes/theme_mgr.hpp"
 #include "game/frontend/GUI.hpp"
 #include "game/frontend/Menu.hpp"
 #include "game/pointers/Pointers.hpp"
@@ -562,7 +563,7 @@ namespace Terminus
 			ImGui::DestroyContext();
 			ImGui::CreateContext();
 			ImGui_ImplWin32_Init(*Pointers.Hwnd);
-			Menu::SetupStyle();
+			ThemeManager::Init();
 			SetResizing(false);
 		}
 	}

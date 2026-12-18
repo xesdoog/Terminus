@@ -34,8 +34,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_POPULATION__IS_POPZONE_VALID(PopZone popZone)
 	{
-		auto retval = (bool)POPULATION::_IS_POPZONE_VALID(popZone);
-		return retval;
+		auto retval = POPULATION::_IS_POPZONE_VALID(popZone);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_POPULATION_SET_POPZONE_POPULATION_SET(PopZone popZone, Hash populationSetHash)

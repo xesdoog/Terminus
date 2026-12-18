@@ -37,8 +37,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_FLOCK_GET_ANIMAL_TUNING_BOOL_PARAM(Ped animal, int index)
 	{
-		auto retval = (bool)FLOCK::GET_ANIMAL_TUNING_BOOL_PARAM(animal, index);
-		return retval;
+		auto retval = FLOCK::GET_ANIMAL_TUNING_BOOL_PARAM(animal, index);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_FLOCK_SET_ANIMAL_TUNING_BOOL_PARAM(Ped animal, int index, bool value)
@@ -91,8 +91,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_FLOCK__GET_ANIMAL_IS_WILD(Ped ped)
 	{
-		auto retval = (bool)FLOCK::_GET_ANIMAL_IS_WILD(ped);
-		return retval;
+		auto retval = FLOCK::_GET_ANIMAL_IS_WILD(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_FLOCK__SET_ANIMAL_IS_WILD(Ped ped, bool toggle)
@@ -118,8 +118,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_FLOCK__IS_HERD_VALID(ScrHandle herdHandle)
 	{
-		auto retval = (bool)FLOCK::_IS_HERD_VALID(herdHandle);
-		return retval;
+		auto retval = FLOCK::_IS_HERD_VALID(herdHandle);
+		return (bool)retval;
 	}
 
 	static ScrHandle LUA_NATIVE_FLOCK__CREATE_HERD()
@@ -128,9 +128,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_FLOCK__0xE0961AED72642B80(Any p0)
+	static void LUA_NATIVE_FLOCK__DELETE_HERD(ScrHandle herdHandle)
 	{
-		FLOCK::_0xE0961AED72642B80(p0);
+		FLOCK::_DELETE_HERD(herdHandle);
 	}
 
 	static void LUA_NATIVE_FLOCK__ADD_PED_TO_FLOCK(Any p0, Ped ped)
@@ -138,15 +138,15 @@ namespace Terminus::LuaJIT::Natives
 		FLOCK::_ADD_PED_TO_FLOCK(p0, ped);
 	}
 
-	static void LUA_NATIVE_FLOCK__0x408D1149C5E39C1E(Any p0, Any p1)
+	static void LUA_NATIVE_FLOCK__REMOVE_HERD_PED(ScrHandle herdHandle, Ped ped)
 	{
-		FLOCK::_0x408D1149C5E39C1E(p0, p1);
+		FLOCK::_REMOVE_HERD_PED(herdHandle, ped);
 	}
 
-	static Any LUA_NATIVE_FLOCK__0x9E13ACC38BA8F9C3(Any p0, Any p1)
+	static bool LUA_NATIVE_FLOCK__IS_PED_IN_HERD(ScrHandle herdHandle, Ped ped)
 	{
-		auto retval = FLOCK::_0x9E13ACC38BA8F9C3(p0, p1);
-		return retval;
+		auto retval = FLOCK::_IS_PED_IN_HERD(herdHandle, ped);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_FLOCK__0x34B9C4D86DF2C2F3(Any p0)
@@ -193,9 +193,9 @@ namespace Terminus::LuaJIT::Natives
 		FLOCK::_0xC72CE37081DAE625(p0, p1, p2, p3);
 	}
 
-	static void LUA_NATIVE_FLOCK__0x67A43EA3F6FE0076(Any p0)
+	static void LUA_NATIVE_FLOCK__CLEAR_HERD(ScrHandle herdHandle)
 	{
-		FLOCK::_0x67A43EA3F6FE0076(p0);
+		FLOCK::_CLEAR_HERD(herdHandle);
 	}
 
 	static Any LUA_NATIVE_FLOCK__0x36486AF7DA93A464(Any p0)
@@ -276,10 +276,10 @@ namespace Terminus::LuaJIT::Natives
 		FLOCK.set_function("_0xFF1E339CE40EAAAF", LUA_NATIVE_FLOCK__0xFF1E339CE40EAAAF);
 		FLOCK.set_function("_IS_HERD_VALID", LUA_NATIVE_FLOCK__IS_HERD_VALID);
 		FLOCK.set_function("_CREATE_HERD", LUA_NATIVE_FLOCK__CREATE_HERD);
-		FLOCK.set_function("_0xE0961AED72642B80", LUA_NATIVE_FLOCK__0xE0961AED72642B80);
+		FLOCK.set_function("_DELETE_HERD", LUA_NATIVE_FLOCK__DELETE_HERD);
 		FLOCK.set_function("_ADD_PED_TO_FLOCK", LUA_NATIVE_FLOCK__ADD_PED_TO_FLOCK);
-		FLOCK.set_function("_0x408D1149C5E39C1E", LUA_NATIVE_FLOCK__0x408D1149C5E39C1E);
-		FLOCK.set_function("_0x9E13ACC38BA8F9C3", LUA_NATIVE_FLOCK__0x9E13ACC38BA8F9C3);
+		FLOCK.set_function("_REMOVE_HERD_PED", LUA_NATIVE_FLOCK__REMOVE_HERD_PED);
+		FLOCK.set_function("_IS_PED_IN_HERD", LUA_NATIVE_FLOCK__IS_PED_IN_HERD);
 		FLOCK.set_function("_0x34B9C4D86DF2C2F3", LUA_NATIVE_FLOCK__0x34B9C4D86DF2C2F3);
 		FLOCK.set_function("_0x1DA6CB02071055D5", LUA_NATIVE_FLOCK__0x1DA6CB02071055D5);
 		FLOCK.set_function("_0xC95611869E14F8AF", LUA_NATIVE_FLOCK__0xC95611869E14F8AF);
@@ -288,7 +288,7 @@ namespace Terminus::LuaJIT::Natives
 		FLOCK.set_function("_0xD95F04A4E73BE85E", LUA_NATIVE_FLOCK__0xD95F04A4E73BE85E);
 		FLOCK.set_function("_0x17E3E5C46ECCD308", LUA_NATIVE_FLOCK__0x17E3E5C46ECCD308);
 		FLOCK.set_function("_0xC72CE37081DAE625", LUA_NATIVE_FLOCK__0xC72CE37081DAE625);
-		FLOCK.set_function("_0x67A43EA3F6FE0076", LUA_NATIVE_FLOCK__0x67A43EA3F6FE0076);
+		FLOCK.set_function("_CLEAR_HERD", LUA_NATIVE_FLOCK__CLEAR_HERD);
 		FLOCK.set_function("_0x36486AF7DA93A464", LUA_NATIVE_FLOCK__0x36486AF7DA93A464);
 		FLOCK.set_function("_0x6C57BEA886A20C6B", LUA_NATIVE_FLOCK__0x6C57BEA886A20C6B);
 		FLOCK.set_function("_0x1520626FFAFFFA8F", LUA_NATIVE_FLOCK__0x1520626FFAFFFA8F);

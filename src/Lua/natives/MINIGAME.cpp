@@ -73,14 +73,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MINIGAME__MINIGAME_IS_SEAT_OCCUPIED(Any p0)
 	{
-		auto retval = (bool)MINIGAME::_MINIGAME_IS_SEAT_OCCUPIED(p0);
-		return retval;
+		auto retval = MINIGAME::_MINIGAME_IS_SEAT_OCCUPIED(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_MINIGAME__MINIGAME_REQUEST_SEAT_AT_TABLE(uintptr_t data)
 	{
-		auto retval = (bool)MINIGAME::_MINIGAME_REQUEST_SEAT_AT_TABLE((Any*)data);
-		return retval;
+		auto retval = MINIGAME::_MINIGAME_REQUEST_SEAT_AT_TABLE(reinterpret_cast<void*>(data));
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_MINIGAME__MINIGAME_LEAVE_TABLE(Any p0)

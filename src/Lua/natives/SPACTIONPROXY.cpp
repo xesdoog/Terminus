@@ -5,38 +5,38 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_SPACTIONPROXY__SPACTIONPROXY_START_MANAGER()
 	{
-		auto retval = (bool)SPACTIONPROXY::_SPACTIONPROXY_START_MANAGER();
-		return retval;
+		auto retval = SPACTIONPROXY::_SPACTIONPROXY_START_MANAGER();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SPACTIONPROXY__SPACTIONPROXY_MANAGER_IS_READY()
 	{
-		auto retval = (bool)SPACTIONPROXY::_SPACTIONPROXY_MANAGER_IS_READY();
-		return retval;
+		auto retval = SPACTIONPROXY::_SPACTIONPROXY_MANAGER_IS_READY();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SPACTIONPROXY__SPACTIONPROXY_MANAGER_IS_FAILED()
 	{
-		auto retval = (bool)SPACTIONPROXY::_SPACTIONPROXY_MANAGER_IS_FAILED();
-		return retval;
+		auto retval = SPACTIONPROXY::_SPACTIONPROXY_MANAGER_IS_FAILED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SPACTIONPROXY__SPACTIONPROXY_GET_NEXT_PENDING_CRAFTING_ACTION(uintptr_t data)
 	{
-		auto retval = (bool)SPACTIONPROXY::_SPACTIONPROXY_GET_NEXT_PENDING_CRAFTING_ACTION((Any*)data);
-		return retval;
+		auto retval = SPACTIONPROXY::_SPACTIONPROXY_GET_NEXT_PENDING_CRAFTING_ACTION(reinterpret_cast<void*>(data));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SPACTIONPROXY__SPACTIONPROXY_GET_NEXT_PENDING_BUY_ACTION(uintptr_t data)
 	{
-		auto retval = (bool)SPACTIONPROXY::_SPACTIONPROXY_GET_NEXT_PENDING_BUY_ACTION((Any*)data);
-		return retval;
+		auto retval = SPACTIONPROXY::_SPACTIONPROXY_GET_NEXT_PENDING_BUY_ACTION(reinterpret_cast<void*>(data));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SPACTIONPROXY__SPACTIONPROXY_PROCESS_ACTION(Any p0, bool p1)
 	{
-		auto retval = (bool)SPACTIONPROXY::_SPACTIONPROXY_PROCESS_ACTION(p0, p1);
-		return retval;
+		auto retval = SPACTIONPROXY::_SPACTIONPROXY_PROCESS_ACTION(p0, p1);
+		return (bool)retval;
 	}
 
 	void RegisterNatives_SPACTIONPROXY(sol::state& L)

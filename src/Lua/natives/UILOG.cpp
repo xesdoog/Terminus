@@ -5,8 +5,8 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_UILOG__UILOG_IS_ENTRY_REGISTERED(int p0, Hash p1)
 	{
-		auto retval = (bool)UILOG::_UILOG_IS_ENTRY_REGISTERED(p0, p1);
-		return retval;
+		auto retval = UILOG::_UILOG_IS_ENTRY_REGISTERED(p0, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UILOG__UILOG_ADD_ENTRY_HASH(int p0, int p1, float x, float y, float z, Hash p5, Hash p6, Any p7)
@@ -101,8 +101,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UILOG__UILOG_HAS_DISPLAYED_CACHED_OBJECTIVE()
 	{
-		auto retval = (bool)UILOG::_UILOG_HAS_DISPLAYED_CACHED_OBJECTIVE();
-		return retval;
+		auto retval = UILOG::_UILOG_HAS_DISPLAYED_CACHED_OBJECTIVE();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UILOG__UILOG_CLEAR_HAS_DISPLAYED_CACHED_OBJECTIVE()
@@ -150,7 +150,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static int LUA_NATIVE_UILOG__UILOG_POST_NOTIFICATION(uintptr_t data)
 	{
-		auto retval = UILOG::_UILOG_POST_NOTIFICATION((Any*)data);
+		auto retval = UILOG::_UILOG_POST_NOTIFICATION(reinterpret_cast<void*>(data));
 		return retval;
 	}
 

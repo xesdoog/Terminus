@@ -5,8 +5,8 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_REPLAY_REPLAY_SYSTEM_HAS_REQUESTED_A_SCRIPT_CLEANUP()
 	{
-		auto retval = (bool)REPLAY::REPLAY_SYSTEM_HAS_REQUESTED_A_SCRIPT_CLEANUP();
-		return retval;
+		auto retval = REPLAY::REPLAY_SYSTEM_HAS_REQUESTED_A_SCRIPT_CLEANUP();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_REPLAY_SET_SCRIPTS_HAVE_CLEANED_UP_FOR_REPLAY_SYSTEM()
@@ -16,20 +16,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_REPLAY_OPEN_VIDEO_EDITOR()
 	{
-		auto retval = (bool)REPLAY::OPEN_VIDEO_EDITOR();
-		return retval;
+		auto retval = REPLAY::OPEN_VIDEO_EDITOR();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_REPLAY_CLOSE_VIDEO_EDITOR(Any p0)
 	{
-		auto retval = (bool)REPLAY::CLOSE_VIDEO_EDITOR(p0);
-		return retval;
+		auto retval = REPLAY::CLOSE_VIDEO_EDITOR(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_REPLAY_IS_VIDEO_EDITOR_RUNNING()
 	{
-		auto retval = (bool)REPLAY::IS_VIDEO_EDITOR_RUNNING();
-		return retval;
+		auto retval = REPLAY::IS_VIDEO_EDITOR_RUNNING();
+		return (bool)retval;
 	}
 
 	void RegisterNatives_REPLAY(sol::state& L)

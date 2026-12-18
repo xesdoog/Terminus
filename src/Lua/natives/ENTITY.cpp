@@ -3,135 +3,135 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_EXIST(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_EXIST(Entity entity)
 	{
-		auto retval = (bool)ENTITY::DOES_ENTITY_EXIST(EntityIndex);
-		return retval;
+		auto retval = ENTITY::DOES_ENTITY_EXIST(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_BELONG_TO_THIS_SCRIPT(Entity EntityIndex, bool bDeadCheck)
+	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_BELONG_TO_THIS_SCRIPT(Entity entity, bool p1)
 	{
-		auto retval = (bool)ENTITY::DOES_ENTITY_BELONG_TO_THIS_SCRIPT(EntityIndex, bDeadCheck);
-		return retval;
+		auto retval = ENTITY::DOES_ENTITY_BELONG_TO_THIS_SCRIPT(entity, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_HAVE_DRAWABLE(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_HAVE_DRAWABLE(Entity entity)
 	{
-		auto retval = (bool)ENTITY::DOES_ENTITY_HAVE_DRAWABLE(EntityIndex);
-		return retval;
+		auto retval = ENTITY::DOES_ENTITY_HAVE_DRAWABLE(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_HAVE_PHYSICS(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_DOES_ENTITY_HAVE_PHYSICS(Entity entity)
 	{
-		auto retval = (bool)ENTITY::DOES_ENTITY_HAVE_PHYSICS(EntityIndex);
-		return retval;
+		auto retval = ENTITY::DOES_ENTITY_HAVE_PHYSICS(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ANY_OBJECT(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ANY_OBJECT(Entity entity)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ANY_OBJECT(EntityIndex);
-		return retval;
+		auto retval = ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ANY_OBJECT(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ANY_PED(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ANY_PED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ANY_PED(EntityIndex);
-		return retval;
+		auto retval = ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ANY_PED(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ANY_VEHICLE(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ANY_VEHICLE(Entity entity)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ANY_VEHICLE(EntityIndex);
-		return retval;
+		auto retval = ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ANY_VEHICLE(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY(Entity EntityIndex, Entity DamagerIndex, bool p2, bool p3)
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY(Entity entity1, Entity entity2, bool p2, bool p3)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY(EntityIndex, DamagerIndex, p2, p3);
-		return retval;
+		auto retval = ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY(entity1, entity2, p2, p3);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY__0x3EC28DA1FFAC9DDD(Entity entity1, Entity entity2, Any p2, Any p3)
 	{
-		auto retval = (bool)ENTITY::_0x3EC28DA1FFAC9DDD(entity1, entity2, p2, p3);
+		auto retval = ENTITY::_0x3EC28DA1FFAC9DDD(entity1, entity2, p2, p3);
+		return (bool)retval;
+	}
+
+	static Entity LUA_NATIVE_ENTITY__GET_LAST_ENTITY_TO_DAMAGE_ENTITY(Entity entity)
+	{
+		auto retval = ENTITY::_GET_LAST_ENTITY_TO_DAMAGE_ENTITY(entity);
 		return retval;
 	}
 
-	static Entity LUA_NATIVE_ENTITY__0xAF72EC7E1B54539B(Entity entity)
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_ENTITY(Entity entity1, Entity entity2, int traceType)
 	{
-		auto retval = ENTITY::_0xAF72EC7E1B54539B(entity);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_ENTITY(Entity FirstEntityIndex, Entity SecondEntityIndex, int LOSFlags)
-	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_CLEAR_LOS_TO_ENTITY(FirstEntityIndex, SecondEntityIndex, LOSFlags);
-		return retval;
+		auto retval = ENTITY::HAS_ENTITY_CLEAR_LOS_TO_ENTITY(entity1, entity2, traceType);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_COORD(Entity entity, float x, float y, float z, int flags)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_CLEAR_LOS_TO_COORD(entity, x, y, z, flags);
+		auto retval = ENTITY::HAS_ENTITY_CLEAR_LOS_TO_COORD(entity, x, y, z, flags);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_ENTITY_IN_FRONT(Entity entity1, Entity entity2, int traceType)
+	{
+		auto retval = ENTITY::HAS_ENTITY_CLEAR_LOS_TO_ENTITY_IN_FRONT(entity1, entity2, traceType);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_COLLIDED_WITH_ANYTHING(Entity entity)
+	{
+		auto retval = ENTITY::HAS_ENTITY_COLLIDED_WITH_ANYTHING(entity);
+		return (bool)retval;
+	}
+
+	static float LUA_NATIVE_ENTITY__GET_COLLISION_INTENSITY(Entity entity)
+	{
+		auto retval = ENTITY::_GET_COLLISION_INTENSITY(entity);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_ENTITY_IN_FRONT(Entity FirstEntityIndex, Entity SecondEntityIndex, int traceType)
+	static float LUA_NATIVE_ENTITY__GET_ENTITY_COLLISION_INTENSITY(Entity entity1, Entity entity2)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_CLEAR_LOS_TO_ENTITY_IN_FRONT(FirstEntityIndex, SecondEntityIndex, traceType);
+		auto retval = ENTITY::_GET_ENTITY_COLLISION_INTENSITY(entity1, entity2);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_COLLIDED_WITH_ANYTHING(Entity EntityIndex)
+	static float LUA_NATIVE_ENTITY_GET_ANIM_DURATION(sol::stack_object animDict, sol::stack_object animName)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_COLLIDED_WITH_ANYTHING(EntityIndex);
+		auto retval = ENTITY::GET_ANIM_DURATION(animDict.is<const char*>() ? animDict.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY__0x6D58167F62238284(Vehicle vehicle)
+	static Entity LUA_NATIVE_ENTITY_GET_ENTITY_ATTACHED_TO(Entity entity)
 	{
-		auto retval = ENTITY::_0x6D58167F62238284(vehicle);
+		auto retval = ENTITY::GET_ENTITY_ATTACHED_TO(entity);
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY__0xDFC2B226D56D85F6(Any p0, Any p1)
+	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_COORDS(Entity entity, bool alive, bool realCoords)
 	{
-		auto retval = ENTITY::_0xDFC2B226D56D85F6(p0, p1);
+		auto retval = ENTITY::GET_ENTITY_COORDS(entity, alive, realCoords);
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY_GET_ANIM_DURATION(sol::stack_object pAnimDictName, sol::stack_object pAnimName)
+	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_FORWARD_VECTOR(Entity entity)
 	{
-		auto retval = ENTITY::GET_ANIM_DURATION(pAnimDictName.is<const char*>() ? pAnimDictName.as<const char*>() : nullptr, pAnimName.is<const char*>() ? pAnimName.as<const char*>() : nullptr);
+		auto retval = ENTITY::GET_ENTITY_FORWARD_VECTOR(entity);
 		return retval;
 	}
 
-	static Entity LUA_NATIVE_ENTITY_GET_ENTITY_ATTACHED_TO(Entity EntityIndex)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_FORWARD_X(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_ATTACHED_TO(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_FORWARD_X(entity);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_COORDS(Entity EntityIndex, bool DoDeadCheck, bool realCoords)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_FORWARD_Y(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_COORDS(EntityIndex, DoDeadCheck, realCoords);
-		return retval;
-	}
-
-	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_FORWARD_VECTOR(Entity EntityIndex)
-	{
-		auto retval = ENTITY::GET_ENTITY_FORWARD_VECTOR(EntityIndex);
-		return retval;
-	}
-
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_FORWARD_X(Entity EntityIndex)
-	{
-		auto retval = ENTITY::GET_ENTITY_FORWARD_X(EntityIndex);
-		return retval;
-	}
-
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_FORWARD_Y(Entity EntityIndex)
-	{
-		auto retval = ENTITY::GET_ENTITY_FORWARD_Y(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_FORWARD_Y(entity);
 		return retval;
 	}
 
@@ -141,15 +141,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_HEADING(Entity EntityIndex)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_HEADING(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_HEADING(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_HEADING(entity);
 		return retval;
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_ENTITY_HEALTH(Entity EntityIndex)
+	static int LUA_NATIVE_ENTITY_GET_ENTITY_HEALTH(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_HEALTH(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_HEALTH(entity);
 		return retval;
 	}
 
@@ -161,58 +161,56 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY__CHANGE_ENTITY_HEALTH(Entity entity, float amount, Entity entity2, Hash weaponHash)
 	{
-		auto retval = (bool)ENTITY::_CHANGE_ENTITY_HEALTH(entity, amount, entity2, weaponHash);
+		auto retval = ENTITY::_CHANGE_ENTITY_HEALTH(entity, amount, entity2, weaponHash);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_ENTITY_GET_ENTITY_MAX_HEALTH(Entity entity, bool p1)
+	{
+		auto retval = ENTITY::GET_ENTITY_MAX_HEALTH(entity, p1);
 		return retval;
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_ENTITY_MAX_HEALTH(Entity EntityIndex, bool p1)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_MAX_HEALTH(Entity entity, int value)
 	{
-		auto retval = ENTITY::GET_ENTITY_MAX_HEALTH(EntityIndex, p1);
+		ENTITY::SET_ENTITY_MAX_HEALTH(entity, value);
+	}
+
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_HEIGHT(Entity entity, float X, float Y, float Z, bool atTop, bool inWorldCoords)
+	{
+		auto retval = ENTITY::GET_ENTITY_HEIGHT(entity, X, Y, Z, atTop, inWorldCoords);
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_MAX_HEALTH(Entity EntityIndex, int Health)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_HEIGHT_ABOVE_GROUND(Entity entity)
 	{
-		ENTITY::SET_ENTITY_MAX_HEALTH(EntityIndex, Health);
-	}
-
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_HEIGHT(Entity EntityIndex, float PositionX, float PositionY, float PositionZ, bool IsWorldPos, bool WantWorldResult)
-	{
-		auto retval = ENTITY::GET_ENTITY_HEIGHT(EntityIndex, PositionX, PositionY, PositionZ, IsWorldPos, WantWorldResult);
-		return retval;
-	}
-
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_HEIGHT_ABOVE_GROUND(Entity EntityIndex)
-	{
-		auto retval = ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND(entity);
 		return retval;
 	}
 
 	static std::tuple<Vector3, Vector3> LUA_NATIVE_ENTITY__GET_ENTITY_WORLD_POSITION_OF_DIMENSIONS(Entity entity, Vector3 minimum, Vector3 maximum)
 	{
-		std::tuple<Vector3, Vector3> return_values;
 		ENTITY::_GET_ENTITY_WORLD_POSITION_OF_DIMENSIONS(entity, &minimum, &maximum);
+		std::tuple<Vector3, Vector3> return_values{};
 		std::get<0>(return_values) = minimum;
 		std::get<1>(return_values) = maximum;
-
 		return return_values;
 	}
 
-	static std::tuple<Vector3, Vector3, Vector3, Vector3> LUA_NATIVE_ENTITY_GET_ENTITY_MATRIX(Entity EntityIndex, Vector3 vFront, Vector3 vSide, Vector3 vUp, Vector3 vPos)
+	static std::tuple<Vector3, Vector3, Vector3, Vector3> LUA_NATIVE_ENTITY_GET_ENTITY_MATRIX(Entity entity, Vector3 rightVector, Vector3 forwardVector, Vector3 upVector, Vector3 position)
 	{
-		std::tuple<Vector3, Vector3, Vector3, Vector3> return_values;
-		ENTITY::GET_ENTITY_MATRIX(EntityIndex, &vFront, &vSide, &vUp, &vPos);
-		std::get<0>(return_values) = vFront;
-		std::get<1>(return_values) = vSide;
-		std::get<2>(return_values) = vUp;
-		std::get<3>(return_values) = vPos;
-
+		ENTITY::GET_ENTITY_MATRIX(entity, &rightVector, &forwardVector, &upVector, &position);
+		std::tuple<Vector3, Vector3, Vector3, Vector3> return_values{};
+		std::get<0>(return_values) = rightVector;
+		std::get<1>(return_values) = forwardVector;
+		std::get<2>(return_values) = upVector;
+		std::get<3>(return_values) = position;
 		return return_values;
 	}
 
-	static Hash LUA_NATIVE_ENTITY_GET_ENTITY_MODEL(Entity EntityIndex)
+	static Hash LUA_NATIVE_ENTITY_GET_ENTITY_MODEL(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_MODEL(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_MODEL(entity);
 		return retval;
 	}
 
@@ -224,103 +222,103 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY_GET_IS_ANIMAL(Entity entity)
 	{
-		auto retval = (bool)ENTITY::GET_IS_ANIMAL(entity);
-		return retval;
+		auto retval = ENTITY::GET_IS_ANIMAL(entity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY__GET_IS_BIRD(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_GET_IS_BIRD(entity);
-		return retval;
+		auto retval = ENTITY::_GET_IS_BIRD(entity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY__GET_IS_PREDATOR(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_GET_IS_PREDATOR(entity);
+		auto retval = ENTITY::_GET_IS_PREDATOR(entity);
+		return (bool)retval;
+	}
+
+	static Vector3 LUA_NATIVE_ENTITY_GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS(Entity entity, float posX, float posY, float posZ)
+	{
+		auto retval = ENTITY::GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS(entity, posX, posY, posZ);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_ENTITY_GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS(Entity EntityIndex, float VecWorldCoorsX, float VecWorldCoorsY, float VecWorldCoorsZ)
+	static Vector3 LUA_NATIVE_ENTITY_GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(Entity entity, float offsetX, float offsetY, float offsetZ)
 	{
-		auto retval = ENTITY::GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS(EntityIndex, VecWorldCoorsX, VecWorldCoorsY, VecWorldCoorsZ);
+		auto retval = ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(entity, offsetX, offsetY, offsetZ);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_ENTITY_GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(Entity EntityIndex, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_PITCH(Entity entity)
 	{
-		auto retval = ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(EntityIndex, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ);
+		auto retval = ENTITY::GET_ENTITY_PITCH(entity);
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_PITCH(Entity EntityIndex)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_ROLL(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_PITCH(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_ROLL(entity);
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_ROLL(Entity EntityIndex)
+	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_ROTATION(Entity entity, int rotationOrder)
 	{
-		auto retval = ENTITY::GET_ENTITY_ROLL(EntityIndex);
-		return retval;
-	}
-
-	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_ROTATION(Entity EntityIndex, int RotOrder)
-	{
-		auto retval = ENTITY::GET_ENTITY_ROTATION(EntityIndex, RotOrder);
+		auto retval = ENTITY::GET_ENTITY_ROTATION(entity, rotationOrder);
 		return retval;
 	}
 
 	static Hash LUA_NATIVE_ENTITY__GET_ENTITY_SCRIPT(Entity entity, uintptr_t argStruct)
 	{
-		auto retval = ENTITY::_GET_ENTITY_SCRIPT(entity, (Any*)argStruct);
+		auto retval = ENTITY::_GET_ENTITY_SCRIPT(entity, reinterpret_cast<void*>(argStruct));
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_SPEED(Entity EntityIndex)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_SPEED(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_SPEED(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_SPEED(entity);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_SPEED_VECTOR(Entity EntityIndex, bool bLocalResult)
+	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_SPEED_VECTOR(Entity entity, bool relative)
 	{
-		auto retval = ENTITY::GET_ENTITY_SPEED_VECTOR(EntityIndex, bLocalResult);
+		auto retval = ENTITY::GET_ENTITY_SPEED_VECTOR(entity, relative);
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_UPRIGHT_VALUE(Entity EntityIndex)
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_UPRIGHT_VALUE(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_UPRIGHT_VALUE(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_UPRIGHT_VALUE(entity);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_VELOCITY(Entity EntityIndex, int p1)
+	static Vector3 LUA_NATIVE_ENTITY_GET_ENTITY_VELOCITY(Entity entity, int p1)
 	{
-		auto retval = ENTITY::GET_ENTITY_VELOCITY(EntityIndex, p1);
+		auto retval = ENTITY::GET_ENTITY_VELOCITY(entity, p1);
 		return retval;
 	}
 
-	static Object LUA_NATIVE_ENTITY_GET_OBJECT_INDEX_FROM_ENTITY_INDEX(Entity EntityIndex)
+	static Object LUA_NATIVE_ENTITY_GET_OBJECT_INDEX_FROM_ENTITY_INDEX(Entity entity)
 	{
-		auto retval = ENTITY::GET_OBJECT_INDEX_FROM_ENTITY_INDEX(EntityIndex);
+		auto retval = ENTITY::GET_OBJECT_INDEX_FROM_ENTITY_INDEX(entity);
 		return retval;
 	}
 
-	static Ped LUA_NATIVE_ENTITY_GET_PED_INDEX_FROM_ENTITY_INDEX(Entity EntityIndex)
+	static Ped LUA_NATIVE_ENTITY_GET_PED_INDEX_FROM_ENTITY_INDEX(Entity entity)
 	{
-		auto retval = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(EntityIndex);
+		auto retval = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(entity);
 		return retval;
 	}
 
-	static Vehicle LUA_NATIVE_ENTITY_GET_VEHICLE_INDEX_FROM_ENTITY_INDEX(Entity EntityIndex)
+	static Vehicle LUA_NATIVE_ENTITY_GET_VEHICLE_INDEX_FROM_ENTITY_INDEX(Entity entity)
 	{
-		auto retval = ENTITY::GET_VEHICLE_INDEX_FROM_ENTITY_INDEX(EntityIndex);
+		auto retval = ENTITY::GET_VEHICLE_INDEX_FROM_ENTITY_INDEX(entity);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_ENTITY_GET_WORLD_POSITION_OF_ENTITY_BONE(Entity EntityIndex, int iBoneIdx)
+	static Vector3 LUA_NATIVE_ENTITY_GET_WORLD_POSITION_OF_ENTITY_BONE(Entity entity, int boneIndex)
 	{
-		auto retval = ENTITY::GET_WORLD_POSITION_OF_ENTITY_BONE(EntityIndex, iBoneIdx);
+		auto retval = ENTITY::GET_WORLD_POSITION_OF_ENTITY_BONE(entity, boneIndex);
 		return retval;
 	}
 
@@ -330,21 +328,21 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_ENTITY__0x3AB3A77672F6473F(Any p0, Any p1, Any p2, Any p3)
+	static Vector3 LUA_NATIVE_ENTITY__GET_HEADING_OF_ENTITY_BONE(Entity entity, int boneIndex, int p2, int p3)
 	{
-		auto retval = ENTITY::_0x3AB3A77672F6473F(p0, p1, p2, p3);
+		auto retval = ENTITY::_GET_HEADING_OF_ENTITY_BONE(entity, boneIndex, p2, p3);
 		return retval;
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_NEAREST_PLAYER_TO_ENTITY(Entity entityIndex, Ped playerPedToIgnore, int flags)
+	static Player LUA_NATIVE_ENTITY_GET_NEAREST_PLAYER_TO_ENTITY(Entity entity, Ped playerPedToIgnore, int flags)
 	{
-		auto retval = ENTITY::GET_NEAREST_PLAYER_TO_ENTITY(entityIndex, playerPedToIgnore, flags);
+		auto retval = ENTITY::GET_NEAREST_PLAYER_TO_ENTITY(entity, playerPedToIgnore, flags);
 		return retval;
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_NEAREST_PLAYER_TO_ENTITY_ON_TEAM(Entity entityIndex, int team, Ped playerPedToIgnore, int flags)
+	static Player LUA_NATIVE_ENTITY_GET_NEAREST_PLAYER_TO_ENTITY_ON_TEAM(Entity entity, int team, Ped playerPedToIgnore, int flags)
 	{
-		auto retval = ENTITY::GET_NEAREST_PLAYER_TO_ENTITY_ON_TEAM(entityIndex, team, playerPedToIgnore, flags);
+		auto retval = ENTITY::GET_NEAREST_PLAYER_TO_ENTITY_ON_TEAM(entity, team, playerPedToIgnore, flags);
 		return retval;
 	}
 
@@ -356,151 +354,151 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY_PLACE_ENTITY_ON_GROUND_PROPERLY(Entity entity, bool p1)
 	{
-		auto retval = (bool)ENTITY::PLACE_ENTITY_ON_GROUND_PROPERLY(entity, p1);
+		auto retval = ENTITY::PLACE_ENTITY_ON_GROUND_PROPERLY(entity, p1);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_ENTITY_GET_ENTITY_TYPE(Entity entity)
+	{
+		auto retval = ENTITY::GET_ENTITY_TYPE(entity);
 		return retval;
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_ENTITY_TYPE(Entity EntityIndex)
+	static int LUA_NATIVE_ENTITY_GET_ENTITY_POPULATION_TYPE(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_TYPE(EntityIndex);
+		auto retval = ENTITY::GET_ENTITY_POPULATION_TYPE(entity);
 		return retval;
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_ENTITY_POPULATION_TYPE(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_AN_ENTITY(ScrHandle handle)
 	{
-		auto retval = ENTITY::GET_ENTITY_POPULATION_TYPE(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_AN_ENTITY(handle);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_AN_ENTITY(ScrHandle obj)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_A_PED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_AN_ENTITY(obj);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_A_PED(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_A_PED(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_A_MISSION_ENTITY(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_A_PED(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_A_MISSION_ENTITY(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_A_MISSION_ENTITY(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_A_VEHICLE(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_A_MISSION_ENTITY(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_A_VEHICLE(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_A_VEHICLE(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_AN_OBJECT(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_A_VEHICLE(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_AN_OBJECT(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_AN_OBJECT(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_AT_COORD(Entity entity, float xPos, float yPos, float zPos, float xSize, float ySize, float zSize, bool p7, bool p8, int p9)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_AN_OBJECT(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_AT_COORD(entity, xPos, yPos, zPos, xSize, ySize, zSize, p7, p8, p9);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_AT_COORD(Entity EntityIndex, float VecCoorsX, float VecCoorsY, float VecCoorsZ, float VecLocDimensionsX, float VecLocDimensionsY, float VecLocDimensionsZ, bool HighlightArea, bool Do3dCheck, int TM_MODE)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_AT_ENTITY(Entity entity1, Entity entity2, float xSize, float ySize, float zSize, bool p5, bool p6, int p7)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_AT_COORD(EntityIndex, VecCoorsX, VecCoorsY, VecCoorsZ, VecLocDimensionsX, VecLocDimensionsY, VecLocDimensionsZ, HighlightArea, Do3dCheck, TM_MODE);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_AT_ENTITY(entity1, entity2, xSize, ySize, zSize, p5, p6, p7);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_AT_ENTITY(Entity EntityIndex, Entity TargetEntityIndex, float VecLocDimensionsX, float VecLocDimensionsY, float VecLocDimensionsZ, bool HighlightArea, bool Do3dCheck, int TM_MODE)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_AT_ENTITY(EntityIndex, TargetEntityIndex, VecLocDimensionsX, VecLocDimensionsY, VecLocDimensionsZ, HighlightArea, Do3dCheck, TM_MODE);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_ATTACHED(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ANY_OBJECT(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_ATTACHED(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_ATTACHED_TO_ANY_OBJECT(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ANY_OBJECT(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ANY_PED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_ATTACHED_TO_ANY_OBJECT(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_ATTACHED_TO_ANY_PED(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ANY_PED(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ANY_VEHICLE(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_ATTACHED_TO_ANY_PED(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_ATTACHED_TO_ANY_VEHICLE(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ANY_VEHICLE(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ENTITY(Entity from, Entity to)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_ATTACHED_TO_ANY_VEHICLE(EntityIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ATTACHED_TO_ENTITY(Entity EntityIndex1, Entity EntityIndex2)
-	{
-		auto retval = (bool)ENTITY::IS_ENTITY_ATTACHED_TO_ENTITY(EntityIndex1, EntityIndex2);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_ATTACHED_TO_ENTITY(from, to);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY__IS_ENTITY_OWNED_BY_PERSISTENCE_SYSTEM(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_IS_ENTITY_OWNED_BY_PERSISTENCE_SYSTEM(entity);
-		return retval;
+		auto retval = ENTITY::_IS_ENTITY_OWNED_BY_PERSISTENCE_SYSTEM(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_DEAD(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_DEAD(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_DEAD(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_DEAD(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_AIR(Entity EntityIndex, Any p1)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_AIR(Entity entity, Any p1)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_IN_AIR(EntityIndex, p1);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_IN_AIR(entity, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_ANGLED_AREA(Entity EntityIndex, float VecCoors1X, float VecCoors1Y, float VecCoors1Z, float VecCoors2X, float VecCoors2Y, float VecCoors2Z, float AreaWidth, bool HighlightArea, bool Do3dCheck, int TM_MODE)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_ANGLED_AREA(Entity entity, float originX, float originY, float originZ, float edgeX, float edgeY, float edgeZ, float angle, bool p8, bool p9, Any p10)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_IN_ANGLED_AREA(EntityIndex, VecCoors1X, VecCoors1Y, VecCoors1Z, VecCoors2X, VecCoors2Y, VecCoors2Z, AreaWidth, HighlightArea, Do3dCheck, TM_MODE);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_IN_ANGLED_AREA(entity, originX, originY, originZ, edgeX, edgeY, edgeZ, angle, p8, p9, p10);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_AREA(Entity EntityIndex, float VecCoors1X, float VecCoors1Y, float VecCoors1Z, float VecCoors2X, float VecCoors2Y, float VecCoors2Z, bool HighlightArea, bool Do3dCheck, int TM_MODE)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_AREA(Entity entity, float x1, float y1, float z1, float x2, float y2, float z2, bool p7, bool p8, Any p9)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_IN_AREA(EntityIndex, VecCoors1X, VecCoors1Y, VecCoors1Z, VecCoors2X, VecCoors2Y, VecCoors2Z, HighlightArea, Do3dCheck, TM_MODE);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_IN_AREA(entity, x1, y1, z1, x2, y2, z2, p7, p8, p9);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_VOLUME(Entity entity, ScrHandle volume, bool p2, int p3)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_IN_VOLUME(entity, volume, p2, p3);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_IN_VOLUME(entity, volume, p2, p3);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_WATER(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_IN_WATER(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_IN_WATER(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_IN_WATER(entity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY__IS_ENTITY_UNDERWATER(Entity entity, bool p1)
 	{
-		auto retval = (bool)ENTITY::_IS_ENTITY_UNDERWATER(entity, p1);
+		auto retval = ENTITY::_IS_ENTITY_UNDERWATER(entity, p1);
+		return (bool)retval;
+	}
+
+	static float LUA_NATIVE_ENTITY_GET_ENTITY_SUBMERGED_LEVEL(Entity entity)
+	{
+		auto retval = ENTITY::GET_ENTITY_SUBMERGED_LEVEL(entity);
 		return retval;
 	}
 
-	static float LUA_NATIVE_ENTITY_GET_ENTITY_SUBMERGED_LEVEL(Entity EntityIndex)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_REQUIRES_MORE_EXPENSIVE_RIVER_CHECK(Entity entity, bool toggle)
 	{
-		auto retval = ENTITY::GET_ENTITY_SUBMERGED_LEVEL(EntityIndex);
-		return retval;
-	}
-
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_REQUIRES_MORE_EXPENSIVE_RIVER_CHECK(Entity EntityIndex, bool FlagValue)
-	{
-		ENTITY::SET_ENTITY_REQUIRES_MORE_EXPENSIVE_RIVER_CHECK(EntityIndex, FlagValue);
+		ENTITY::SET_ENTITY_REQUIRES_MORE_EXPENSIVE_RIVER_CHECK(entity, toggle);
 	}
 
 	static void LUA_NATIVE_ENTITY__0x7A49D40DE437BC8D(Any p0, Any p1)
@@ -523,58 +521,58 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0x007AAC783ED323ED(p0, p1, p2);
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ON_SCREEN(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_ON_SCREEN(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_ON_SCREEN(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_ON_SCREEN(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_PLAYING_ANIM(Entity EntityIndex, sol::stack_object AnimDictName, sol::stack_object AnimName, int type)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_PLAYING_ANIM(Entity entity, sol::stack_object animDict, sol::stack_object animName, int animType)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_PLAYING_ANIM(EntityIndex, AnimDictName.is<const char*>() ? AnimDictName.as<const char*>() : nullptr, AnimName.is<const char*>() ? AnimName.as<const char*>() : nullptr, type);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_PLAYING_ANIM(entity, animDict.is<const char*>() ? animDict.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr, animType);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY__IS_ENTITY_PLAYING_ANY_ANIM(Entity entity, int p1)
 	{
-		auto retval = (bool)ENTITY::_IS_ENTITY_PLAYING_ANY_ANIM(entity, p1);
-		return retval;
+		auto retval = ENTITY::_IS_ENTITY_PLAYING_ANY_ANIM(entity, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_STATIC(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_STATIC(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_STATIC(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_STATIC(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_TOUCHING_ENTITY(Entity FirstEntityIndex, Entity SecondEntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_TOUCHING_ENTITY(Entity entity, Entity targetEntity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_TOUCHING_ENTITY(FirstEntityIndex, SecondEntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_TOUCHING_ENTITY(entity, targetEntity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_TOUCHING_MODEL(Entity EntityIndex, Hash ModelHashKey)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_TOUCHING_MODEL(Entity entity, Hash modelHash)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_TOUCHING_MODEL(EntityIndex, ModelHashKey);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_TOUCHING_MODEL(entity, modelHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_UPRIGHT(Entity EntityIndex, float fAngleToVerticalLimit)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_UPRIGHT(Entity entity, float angle)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_UPRIGHT(EntityIndex, fAngleToVerticalLimit);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_UPRIGHT(entity, angle);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_UPSIDEDOWN(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_UPSIDEDOWN(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_UPSIDEDOWN(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_UPSIDEDOWN(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_VISIBLE(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_VISIBLE(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_VISIBLE(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_VISIBLE(entity);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ENTITY__0xFF9965C47FA404DA(Entity entity, bool toggle)
@@ -582,15 +580,15 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0xFF9965C47FA404DA(entity, toggle);
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_VISIBLE_TO_SCRIPT(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_VISIBLE_TO_SCRIPT(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_VISIBLE_TO_SCRIPT(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_VISIBLE_TO_SCRIPT(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__0x3F08C6163A4AB1D6(Any p0)
+	static void LUA_NATIVE_ENTITY__REQUEST_ENTITY_VISIBILITY_TRACKING(Entity entity)
 	{
-		ENTITY::_0x3F08C6163A4AB1D6(p0);
+		ENTITY::_REQUEST_ENTITY_VISIBILITY_TRACKING(entity);
 	}
 
 	static void LUA_NATIVE_ENTITY__0x0DB41D59E0F1502B(Any p0)
@@ -600,32 +598,32 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY__IS_TRACKED_ENTITY_VISIBLE(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_IS_TRACKED_ENTITY_VISIBLE(entity);
-		return retval;
+		auto retval = ENTITY::_IS_TRACKED_ENTITY_VISIBLE(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_OCCLUDED(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_OCCLUDED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_OCCLUDED(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_OCCLUDED(entity);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_WOULD_ENTITY_BE_OCCLUDED(Hash ModelHashKey, float CoordsX, float CoordsY, float CoordsZ, bool bAssertIfModelIsntLoaded)
+	static bool LUA_NATIVE_ENTITY_WOULD_ENTITY_BE_OCCLUDED(Hash entityModelHash, float x, float y, float z, bool p4)
 	{
-		auto retval = (bool)ENTITY::WOULD_ENTITY_BE_OCCLUDED(ModelHashKey, CoordsX, CoordsY, CoordsZ, bAssertIfModelIsntLoaded);
-		return retval;
+		auto retval = ENTITY::WOULD_ENTITY_BE_OCCLUDED(entityModelHash, x, y, z, p4);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_IS_ENTITY_WAITING_FOR_WORLD_COLLISION(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_IS_ENTITY_WAITING_FOR_WORLD_COLLISION(Entity entity)
 	{
-		auto retval = (bool)ENTITY::IS_ENTITY_WAITING_FOR_WORLD_COLLISION(EntityIndex);
-		return retval;
+		auto retval = ENTITY::IS_ENTITY_WAITING_FOR_WORLD_COLLISION(entity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY__IS_ENTITY_ON_TRAIN_TRACK(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_IS_ENTITY_ON_TRAIN_TRACK(entity);
-		return retval;
+		auto retval = ENTITY::_IS_ENTITY_ON_TRAIN_TRACK(entity);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ENTITY__0xCDB682BB47C02F0A(Entity entity, Hash p1)
@@ -640,23 +638,23 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY_SCRIPT_OVERRIDE_ENTITY_LOOT_TABLE_PERMANENT(Entity entity, Hash lootTable)
 	{
-		auto retval = (bool)ENTITY::SCRIPT_OVERRIDE_ENTITY_LOOT_TABLE_PERMANENT(entity, lootTable);
-		return retval;
+		auto retval = ENTITY::SCRIPT_OVERRIDE_ENTITY_LOOT_TABLE_PERMANENT(entity, lootTable);
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, Hash> LUA_NATIVE_ENTITY__GET_SCRIPT_OVERRIDE_ENTITY_LOOT_TABLE_PERMANENT(Entity entity, Hash lootTable)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)ENTITY::_GET_SCRIPT_OVERRIDE_ENTITY_LOOT_TABLE_PERMANENT(entity, &lootTable);
+		auto retval = ENTITY::_GET_SCRIPT_OVERRIDE_ENTITY_LOOT_TABLE_PERMANENT(entity, &lootTable);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = lootTable;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_ENTITY__REQUEST_ENTITY_LOOT_LIST(Ped mount, uintptr_t argStruct, Hash visiblelootslotrequestType, int flag, int p4, bool p5)
 	{
-		auto retval = (bool)ENTITY::_REQUEST_ENTITY_LOOT_LIST(mount, (Any*)argStruct, visiblelootslotrequestType, flag, p4, p5);
-		return retval;
+		auto retval = ENTITY::_REQUEST_ENTITY_LOOT_LIST(mount, reinterpret_cast<void*>(argStruct), visiblelootslotrequestType, flag, p4, p5);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_ENTITY__0xE31FC20319874CB3(Any p0, Any p1, Any p2)
@@ -709,8 +707,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY__IS_CARRIABLE_MODEL(Hash model)
 	{
-		auto retval = (bool)ENTITY::_IS_CARRIABLE_MODEL(model);
-		return retval;
+		auto retval = ENTITY::_IS_CARRIABLE_MODEL(model);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_ENTITY__GET_CARRIABLE_FROM_ENTITY(Entity entity)
@@ -724,9 +722,9 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_SET_ENTITY_CARCASS_TYPE(entity, type);
 	}
 
-	static Any LUA_NATIVE_ENTITY__0x2A77EF9BEC8518F4(Any p0)
+	static Entity LUA_NATIVE_ENTITY__GET_CARCASS_FROM_PELT(Entity entity)
 	{
-		auto retval = ENTITY::_0x2A77EF9BEC8518F4(p0);
+		auto retval = ENTITY::_GET_CARCASS_FROM_PELT(entity);
 		return retval;
 	}
 
@@ -738,8 +736,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY__IS_ENTITY_FULLY_LOOTED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_IS_ENTITY_FULLY_LOOTED(entity);
-		return retval;
+		auto retval = ENTITY::_IS_ENTITY_FULLY_LOOTED(entity);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ENTITY__SET_ENTITY_FULLY_LOOTED(Entity entity, bool looted)
@@ -747,9 +745,9 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_SET_ENTITY_FULLY_LOOTED(entity, looted);
 	}
 
-	static Ped LUA_NATIVE_ENTITY__0xEF2D9ED7CE684F08(Ped ped)
+	static Ped LUA_NATIVE_ENTITY__FIND_ENTITY_LOOTING_PED(Entity entity)
 	{
-		auto retval = ENTITY::_0xEF2D9ED7CE684F08(ped);
+		auto retval = ENTITY::_FIND_ENTITY_LOOTING_PED(entity);
 		return retval;
 	}
 
@@ -761,10 +759,10 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, int> LUA_NATIVE_ENTITY__0x383F64263F946E45(int p0, Entity entity, int p2, Ped ped, Any p4, int p5)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)ENTITY::_0x383F64263F946E45(&p0, entity, p2, ped, p4, p5);
+		auto retval = ENTITY::_0x383F64263F946E45(&p0, entity, p2, ped, p4, p5);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
-
 		return return_values;
 	}
 
@@ -776,8 +774,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY__GET_ENTITY_CARRYING_FLAG(Entity entity, int flagId)
 	{
-		auto retval = (bool)ENTITY::_GET_ENTITY_CARRYING_FLAG(entity, flagId);
-		return retval;
+		auto retval = ENTITY::_GET_ENTITY_CARRYING_FLAG(entity, flagId);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ENTITY__SET_ENTITY_CARRYING_FLAG(Entity entity, int flagId, bool value)
@@ -795,15 +793,15 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0x371D179701D9C082(entity);
 	}
 
-	static void LUA_NATIVE_ENTITY__0xA48E4801DEBDF7E4(Entity entity, bool p1)
+	static void LUA_NATIVE_ENTITY__SET_CARRIABLE_PICKUP_LIGHT(Entity entity, bool toggle)
 	{
-		ENTITY::_0xA48E4801DEBDF7E4(entity, p1);
+		ENTITY::_SET_CARRIABLE_PICKUP_LIGHT(entity, toggle);
 	}
 
 	static bool LUA_NATIVE_ENTITY__GET_IS_CARRIABLE_PELT(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_GET_IS_CARRIABLE_PELT(entity);
-		return retval;
+		auto retval = ENTITY::_GET_IS_CARRIABLE_PELT(entity);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_ENTITY__0xF59FDE7B4D31A630(Any p0)
@@ -812,10 +810,13 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_ENTITY__0x120376C23F019C6C(Any p0, Any p1)
+	static std::tuple<bool, Hash> LUA_NATIVE_ENTITY__GET_ENTITY_ALBEDO(Entity entity, Hash albedoHash)
 	{
-		auto retval = ENTITY::_0x120376C23F019C6C(p0, p1);
-		return retval;
+		auto retval = ENTITY::_GET_ENTITY_ALBEDO(entity, &albedoHash);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = albedoHash;
+		return return_values;
 	}
 
 	static Any LUA_NATIVE_ENTITY__0x5744562E973E33CD(Any p0, Any p1, Any p2, Any p3, Any p4)
@@ -824,9 +825,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__0xDD03FC2089AD093C(Any p0, Any p1, Any p2, Any p3)
+	static void LUA_NATIVE_ENTITY__SET_ANIMAL_PELT_TEXTURE(Entity entity, Hash peltAsset, Hash albedoHash, int p3)
 	{
-		ENTITY::_0xDD03FC2089AD093C(p0, p1, p2, p3);
+		ENTITY::_SET_ANIMAL_PELT_TEXTURE(entity, peltAsset, albedoHash, p3);
 	}
 
 	static Any LUA_NATIVE_ENTITY__0xB16C780C51E51E2B(Any p0)
@@ -840,9 +841,9 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0xEF259AA1E097E0AD(entity, p1);
 	}
 
-	static void LUA_NATIVE_ENTITY__0xBD94CECFB2D65119(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5)
+	static void LUA_NATIVE_ENTITY__SET_AUTO_PICKUP(Entity entity, bool noPickupAnim, float autoPickupRange, float p3, float p4, bool enablePickupPrompt)
 	{
-		ENTITY::_0xBD94CECFB2D65119(p0, p1, p2, p3, p4, p5);
+		ENTITY::_SET_AUTO_PICKUP(entity, noPickupAnim, autoPickupRange, p3, p4, enablePickupPrompt);
 	}
 
 	static void LUA_NATIVE_ENTITY__SET_ENTITY_CUSTOM_PICKUP_RADIUS(Entity entity, float radius)
@@ -866,56 +867,51 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0xC6A1A3D63F122DE7(p0, p1);
 	}
 
-	static void LUA_NATIVE_ENTITY_APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(Entity EntityIndex, int ApplyType, float vForceX, float vForceY, float vForceZ, int Component, bool LocalForce, bool ScaleByMass, bool applyToChildren)
+	static void LUA_NATIVE_ENTITY_APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(Entity entity, int forceType, float x, float y, float z, int component, bool isDirectionRel, bool isForceRel, bool p8)
 	{
-		ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(EntityIndex, ApplyType, vForceX, vForceY, vForceZ, Component, LocalForce, ScaleByMass, applyToChildren);
+		ENTITY::APPLY_FORCE_TO_ENTITY_CENTER_OF_MASS(entity, forceType, x, y, z, component, isDirectionRel, isForceRel, p8);
 	}
 
-	static void LUA_NATIVE_ENTITY_APPLY_FORCE_TO_ENTITY(Entity EntityIndex, int ApplyType, float vForceX, float vForceY, float vForceZ, float vOffsetX, float vOffsetY, float vOffsetZ, int Component, bool LocalForce, bool LocalOffset, bool ScaleByMass, bool triggerAudio, bool ScaleByTimeWarp)
+	static void LUA_NATIVE_ENTITY_APPLY_FORCE_TO_ENTITY(Entity entity, int forceFlags, float x, float y, float z, float offX, float offY, float offZ, int boneIndex, bool isDirectionRel, bool ignoreUpVec, bool isForceRel, bool p12, bool p13)
 	{
-		ENTITY::APPLY_FORCE_TO_ENTITY(EntityIndex, ApplyType, vForceX, vForceY, vForceZ, vOffsetX, vOffsetY, vOffsetZ, Component, LocalForce, LocalOffset, ScaleByMass, triggerAudio, ScaleByTimeWarp);
+		ENTITY::APPLY_FORCE_TO_ENTITY(entity, forceFlags, x, y, z, offX, offY, offZ, boneIndex, isDirectionRel, ignoreUpVec, isForceRel, p12, p13);
 	}
 
-	static void LUA_NATIVE_ENTITY_ATTACH_ENTITY_TO_ENTITY(Entity FirstEntityIndex, Entity SecondEntityIndex, int SecondEntityBoneIndex, float vecOffsetX, float vecOffsetY, float vecOffsetZ, float vecRotationX, float vecRotationY, float vecRotationZ, bool p9, bool useSoftPinning, bool collision, bool isPed, int RotOrder, bool bAttachOffsetIsRelative, bool p15, bool p16)
+	static void LUA_NATIVE_ENTITY_ATTACH_ENTITY_TO_ENTITY(Entity entity1, Entity entity2, int boneIndex, float xPos, float yPos, float zPos, float xRot, float yRot, float zRot, bool p9, bool useSoftPinning, bool collision, bool isPed, int vertexIndex, bool fixedRot, bool p15, bool p16)
 	{
-		ENTITY::ATTACH_ENTITY_TO_ENTITY(FirstEntityIndex, SecondEntityIndex, SecondEntityBoneIndex, vecOffsetX, vecOffsetY, vecOffsetZ, vecRotationX, vecRotationY, vecRotationZ, p9, useSoftPinning, collision, isPed, RotOrder, bAttachOffsetIsRelative, p15, p16);
+		ENTITY::ATTACH_ENTITY_TO_ENTITY(entity1, entity2, boneIndex, xPos, yPos, zPos, xRot, yRot, zRot, p9, useSoftPinning, collision, isPed, vertexIndex, fixedRot, p15, p16);
 	}
 
-	static void LUA_NATIVE_ENTITY_ATTACH_ENTITY_TO_ENTITY_PHYSICALLY(Entity FirstEntityIndex, Entity SecondEntityIndex, int FirstEntityBoneIndex, int SecondEntityBoneIndex, float SecondEntityOffsetX, float SecondEntityOffsetY, float SecondEntityOffsetZ, float FirstEntityOffsetX, float FirstEntityOffsetY, float FirstEntityOffsetZ, float vecRotationX, float vecRotationY, float vecRotationZ, float PhysicalStrength, bool p14, bool p15, bool p16, bool p17, int RotOrder, bool p19, float p20, float p21)
+	static void LUA_NATIVE_ENTITY_ATTACH_ENTITY_TO_ENTITY_PHYSICALLY(Entity entity1, Entity entity2, int p2, int boneIndex, float offsetX, float offsetY, float offsetZ, float p7, float p8, float p9, float p10, float p11, float p12, float p13, bool p14, bool p15, bool p16, bool p17, int p18, bool p19, float p20, float p21)
 	{
-		ENTITY::ATTACH_ENTITY_TO_ENTITY_PHYSICALLY(FirstEntityIndex, SecondEntityIndex, FirstEntityBoneIndex, SecondEntityBoneIndex, SecondEntityOffsetX, SecondEntityOffsetY, SecondEntityOffsetZ, FirstEntityOffsetX, FirstEntityOffsetY, FirstEntityOffsetZ, vecRotationX, vecRotationY, vecRotationZ, PhysicalStrength, p14, p15, p16, p17, RotOrder, p19, p20, p21);
+		ENTITY::ATTACH_ENTITY_TO_ENTITY_PHYSICALLY(entity1, entity2, p2, boneIndex, offsetX, offsetY, offsetZ, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21);
 	}
 
-	static void LUA_NATIVE_ENTITY__ATTACH_ENTITY_TO_COORDS_PHYSICALLY(Entity entity, float x, float y, float z, float offsetx, float offsety, float offsetz, float timer, bool p8, int p9, int p10, int p11, int p12, int p13, int p14)
+	static void LUA_NATIVE_ENTITY__ATTACH_ENTITY_TO_COORDS_PHYSICALLY(Entity entity, int p1, float x, float y, float z, float offsetX, float offsetY, float offsetZ, float timer, bool p9, int p10, int p11, int p12, int p13, int p14, int p15)
 	{
-		ENTITY::_ATTACH_ENTITY_TO_COORDS_PHYSICALLY(entity, x, y, z, offsetx, offsety, offsetz, timer, p8, p9, p10, p11, p12, p13, p14);
+		ENTITY::_ATTACH_ENTITY_TO_COORDS_PHYSICALLY(entity, p1, x, y, z, offsetX, offsetY, offsetZ, timer, p9, p10, p11, p12, p13, p14, p15);
 	}
 
-	static void LUA_NATIVE_ENTITY__0x445D7D8EA66E373E(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6, Any p7, Any p8, Any p9, Any p10, Any p11, Any p12, Any p13, Any p14, Any p15)
+	static void LUA_NATIVE_ENTITY__SET_ENTITY_ATTACHED_OFFSET(Entity entity, bool horizontalMode, float x, float y, float z)
 	{
-		ENTITY::_0x445D7D8EA66E373E(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15);
+		ENTITY::_SET_ENTITY_ATTACHED_OFFSET(entity, horizontalMode, x, y, z);
 	}
 
-	static void LUA_NATIVE_ENTITY__0x16908E859C3AB698(Any p0, Any p1, Any p2, Any p3, Any p4)
+	static int LUA_NATIVE_ENTITY_GET_ENTITY_BONE_INDEX_BY_NAME(Entity entity, sol::stack_object boneName)
 	{
-		ENTITY::_0x16908E859C3AB698(p0, p1, p2, p3, p4);
-	}
-
-	static int LUA_NATIVE_ENTITY_GET_ENTITY_BONE_INDEX_BY_NAME(Entity EntityIndex, sol::stack_object BoneName)
-	{
-		auto retval = ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME(EntityIndex, BoneName.is<const char*>() ? BoneName.as<const char*>() : nullptr);
+		auto retval = ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME(entity, boneName.is<const char*>() ? boneName.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_CLEAR_ENTITY_LAST_DAMAGE_ENTITY(Entity EntityIndex)
+	static void LUA_NATIVE_ENTITY_CLEAR_ENTITY_LAST_DAMAGE_ENTITY(Entity entity)
 	{
-		ENTITY::CLEAR_ENTITY_LAST_DAMAGE_ENTITY(EntityIndex);
+		ENTITY::CLEAR_ENTITY_LAST_DAMAGE_ENTITY(entity);
 	}
 
-	static Entity LUA_NATIVE_ENTITY_DELETE_ENTITY(Entity EntityIndex)
+	static Entity LUA_NATIVE_ENTITY_DELETE_ENTITY(Entity entity)
 	{
-		ENTITY::DELETE_ENTITY(&EntityIndex);
-		return EntityIndex;
+		ENTITY::DELETE_ENTITY(&entity);
+		return entity;
 	}
 
 	static Entity LUA_NATIVE_ENTITY__DELETE_ENTITY_2(Entity entity)
@@ -924,54 +920,54 @@ namespace Terminus::LuaJIT::Natives
 		return entity;
 	}
 
-	static void LUA_NATIVE_ENTITY_DETACH_ENTITY(Entity EntityIndex, bool ApplyVelocity, bool bNoCollisionUntilClear)
+	static void LUA_NATIVE_ENTITY_DETACH_ENTITY(Entity entity, bool p1, bool collision)
 	{
-		ENTITY::DETACH_ENTITY(EntityIndex, ApplyVelocity, bNoCollisionUntilClear);
+		ENTITY::DETACH_ENTITY(entity, p1, collision);
 	}
 
 	static bool LUA_NATIVE_ENTITY__IS_ENTITY_FROZEN(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_IS_ENTITY_FROZEN(entity);
-		return retval;
+		auto retval = ENTITY::_IS_ENTITY_FROZEN(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_FREEZE_ENTITY_POSITION(Entity EntityIndex, bool FrozenByScriptFlag)
+	static void LUA_NATIVE_ENTITY_FREEZE_ENTITY_POSITION(Entity entity, bool toggle)
 	{
-		ENTITY::FREEZE_ENTITY_POSITION(EntityIndex, FrozenByScriptFlag);
+		ENTITY::FREEZE_ENTITY_POSITION(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_SHOULD_FREEZE_WAITING_ON_COLLISION(Entity EntityIndex, bool ShouldFreeze)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_SHOULD_FREEZE_WAITING_ON_COLLISION(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_SHOULD_FREEZE_WAITING_ON_COLLISION(EntityIndex, ShouldFreeze);
+		ENTITY::SET_ENTITY_SHOULD_FREEZE_WAITING_ON_COLLISION(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_AS_MISSION_ENTITY(Entity EntityIndex, bool ScriptHostObject, bool GrabFromOtherScript)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_AS_MISSION_ENTITY(Entity entity, bool scriptHostObject, bool grabFromOtherScript)
 	{
-		ENTITY::SET_ENTITY_AS_MISSION_ENTITY(EntityIndex, ScriptHostObject, GrabFromOtherScript);
+		ENTITY::SET_ENTITY_AS_MISSION_ENTITY(entity, scriptHostObject, grabFromOtherScript);
 	}
 
-	static Entity LUA_NATIVE_ENTITY_SET_ENTITY_AS_NO_LONGER_NEEDED(Entity EntityIndex)
+	static Entity LUA_NATIVE_ENTITY_SET_ENTITY_AS_NO_LONGER_NEEDED(Entity entity)
 	{
-		ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED(&EntityIndex);
-		return EntityIndex;
+		ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED(&entity);
+		return entity;
 	}
 
-	static Ped LUA_NATIVE_ENTITY_SET_PED_AS_NO_LONGER_NEEDED(Ped PedIndex)
+	static Ped LUA_NATIVE_ENTITY_SET_PED_AS_NO_LONGER_NEEDED(Ped ped)
 	{
-		ENTITY::SET_PED_AS_NO_LONGER_NEEDED(&PedIndex);
-		return PedIndex;
+		ENTITY::SET_PED_AS_NO_LONGER_NEEDED(&ped);
+		return ped;
 	}
 
-	static Vehicle LUA_NATIVE_ENTITY_SET_VEHICLE_AS_NO_LONGER_NEEDED(Vehicle VehicleIndex)
+	static Vehicle LUA_NATIVE_ENTITY_SET_VEHICLE_AS_NO_LONGER_NEEDED(Vehicle vehicle)
 	{
-		ENTITY::SET_VEHICLE_AS_NO_LONGER_NEEDED(&VehicleIndex);
-		return VehicleIndex;
+		ENTITY::SET_VEHICLE_AS_NO_LONGER_NEEDED(&vehicle);
+		return vehicle;
 	}
 
-	static Object LUA_NATIVE_ENTITY_SET_OBJECT_AS_NO_LONGER_NEEDED(Object ObjectIndex)
+	static Object LUA_NATIVE_ENTITY_SET_OBJECT_AS_NO_LONGER_NEEDED(Object object)
 	{
-		ENTITY::SET_OBJECT_AS_NO_LONGER_NEEDED(&ObjectIndex);
-		return ObjectIndex;
+		ENTITY::SET_OBJECT_AS_NO_LONGER_NEEDED(&object);
+		return object;
 	}
 
 	static void LUA_NATIVE_ENTITY__0x20FAEE47427A4497()
@@ -981,18 +977,18 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ENTITY__DOES_THREAD_OWN_THIS_ENTITY(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_DOES_THREAD_OWN_THIS_ENTITY(entity);
-		return retval;
+		auto retval = ENTITY::_DOES_THREAD_OWN_THIS_ENTITY(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__0x56E0735D6273B227(Any p0, Any p1)
+	static void LUA_NATIVE_ENTITY__SET_ENTITY_DISABLE_FIRE(Entity entity, bool toggle)
 	{
-		ENTITY::_0x56E0735D6273B227(p0, p1);
+		ENTITY::_SET_ENTITY_DISABLE_FIRE(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY__0xC0EDEF16D90661EE(Entity entity, float p1)
+	static void LUA_NATIVE_ENTITY__SET_ENTITY_ANIM_AGE(Entity entity, float alpha)
 	{
-		ENTITY::_0xC0EDEF16D90661EE(entity, p1);
+		ENTITY::_SET_ENTITY_ANIM_AGE(entity, alpha);
 	}
 
 	static void LUA_NATIVE_ENTITY__0x0FD7D7C232876E72(Any p0)
@@ -1005,20 +1001,20 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0x0939E773925C4719();
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_CAN_BE_DAMAGED(Entity EntityIndex, bool CanBeDamagedFlag)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_CAN_BE_DAMAGED(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_CAN_BE_DAMAGED(EntityIndex, CanBeDamagedFlag);
+		ENTITY::SET_ENTITY_CAN_BE_DAMAGED(entity, toggle);
 	}
 
 	static bool LUA_NATIVE_ENTITY__GET_ENTITY_CAN_BE_DAMAGED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::_GET_ENTITY_CAN_BE_DAMAGED(entity);
-		return retval;
+		auto retval = ENTITY::_GET_ENTITY_CAN_BE_DAMAGED(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_CAN_BE_DAMAGED_BY_RELATIONSHIP_GROUP(Entity EntityIndex, bool AllowDamagedByRelGroup, Hash relGroup)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_CAN_BE_DAMAGED_BY_RELATIONSHIP_GROUP(Entity entity, bool bCanBeDamaged, Hash relGroup)
 	{
-		ENTITY::SET_ENTITY_CAN_BE_DAMAGED_BY_RELATIONSHIP_GROUP(EntityIndex, AllowDamagedByRelGroup, relGroup);
+		ENTITY::SET_ENTITY_CAN_BE_DAMAGED_BY_RELATIONSHIP_GROUP(entity, bCanBeDamaged, relGroup);
 	}
 
 	static void LUA_NATIVE_ENTITY__0xFF83AF534156B399(Any p0, Any p1)
@@ -1026,45 +1022,45 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0xFF83AF534156B399(p0, p1);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_CAN_BE_TARGETED_WITHOUT_LOS(Entity EntityIndex, bool TargettableWithNoLos)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_CAN_BE_TARGETED_WITHOUT_LOS(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_CAN_BE_TARGETED_WITHOUT_LOS(EntityIndex, TargettableWithNoLos);
+		ENTITY::SET_ENTITY_CAN_BE_TARGETED_WITHOUT_LOS(entity, toggle);
 	}
 
-	static bool LUA_NATIVE_ENTITY_GET_ENTITY_COLLISION_DISABLED(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_GET_ENTITY_COLLISION_DISABLED(Entity entity)
 	{
-		auto retval = (bool)ENTITY::GET_ENTITY_COLLISION_DISABLED(EntityIndex);
-		return retval;
+		auto retval = ENTITY::GET_ENTITY_COLLISION_DISABLED(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_COLLISION(Entity EntityIndex, bool UsesCollisionsFlag, bool KeepDisabledSimulatingFlag)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_COLLISION(Entity entity, bool toggle, bool keepPhysics)
 	{
-		ENTITY::SET_ENTITY_COLLISION(EntityIndex, UsesCollisionsFlag, KeepDisabledSimulatingFlag);
+		ENTITY::SET_ENTITY_COLLISION(entity, toggle, keepPhysics);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_COMPLETELY_DISABLE_COLLISION(Entity EntityIndex, bool UsesCollisionsFlag, bool KeepDisabledSimulatingFlag)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_COMPLETELY_DISABLE_COLLISION(Entity entity, bool toggle, bool keepPhysics)
 	{
-		ENTITY::SET_ENTITY_COMPLETELY_DISABLE_COLLISION(EntityIndex, UsesCollisionsFlag, KeepDisabledSimulatingFlag);
+		ENTITY::SET_ENTITY_COMPLETELY_DISABLE_COLLISION(entity, toggle, keepPhysics);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_COORDS(Entity EntityIndex, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, bool DoDeadCheck, bool KeepTasks, bool KeepIK, bool DoWarp)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_COORDS(Entity entity, float xPos, float yPos, float zPos, bool xAxis, bool yAxis, bool zAxis, bool clearArea)
 	{
-		ENTITY::SET_ENTITY_COORDS(EntityIndex, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, DoDeadCheck, KeepTasks, KeepIK, DoWarp);
+		ENTITY::SET_ENTITY_COORDS(entity, xPos, yPos, zPos, xAxis, yAxis, zAxis, clearArea);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_COORDS_NO_OFFSET(Entity EntityIndex, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, bool KeepTasks, bool KeepIK, bool DoWarp)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_COORDS_NO_OFFSET(Entity entity, float xPos, float yPos, float zPos, bool xAxis, bool yAxis, bool zAxis)
 	{
-		ENTITY::SET_ENTITY_COORDS_NO_OFFSET(EntityIndex, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, KeepTasks, KeepIK, DoWarp);
+		ENTITY::SET_ENTITY_COORDS_NO_OFFSET(entity, xPos, yPos, zPos, xAxis, yAxis, zAxis);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_DYNAMIC(Entity EntityIndex, bool IsDynamic)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_DYNAMIC(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_DYNAMIC(EntityIndex, IsDynamic);
+		ENTITY::SET_ENTITY_DYNAMIC(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_HEADING(Entity EntityIndex, float NewHeading)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_HEADING(Entity entity, float heading)
 	{
-		ENTITY::SET_ENTITY_HEADING(EntityIndex, NewHeading);
+		ENTITY::SET_ENTITY_HEADING(entity, heading);
 	}
 
 	static void LUA_NATIVE_ENTITY__SET_ENTITY_COORDS_AND_HEADING(Entity entity, float xPos, float yPos, float zPos, float heading, bool xAxis, bool yAxis, bool zAxis)
@@ -1082,19 +1078,19 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::SET_ENTITY_HEALTH(entity, healthAmount, entityKilledBy);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_INVINCIBLE(Entity EntityIndex, bool bInvincible)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_INVINCIBLE(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_INVINCIBLE(EntityIndex, bInvincible);
+		ENTITY::SET_ENTITY_INVINCIBLE(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY__0xAF7F3099B9FEB535(Entity entity, float p1, float p2, float p3)
+	static void LUA_NATIVE_ENTITY__SET_ENTITY_LOCKON_POINT_OFFSET(Entity entity, float offsetX, float offsetY, float offsetZ)
 	{
-		ENTITY::_0xAF7F3099B9FEB535(entity, p1, p2, p3);
+		ENTITY::_SET_ENTITY_LOCKON_POINT_OFFSET(entity, offsetX, offsetY, offsetZ);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_IS_TARGET_PRIORITY(Entity EntityIndex, bool bHighPriority, float fTargetableDistance)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_IS_TARGET_PRIORITY(Entity entity, bool p1, float p2)
 	{
-		ENTITY::SET_ENTITY_IS_TARGET_PRIORITY(EntityIndex, bHighPriority, fTargetableDistance);
+		ENTITY::SET_ENTITY_IS_TARGET_PRIORITY(entity, p1, p2);
 	}
 
 	static void LUA_NATIVE_ENTITY__0xB38A29CCD5447783(Any p0, Any p1, Any p2)
@@ -1113,46 +1109,46 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__0x2D40BCBFE9305DEA(Any p0, Any p1)
+	static void LUA_NATIVE_ENTITY__SET_ENTITY_LIGHTS_OFF(Entity entity, bool toggle)
 	{
-		ENTITY::_0x2D40BCBFE9305DEA(p0, p1);
+		ENTITY::_SET_ENTITY_LIGHTS_OFF(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY__SET_ENTITY_LIGHTS_ENABLED(Entity entity, bool enabled)
+	static void LUA_NATIVE_ENTITY__SET_ENTITY_LIGHTS_ENABLED(Entity entity, bool toggle)
 	{
-		ENTITY::_SET_ENTITY_LIGHTS_ENABLED(entity, enabled);
+		ENTITY::_SET_ENTITY_LIGHTS_ENABLED(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_LOAD_COLLISION_FLAG(Entity EntityIndex, bool LoadCollisionFlag)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_LOAD_COLLISION_FLAG(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_LOAD_COLLISION_FLAG(EntityIndex, LoadCollisionFlag);
+		ENTITY::SET_ENTITY_LOAD_COLLISION_FLAG(entity, toggle);
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_COLLISION_LOADED_AROUND_ENTITY(Entity EntityIndex)
+	static bool LUA_NATIVE_ENTITY_HAS_COLLISION_LOADED_AROUND_ENTITY(Entity entity)
 	{
-		auto retval = (bool)ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY(EntityIndex);
-		return retval;
+		auto retval = ENTITY::HAS_COLLISION_LOADED_AROUND_ENTITY(entity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ENTITY_HAS_COLLISION_LOADED_AROUND_POSITION(float xPos, float yPos, float zPos)
 	{
-		auto retval = (bool)ENTITY::HAS_COLLISION_LOADED_AROUND_POSITION(xPos, yPos, zPos);
-		return retval;
+		auto retval = ENTITY::HAS_COLLISION_LOADED_AROUND_POSITION(xPos, yPos, zPos);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_ONLY_DAMAGED_BY_PLAYER(Entity EntityIndex, bool OnlyDamagedByPlayer)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_ONLY_DAMAGED_BY_PLAYER(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_ONLY_DAMAGED_BY_PLAYER(EntityIndex, OnlyDamagedByPlayer);
+		ENTITY::SET_ENTITY_ONLY_DAMAGED_BY_PLAYER(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_ONLY_DAMAGED_BY_RELATIONSHIP_GROUP(Entity EntityIndex, bool OnlyDamagedByRelGroup, Hash relGroup)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_ONLY_DAMAGED_BY_RELATIONSHIP_GROUP(Entity entity, bool p1, Hash relationshipGroup)
 	{
-		ENTITY::SET_ENTITY_ONLY_DAMAGED_BY_RELATIONSHIP_GROUP(EntityIndex, OnlyDamagedByRelGroup, relGroup);
+		ENTITY::SET_ENTITY_ONLY_DAMAGED_BY_RELATIONSHIP_GROUP(entity, p1, relationshipGroup);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_PROOFS(Entity EntityIndex, int proofsBitset, bool specialFlag)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_PROOFS(Entity entity, int proofsBitset, bool specialFlag)
 	{
-		ENTITY::SET_ENTITY_PROOFS(EntityIndex, proofsBitset, specialFlag);
+		ENTITY::SET_ENTITY_PROOFS(entity, proofsBitset, specialFlag);
 	}
 
 	static int LUA_NATIVE_ENTITY__GET_ENTITY_PROOFS(Entity entity)
@@ -1161,24 +1157,24 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_QUATERNION(Entity EntityIndex, float NewX, float NewY, float NewZ, float NewW)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_QUATERNION(Entity entity, float x, float y, float z, float w)
 	{
-		ENTITY::SET_ENTITY_QUATERNION(EntityIndex, NewX, NewY, NewZ, NewW);
+		ENTITY::SET_ENTITY_QUATERNION(entity, x, y, z, w);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_ROTATION(Entity EntityIndex, float VecNewRotationX, float VecNewRotationY, float VecNewRotationZ, int RotOrder, bool DoDeadCheck)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_ROTATION(Entity entity, float pitch, float roll, float yaw, int rotationOrder, bool p5)
 	{
-		ENTITY::SET_ENTITY_ROTATION(EntityIndex, VecNewRotationX, VecNewRotationY, VecNewRotationZ, RotOrder, DoDeadCheck);
+		ENTITY::SET_ENTITY_ROTATION(entity, pitch, roll, yaw, rotationOrder, p5);
 	}
 
-	static void LUA_NATIVE_ENTITY__0xD45BB89B53FC0CFD(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6, Any p7)
+	static void LUA_NATIVE_ENTITY__SET_ENTITY_ROTATION_PARALLEL_TO_LINE(Entity entity, float x1, float y1, float z1, float x2, float y2, float z2, int p7)
 	{
-		ENTITY::_0xD45BB89B53FC0CFD(p0, p1, p2, p3, p4, p5, p6, p7);
+		ENTITY::_SET_ENTITY_ROTATION_PARALLEL_TO_LINE(entity, x1, y1, z1, x2, y2, z2, p7);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_VISIBLE(Entity EntityIndex, bool VisibleFlag)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_VISIBLE(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_VISIBLE(EntityIndex, VisibleFlag);
+		ENTITY::SET_ENTITY_VISIBLE(entity, toggle);
 	}
 
 	static void LUA_NATIVE_ENTITY__0x80FDEB3A9E9AA578(Entity entity, bool p1)
@@ -1191,41 +1187,41 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0x9C6906EF8CB20C5F(entity);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_VELOCITY(Entity EntityIndex, float VecVelocityComponenttX, float VecVelocityComponenttY, float VecVelocityComponenttZ)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_VELOCITY(Entity entity, float x, float y, float z)
 	{
-		ENTITY::SET_ENTITY_VELOCITY(EntityIndex, VecVelocityComponenttX, VecVelocityComponenttY, VecVelocityComponenttZ);
+		ENTITY::SET_ENTITY_VELOCITY(entity, x, y, z);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_HAS_GRAVITY(Entity EntityIndex, bool bHasGravity)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_HAS_GRAVITY(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_HAS_GRAVITY(EntityIndex, bHasGravity);
+		ENTITY::SET_ENTITY_HAS_GRAVITY(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_LOD_DIST(Entity entityIndex, int lodDist)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_LOD_DIST(Entity entity, int value)
 	{
-		ENTITY::SET_ENTITY_LOD_DIST(entityIndex, lodDist);
+		ENTITY::SET_ENTITY_LOD_DIST(entity, value);
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_ENTITY_LOD_DIST(Entity entityIndex)
+	static int LUA_NATIVE_ENTITY_GET_ENTITY_LOD_DIST(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_LOD_DIST(entityIndex);
+		auto retval = ENTITY::GET_ENTITY_LOD_DIST(entity);
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_ALPHA(Entity entityIndex, int alpha_param, bool bUseSmoothAlpha)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_ALPHA(Entity entity, int alphaLevel, bool skin)
 	{
-		ENTITY::SET_ENTITY_ALPHA(entityIndex, alpha_param, bUseSmoothAlpha);
+		ENTITY::SET_ENTITY_ALPHA(entity, alphaLevel, skin);
 	}
 
-	static int LUA_NATIVE_ENTITY_GET_ENTITY_ALPHA(Entity entityIndex)
+	static int LUA_NATIVE_ENTITY_GET_ENTITY_ALPHA(Entity entity)
 	{
-		auto retval = ENTITY::GET_ENTITY_ALPHA(entityIndex);
+		auto retval = ENTITY::GET_ENTITY_ALPHA(entity);
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_RESET_ENTITY_ALPHA(Entity entityIndex)
+	static void LUA_NATIVE_ENTITY_RESET_ENTITY_ALPHA(Entity entity)
 	{
-		ENTITY::RESET_ENTITY_ALPHA(entityIndex);
+		ENTITY::RESET_ENTITY_ALPHA(entity);
 	}
 
 	static void LUA_NATIVE_ENTITY__SET_ENTITY_FADE_IN(Entity entity)
@@ -1233,14 +1229,14 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_SET_ENTITY_FADE_IN(entity);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_ALWAYS_PRERENDER(Entity entityIndex, bool bAlwaysPreRender)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_ALWAYS_PRERENDER(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_ALWAYS_PRERENDER(entityIndex, bAlwaysPreRender);
+		ENTITY::SET_ENTITY_ALWAYS_PRERENDER(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_RENDER_SCORCHED(Entity entityIndex, bool bRenderScorched)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_RENDER_SCORCHED(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_RENDER_SCORCHED(entityIndex, bRenderScorched);
+		ENTITY::SET_ENTITY_RENDER_SCORCHED(entity, toggle);
 	}
 
 	static Any LUA_NATIVE_ENTITY__0x37B01666BAE8F7EF(Entity entity)
@@ -1254,70 +1250,70 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0xA9E6D8F2DDFC4DB9(p0, p1);
 	}
 
-	static void LUA_NATIVE_ENTITY_CREATE_MODEL_SWAP(float posX, float posY, float posZ, float radius, Hash oldModelHash, Hash newModelHash, bool bSurviveMapReload)
+	static void LUA_NATIVE_ENTITY_CREATE_MODEL_SWAP(float x, float y, float z, float radius, Hash originalModel, Hash newModel, bool p6)
 	{
-		ENTITY::CREATE_MODEL_SWAP(posX, posY, posZ, radius, oldModelHash, newModelHash, bSurviveMapReload);
+		ENTITY::CREATE_MODEL_SWAP(x, y, z, radius, originalModel, newModel, p6);
 	}
 
-	static void LUA_NATIVE_ENTITY_REMOVE_MODEL_SWAP(float posX, float posY, float posZ, float radius, Hash oldModelHash, Hash newModelHash, bool bLazy)
+	static void LUA_NATIVE_ENTITY_REMOVE_MODEL_SWAP(float x, float y, float z, float radius, Hash originalModel, Hash newModel, bool p6)
 	{
-		ENTITY::REMOVE_MODEL_SWAP(posX, posY, posZ, radius, oldModelHash, newModelHash, bLazy);
+		ENTITY::REMOVE_MODEL_SWAP(x, y, z, radius, originalModel, newModel, p6);
 	}
 
-	static void LUA_NATIVE_ENTITY_CREATE_MODEL_HIDE(float posX, float posY, float posZ, float radius, Hash modelHash, bool bSurviveMapReload)
+	static void LUA_NATIVE_ENTITY_CREATE_MODEL_HIDE(float x, float y, float z, float radius, Hash model, bool p5)
 	{
-		ENTITY::CREATE_MODEL_HIDE(posX, posY, posZ, radius, modelHash, bSurviveMapReload);
+		ENTITY::CREATE_MODEL_HIDE(x, y, z, radius, model, p5);
 	}
 
-	static void LUA_NATIVE_ENTITY_CREATE_MODEL_HIDE_EXCLUDING_SCRIPT_OBJECTS(float posX, float posY, float posZ, float radius, Hash modelHash, bool bSurviveMapReload)
+	static void LUA_NATIVE_ENTITY_CREATE_MODEL_HIDE_EXCLUDING_SCRIPT_OBJECTS(float x, float y, float z, float radius, Hash model, bool p5)
 	{
-		ENTITY::CREATE_MODEL_HIDE_EXCLUDING_SCRIPT_OBJECTS(posX, posY, posZ, radius, modelHash, bSurviveMapReload);
+		ENTITY::CREATE_MODEL_HIDE_EXCLUDING_SCRIPT_OBJECTS(x, y, z, radius, model, p5);
 	}
 
-	static void LUA_NATIVE_ENTITY_REMOVE_MODEL_HIDE(float posX, float posY, float posZ, float radius, Hash modelHash, bool bLazy)
+	static void LUA_NATIVE_ENTITY_REMOVE_MODEL_HIDE(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5)
 	{
-		ENTITY::REMOVE_MODEL_HIDE(posX, posY, posZ, radius, modelHash, bLazy);
+		ENTITY::REMOVE_MODEL_HIDE(p0, p1, p2, p3, p4, p5);
 	}
 
-	static Any LUA_NATIVE_ENTITY__0xD4636C2EDB0DEA8A(Any p0)
+	static bool LUA_NATIVE_ENTITY__IS_BATCH_MODEL(Hash model)
 	{
-		auto retval = ENTITY::_0xD4636C2EDB0DEA8A(p0);
-		return retval;
+		auto retval = ENTITY::_IS_BATCH_MODEL(model);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_CREATE_FORCED_OBJECT(float posX, float posY, float posZ, float radius, Hash modelHash, bool bSurviveMapReload)
+	static void LUA_NATIVE_ENTITY_CREATE_FORCED_OBJECT(float x, float y, float z, Any p3, Hash modelHash, bool p5)
 	{
-		ENTITY::CREATE_FORCED_OBJECT(posX, posY, posZ, radius, modelHash, bSurviveMapReload);
+		ENTITY::CREATE_FORCED_OBJECT(x, y, z, p3, modelHash, p5);
 	}
 
-	static void LUA_NATIVE_ENTITY_REMOVE_FORCED_OBJECT(float posX, float posY, float posZ, float radius, Hash modelHash)
+	static void LUA_NATIVE_ENTITY_REMOVE_FORCED_OBJECT(Any p0, Any p1, Any p2, Any p3, Any p4)
 	{
-		ENTITY::REMOVE_FORCED_OBJECT(posX, posY, posZ, radius, modelHash);
+		ENTITY::REMOVE_FORCED_OBJECT(p0, p1, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_NO_COLLISION_ENTITY(Entity entityIndex, Entity secondEntityIndex, bool bReactivateWhenNoCollision)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_NO_COLLISION_ENTITY(Entity entity1, Entity entity2, bool thisFrameOnly)
 	{
-		ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(entityIndex, secondEntityIndex, bReactivateWhenNoCollision);
+		ENTITY::SET_ENTITY_NO_COLLISION_ENTITY(entity1, entity2, thisFrameOnly);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_MOTION_BLUR(Entity entityIndex, bool bEnableMotionBlur)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_MOTION_BLUR(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_MOTION_BLUR(entityIndex, bEnableMotionBlur);
+		ENTITY::SET_ENTITY_MOTION_BLUR(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_CAN_AUTO_VAULT_ON_ENTITY(Entity entityIndex, bool bCanAutoVault)
+	static void LUA_NATIVE_ENTITY_SET_CAN_AUTO_VAULT_ON_ENTITY(Entity entity, bool toggle)
 	{
-		ENTITY::SET_CAN_AUTO_VAULT_ON_ENTITY(entityIndex, bCanAutoVault);
+		ENTITY::SET_CAN_AUTO_VAULT_ON_ENTITY(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_CAN_CLIMB_ON_ENTITY(Entity entityIndex, bool bCanClimb)
+	static void LUA_NATIVE_ENTITY_SET_CAN_CLIMB_ON_ENTITY(Entity entity, bool toggle)
 	{
-		ENTITY::SET_CAN_CLIMB_ON_ENTITY(entityIndex, bCanClimb);
+		ENTITY::SET_CAN_CLIMB_ON_ENTITY(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY_SET_ENTITY_NOWEAPONDECALS(Entity entityIndex, bool bNoWeaponDecals)
+	static void LUA_NATIVE_ENTITY_SET_ENTITY_NOWEAPONDECALS(Entity entity, bool toggle)
 	{
-		ENTITY::SET_ENTITY_NOWEAPONDECALS(entityIndex, bNoWeaponDecals);
+		ENTITY::SET_ENTITY_NOWEAPONDECALS(entity, toggle);
 	}
 
 	static int LUA_NATIVE_ENTITY__GET_ENTITIES_NEAR_POINT(float x, float y, float z, float radius, ItemSet itemSet, int p5)
@@ -1344,20 +1340,20 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_ENTITY__0xC2E71D7E0A7B4C89(Any p0)
+	static bool LUA_NATIVE_ENTITY__IS_TRAIN_INTERIOR_LOADED(Entity entity)
 	{
-		auto retval = ENTITY::_0xC2E71D7E0A7B4C89(p0);
-		return retval;
+		auto retval = ENTITY::_IS_TRAIN_INTERIOR_LOADED(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__0x6C31B06E91518269(Any p0, Any p1)
+	static void LUA_NATIVE_ENTITY__PRELOAD_ENTITY_INTERIOR(Entity entity, bool toggle)
 	{
-		ENTITY::_0x6C31B06E91518269(p0, p1);
+		ENTITY::_PRELOAD_ENTITY_INTERIOR(entity, toggle);
 	}
 
-	static void LUA_NATIVE_ENTITY__0x119A5714578F4E05(Any p0, Any p1)
+	static void LUA_NATIVE_ENTITY__FORCE_TRAIN_WAGON_POPULATION(Entity trainWagon, bool toggle)
 	{
-		ENTITY::_0x119A5714578F4E05(p0, p1);
+		ENTITY::_FORCE_TRAIN_WAGON_POPULATION(trainWagon, toggle);
 	}
 
 	static Entity LUA_NATIVE_ENTITY__GET_ENTITY_BY_DOORHASH(Hash doorHash, int p1)
@@ -1366,19 +1362,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static std::tuple<bool, float, float> LUA_NATIVE_ENTITY_FIND_ANIM_EVENT_PHASE(sol::stack_object pAnimDictName, sol::stack_object pAnimName, sol::stack_object pEventName, float ReturnStartPhase, float ReturnEndPhase)
+	static bool LUA_NATIVE_ENTITY_FIND_ANIM_EVENT_PHASE(sol::stack_object animDictionary, sol::stack_object animName, sol::stack_object p2, uintptr_t p3, uintptr_t p4)
 	{
-		std::tuple<bool, float, float> return_values;
-		std::get<0>(return_values) = (bool)ENTITY::FIND_ANIM_EVENT_PHASE(pAnimDictName.is<const char*>() ? pAnimDictName.as<const char*>() : nullptr, pAnimName.is<const char*>() ? pAnimName.as<const char*>() : nullptr, pEventName.is<const char*>() ? pEventName.as<const char*>() : nullptr, &ReturnStartPhase, &ReturnEndPhase);
-		std::get<1>(return_values) = ReturnStartPhase;
-		std::get<2>(return_values) = ReturnEndPhase;
-
-		return return_values;
+		auto retval = ENTITY::FIND_ANIM_EVENT_PHASE(animDictionary.is<const char*>() ? animDictionary.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr, p2.is<const char*>() ? p2.as<const char*>() : nullptr, reinterpret_cast<void*>(p3), reinterpret_cast<void*>(p4));
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY_FORCE_ENTITY_AI_AND_ANIMATION_UPDATE(Entity EntityIndex, bool p1)
+	static void LUA_NATIVE_ENTITY_FORCE_ENTITY_AI_AND_ANIMATION_UPDATE(Entity entity, bool p1)
 	{
-		ENTITY::FORCE_ENTITY_AI_AND_ANIMATION_UPDATE(EntityIndex, p1);
+		ENTITY::FORCE_ENTITY_AI_AND_ANIMATION_UPDATE(entity, p1);
 	}
 
 	static float LUA_NATIVE_ENTITY__GET_ENTITY_ANIM_CURRENT_TIME(Entity entity, sol::stack_object animDict, sol::stack_object animName)
@@ -1399,22 +1391,22 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ANIM_EVENT_FIRED(Entity EntityIndex, Hash EventHash)
+	static bool LUA_NATIVE_ENTITY_HAS_ANIM_EVENT_FIRED(Entity entity, Hash actionHash)
 	{
-		auto retval = (bool)ENTITY::HAS_ANIM_EVENT_FIRED(EntityIndex, EventHash);
-		return retval;
+		auto retval = ENTITY::HAS_ANIM_EVENT_FIRED(entity, actionHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_ANIM_FINISHED(Entity EntityIndex, sol::stack_object pAnimDictName, sol::stack_object pAnimName, int animType)
+	static bool LUA_NATIVE_ENTITY_HAS_ENTITY_ANIM_FINISHED(Entity entity, sol::stack_object animDict, sol::stack_object animName, int p3)
 	{
-		auto retval = (bool)ENTITY::HAS_ENTITY_ANIM_FINISHED(EntityIndex, pAnimDictName.is<const char*>() ? pAnimDictName.as<const char*>() : nullptr, pAnimName.is<const char*>() ? pAnimName.as<const char*>() : nullptr, animType);
-		return retval;
+		auto retval = ENTITY::HAS_ENTITY_ANIM_FINISHED(entity, animDict.is<const char*>() ? animDict.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr, p3);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_ENTITY_PLAY_ENTITY_ANIM(Entity EntityIndex, sol::stack_object AnimName, sol::stack_object AnimDictName, float BlendDelta, bool Loop, bool HoldLastFrame, bool DriveToPose, float StartPhase, int AnimFlags)
+	static bool LUA_NATIVE_ENTITY_PLAY_ENTITY_ANIM(Entity entity, sol::stack_object animName, sol::stack_object animDict, float p3, bool loop, bool stayInAnim, bool p6, float delta, Any bitset)
 	{
-		auto retval = (bool)ENTITY::PLAY_ENTITY_ANIM(EntityIndex, AnimName.is<const char*>() ? AnimName.as<const char*>() : nullptr, AnimDictName.is<const char*>() ? AnimDictName.as<const char*>() : nullptr, BlendDelta, Loop, HoldLastFrame, DriveToPose, StartPhase, AnimFlags);
-		return retval;
+		auto retval = ENTITY::PLAY_ENTITY_ANIM(entity, animName.is<const char*>() ? animName.as<const char*>() : nullptr, animDict.is<const char*>() ? animDict.as<const char*>() : nullptr, p3, loop, stayInAnim, p6, delta, bitset);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ENTITY__SET_ENTITY_ANIM_CURRENT_TIME(Entity entity, sol::stack_object animDict, sol::stack_object animName, float time)
@@ -1427,15 +1419,15 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_SET_ENTITY_ANIM_SPEED(entity, animDict.is<const char*>() ? animDict.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr, speedMultiplier);
 	}
 
-	static bool LUA_NATIVE_ENTITY_STOP_ENTITY_ANIM(Entity EntityIndex, sol::stack_object AnimName, sol::stack_object AnimDictName, float BlendDelta)
+	static bool LUA_NATIVE_ENTITY_STOP_ENTITY_ANIM(Entity entity, sol::stack_object animation, sol::stack_object animGroup, float p3)
 	{
-		auto retval = (bool)ENTITY::STOP_ENTITY_ANIM(EntityIndex, AnimName.is<const char*>() ? AnimName.as<const char*>() : nullptr, AnimDictName.is<const char*>() ? AnimDictName.as<const char*>() : nullptr, BlendDelta);
-		return retval;
+		auto retval = ENTITY::STOP_ENTITY_ANIM(entity, animation.is<const char*>() ? animation.as<const char*>() : nullptr, animGroup.is<const char*>() ? animGroup.as<const char*>() : nullptr, p3);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__0x669655FFB29EF1A9(Any p0, Any p1, Any p2, Any p3)
+	static void LUA_NATIVE_ENTITY__SET_MATERIAL_FILL_LEVEL_FOR_ENTITY(Entity entity, int expressionType, sol::stack_object dofName, float fillState)
 	{
-		ENTITY::_0x669655FFB29EF1A9(p0, p1, p2, p3);
+		ENTITY::_SET_MATERIAL_FILL_LEVEL_FOR_ENTITY(entity, expressionType, dofName.is<const char*>() ? dofName.as<const char*>() : nullptr, fillState);
 	}
 
 	static void LUA_NATIVE_ENTITY__ADD_ENTITY_TRACKING_TRAILS(Entity entity)
@@ -1474,9 +1466,9 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY::_0xF41E2979D5BC5370(p0);
 	}
 
-	static Any LUA_NATIVE_ENTITY__0xAAACB74442C1BED3(Any p0)
+	static int LUA_NATIVE_ENTITY__PIN_MAP_ENTITY(Entity entity)
 	{
-		auto retval = ENTITY::_0xAAACB74442C1BED3(p0);
+		auto retval = ENTITY::_PIN_MAP_ENTITY(entity);
 		return retval;
 	}
 
@@ -1486,15 +1478,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__UNPIN_MAP_ENTITY(Entity entity)
+	static void LUA_NATIVE_ENTITY__UNPIN_MAP_ENTITY(int pinId)
 	{
-		ENTITY::_UNPIN_MAP_ENTITY(entity);
+		ENTITY::_UNPIN_MAP_ENTITY(pinId);
 	}
 
 	static bool LUA_NATIVE_ENTITY_IS_MAP_ENTITY_PINNED(Any p0)
 	{
-		auto retval = (bool)ENTITY::IS_MAP_ENTITY_PINNED(p0);
-		return retval;
+		auto retval = ENTITY::IS_MAP_ENTITY_PINNED(p0);
+		return (bool)retval;
 	}
 
 	static Entity LUA_NATIVE_ENTITY__GET_PINNED_MAP_ENTITY(Any p0)
@@ -1503,14 +1495,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_ENTITY__0xEAB3D91D30A344F1(Any p0)
+	static void LUA_NATIVE_ENTITY__ENABLE_STAIRS_STEP_FOR_VOLUME(Volume volume)
 	{
-		ENTITY::_0xEAB3D91D30A344F1(p0);
+		ENTITY::_ENABLE_STAIRS_STEP_FOR_VOLUME(volume);
 	}
 
-	static void LUA_NATIVE_ENTITY__0x37CEB637BA3B1A47(Any p0)
+	static void LUA_NATIVE_ENTITY__DISABLE_STAIRS_STEP_FOR_VOLUME(Volume volume)
 	{
-		ENTITY::_0x37CEB637BA3B1A47(p0);
+		ENTITY::_DISABLE_STAIRS_STEP_FOR_VOLUME(volume);
 	}
 
 	static Any LUA_NATIVE_ENTITY__0x350E9211074955AF(Any p0, Any p1)
@@ -1541,13 +1533,13 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("HAS_ENTITY_BEEN_DAMAGED_BY_ANY_VEHICLE", LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ANY_VEHICLE);
 		ENTITY.set_function("HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY", LUA_NATIVE_ENTITY_HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY);
 		ENTITY.set_function("_0x3EC28DA1FFAC9DDD", LUA_NATIVE_ENTITY__0x3EC28DA1FFAC9DDD);
-		ENTITY.set_function("_0xAF72EC7E1B54539B", LUA_NATIVE_ENTITY__0xAF72EC7E1B54539B);
+		ENTITY.set_function("_GET_LAST_ENTITY_TO_DAMAGE_ENTITY", LUA_NATIVE_ENTITY__GET_LAST_ENTITY_TO_DAMAGE_ENTITY);
 		ENTITY.set_function("HAS_ENTITY_CLEAR_LOS_TO_ENTITY", LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_ENTITY);
 		ENTITY.set_function("HAS_ENTITY_CLEAR_LOS_TO_COORD", LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_COORD);
 		ENTITY.set_function("HAS_ENTITY_CLEAR_LOS_TO_ENTITY_IN_FRONT", LUA_NATIVE_ENTITY_HAS_ENTITY_CLEAR_LOS_TO_ENTITY_IN_FRONT);
 		ENTITY.set_function("HAS_ENTITY_COLLIDED_WITH_ANYTHING", LUA_NATIVE_ENTITY_HAS_ENTITY_COLLIDED_WITH_ANYTHING);
-		ENTITY.set_function("_0x6D58167F62238284", LUA_NATIVE_ENTITY__0x6D58167F62238284);
-		ENTITY.set_function("_0xDFC2B226D56D85F6", LUA_NATIVE_ENTITY__0xDFC2B226D56D85F6);
+		ENTITY.set_function("_GET_COLLISION_INTENSITY", LUA_NATIVE_ENTITY__GET_COLLISION_INTENSITY);
+		ENTITY.set_function("_GET_ENTITY_COLLISION_INTENSITY", LUA_NATIVE_ENTITY__GET_ENTITY_COLLISION_INTENSITY);
 		ENTITY.set_function("GET_ANIM_DURATION", LUA_NATIVE_ENTITY_GET_ANIM_DURATION);
 		ENTITY.set_function("GET_ENTITY_ATTACHED_TO", LUA_NATIVE_ENTITY_GET_ENTITY_ATTACHED_TO);
 		ENTITY.set_function("GET_ENTITY_COORDS", LUA_NATIVE_ENTITY_GET_ENTITY_COORDS);
@@ -1585,7 +1577,7 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("GET_VEHICLE_INDEX_FROM_ENTITY_INDEX", LUA_NATIVE_ENTITY_GET_VEHICLE_INDEX_FROM_ENTITY_INDEX);
 		ENTITY.set_function("GET_WORLD_POSITION_OF_ENTITY_BONE", LUA_NATIVE_ENTITY_GET_WORLD_POSITION_OF_ENTITY_BONE);
 		ENTITY.set_function("_0x5E214112806591EA", LUA_NATIVE_ENTITY__0x5E214112806591EA);
-		ENTITY.set_function("_0x3AB3A77672F6473F", LUA_NATIVE_ENTITY__0x3AB3A77672F6473F);
+		ENTITY.set_function("_GET_HEADING_OF_ENTITY_BONE", LUA_NATIVE_ENTITY__GET_HEADING_OF_ENTITY_BONE);
 		ENTITY.set_function("GET_NEAREST_PLAYER_TO_ENTITY", LUA_NATIVE_ENTITY_GET_NEAREST_PLAYER_TO_ENTITY);
 		ENTITY.set_function("GET_NEAREST_PLAYER_TO_ENTITY_ON_TEAM", LUA_NATIVE_ENTITY_GET_NEAREST_PLAYER_TO_ENTITY_ON_TEAM);
 		ENTITY.set_function("GET_NEAREST_PARTICIPANT_TO_ENTITY", LUA_NATIVE_ENTITY_GET_NEAREST_PARTICIPANT_TO_ENTITY);
@@ -1629,7 +1621,7 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("IS_ENTITY_VISIBLE", LUA_NATIVE_ENTITY_IS_ENTITY_VISIBLE);
 		ENTITY.set_function("_0xFF9965C47FA404DA", LUA_NATIVE_ENTITY__0xFF9965C47FA404DA);
 		ENTITY.set_function("IS_ENTITY_VISIBLE_TO_SCRIPT", LUA_NATIVE_ENTITY_IS_ENTITY_VISIBLE_TO_SCRIPT);
-		ENTITY.set_function("_0x3F08C6163A4AB1D6", LUA_NATIVE_ENTITY__0x3F08C6163A4AB1D6);
+		ENTITY.set_function("_REQUEST_ENTITY_VISIBILITY_TRACKING", LUA_NATIVE_ENTITY__REQUEST_ENTITY_VISIBILITY_TRACKING);
 		ENTITY.set_function("_0x0DB41D59E0F1502B", LUA_NATIVE_ENTITY__0x0DB41D59E0F1502B);
 		ENTITY.set_function("_IS_TRACKED_ENTITY_VISIBLE", LUA_NATIVE_ENTITY__IS_TRACKED_ENTITY_VISIBLE);
 		ENTITY.set_function("IS_ENTITY_OCCLUDED", LUA_NATIVE_ENTITY_IS_ENTITY_OCCLUDED);
@@ -1652,11 +1644,11 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("_IS_CARRIABLE_MODEL", LUA_NATIVE_ENTITY__IS_CARRIABLE_MODEL);
 		ENTITY.set_function("_GET_CARRIABLE_FROM_ENTITY", LUA_NATIVE_ENTITY__GET_CARRIABLE_FROM_ENTITY);
 		ENTITY.set_function("_SET_ENTITY_CARCASS_TYPE", LUA_NATIVE_ENTITY__SET_ENTITY_CARCASS_TYPE);
-		ENTITY.set_function("_0x2A77EF9BEC8518F4", LUA_NATIVE_ENTITY__0x2A77EF9BEC8518F4);
+		ENTITY.set_function("_GET_CARCASS_FROM_PELT", LUA_NATIVE_ENTITY__GET_CARCASS_FROM_PELT);
 		ENTITY.set_function("_DELETE_CARRIABLE", LUA_NATIVE_ENTITY__DELETE_CARRIABLE);
 		ENTITY.set_function("_IS_ENTITY_FULLY_LOOTED", LUA_NATIVE_ENTITY__IS_ENTITY_FULLY_LOOTED);
 		ENTITY.set_function("_SET_ENTITY_FULLY_LOOTED", LUA_NATIVE_ENTITY__SET_ENTITY_FULLY_LOOTED);
-		ENTITY.set_function("_0xEF2D9ED7CE684F08", LUA_NATIVE_ENTITY__0xEF2D9ED7CE684F08);
+		ENTITY.set_function("_FIND_ENTITY_LOOTING_PED", LUA_NATIVE_ENTITY__FIND_ENTITY_LOOTING_PED);
 		ENTITY.set_function("_0x0CCEFC6C2C95DA2A", LUA_NATIVE_ENTITY__0x0CCEFC6C2C95DA2A);
 		ENTITY.set_function("_0x383F64263F946E45", LUA_NATIVE_ENTITY__0x383F64263F946E45);
 		ENTITY.set_function("_0x8E10DF0FFA63FB65", LUA_NATIVE_ENTITY__0x8E10DF0FFA63FB65);
@@ -1664,15 +1656,15 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("_SET_ENTITY_CARRYING_FLAG", LUA_NATIVE_ENTITY__SET_ENTITY_CARRYING_FLAG);
 		ENTITY.set_function("_0xC3ABCFBC7D74AFA5", LUA_NATIVE_ENTITY__0xC3ABCFBC7D74AFA5);
 		ENTITY.set_function("_0x371D179701D9C082", LUA_NATIVE_ENTITY__0x371D179701D9C082);
-		ENTITY.set_function("_0xA48E4801DEBDF7E4", LUA_NATIVE_ENTITY__0xA48E4801DEBDF7E4);
+		ENTITY.set_function("_SET_CARRIABLE_PICKUP_LIGHT", LUA_NATIVE_ENTITY__SET_CARRIABLE_PICKUP_LIGHT);
 		ENTITY.set_function("_GET_IS_CARRIABLE_PELT", LUA_NATIVE_ENTITY__GET_IS_CARRIABLE_PELT);
 		ENTITY.set_function("_0xF59FDE7B4D31A630", LUA_NATIVE_ENTITY__0xF59FDE7B4D31A630);
-		ENTITY.set_function("_0x120376C23F019C6C", LUA_NATIVE_ENTITY__0x120376C23F019C6C);
+		ENTITY.set_function("_GET_ENTITY_ALBEDO", LUA_NATIVE_ENTITY__GET_ENTITY_ALBEDO);
 		ENTITY.set_function("_0x5744562E973E33CD", LUA_NATIVE_ENTITY__0x5744562E973E33CD);
-		ENTITY.set_function("_0xDD03FC2089AD093C", LUA_NATIVE_ENTITY__0xDD03FC2089AD093C);
+		ENTITY.set_function("_SET_ANIMAL_PELT_TEXTURE", LUA_NATIVE_ENTITY__SET_ANIMAL_PELT_TEXTURE);
 		ENTITY.set_function("_0xB16C780C51E51E2B", LUA_NATIVE_ENTITY__0xB16C780C51E51E2B);
 		ENTITY.set_function("_0xEF259AA1E097E0AD", LUA_NATIVE_ENTITY__0xEF259AA1E097E0AD);
-		ENTITY.set_function("_0xBD94CECFB2D65119", LUA_NATIVE_ENTITY__0xBD94CECFB2D65119);
+		ENTITY.set_function("_SET_AUTO_PICKUP", LUA_NATIVE_ENTITY__SET_AUTO_PICKUP);
 		ENTITY.set_function("_SET_ENTITY_CUSTOM_PICKUP_RADIUS", LUA_NATIVE_ENTITY__SET_ENTITY_CUSTOM_PICKUP_RADIUS);
 		ENTITY.set_function("_0xE75EEA8DB59A9F39", LUA_NATIVE_ENTITY__0xE75EEA8DB59A9F39);
 		ENTITY.set_function("_0x188736456D1DEDE6", LUA_NATIVE_ENTITY__0x188736456D1DEDE6);
@@ -1682,8 +1674,7 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("ATTACH_ENTITY_TO_ENTITY", LUA_NATIVE_ENTITY_ATTACH_ENTITY_TO_ENTITY);
 		ENTITY.set_function("ATTACH_ENTITY_TO_ENTITY_PHYSICALLY", LUA_NATIVE_ENTITY_ATTACH_ENTITY_TO_ENTITY_PHYSICALLY);
 		ENTITY.set_function("_ATTACH_ENTITY_TO_COORDS_PHYSICALLY", LUA_NATIVE_ENTITY__ATTACH_ENTITY_TO_COORDS_PHYSICALLY);
-		ENTITY.set_function("_0x445D7D8EA66E373E", LUA_NATIVE_ENTITY__0x445D7D8EA66E373E);
-		ENTITY.set_function("_0x16908E859C3AB698", LUA_NATIVE_ENTITY__0x16908E859C3AB698);
+		ENTITY.set_function("_SET_ENTITY_ATTACHED_OFFSET", LUA_NATIVE_ENTITY__SET_ENTITY_ATTACHED_OFFSET);
 		ENTITY.set_function("GET_ENTITY_BONE_INDEX_BY_NAME", LUA_NATIVE_ENTITY_GET_ENTITY_BONE_INDEX_BY_NAME);
 		ENTITY.set_function("CLEAR_ENTITY_LAST_DAMAGE_ENTITY", LUA_NATIVE_ENTITY_CLEAR_ENTITY_LAST_DAMAGE_ENTITY);
 		ENTITY.set_function("DELETE_ENTITY", LUA_NATIVE_ENTITY_DELETE_ENTITY);
@@ -1699,8 +1690,8 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("SET_OBJECT_AS_NO_LONGER_NEEDED", LUA_NATIVE_ENTITY_SET_OBJECT_AS_NO_LONGER_NEEDED);
 		ENTITY.set_function("_0x20FAEE47427A4497", LUA_NATIVE_ENTITY__0x20FAEE47427A4497);
 		ENTITY.set_function("_DOES_THREAD_OWN_THIS_ENTITY", LUA_NATIVE_ENTITY__DOES_THREAD_OWN_THIS_ENTITY);
-		ENTITY.set_function("_0x56E0735D6273B227", LUA_NATIVE_ENTITY__0x56E0735D6273B227);
-		ENTITY.set_function("_0xC0EDEF16D90661EE", LUA_NATIVE_ENTITY__0xC0EDEF16D90661EE);
+		ENTITY.set_function("_SET_ENTITY_DISABLE_FIRE", LUA_NATIVE_ENTITY__SET_ENTITY_DISABLE_FIRE);
+		ENTITY.set_function("_SET_ENTITY_ANIM_AGE", LUA_NATIVE_ENTITY__SET_ENTITY_ANIM_AGE);
 		ENTITY.set_function("_0x0FD7D7C232876E72", LUA_NATIVE_ENTITY__0x0FD7D7C232876E72);
 		ENTITY.set_function("_0x0939E773925C4719", LUA_NATIVE_ENTITY__0x0939E773925C4719);
 		ENTITY.set_function("SET_ENTITY_CAN_BE_DAMAGED", LUA_NATIVE_ENTITY_SET_ENTITY_CAN_BE_DAMAGED);
@@ -1719,12 +1710,12 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("_SET_ENTITY_COORDS_AND_HEADING_NO_OFFSET", LUA_NATIVE_ENTITY__SET_ENTITY_COORDS_AND_HEADING_NO_OFFSET);
 		ENTITY.set_function("SET_ENTITY_HEALTH", LUA_NATIVE_ENTITY_SET_ENTITY_HEALTH);
 		ENTITY.set_function("SET_ENTITY_INVINCIBLE", LUA_NATIVE_ENTITY_SET_ENTITY_INVINCIBLE);
-		ENTITY.set_function("_0xAF7F3099B9FEB535", LUA_NATIVE_ENTITY__0xAF7F3099B9FEB535);
+		ENTITY.set_function("_SET_ENTITY_LOCKON_POINT_OFFSET", LUA_NATIVE_ENTITY__SET_ENTITY_LOCKON_POINT_OFFSET);
 		ENTITY.set_function("SET_ENTITY_IS_TARGET_PRIORITY", LUA_NATIVE_ENTITY_SET_ENTITY_IS_TARGET_PRIORITY);
 		ENTITY.set_function("_0xB38A29CCD5447783", LUA_NATIVE_ENTITY__0xB38A29CCD5447783);
 		ENTITY.set_function("_SET_ENTITY_THREAT_TIER", LUA_NATIVE_ENTITY__SET_ENTITY_THREAT_TIER);
 		ENTITY.set_function("_GET_ENTITY_THREAT_TIER", LUA_NATIVE_ENTITY__GET_ENTITY_THREAT_TIER);
-		ENTITY.set_function("_0x2D40BCBFE9305DEA", LUA_NATIVE_ENTITY__0x2D40BCBFE9305DEA);
+		ENTITY.set_function("_SET_ENTITY_LIGHTS_OFF", LUA_NATIVE_ENTITY__SET_ENTITY_LIGHTS_OFF);
 		ENTITY.set_function("_SET_ENTITY_LIGHTS_ENABLED", LUA_NATIVE_ENTITY__SET_ENTITY_LIGHTS_ENABLED);
 		ENTITY.set_function("SET_ENTITY_LOAD_COLLISION_FLAG", LUA_NATIVE_ENTITY_SET_ENTITY_LOAD_COLLISION_FLAG);
 		ENTITY.set_function("HAS_COLLISION_LOADED_AROUND_ENTITY", LUA_NATIVE_ENTITY_HAS_COLLISION_LOADED_AROUND_ENTITY);
@@ -1735,7 +1726,7 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("_GET_ENTITY_PROOFS", LUA_NATIVE_ENTITY__GET_ENTITY_PROOFS);
 		ENTITY.set_function("SET_ENTITY_QUATERNION", LUA_NATIVE_ENTITY_SET_ENTITY_QUATERNION);
 		ENTITY.set_function("SET_ENTITY_ROTATION", LUA_NATIVE_ENTITY_SET_ENTITY_ROTATION);
-		ENTITY.set_function("_0xD45BB89B53FC0CFD", LUA_NATIVE_ENTITY__0xD45BB89B53FC0CFD);
+		ENTITY.set_function("_SET_ENTITY_ROTATION_PARALLEL_TO_LINE", LUA_NATIVE_ENTITY__SET_ENTITY_ROTATION_PARALLEL_TO_LINE);
 		ENTITY.set_function("SET_ENTITY_VISIBLE", LUA_NATIVE_ENTITY_SET_ENTITY_VISIBLE);
 		ENTITY.set_function("_0x80FDEB3A9E9AA578", LUA_NATIVE_ENTITY__0x80FDEB3A9E9AA578);
 		ENTITY.set_function("_0x9C6906EF8CB20C5F", LUA_NATIVE_ENTITY__0x9C6906EF8CB20C5F);
@@ -1756,7 +1747,7 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("CREATE_MODEL_HIDE", LUA_NATIVE_ENTITY_CREATE_MODEL_HIDE);
 		ENTITY.set_function("CREATE_MODEL_HIDE_EXCLUDING_SCRIPT_OBJECTS", LUA_NATIVE_ENTITY_CREATE_MODEL_HIDE_EXCLUDING_SCRIPT_OBJECTS);
 		ENTITY.set_function("REMOVE_MODEL_HIDE", LUA_NATIVE_ENTITY_REMOVE_MODEL_HIDE);
-		ENTITY.set_function("_0xD4636C2EDB0DEA8A", LUA_NATIVE_ENTITY__0xD4636C2EDB0DEA8A);
+		ENTITY.set_function("_IS_BATCH_MODEL", LUA_NATIVE_ENTITY__IS_BATCH_MODEL);
 		ENTITY.set_function("CREATE_FORCED_OBJECT", LUA_NATIVE_ENTITY_CREATE_FORCED_OBJECT);
 		ENTITY.set_function("REMOVE_FORCED_OBJECT", LUA_NATIVE_ENTITY_REMOVE_FORCED_OBJECT);
 		ENTITY.set_function("SET_ENTITY_NO_COLLISION_ENTITY", LUA_NATIVE_ENTITY_SET_ENTITY_NO_COLLISION_ENTITY);
@@ -1768,9 +1759,9 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("GET_MATCHING_ENTITIES", LUA_NATIVE_ENTITY_GET_MATCHING_ENTITIES);
 		ENTITY.set_function("_GET_ENTITIES_IN_VOLUME", LUA_NATIVE_ENTITY__GET_ENTITIES_IN_VOLUME);
 		ENTITY.set_function("_SEARCH_BUILDING_POOL_FOR_ENTITY_WITH_THIS_MODEL", LUA_NATIVE_ENTITY__SEARCH_BUILDING_POOL_FOR_ENTITY_WITH_THIS_MODEL);
-		ENTITY.set_function("_0xC2E71D7E0A7B4C89", LUA_NATIVE_ENTITY__0xC2E71D7E0A7B4C89);
-		ENTITY.set_function("_0x6C31B06E91518269", LUA_NATIVE_ENTITY__0x6C31B06E91518269);
-		ENTITY.set_function("_0x119A5714578F4E05", LUA_NATIVE_ENTITY__0x119A5714578F4E05);
+		ENTITY.set_function("_IS_TRAIN_INTERIOR_LOADED", LUA_NATIVE_ENTITY__IS_TRAIN_INTERIOR_LOADED);
+		ENTITY.set_function("_PRELOAD_ENTITY_INTERIOR", LUA_NATIVE_ENTITY__PRELOAD_ENTITY_INTERIOR);
+		ENTITY.set_function("_FORCE_TRAIN_WAGON_POPULATION", LUA_NATIVE_ENTITY__FORCE_TRAIN_WAGON_POPULATION);
 		ENTITY.set_function("_GET_ENTITY_BY_DOORHASH", LUA_NATIVE_ENTITY__GET_ENTITY_BY_DOORHASH);
 		ENTITY.set_function("FIND_ANIM_EVENT_PHASE", LUA_NATIVE_ENTITY_FIND_ANIM_EVENT_PHASE);
 		ENTITY.set_function("FORCE_ENTITY_AI_AND_ANIMATION_UPDATE", LUA_NATIVE_ENTITY_FORCE_ENTITY_AI_AND_ANIMATION_UPDATE);
@@ -1783,7 +1774,7 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("_SET_ENTITY_ANIM_CURRENT_TIME", LUA_NATIVE_ENTITY__SET_ENTITY_ANIM_CURRENT_TIME);
 		ENTITY.set_function("_SET_ENTITY_ANIM_SPEED", LUA_NATIVE_ENTITY__SET_ENTITY_ANIM_SPEED);
 		ENTITY.set_function("STOP_ENTITY_ANIM", LUA_NATIVE_ENTITY_STOP_ENTITY_ANIM);
-		ENTITY.set_function("_0x669655FFB29EF1A9", LUA_NATIVE_ENTITY__0x669655FFB29EF1A9);
+		ENTITY.set_function("_SET_MATERIAL_FILL_LEVEL_FOR_ENTITY", LUA_NATIVE_ENTITY__SET_MATERIAL_FILL_LEVEL_FOR_ENTITY);
 		ENTITY.set_function("_ADD_ENTITY_TRACKING_TRAILS", LUA_NATIVE_ENTITY__ADD_ENTITY_TRACKING_TRAILS);
 		ENTITY.set_function("_0x5826EFD6D73C4DE5", LUA_NATIVE_ENTITY__0x5826EFD6D73C4DE5);
 		ENTITY.set_function("_PAUSE_ENTITY_TRACKING", LUA_NATIVE_ENTITY__PAUSE_ENTITY_TRACKING);
@@ -1791,13 +1782,13 @@ namespace Terminus::LuaJIT::Natives
 		ENTITY.set_function("_0xC76E94A78127412B", LUA_NATIVE_ENTITY__0xC76E94A78127412B);
 		ENTITY.set_function("_0x7F20092547B4DDEA", LUA_NATIVE_ENTITY__0x7F20092547B4DDEA);
 		ENTITY.set_function("_0xF41E2979D5BC5370", LUA_NATIVE_ENTITY__0xF41E2979D5BC5370);
-		ENTITY.set_function("_0xAAACB74442C1BED3", LUA_NATIVE_ENTITY__0xAAACB74442C1BED3);
+		ENTITY.set_function("_PIN_MAP_ENTITY", LUA_NATIVE_ENTITY__PIN_MAP_ENTITY);
 		ENTITY.set_function("PIN_CLOSEST_MAP_ENTITY", LUA_NATIVE_ENTITY_PIN_CLOSEST_MAP_ENTITY);
 		ENTITY.set_function("_UNPIN_MAP_ENTITY", LUA_NATIVE_ENTITY__UNPIN_MAP_ENTITY);
 		ENTITY.set_function("IS_MAP_ENTITY_PINNED", LUA_NATIVE_ENTITY_IS_MAP_ENTITY_PINNED);
 		ENTITY.set_function("_GET_PINNED_MAP_ENTITY", LUA_NATIVE_ENTITY__GET_PINNED_MAP_ENTITY);
-		ENTITY.set_function("_0xEAB3D91D30A344F1", LUA_NATIVE_ENTITY__0xEAB3D91D30A344F1);
-		ENTITY.set_function("_0x37CEB637BA3B1A47", LUA_NATIVE_ENTITY__0x37CEB637BA3B1A47);
+		ENTITY.set_function("_ENABLE_STAIRS_STEP_FOR_VOLUME", LUA_NATIVE_ENTITY__ENABLE_STAIRS_STEP_FOR_VOLUME);
+		ENTITY.set_function("_DISABLE_STAIRS_STEP_FOR_VOLUME", LUA_NATIVE_ENTITY__DISABLE_STAIRS_STEP_FOR_VOLUME);
 		ENTITY.set_function("_0x350E9211074955AF", LUA_NATIVE_ENTITY__0x350E9211074955AF);
 		ENTITY.set_function("_0x898586729DB5221D", LUA_NATIVE_ENTITY__0x898586729DB5221D);
 		ENTITY.set_function("_0xE9E7A0BAC7F57746", LUA_NATIVE_ENTITY__0xE9E7A0BAC7F57746);

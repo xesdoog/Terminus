@@ -35,8 +35,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_TELEMETRY__TELEMETRY_CREATE_UUID(uintptr_t uuid)
 	{
-		auto retval = (bool)TELEMETRY::_TELEMETRY_CREATE_UUID((Any*)uuid);
-		return retval;
+		auto retval = TELEMETRY::_TELEMETRY_CREATE_UUID(reinterpret_cast<void*>(uuid));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_MATCH_QUEUE(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6)
@@ -46,7 +46,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_MATCH_STARTED(uintptr_t p0, uintptr_t p1)
 	{
-		TELEMETRY::_TELEMETRY_MATCH_STARTED((Any*)p0, (Any*)p1);
+		TELEMETRY::_TELEMETRY_MATCH_STARTED(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1));
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_MATCH_OVER(Any p0, Any p1, Any p2, Any p3, Any p4)
@@ -56,7 +56,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_MATCH_VOTE(uintptr_t p0, uintptr_t p1)
 	{
-		TELEMETRY::_TELEMETRY_MATCH_VOTE((Any*)p0, (Any*)p1);
+		TELEMETRY::_TELEMETRY_MATCH_VOTE(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1));
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_LOBBY_PROGRESSION(Any p0, Any p1, Any p2, Any p3)
@@ -76,7 +76,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_ANIMAL_SKINNED(Hash type, uintptr_t items)
 	{
-		TELEMETRY::_TELEMETRY_ANIMAL_SKINNED(type, (Any*)items);
+		TELEMETRY::_TELEMETRY_ANIMAL_SKINNED(type, reinterpret_cast<void*>(items));
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_CAMP_CREATED(Any p0)
@@ -246,14 +246,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_TELEMETRY__TELEMETRY_TRIGGER_TRANSACTION_REQUEST(uintptr_t requestId, uintptr_t transactionId)
 	{
-		auto retval = (bool)TELEMETRY::_TELEMETRY_TRIGGER_TRANSACTION_REQUEST((Any*)requestId, (Any*)transactionId);
-		return retval;
+		auto retval = TELEMETRY::_TELEMETRY_TRIGGER_TRANSACTION_REQUEST(reinterpret_cast<void*>(requestId), reinterpret_cast<void*>(transactionId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_TELEMETRY__TRY_GET_TELEMETRY_ID_FROM_TRANSACTION_ID(uintptr_t transactionId, uintptr_t requestId)
 	{
-		auto retval = (bool)TELEMETRY::_TRY_GET_TELEMETRY_ID_FROM_TRANSACTION_ID((Any*)transactionId, (Any*)requestId);
-		return retval;
+		auto retval = TELEMETRY::_TRY_GET_TELEMETRY_ID_FROM_TRANSACTION_ID(reinterpret_cast<void*>(transactionId), reinterpret_cast<void*>(requestId));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_ROLE_BOUNTY(Any p0)
@@ -263,7 +263,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_BOUNTY_TARGET(uintptr_t data)
 	{
-		TELEMETRY::_TELEMETRY_BOUNTY_TARGET((Any*)data);
+		TELEMETRY::_TELEMETRY_BOUNTY_TARGET(reinterpret_cast<void*>(data));
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_PRISON(Any transactionId, Any bountyAmount, Ped ped, Any completionType, Any jailTimeServed, Any jailTimeLeft, Any posseRole)
@@ -378,17 +378,22 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_CUSTOM(uintptr_t args)
 	{
-		TELEMETRY::_TELEMETRY_CUSTOM((Any*)args);
+		TELEMETRY::_TELEMETRY_CUSTOM(reinterpret_cast<void*>(args));
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_MATCH_NOMINATION(uintptr_t args)
 	{
-		TELEMETRY::_TELEMETRY_MATCH_NOMINATION((Any*)args);
+		TELEMETRY::_TELEMETRY_MATCH_NOMINATION(reinterpret_cast<void*>(args));
 	}
 
 	static void LUA_NATIVE_TELEMETRY__TELEMETRY_CHAR_CREATOR(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6)
 	{
 		TELEMETRY::_TELEMETRY_CHAR_CREATOR(p0, p1, p2, p3, p4, p5, p6);
+	}
+
+	static void LUA_NATIVE_TELEMETRY__0x6F5BC5C4EAB42B15(int linkID, int type, sol::stack_object contentId)
+	{
+		TELEMETRY::_0x6F5BC5C4EAB42B15(linkID, type, contentId.is<const char*>() ? contentId.as<const char*>() : nullptr);
 	}
 
 	void RegisterNatives_TELEMETRY(sol::state& L)
@@ -471,5 +476,6 @@ namespace Terminus::LuaJIT::Natives
 		TELEMETRY.set_function("_TELEMETRY_CUSTOM", LUA_NATIVE_TELEMETRY__TELEMETRY_CUSTOM);
 		TELEMETRY.set_function("_TELEMETRY_MATCH_NOMINATION", LUA_NATIVE_TELEMETRY__TELEMETRY_MATCH_NOMINATION);
 		TELEMETRY.set_function("_TELEMETRY_CHAR_CREATOR", LUA_NATIVE_TELEMETRY__TELEMETRY_CHAR_CREATOR);
+		TELEMETRY.set_function("_0x6F5BC5C4EAB42B15", LUA_NATIVE_TELEMETRY__0x6F5BC5C4EAB42B15);
 	}
 }

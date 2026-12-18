@@ -3,9 +3,9 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static Ped LUA_NATIVE_PLAYER_GET_PLAYER_PED(Player PlayerIndex)
+	static Ped LUA_NATIVE_PLAYER_GET_PLAYER_PED(Player player)
 	{
-		auto retval = PLAYER::GET_PLAYER_PED(PlayerIndex);
+		auto retval = PLAYER::GET_PLAYER_PED(player);
 		return retval;
 	}
 
@@ -20,37 +20,37 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x325434C68358D282(toggle);
 	}
 
-	static Ped LUA_NATIVE_PLAYER_GET_PLAYER_PED_SCRIPT_INDEX(Player PlayerIndex)
+	static Ped LUA_NATIVE_PLAYER_GET_PLAYER_PED_SCRIPT_INDEX(Player player)
 	{
-		auto retval = PLAYER::GET_PLAYER_PED_SCRIPT_INDEX(PlayerIndex);
+		auto retval = PLAYER::GET_PLAYER_PED_SCRIPT_INDEX(player);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_MODEL(Player PlayerIndex, Hash PlayerModelHashKey, bool p2)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_MODEL(Player player, Hash modelHash, bool p2)
 	{
-		PLAYER::SET_PLAYER_MODEL(PlayerIndex, PlayerModelHashKey, p2);
+		PLAYER::SET_PLAYER_MODEL(player, modelHash, p2);
 	}
 
 	static bool LUA_NATIVE_PLAYER__NETWORK_HAS_PLAYER_VALID_PED(Player player)
 	{
-		auto retval = (bool)PLAYER::_NETWORK_HAS_PLAYER_VALID_PED(player);
+		auto retval = PLAYER::_NETWORK_HAS_PLAYER_VALID_PED(player);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_PLAYER_GET_PLAYER_TEAM(Player player)
+	{
+		auto retval = PLAYER::GET_PLAYER_TEAM(player);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PLAYER_GET_PLAYER_TEAM(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_TEAM(Player player, int team, bool bRestrictToThisScript)
 	{
-		auto retval = PLAYER::GET_PLAYER_TEAM(PlayerIndex);
-		return retval;
+		PLAYER::SET_PLAYER_TEAM(player, team, bRestrictToThisScript);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_TEAM(Player PlayerIndex, int Team, bool bRestrictToThisScript)
+	static const char* LUA_NATIVE_PLAYER_GET_PLAYER_NAME(Player player)
 	{
-		PLAYER::SET_PLAYER_TEAM(PlayerIndex, Team, bRestrictToThisScript);
-	}
-
-	static const char* LUA_NATIVE_PLAYER_GET_PLAYER_NAME(Player PlayerIndex)
-	{
-		auto retval = PLAYER::GET_PLAYER_NAME(PlayerIndex);
+		auto retval = PLAYER::GET_PLAYER_NAME(player);
 		return retval;
 	}
 
@@ -60,9 +60,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static float LUA_NATIVE_PLAYER_GET_WANTED_LEVEL_RADIUS(int WantedLevel)
+	static float LUA_NATIVE_PLAYER_GET_WANTED_LEVEL_RADIUS(int wantedLevel)
 	{
-		auto retval = PLAYER::GET_WANTED_LEVEL_RADIUS(WantedLevel);
+		auto retval = PLAYER::GET_WANTED_LEVEL_RADIUS(wantedLevel);
 		return retval;
 	}
 
@@ -72,42 +72,42 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_WANTED_LEVEL(Player PlayerIndex, int WantedLevel, bool bDelayLawResponse)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_WANTED_LEVEL(Player player, int wantedLevel, bool disableNoMission)
 	{
-		PLAYER::SET_PLAYER_WANTED_LEVEL(PlayerIndex, WantedLevel, bDelayLawResponse);
+		PLAYER::SET_PLAYER_WANTED_LEVEL(player, wantedLevel, disableNoMission);
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_WANTED_LEVEL_GREATER(Player PlayerIndex, int WantedLevel)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_WANTED_LEVEL_GREATER(Player player, int wantedLevel)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_WANTED_LEVEL_GREATER(PlayerIndex, WantedLevel);
+		auto retval = PLAYER::IS_PLAYER_WANTED_LEVEL_GREATER(player, wantedLevel);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_PLAYER_CLEAR_PLAYER_WANTED_LEVEL(Player player)
+	{
+		PLAYER::CLEAR_PLAYER_WANTED_LEVEL(player);
+	}
+
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_DEAD(Player player)
+	{
+		auto retval = PLAYER::IS_PLAYER_DEAD(player);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_CONTROL(Player player, bool toggle, int flags, bool bPreventHeadingChange)
+	{
+		PLAYER::SET_PLAYER_CONTROL(player, toggle, flags, bPreventHeadingChange);
+	}
+
+	static int LUA_NATIVE_PLAYER_GET_PLAYER_WANTED_LEVEL(Player player)
+	{
+		auto retval = PLAYER::GET_PLAYER_WANTED_LEVEL(player);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_CLEAR_PLAYER_WANTED_LEVEL(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_SET_MAX_WANTED_LEVEL(int maxWantedLevel)
 	{
-		PLAYER::CLEAR_PLAYER_WANTED_LEVEL(PlayerIndex);
-	}
-
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_DEAD(Player PlayerIndex)
-	{
-		auto retval = (bool)PLAYER::IS_PLAYER_DEAD(PlayerIndex);
-		return retval;
-	}
-
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_CONTROL(Player iPlayerIndex, bool bSetControlOn, int iFlags, bool bPreventHeadingChange)
-	{
-		PLAYER::SET_PLAYER_CONTROL(iPlayerIndex, bSetControlOn, iFlags, bPreventHeadingChange);
-	}
-
-	static int LUA_NATIVE_PLAYER_GET_PLAYER_WANTED_LEVEL(Player PlayerIndex)
-	{
-		auto retval = PLAYER::GET_PLAYER_WANTED_LEVEL(PlayerIndex);
-		return retval;
-	}
-
-	static void LUA_NATIVE_PLAYER_SET_MAX_WANTED_LEVEL(int NewMaxLevel)
-	{
-		PLAYER::SET_MAX_WANTED_LEVEL(NewMaxLevel);
+		PLAYER::SET_MAX_WANTED_LEVEL(maxWantedLevel);
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_MAX_WANTED_LEVEL_2(int maxWantedLevel)
@@ -115,26 +115,26 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_SET_MAX_WANTED_LEVEL_2(maxWantedLevel);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_POLICE_RADAR_BLIPS(bool bBlips)
+	static void LUA_NATIVE_PLAYER_SET_POLICE_RADAR_BLIPS(bool toggle)
 	{
-		PLAYER::SET_POLICE_RADAR_BLIPS(bBlips);
+		PLAYER::SET_POLICE_RADAR_BLIPS(toggle);
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_PLAYING(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_PLAYING(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_PLAYING(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_PLAYING(player);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_EVERYONE_IGNORE_PLAYER(Player PlayerIndex, bool IgnorePlayer)
+	static void LUA_NATIVE_PLAYER_SET_EVERYONE_IGNORE_PLAYER(Player player, bool toggle)
 	{
-		PLAYER::SET_EVERYONE_IGNORE_PLAYER(PlayerIndex, IgnorePlayer);
+		PLAYER::SET_EVERYONE_IGNORE_PLAYER(player, toggle);
 	}
 
 	static bool LUA_NATIVE_PLAYER_GET_IS_PLAYER_UI_PROMPT_ACTIVE(Player player, int p1)
 	{
-		auto retval = (bool)PLAYER::GET_IS_PLAYER_UI_PROMPT_ACTIVE(player, p1);
-		return retval;
+		auto retval = PLAYER::GET_IS_PLAYER_UI_PROMPT_ACTIVE(player, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__MODIFY_PLAYER_UI_PROMPT(Player player, int promptType, int promptMode, bool disabled)
@@ -144,8 +144,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__GET_PLAYER_UI_PROMPT_IS_DISABLED(Player player, int promptType, int promptMode)
 	{
-		auto retval = (bool)PLAYER::_GET_PLAYER_UI_PROMPT_IS_DISABLED(player, promptType, promptMode);
-		return retval;
+		auto retval = PLAYER::_GET_PLAYER_UI_PROMPT_IS_DISABLED(player, promptType, promptMode);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__MODIFY_PLAYER_UI_PROMPT_FOR_PED(Player player, Ped ped, int promptType, int promptMode, bool enabled)
@@ -155,8 +155,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__GET_PLAYER_UI_PROMPT_FOR_PED_IS_ENABLED(Player player, Ped ped, int promptType, int promptMode)
 	{
-		auto retval = (bool)PLAYER::_GET_PLAYER_UI_PROMPT_FOR_PED_IS_ENABLED(player, ped, promptType, promptMode);
-		return retval;
+		auto retval = PLAYER::_GET_PLAYER_UI_PROMPT_FOR_PED_IS_ENABLED(player, ped, promptType, promptMode);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0x93624B36E8851B42(Player player)
@@ -174,19 +174,19 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x2E67707BEC52CA4B(p0);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_ALL_RANDOM_PEDS_FLEE(Player PlayerIndex, bool PedsFlee)
+	static void LUA_NATIVE_PLAYER_SET_ALL_RANDOM_PEDS_FLEE(Player player, bool toggle)
 	{
-		PLAYER::SET_ALL_RANDOM_PEDS_FLEE(PlayerIndex, PedsFlee);
+		PLAYER::SET_ALL_RANDOM_PEDS_FLEE(player, toggle);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME(Player player)
 	{
-		PLAYER::SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME(PlayerIndex);
+		PLAYER::SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME(player);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME(Player player)
 	{
-		PLAYER::SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME(PlayerIndex);
+		PLAYER::SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME(player);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x1D256EED194F5B58(Any p0)
@@ -211,34 +211,34 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_WANTED_LEVEL_MULTIPLIER(float Multiplier)
+	static void LUA_NATIVE_PLAYER_SET_WANTED_LEVEL_MULTIPLIER(float multiplier)
 	{
-		PLAYER::SET_WANTED_LEVEL_MULTIPLIER(Multiplier);
+		PLAYER::SET_WANTED_LEVEL_MULTIPLIER(multiplier);
 	}
 
-	static void LUA_NATIVE_PLAYER_RESET_WANTED_LEVEL_DIFFICULTY(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_RESET_WANTED_LEVEL_DIFFICULTY(Player player)
 	{
-		PLAYER::RESET_WANTED_LEVEL_DIFFICULTY(PlayerIndex);
+		PLAYER::RESET_WANTED_LEVEL_DIFFICULTY(player);
 	}
 
-	static void LUA_NATIVE_PLAYER_UPDATE_WANTED_POSITION_THIS_FRAME(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_UPDATE_WANTED_POSITION_THIS_FRAME(Player player)
 	{
-		PLAYER::UPDATE_WANTED_POSITION_THIS_FRAME(PlayerIndex);
+		PLAYER::UPDATE_WANTED_POSITION_THIS_FRAME(player);
 	}
 
-	static void LUA_NATIVE_PLAYER_SUPPRESS_WITNESSES_CALLING_POLICE_THIS_FRAME(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_SUPPRESS_WITNESSES_CALLING_POLICE_THIS_FRAME(Player player)
 	{
-		PLAYER::SUPPRESS_WITNESSES_CALLING_POLICE_THIS_FRAME(PlayerIndex);
+		PLAYER::SUPPRESS_WITNESSES_CALLING_POLICE_THIS_FRAME(player);
 	}
 
-	static void LUA_NATIVE_PLAYER_REPORT_POLICE_SPOTTED_PLAYER(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_REPORT_POLICE_SPOTTED_PLAYER(Player player)
 	{
-		PLAYER::REPORT_POLICE_SPOTTED_PLAYER(PlayerIndex);
+		PLAYER::REPORT_POLICE_SPOTTED_PLAYER(player);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_LAW_RESPONSE_DELAY_OVERRIDE(float fLawResponseDelay)
+	static void LUA_NATIVE_PLAYER_SET_LAW_RESPONSE_DELAY_OVERRIDE(float p0)
 	{
-		PLAYER::SET_LAW_RESPONSE_DELAY_OVERRIDE(fLawResponseDelay);
+		PLAYER::SET_LAW_RESPONSE_DELAY_OVERRIDE(p0);
 	}
 
 	static void LUA_NATIVE_PLAYER_RESET_LAW_RESPONSE_DELAY_OVERRIDE()
@@ -246,129 +246,133 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::RESET_LAW_RESPONSE_DELAY_OVERRIDE();
 	}
 
-	static bool LUA_NATIVE_PLAYER_CAN_PLAYER_START_MISSION(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_CAN_PLAYER_START_MISSION(Player player)
 	{
-		auto retval = (bool)PLAYER::CAN_PLAYER_START_MISSION(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::CAN_PLAYER_START_MISSION(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_READY_FOR_CUTSCENE(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_READY_FOR_CUTSCENE(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_READY_FOR_CUTSCENE(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_READY_FOR_CUTSCENE(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_TARGETTING_ENTITY(Player PlayerIndex, Entity EntityIndex, bool p2)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_TARGETTING_ENTITY(Player player, Entity entity, bool p2)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_TARGETTING_ENTITY(PlayerIndex, EntityIndex, p2);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_TARGETTING_ENTITY(player, entity, p2);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, Entity> LUA_NATIVE_PLAYER_GET_PLAYER_TARGET_ENTITY(Player PlayerIndex, Entity EntityIndex)
+	static std::tuple<bool, Entity> LUA_NATIVE_PLAYER_GET_PLAYER_TARGET_ENTITY(Player player, Entity entity)
 	{
-		std::tuple<bool, Entity> return_values;
-		std::get<0>(return_values) = (bool)PLAYER::GET_PLAYER_TARGET_ENTITY(PlayerIndex, &EntityIndex);
-		std::get<1>(return_values) = EntityIndex;
-
+		auto retval = PLAYER::GET_PLAYER_TARGET_ENTITY(player, &entity);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = entity;
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_PLAYER__0x927861B2C08DBEA5(Player player)
 	{
-		auto retval = (bool)PLAYER::_0x927861B2C08DBEA5(player);
-		return retval;
+		auto retval = PLAYER::_0x927861B2C08DBEA5(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PLAYER__IS_PLAYER_FREE_FOCUSING(Player player)
 	{
-		auto retval = (bool)PLAYER::_IS_PLAYER_FREE_FOCUSING(player);
-		return retval;
+		auto retval = PLAYER::_IS_PLAYER_FREE_FOCUSING(player);
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, Entity> LUA_NATIVE_PLAYER_GET_PLAYER_INTERACTION_TARGET_ENTITY(Player player, Entity outEntity, bool p2, bool p3)
 	{
-		std::tuple<bool, Entity> return_values;
-		std::get<0>(return_values) = (bool)PLAYER::GET_PLAYER_INTERACTION_TARGET_ENTITY(player, &outEntity, p2, p3);
+		auto retval = PLAYER::GET_PLAYER_INTERACTION_TARGET_ENTITY(player, &outEntity, p2, p3);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = outEntity;
-
 		return return_values;
 	}
 
-	static Any LUA_NATIVE_PLAYER__0xBEA3A6E5F5F79A6F(Any p0, Any p1)
+	static std::tuple<bool, Entity> LUA_NATIVE_PLAYER__GET_PLAYER_INTERACTION_AIM_ENTITY(Player player, Entity outEntity)
 	{
-		auto retval = PLAYER::_0xBEA3A6E5F5F79A6F(p0, p1);
-		return retval;
+		auto retval = PLAYER::_GET_PLAYER_INTERACTION_AIM_ENTITY(player, &outEntity);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = outEntity;
+		return return_values;
 	}
 
 	static bool LUA_NATIVE_PLAYER__IS_PLAYER_IN_SCOPE(Player player)
 	{
-		auto retval = (bool)PLAYER::_IS_PLAYER_IN_SCOPE(player);
-		return retval;
+		auto retval = PLAYER::_IS_PLAYER_IN_SCOPE(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_FREE_AIMING(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_FREE_AIMING(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_FREE_AIMING(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_FREE_AIMING(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_FREE_AIMING_AT_ENTITY(Player PlayerIndex, Entity EntityIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_FREE_AIMING_AT_ENTITY(Player player, Entity entity)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_FREE_AIMING_AT_ENTITY(PlayerIndex, EntityIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_FREE_AIMING_AT_ENTITY(player, entity);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, Entity> LUA_NATIVE_PLAYER_GET_ENTITY_PLAYER_IS_FREE_AIMING_AT(Player PlayerIndex, Entity EntityIndex)
+	static std::tuple<bool, Entity> LUA_NATIVE_PLAYER_GET_ENTITY_PLAYER_IS_FREE_AIMING_AT(Player player, Entity entity)
 	{
-		std::tuple<bool, Entity> return_values;
-		std::get<0>(return_values) = (bool)PLAYER::GET_ENTITY_PLAYER_IS_FREE_AIMING_AT(PlayerIndex, &EntityIndex);
-		std::get<1>(return_values) = EntityIndex;
-
+		auto retval = PLAYER::GET_ENTITY_PLAYER_IS_FREE_AIMING_AT(player, &entity);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = entity;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_PLAYER__0x3DAABE78A23694BC(Any p0, Any p1)
+	static Vector3 LUA_NATIVE_PLAYER__GET_PLAYER_FREE_AIM_COORDS(Player player, Vector3 coords)
 	{
-		PLAYER::_0x3DAABE78A23694BC(p0, p1);
+		PLAYER::_GET_PLAYER_FREE_AIM_COORDS(player, &coords);
+		return coords;
 	}
 
-	static std::tuple<bool, Ped> LUA_NATIVE_PLAYER__0x7AE93C45EC14A166(Player player, Ped ped)
+	static std::tuple<bool, Entity> LUA_NATIVE_PLAYER__GET_PLAYER_FREE_AIM_CLOSEST_ENTITY(Player player, Entity entity)
 	{
-		std::tuple<bool, Ped> return_values;
-		std::get<0>(return_values) = (bool)PLAYER::_0x7AE93C45EC14A166(player, &ped);
-		std::get<1>(return_values) = ped;
-
+		auto retval = PLAYER::_GET_PLAYER_FREE_AIM_CLOSEST_ENTITY(player, &entity);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = entity;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_LOCKON_RANGE_OVERRIDE(Player PlayerIndex, float Range)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_LOCKON_RANGE_OVERRIDE(Player player, float range)
 	{
-		PLAYER::SET_PLAYER_LOCKON_RANGE_OVERRIDE(PlayerIndex, Range);
+		PLAYER::SET_PLAYER_LOCKON_RANGE_OVERRIDE(player, range);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_CAN_BE_HASSLED_BY_GANGS(Player PlayerIndex, bool bCanBeHassled)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_CAN_BE_HASSLED_BY_GANGS(Player player, bool toggle)
 	{
-		PLAYER::SET_PLAYER_CAN_BE_HASSLED_BY_GANGS(PlayerIndex, bCanBeHassled);
+		PLAYER::SET_PLAYER_CAN_BE_HASSLED_BY_GANGS(player, toggle);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_CAN_USE_COVER(Player PlayerIndex, bool CanUseCover)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_CAN_USE_COVER(Player player, bool toggle)
 	{
-		PLAYER::SET_PLAYER_CAN_USE_COVER(PlayerIndex, CanUseCover);
+		PLAYER::SET_PLAYER_CAN_USE_COVER(player, toggle);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xD1A70C1E8D1031FE(Any p0, Any p1)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_CAN_PICKUP_ABILITY(Player player, bool isVisible)
 	{
-		PLAYER::_0xD1A70C1E8D1031FE(p0, p1);
+		PLAYER::_SET_PLAYER_CAN_PICKUP_ABILITY(player, isVisible);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xACA45DDCEF6071C4(Player player, bool p1)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_CAN_PICKUP_HAT(Player player, bool enable)
 	{
-		PLAYER::_0xACA45DDCEF6071C4(player, p1);
+		PLAYER::_SET_PLAYER_CAN_PICKUP_HAT(player, enable);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xA0C683284DF027C7(Player player, int p1, bool enable)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_HAT_ACCESS(Player player, int flag, bool enable)
 	{
-		PLAYER::_0xA0C683284DF027C7(player, p1, enable);
+		PLAYER::_SET_PLAYER_HAT_ACCESS(player, flag, enable);
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_PLAYER_CAN_MERCY_KILL(Player player, bool toggle)
@@ -387,15 +391,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_TARGETTING_ANYTHING(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_TARGETTING_ANYTHING(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_TARGETTING_ANYTHING(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_TARGETTING_ANYTHING(player);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_RESTORE_PLAYER_STAMINA(Player PlayerIndex, float fPercent)
+	static void LUA_NATIVE_PLAYER_RESTORE_PLAYER_STAMINA(Player player, float p1)
 	{
-		PLAYER::RESTORE_PLAYER_STAMINA(PlayerIndex, fPercent);
+		PLAYER::RESTORE_PLAYER_STAMINA(player, p1);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x8591EE69CC3ED257(Player player, bool toggle)
@@ -403,9 +407,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x8591EE69CC3ED257(player, toggle);
 	}
 
-	static int LUA_NATIVE_PLAYER_GET_PLAYER_GROUP(Player PlayerIndex)
+	static int LUA_NATIVE_PLAYER_GET_PLAYER_GROUP(Player player)
 	{
-		auto retval = PLAYER::GET_PLAYER_GROUP(PlayerIndex);
+		auto retval = PLAYER::GET_PLAYER_GROUP(player);
 		return retval;
 	}
 
@@ -452,8 +456,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__0xB331D8A73F9D2BDF(Player player, uintptr_t p1)
 	{
-		auto retval = (bool)PLAYER::_0xB331D8A73F9D2BDF(player, (Any*)p1);
-		return retval;
+		auto retval = PLAYER::_0xB331D8A73F9D2BDF(player, reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__ADD_PLAYER_AS_FOLLOW_TARGET(Player player, Ped ped, float p2, float p3, int followMode, int followPriority, bool p6)
@@ -486,28 +490,28 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x84481018E668E1B8(player, ped, p2);
 	}
 
-	static bool LUA_NATIVE_PLAYER__0x2009F8AB7A5E9D6D(Player player)
+	static bool LUA_NATIVE_PLAYER__IS_PLAYER_LOCKED_ON_ENTITY_ON_HORSE(Player player)
 	{
-		auto retval = (bool)PLAYER::_0x2009F8AB7A5E9D6D(player);
-		return retval;
+		auto retval = PLAYER::_IS_PLAYER_LOCKED_ON_ENTITY_ON_HORSE(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PLAYER__IS_PLAYER_FOLLOWING_TARGET(Player player, Ped ped)
 	{
-		auto retval = (bool)PLAYER::_IS_PLAYER_FOLLOWING_TARGET(player, ped);
-		return retval;
+		auto retval = PLAYER::_IS_PLAYER_FOLLOWING_TARGET(player, ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PLAYER__0xE7F8707269544B29(Player player, Ped ped)
 	{
-		auto retval = (bool)PLAYER::_0xE7F8707269544B29(player, ped);
-		return retval;
+		auto retval = PLAYER::_0xE7F8707269544B29(player, ped);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_PLAYER__0xE631EAF35828FA67(Any p0)
+	static bool LUA_NATIVE_PLAYER__GET_PLAYER_MOUNT_IS_SPRINTING_ON_ROAD(Player player)
 	{
-		auto retval = PLAYER::_0xE631EAF35828FA67(p0);
-		return retval;
+		auto retval = PLAYER::_GET_PLAYER_MOUNT_IS_SPRINTING_ON_ROAD(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0x086549F3B0381CB1(Any p0, Any p1)
@@ -515,22 +519,22 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x086549F3B0381CB1(p0, p1);
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_CONTROL_ON(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_CONTROL_ON(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_CONTROL_ON(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_CONTROL_ON(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_SCRIPT_CONTROL_ON(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_SCRIPT_CONTROL_ON(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_SCRIPT_CONTROL_ON(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_SCRIPT_CONTROL_ON(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_CLIMBING(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_CLIMBING(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_CLIMBING(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_CLIMBING(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0xEBB6E27AC2FF32DA(Any p0, Any p1, Any p2, Any p3, Any p4)
@@ -546,24 +550,24 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__0x621D1B289CAF5978(Player player)
 	{
-		auto retval = (bool)PLAYER::_0x621D1B289CAF5978(player);
-		return retval;
+		auto retval = PLAYER::_0x621D1B289CAF5978(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_BEING_ARRESTED(Player PlayerIndex, bool CheckBustedTask)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_BEING_ARRESTED(Player player, bool atArresting)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_BEING_ARRESTED(PlayerIndex, CheckBustedTask);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_BEING_ARRESTED(player, atArresting);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_RESET_PLAYER_ARREST_STATE(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_RESET_PLAYER_ARREST_STATE(Player player)
 	{
-		PLAYER::RESET_PLAYER_ARREST_STATE(PlayerIndex);
+		PLAYER::RESET_PLAYER_ARREST_STATE(player);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xCBB54CC7FFFFAB86(Any p0, Any p1, Any p2, Any p3)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_COOPERATE_PROMPT_THIS_FRAME(Player player, Ped targetPed, int promptOrder, bool unknownFlag)
 	{
-		PLAYER::_0xCBB54CC7FFFFAB86(p0, p1, p2, p3);
+		PLAYER::_SET_PLAYER_COOPERATE_PROMPT_THIS_FRAME(player, targetPed, promptOrder, unknownFlag);
 	}
 
 	static void LUA_NATIVE_PLAYER__0xBED386157F65942C(Any p0, Any p1)
@@ -605,15 +609,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Player LUA_NATIVE_PLAYER_INT_TO_PLAYERINDEX(int Arg)
+	static Player LUA_NATIVE_PLAYER_INT_TO_PLAYERINDEX(int value)
 	{
-		auto retval = PLAYER::INT_TO_PLAYERINDEX(Arg);
+		auto retval = PLAYER::INT_TO_PLAYERINDEX(value);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PLAYER_INT_TO_PARTICIPANTINDEX(int Arg)
+	static int LUA_NATIVE_PLAYER_INT_TO_PARTICIPANTINDEX(int value)
 	{
-		auto retval = PLAYER::INT_TO_PARTICIPANTINDEX(Arg);
+		auto retval = PLAYER::INT_TO_PARTICIPANTINDEX(value);
 		return retval;
 	}
 
@@ -635,25 +639,25 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_HAS_FORCE_CLEANUP_OCCURRED(int ForceCleanupBitField)
+	static bool LUA_NATIVE_PLAYER_HAS_FORCE_CLEANUP_OCCURRED(int cleanupFlags)
 	{
-		auto retval = (bool)PLAYER::HAS_FORCE_CLEANUP_OCCURRED(ForceCleanupBitField);
-		return retval;
+		auto retval = PLAYER::HAS_FORCE_CLEANUP_OCCURRED(cleanupFlags);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_FORCE_CLEANUP(int ForceCleanupBitField)
+	static void LUA_NATIVE_PLAYER_FORCE_CLEANUP(int cleanupFlags)
 	{
-		PLAYER::FORCE_CLEANUP(ForceCleanupBitField);
+		PLAYER::FORCE_CLEANUP(cleanupFlags);
 	}
 
-	static void LUA_NATIVE_PLAYER_FORCE_CLEANUP_FOR_ALL_THREADS_WITH_THIS_NAME(sol::stack_object pName, int ForceCleanupBitField)
+	static void LUA_NATIVE_PLAYER_FORCE_CLEANUP_FOR_ALL_THREADS_WITH_THIS_NAME(sol::stack_object name, int cleanupFlags)
 	{
-		PLAYER::FORCE_CLEANUP_FOR_ALL_THREADS_WITH_THIS_NAME(pName.is<const char*>() ? pName.as<const char*>() : nullptr, ForceCleanupBitField);
+		PLAYER::FORCE_CLEANUP_FOR_ALL_THREADS_WITH_THIS_NAME(name.is<const char*>() ? name.as<const char*>() : nullptr, cleanupFlags);
 	}
 
-	static void LUA_NATIVE_PLAYER_FORCE_CLEANUP_FOR_THREAD_WITH_THIS_ID(int Thread_Id, int ForceCleanupBitField)
+	static void LUA_NATIVE_PLAYER_FORCE_CLEANUP_FOR_THREAD_WITH_THIS_ID(int id, int cleanupFlags)
 	{
-		PLAYER::FORCE_CLEANUP_FOR_THREAD_WITH_THIS_ID(Thread_Id, ForceCleanupBitField);
+		PLAYER::FORCE_CLEANUP_FOR_THREAD_WITH_THIS_ID(id, cleanupFlags);
 	}
 
 	static int LUA_NATIVE_PLAYER_GET_CAUSE_OF_MOST_RECENT_FORCE_CLEANUP()
@@ -673,9 +677,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_MAY_ONLY_ENTER_THIS_VEHICLE(Player PlayerIndex, Vehicle iVehicleID)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_MAY_ONLY_ENTER_THIS_VEHICLE(Player player, Vehicle vehicle)
 	{
-		PLAYER::SET_PLAYER_MAY_ONLY_ENTER_THIS_VEHICLE(PlayerIndex, iVehicleID);
+		PLAYER::SET_PLAYER_MAY_ONLY_ENTER_THIS_VEHICLE(player, vehicle);
 	}
 
 	static void LUA_NATIVE_PLAYER__0xC71D07C96946E263(Any p0, Any p1)
@@ -683,25 +687,25 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0xC71D07C96946E263(p0, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_MAY_NOT_ENTER_ANY_VEHICLE(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_MAY_NOT_ENTER_ANY_VEHICLE(Player player)
 	{
-		PLAYER::SET_PLAYER_MAY_NOT_ENTER_ANY_VEHICLE(PlayerIndex);
+		PLAYER::SET_PLAYER_MAY_NOT_ENTER_ANY_VEHICLE(player);
 	}
 
 	static bool LUA_NATIVE_PLAYER_IS_SYSTEM_UI_BEING_DISPLAYED()
 	{
-		auto retval = (bool)PLAYER::IS_SYSTEM_UI_BEING_DISPLAYED();
-		return retval;
+		auto retval = PLAYER::IS_SYSTEM_UI_BEING_DISPLAYED();
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER__0xD48227263E3D06AE(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6, Any p7, Any p8, Any p9)
+	static void LUA_NATIVE_PLAYER__ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET_AT_COORDS(Player player, float x1, float y1, float z1, sol::stack_object preset, float x2, float y2, float z2, Entity targetEntity, sol::stack_object name)
 	{
-		PLAYER::_0xD48227263E3D06AE(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9);
+		PLAYER::_ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET_AT_COORDS(player, x1, y1, z1, preset.is<const char*>() ? preset.as<const char*>() : nullptr, x2, y2, z2, targetEntity, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x3946FC742AC305CD(Player player, Ped ped, sol::stack_object p2, float x, float y, float z, Entity targetEntity, sol::stack_object p7)
+	static void LUA_NATIVE_PLAYER__ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET(Player player, Ped ped, sol::stack_object preset, float x, float y, float z, Entity targetEntity, sol::stack_object name)
 	{
-		PLAYER::_0x3946FC742AC305CD(player, ped, p2.is<const char*>() ? p2.as<const char*>() : nullptr, x, y, z, targetEntity, p7.is<const char*>() ? p7.as<const char*>() : nullptr);
+		PLAYER::_ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET(player, ped, preset.is<const char*>() ? preset.as<const char*>() : nullptr, x, y, z, targetEntity, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_PLAYER__0xA28056CD1B04B250(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6, Any p7, Any p8, Any p9, Any p10)
@@ -709,25 +713,25 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0xA28056CD1B04B250(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xC67A4910425F11F1(Player player, sol::stack_object name)
+	static void LUA_NATIVE_PLAYER__DISABLE_PLAYER_INTERACTIVE_FOCUS_PRESET(Player player, sol::stack_object name)
 	{
-		PLAYER::_0xC67A4910425F11F1(player, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		PLAYER::_DISABLE_PLAYER_INTERACTIVE_FOCUS_PRESET(player, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_INVINCIBLE(Player PlayerIndex, bool Invincible)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_INVINCIBLE(Player player, bool toggle)
 	{
-		PLAYER::SET_PLAYER_INVINCIBLE(PlayerIndex, Invincible);
+		PLAYER::SET_PLAYER_INVINCIBLE(player, toggle);
 	}
 
-	static bool LUA_NATIVE_PLAYER_GET_PLAYER_INVINCIBLE(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_GET_PLAYER_INVINCIBLE(Player player)
 	{
-		auto retval = (bool)PLAYER::GET_PLAYER_INVINCIBLE(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::GET_PLAYER_INVINCIBLE(player);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_LOCKON(Player PlayerIndex, bool bActive)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_LOCKON(Player player, bool toggle)
 	{
-		PLAYER::SET_PLAYER_LOCKON(PlayerIndex, bActive);
+		PLAYER::SET_PLAYER_LOCKON(player, toggle);
 	}
 
 	static void LUA_NATIVE_PLAYER_SET_LOCKON_TO_FRIENDLY_PLAYERS(Player player, bool toggle)
@@ -735,9 +739,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::SET_LOCKON_TO_FRIENDLY_PLAYERS(player, toggle);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_TARGETING_MODE(int TargetMode)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_TARGETING_MODE(int targetMode)
 	{
-		PLAYER::SET_PLAYER_TARGETING_MODE(TargetMode);
+		PLAYER::SET_PLAYER_TARGETING_MODE(targetMode);
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_PLAYER_IN_VEHICLE_TARGETING_MODE(int targetMode)
@@ -762,26 +766,26 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0xCB0B9506BC91E441(p0, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER_CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_PED(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_PED(Player player)
 	{
-		PLAYER::CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_PED(PlayerIndex);
+		PLAYER::CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_PED(player);
 	}
 
-	static bool LUA_NATIVE_PLAYER_HAS_PLAYER_DAMAGED_AT_LEAST_ONE_PED(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_HAS_PLAYER_DAMAGED_AT_LEAST_ONE_PED(Player player)
 	{
-		auto retval = (bool)PLAYER::HAS_PLAYER_DAMAGED_AT_LEAST_ONE_PED(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::HAS_PLAYER_DAMAGED_AT_LEAST_ONE_PED(player);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(Player player)
 	{
-		PLAYER::CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(PlayerIndex);
+		PLAYER::CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(player);
 	}
 
-	static bool LUA_NATIVE_PLAYER_HAS_PLAYER_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_HAS_PLAYER_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(Player player)
 	{
-		auto retval = (bool)PLAYER::HAS_PLAYER_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::HAS_PLAYER_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0xEACEBAAE0A33FB3F(Any p0)
@@ -789,16 +793,16 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0xEACEBAAE0A33FB3F(p0);
 	}
 
-	static bool LUA_NATIVE_PLAYER__0x72AD59F7B7FB6E24(Player player, int p1)
+	static bool LUA_NATIVE_PLAYER__HAS_PLAYER_DAMAGED_RECENTLY_ATTACKED_PED(Player player, int recentlyMs)
 	{
-		auto retval = (bool)PLAYER::_0x72AD59F7B7FB6E24(player, p1);
-		return retval;
+		auto retval = PLAYER::_HAS_PLAYER_DAMAGED_RECENTLY_ATTACKED_PED(player, recentlyMs);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER__0x1A6E84F13C952094(Player player, int p1, uintptr_t p2)
+	static bool LUA_NATIVE_PLAYER__GET_PEDS_IN_COMBAT_WITH_RECENTLY(Player player, int recentlyMs, uintptr_t outArray)
 	{
-		auto retval = (bool)PLAYER::_0x1A6E84F13C952094(player, p1, (Any*)p2);
-		return retval;
+		auto retval = PLAYER::_GET_PEDS_IN_COMBAT_WITH_RECENTLY(player, recentlyMs, reinterpret_cast<void*>(outArray));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_PLAYER_DAMAGE_INFO_OVERRIDE(Player player, sol::stack_object damageInfo)
@@ -811,25 +815,25 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x1F488807BC8E0630(player);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_AIR_DRAG_MULTIPLIER_FOR_PLAYERS_VEHICLE(Player PlayerIndex, float fDragMult)
+	static void LUA_NATIVE_PLAYER_SET_AIR_DRAG_MULTIPLIER_FOR_PLAYERS_VEHICLE(Player player, float multiplier)
 	{
-		PLAYER::SET_AIR_DRAG_MULTIPLIER_FOR_PLAYERS_VEHICLE(PlayerIndex, fDragMult);
+		PLAYER::SET_AIR_DRAG_MULTIPLIER_FOR_PLAYERS_VEHICLE(player, multiplier);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_SWIM_MULTIPLIER_FOR_PLAYER(Player PlayerIndex, float fMultiplier)
+	static void LUA_NATIVE_PLAYER_SET_SWIM_MULTIPLIER_FOR_PLAYER(Player player, float multiplier)
 	{
-		PLAYER::SET_SWIM_MULTIPLIER_FOR_PLAYER(PlayerIndex, fMultiplier);
+		PLAYER::SET_SWIM_MULTIPLIER_FOR_PLAYER(player, multiplier);
 	}
 
 	static bool LUA_NATIVE_PLAYER__0x73EB2EF2E92D23BF()
 	{
-		auto retval = (bool)PLAYER::_0x73EB2EF2E92D23BF();
-		return retval;
+		auto retval = PLAYER::_0x73EB2EF2E92D23BF();
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_FORCED_AIM(Player PlayerIndex, bool ForcedAim, Ped ped, int p3, bool p4)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_FORCED_AIM(Player player, bool toggle, Ped ped, int p3, bool p4)
 	{
-		PLAYER::SET_PLAYER_FORCED_AIM(PlayerIndex, ForcedAim, ped, p3, p4);
+		PLAYER::SET_PLAYER_FORCED_AIM(player, toggle, ped, p3, p4);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x310CE349E0C0EC4B(Player player, Ped ped, int p2)
@@ -837,9 +841,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x310CE349E0C0EC4B(player, ped, p2);
 	}
 
-	static void LUA_NATIVE_PLAYER_DISABLE_PLAYER_FIRING(Player PlayerIndex, bool disable)
+	static void LUA_NATIVE_PLAYER_DISABLE_PLAYER_FIRING(Player player, bool toggle)
 	{
-		PLAYER::DISABLE_PLAYER_FIRING(PlayerIndex, disable);
+		PLAYER::DISABLE_PLAYER_FIRING(player, toggle);
 	}
 
 	static void LUA_NATIVE_PLAYER__0xEBFF94328FF7A18A(Any p0, Any p1)
@@ -863,15 +867,15 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_ENABLE_CUSTOM_DEADEYE_ABILITY(player, enable);
 	}
 
-	static Any LUA_NATIVE_PLAYER__0xDE6C85975F9D4894(Any p0)
+	static bool LUA_NATIVE_PLAYER__IS_SPECIAL_ABILITY_ENABLED(Player player)
 	{
-		auto retval = PLAYER::_0xDE6C85975F9D4894(p0);
-		return retval;
+		auto retval = PLAYER::_IS_SPECIAL_ABILITY_ENABLED(player);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PLAYER__0xBBA140062B15A8AC(Player player)
+	static void LUA_NATIVE_PLAYER__SPECIAL_ABILITY_SET_ACTIVATE(Player player)
 	{
-		PLAYER::_0xBBA140062B15A8AC(player);
+		PLAYER::_SPECIAL_ABILITY_SET_ACTIVATE(player);
 	}
 
 	static void LUA_NATIVE_PLAYER__SPECIAL_ABILITY_SET_DISABLED(Player player, bool disabled)
@@ -881,8 +885,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__IS_SPECIAL_ABILITY_ACTIVE(Player player)
 	{
-		auto retval = (bool)PLAYER::_IS_SPECIAL_ABILITY_ACTIVE(player);
-		return retval;
+		auto retval = PLAYER::_IS_SPECIAL_ABILITY_ACTIVE(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__MODIFY_INFINITE_TRAIL_VISION(Player player, bool toggle)
@@ -927,9 +931,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_SPECIAL_ABILITY_DRAIN_BY_AMOUNT(player, amount, p2);
 	}
 
-	static void LUA_NATIVE_PLAYER__SPECIAL_ABILITY_START_RESTORE(Player player, int p1, bool p2)
+	static void LUA_NATIVE_PLAYER__SPECIAL_ABILITY_START_RESTORE(Player player, int abilityType, bool p2)
 	{
-		PLAYER::_SPECIAL_ABILITY_START_RESTORE(player, p1, p2);
+		PLAYER::_SPECIAL_ABILITY_START_RESTORE(player, abilityType, p2);
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_SPECIAL_ABILITY_MULTIPLIER(Player player, float multiplier)
@@ -1021,9 +1025,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PLAYER__SET_PLAYER_STAT_FLAG_HASH(Player player, Hash p1)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_DEAD_EYE_AURA_BY_HASH(Player player, Hash auraHash)
 	{
-		PLAYER::_SET_PLAYER_STAT_FLAG_HASH(player, p1);
+		PLAYER::_SET_PLAYER_DEAD_EYE_AURA_BY_HASH(player, auraHash);
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_USED_ITEM_EFFECT(float health, float stamina, float deadeye, int healthCore, int staminaCore, int deadeyeCore)
@@ -1049,8 +1053,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__IS_SECONDARY_SPECIAL_ABILITY_ENABLED(Player player)
 	{
-		auto retval = (bool)PLAYER::_IS_SECONDARY_SPECIAL_ABILITY_ENABLED(player);
-		return retval;
+		auto retval = PLAYER::_IS_SECONDARY_SPECIAL_ABILITY_ENABLED(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__SECONDARY_SPECIAL_ABILITY_SET_ACTIVE(Player player)
@@ -1065,8 +1069,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__IS_SECONDARY_SPECIAL_ABILITY_ACTIVE(Player player)
 	{
-		auto retval = (bool)PLAYER::_IS_SECONDARY_SPECIAL_ABILITY_ACTIVE(player);
-		return retval;
+		auto retval = PLAYER::_IS_SECONDARY_SPECIAL_ABILITY_ACTIVE(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0x107F2A66E1C4C83A(Any p0)
@@ -1074,9 +1078,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x107F2A66E1C4C83A(p0);
 	}
 
-	static void LUA_NATIVE_PLAYER_START_PLAYER_TELEPORT(Player PlayerIndex, float VecCoorsX, float VecCoorsY, float VecCoorsZ, float heading, bool p5, bool p6, bool p7, bool p8)
+	static void LUA_NATIVE_PLAYER_START_PLAYER_TELEPORT(Player player, float x, float y, float z, float heading, bool p5, bool p6, bool p7, bool p8)
 	{
-		PLAYER::START_PLAYER_TELEPORT(PlayerIndex, VecCoorsX, VecCoorsY, VecCoorsZ, heading, p5, p6, p7, p8);
+		PLAYER::START_PLAYER_TELEPORT(player, x, y, z, heading, p5, p6, p7, p8);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x2C2D287748E8E9B7(bool p0)
@@ -1084,10 +1088,10 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x2C2D287748E8E9B7(p0);
 	}
 
-	static bool LUA_NATIVE_PLAYER_UPDATE_PLAYER_TELEPORT(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_UPDATE_PLAYER_TELEPORT(Player player)
 	{
-		auto retval = (bool)PLAYER::UPDATE_PLAYER_TELEPORT(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::UPDATE_PLAYER_TELEPORT(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER_STOP_PLAYER_TELEPORT()
@@ -1097,19 +1101,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER_IS_PLAYER_TELEPORT_ACTIVE()
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_TELEPORT_ACTIVE();
+		auto retval = PLAYER::IS_PLAYER_TELEPORT_ACTIVE();
+		return (bool)retval;
+	}
+
+	static float LUA_NATIVE_PLAYER_GET_PLAYER_CURRENT_STEALTH_NOISE(Player player)
+	{
+		auto retval = PLAYER::GET_PLAYER_CURRENT_STEALTH_NOISE(player);
 		return retval;
 	}
 
-	static float LUA_NATIVE_PLAYER_GET_PLAYER_CURRENT_STEALTH_NOISE(Player PlayerIndex)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER(Player player, float regenRate)
 	{
-		auto retval = PLAYER::GET_PLAYER_CURRENT_STEALTH_NOISE(PlayerIndex);
-		return retval;
-	}
-
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER(Player PlayerIndex, float Mult)
-	{
-		PLAYER::SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER(PlayerIndex, Mult);
+		PLAYER::SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER(player, regenRate);
 	}
 
 	static float LUA_NATIVE_PLAYER__GET_PLAYER_HEALTH_RECHARGE_MULTIPLIER(Player player)
@@ -1169,8 +1173,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER_SET_PED_AS_TEMP_PLAYER_HORSE(Player player, Ped horse)
 	{
-		auto retval = (bool)PLAYER::SET_PED_AS_TEMP_PLAYER_HORSE(player, horse);
-		return retval;
+		auto retval = PLAYER::SET_PED_AS_TEMP_PLAYER_HORSE(player, horse);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_PLAYER__GET_TEMP_PLAYER_HORSE(Player player)
@@ -1199,14 +1203,14 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::BOOST_PLAYER_HORSE_SPEED_FOR_TIME(player, speedBoost, duration);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_WEAPON_DAMAGE_MODIFIER(Player PlayerIndex, float Modifier)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_WEAPON_DAMAGE_MODIFIER(Player player, float modifier)
 	{
-		PLAYER::SET_PLAYER_WEAPON_DAMAGE_MODIFIER(PlayerIndex, Modifier);
+		PLAYER::SET_PLAYER_WEAPON_DAMAGE_MODIFIER(player, modifier);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_WEAPON_DEFENSE_MODIFIER(Player PlayerIndex, float Modifier)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_WEAPON_DEFENSE_MODIFIER(Player player, float modifier)
 	{
-		PLAYER::SET_PLAYER_WEAPON_DEFENSE_MODIFIER(PlayerIndex, Modifier);
+		PLAYER::SET_PLAYER_WEAPON_DEFENSE_MODIFIER(player, modifier);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x818241B3EDA84191(Player player, bool p1)
@@ -1214,9 +1218,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x818241B3EDA84191(player, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_MELEE_WEAPON_DAMAGE_MODIFIER(Player PlayerIndex, float Modifier)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_MELEE_WEAPON_DAMAGE_MODIFIER(Player player, float modifier)
 	{
-		PLAYER::SET_PLAYER_MELEE_WEAPON_DAMAGE_MODIFIER(PlayerIndex, Modifier);
+		PLAYER::SET_PLAYER_MELEE_WEAPON_DAMAGE_MODIFIER(player, modifier);
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_PLAYER_EXPLOSIVE_WEAPON_DAMAGE_MODIFIER(Player player, float modifier)
@@ -1240,9 +1244,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x67659A8F248E0141(p0, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER__SET_RECEIVED_HORSEBACK_DAMAGE_DECREASE(Player player, float damageDecrease)
+	static void LUA_NATIVE_PLAYER__SET_RECEIVED_DAMAGE_TAKEN_ON_HORSEBACK_MODIFIER(Player player, float damageDecrease)
 	{
-		PLAYER::_SET_RECEIVED_HORSEBACK_DAMAGE_DECREASE(player, damageDecrease);
+		PLAYER::_SET_RECEIVED_DAMAGE_TAKEN_ON_HORSEBACK_MODIFIER(player, damageDecrease);
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI(Player player, float modifier)
@@ -1334,9 +1338,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x3AD212429E095EFB(p0, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_NOISE_MULTIPLIER(Player PlayerIndex, float Mult)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_NOISE_MULTIPLIER(Player player, float multiplier)
 	{
-		PLAYER::SET_PLAYER_NOISE_MULTIPLIER(PlayerIndex, Mult);
+		PLAYER::SET_PLAYER_NOISE_MULTIPLIER(player, multiplier);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x113EF458AB6CDA67(Any p0, Any p1)
@@ -1344,41 +1348,41 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x113EF458AB6CDA67(p0, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_SNEAKING_NOISE_MULTIPLIER(Player PlayerIndex, float Mult)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_SNEAKING_NOISE_MULTIPLIER(Player player, float multiplier)
 	{
-		PLAYER::SET_PLAYER_SNEAKING_NOISE_MULTIPLIER(PlayerIndex, Mult);
+		PLAYER::SET_PLAYER_SNEAKING_NOISE_MULTIPLIER(player, multiplier);
 	}
 
-	static void LUA_NATIVE_PLAYER_SIMULATE_PLAYER_INPUT_GAIT(Player playerIdx, float moveBlendRatio, int timer, float heading, bool useRelativeHeading, bool noInputInterruption)
+	static void LUA_NATIVE_PLAYER_SIMULATE_PLAYER_INPUT_GAIT(Player player, float speed, int duration, float heading, bool p4, bool p5)
 	{
-		PLAYER::SIMULATE_PLAYER_INPUT_GAIT(playerIdx, moveBlendRatio, timer, heading, useRelativeHeading, noInputInterruption);
+		PLAYER::SIMULATE_PLAYER_INPUT_GAIT(player, speed, duration, heading, p4, p5);
 	}
 
-	static void LUA_NATIVE_PLAYER_RESET_PLAYER_INPUT_GAIT(Player playerIdx)
+	static void LUA_NATIVE_PLAYER_RESET_PLAYER_INPUT_GAIT(Player player)
 	{
-		PLAYER::RESET_PLAYER_INPUT_GAIT(playerIdx);
+		PLAYER::RESET_PLAYER_INPUT_GAIT(player);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_SIMULATE_AIMING(Player PlayerIndex, bool SimulateAiming)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_SIMULATE_AIMING(Player player, bool toggle)
 	{
-		PLAYER::SET_PLAYER_SIMULATE_AIMING(PlayerIndex, SimulateAiming);
+		PLAYER::SET_PLAYER_SIMULATE_AIMING(player, toggle);
 	}
 
-	static void LUA_NATIVE_PLAYER_SET_PLAYER_CLOTH_PIN_FRAMES(Player PlayerIndex, int pinFrames)
+	static void LUA_NATIVE_PLAYER_SET_PLAYER_CLOTH_PIN_FRAMES(Ped ped, int p1)
 	{
-		PLAYER::SET_PLAYER_CLOTH_PIN_FRAMES(PlayerIndex, pinFrames);
+		PLAYER::SET_PLAYER_CLOTH_PIN_FRAMES(ped, p1);
 	}
 
-	static bool LUA_NATIVE_PLAYER_HAS_PLAYER_BEEN_SPOTTED_IN_STOLEN_VEHICLE(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_HAS_PLAYER_BEEN_SPOTTED_IN_STOLEN_VEHICLE(Player player)
 	{
-		auto retval = (bool)PLAYER::HAS_PLAYER_BEEN_SPOTTED_IN_STOLEN_VEHICLE(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::HAS_PLAYER_BEEN_SPOTTED_IN_STOLEN_VEHICLE(player);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PLAYER_GET_PLAYER_RECEIVED_BATTLE_EVENT_RECENTLY(Player PlayerIndex, int nTime, bool bIncludeLocalEvents)
+	static bool LUA_NATIVE_PLAYER_GET_PLAYER_RECEIVED_BATTLE_EVENT_RECENTLY(Player player, int p1, bool p2)
 	{
-		auto retval = (bool)PLAYER::GET_PLAYER_RECEIVED_BATTLE_EVENT_RECENTLY(PlayerIndex, nTime, bIncludeLocalEvents);
-		return retval;
+		auto retval = PLAYER::GET_PLAYER_RECEIVED_BATTLE_EVENT_RECENTLY(player, p1, p2);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_MOUNT_PROMPT_DISABLED(bool disabled)
@@ -1386,10 +1390,10 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_SET_MOUNT_PROMPT_DISABLED(disabled);
 	}
 
-	static bool LUA_NATIVE_PLAYER_IS_PLAYER_RIDING_TRAIN(Player PlayerIndex)
+	static bool LUA_NATIVE_PLAYER_IS_PLAYER_RIDING_TRAIN(Player player)
 	{
-		auto retval = (bool)PLAYER::IS_PLAYER_RIDING_TRAIN(PlayerIndex);
-		return retval;
+		auto retval = PLAYER::IS_PLAYER_RIDING_TRAIN(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0x9AFCF9FE1884BF62(Any p0, Any p1)
@@ -1416,8 +1420,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__IS_DEADEYE_ABILITY_LOCKED(Player player, int abilityType)
 	{
-		auto retval = (bool)PLAYER::_IS_DEADEYE_ABILITY_LOCKED(player, abilityType);
-		return retval;
+		auto retval = PLAYER::_IS_DEADEYE_ABILITY_LOCKED(player, abilityType);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__SET_DEADEYE_ABILITY_LOCKED(Player player, int abilityType, bool toggle)
@@ -1432,8 +1436,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__GET_IS_DEADEYE_TAGGING_ENABLED(Player player)
 	{
-		auto retval = (bool)PLAYER::_GET_IS_DEADEYE_TAGGING_ENABLED(player);
-		return retval;
+		auto retval = PLAYER::_GET_IS_DEADEYE_TAGGING_ENABLED(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0x3C4AE8506638C7E2(Any p0, Any p1)
@@ -1457,9 +1461,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_SET_DEADEYE_TAGGING_CONFIG(player, filter);
 	}
 
-	static Any LUA_NATIVE_PLAYER__0xE92261BD28C0878F(Any p0)
+	static float LUA_NATIVE_PLAYER__GET_DEADEYE_ABILITY_DEPLETION_DELAY(Player player)
 	{
-		auto retval = PLAYER::_0xE92261BD28C0878F(p0);
+		auto retval = PLAYER::_GET_DEADEYE_ABILITY_DEPLETION_DELAY(player);
 		return retval;
 	}
 
@@ -1479,9 +1483,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x6EDB5D08CB03E763(p0, p1);
 	}
 
-	static Any LUA_NATIVE_PLAYER__0x27AD7162D3FED01E(Any p0, Any p1)
+	static int LUA_NATIVE_PLAYER__GET_NUM_DEADEYE_MARKS_ON_PED(Player player, Ped ped)
 	{
-		auto retval = PLAYER::_0x27AD7162D3FED01E(p0, p1);
+		auto retval = PLAYER::_GET_NUM_DEADEYE_MARKS_ON_PED(player, ped);
 		return retval;
 	}
 
@@ -1507,24 +1511,24 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x3ACAC8832E77BC93(player, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x2B12B6FC8B8772AB(Player player, int p1)
+	static void LUA_NATIVE_PLAYER__SET_DEADEYE_ENTITY_AURA_EFFECT(Player player, int flag)
 	{
-		PLAYER::_0x2B12B6FC8B8772AB(player, p1);
+		PLAYER::_SET_DEADEYE_ENTITY_AURA_EFFECT(player, flag);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xE910932F4B30BE23(Player player)
+	static void LUA_NATIVE_PLAYER__RESET_DEADEYE_AURA_EFFECT(Player player)
 	{
-		PLAYER::_0xE910932F4B30BE23(player);
+		PLAYER::_RESET_DEADEYE_AURA_EFFECT(player);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x131E294EF60160DF(Player player, float p1, float p2, float p3, float p4, Any p5)
+	static void LUA_NATIVE_PLAYER__SET_DEADEYE_ENTITY_AURA_EFFECT_INTENSITY(Player player, float p1, float p2, float p3, float auraIntensity, int flag)
 	{
-		PLAYER::_0x131E294EF60160DF(player, p1, p2, p3, p4, p5);
+		PLAYER::_SET_DEADEYE_ENTITY_AURA_EFFECT_INTENSITY(player, p1, p2, p3, auraIntensity, flag);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x0E9057A9DA78D0F8(Player player, int bitflag)
+	static void LUA_NATIVE_PLAYER__CLEAR_DEADEYE_AURA_EFFECT_INTENSITY(Player player, int flag)
 	{
-		PLAYER::_0x0E9057A9DA78D0F8(player, bitflag);
+		PLAYER::_CLEAR_DEADEYE_AURA_EFFECT_INTENSITY(player, flag);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x263D69767F76059C(Player player, int p1)
@@ -1552,15 +1556,15 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_UNREGISTER_EAGLE_EYE_TRAILS_FOR_ENTITY(player, entity, p2);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xE5D3EB37ABC1EB03(Player player)
+	static void LUA_NATIVE_PLAYER__CLEAR_PED_EAGLE_EYE_TRAILS_FOR_PLAYER(Player player)
 	{
-		PLAYER::_0xE5D3EB37ABC1EB03(player);
+		PLAYER::_CLEAR_PED_EAGLE_EYE_TRAILS_FOR_PLAYER(player);
 	}
 
 	static bool LUA_NATIVE_PLAYER__IS_EAGLE_EYE_REGISTERED_FOR_ENTITY(Player player, Entity entity)
 	{
-		auto retval = (bool)PLAYER::_IS_EAGLE_EYE_REGISTERED_FOR_ENTITY(player, entity);
-		return retval;
+		auto retval = PLAYER::_IS_EAGLE_EYE_REGISTERED_FOR_ENTITY(player, entity);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PLAYER__0x6852288340B43239(Any p0, Any p1)
@@ -1585,14 +1589,14 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_EAGLE_EYE_DISABLE_TRACKING_TRAIL(entity, trail.is<const char*>() ? trail.as<const char*>() : nullptr, p2, p3);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x6ECFC621A168424C(Entity entity1, Entity entity2, Any p2, float p3)
+	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_PARTICLE_FX_TO_ENTITY(Entity entity1, Entity entity2, int p2, float heading)
 	{
-		PLAYER::_0x6ECFC621A168424C(entity1, entity2, p2, p3);
+		PLAYER::_EAGLE_EYE_SET_PARTICLE_FX_TO_ENTITY(entity1, entity2, p2, heading);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xDC5E09D012D759C4(Entity entity1, Entity entity2, Any p2)
+	static void LUA_NATIVE_PLAYER__EAGLE_EYE_REMOVE_PARTICLE_FX_FROM_ENTITY(Entity entity1, Entity entity2, int p2)
 	{
-		PLAYER::_0xDC5E09D012D759C4(entity1, entity2, p2);
+		PLAYER::_EAGLE_EYE_REMOVE_PARTICLE_FX_FROM_ENTITY(entity1, entity2, p2);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x00B156AFEBCC5AE0(Any p0)
@@ -1605,25 +1609,25 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0xC58CE6824E604DEC(p0);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x330CA55A3647FA1C(Any p0, Any p1)
+	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_HIDE_ALL_TRAILS(Player player, bool hideTrails)
 	{
-		PLAYER::_0x330CA55A3647FA1C(p0, p1);
+		PLAYER::_EAGLE_EYE_SET_HIDE_ALL_TRAILS(player, hideTrails);
 	}
 
-	static Any LUA_NATIVE_PLAYER__0xA62BBAAE67A05BB0(Any p0)
+	static bool LUA_NATIVE_PLAYER__EAGLE_EYE_ARE_ALL_TRAILS_HIDDEN(Player player)
 	{
-		auto retval = PLAYER::_0xA62BBAAE67A05BB0(p0);
-		return retval;
+		auto retval = PLAYER::_EAGLE_EYE_ARE_ALL_TRAILS_HIDDEN(player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_COLOR(Player player, bool p1, uintptr_t p2)
 	{
-		PLAYER::_EAGLE_EYE_SET_COLOR(player, p1, (Any*)p2);
+		PLAYER::_EAGLE_EYE_SET_COLOR(player, p1, reinterpret_cast<void*>(p2));
 	}
 
-	static void LUA_NATIVE_PLAYER__0x22C8B10802301381(Any p0, Any p1)
+	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_RANGE(Player player, float range)
 	{
-		PLAYER::_0x22C8B10802301381(p0, p1);
+		PLAYER::_EAGLE_EYE_SET_RANGE(player, range);
 	}
 
 	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_DRAIN_RATE_MODIFIER(Player player, float modifier)
@@ -1636,14 +1640,14 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x06E1FB78B1E59CA5(ped, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_PLUS_FLAG_DISABLED(Ped ped, bool disabled)
+	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_PLUS_FLAG_DISABLED(Player player, bool disabled)
 	{
-		PLAYER::_EAGLE_EYE_SET_PLUS_FLAG_DISABLED(ped, disabled);
+		PLAYER::_EAGLE_EYE_SET_PLUS_FLAG_DISABLED(player, disabled);
 	}
 
-	static Any LUA_NATIVE_PLAYER__0x3813E11A378958A5(Any p0)
+	static Ped LUA_NATIVE_PLAYER__EAGLE_EYE_GET_TRACKED_PED_ID(Player player)
 	{
-		auto retval = PLAYER::_0x3813E11A378958A5(p0);
+		auto retval = PLAYER::_EAGLE_EYE_GET_TRACKED_PED_ID(player);
 		return retval;
 	}
 
@@ -1667,10 +1671,10 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_EAGLE_EYE_SET_TRACKING_UPGRADE_2(player, p1);
 	}
 
-	static Any LUA_NATIVE_PLAYER__0x1DA5C5B0923E1B85(Any p0)
+	static bool LUA_NATIVE_PLAYER__EAGLE_EYE_CAN_PLAYER_FOCUS_ON_TRACK(Player player)
 	{
-		auto retval = PLAYER::_0x1DA5C5B0923E1B85(p0);
-		return retval;
+		auto retval = PLAYER::_EAGLE_EYE_CAN_PLAYER_FOCUS_ON_TRACK(player);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PLAYER__0xAAED694CE814817F(Any p0)
@@ -1684,9 +1688,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::EAGLE_EYE_SET_CUSTOM_ENTITY_TINT(entity, red, green, blue);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xBC02B3D151D3859F(Entity entity, Any p1)
+	static void LUA_NATIVE_PLAYER__EAGLE_EYE_ADD_FOCUS_SKILL(Entity entity, bool enable)
 	{
-		PLAYER::_0xBC02B3D151D3859F(entity, p1);
+		PLAYER::_EAGLE_EYE_ADD_FOCUS_SKILL(entity, enable);
 	}
 
 	static void LUA_NATIVE_PLAYER__EAGLE_EYE_SET_CUSTOM_DISTANCE(Entity entity, float distance)
@@ -1729,9 +1733,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x2BB8D58E88777499(p0);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x00EB5A760638DB55(Any p0, Any p1, Any p2)
+	static void LUA_NATIVE_PLAYER__SET_WEAPON_DRAW_SPEED(Player player, Hash weaponHash, float modifier)
 	{
-		PLAYER::_0x00EB5A760638DB55(p0, p1, p2);
+		PLAYER::_SET_WEAPON_DRAW_SPEED(player, weaponHash, modifier);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x65887EAC535A0B0C(Any p0)
@@ -1835,19 +1839,19 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x9FC5A003FB76EDBD(p0, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x0FAF95D71ED67ADE(Player player, sol::stack_object p1)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_PROMPT_MELEE_TEXT(Player player, sol::stack_object promptTextKey)
 	{
-		PLAYER::_0x0FAF95D71ED67ADE(player, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
+		PLAYER::_SET_PLAYER_PROMPT_MELEE_TEXT(player, promptTextKey.is<const char*>() ? promptTextKey.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x988C9045531B9FCE(Player player, sol::stack_object p1)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_PROMPT_SIT_TEXT(Player player, sol::stack_object promptTextKey)
 	{
-		PLAYER::_0x988C9045531B9FCE(player, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
+		PLAYER::_SET_PLAYER_PROMPT_SIT_TEXT(player, promptTextKey.is<const char*>() ? promptTextKey.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x06C3DB00B69D5435(Player player, sol::stack_object p1)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_PROMPT_LEAVE_TEXT(Player player, sol::stack_object promptTextKey)
 	{
-		PLAYER::_0x06C3DB00B69D5435(player, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
+		PLAYER::_SET_PLAYER_PROMPT_LEAVE_TEXT(player, promptTextKey.is<const char*>() ? promptTextKey.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_PLAYER__0xBB6EA5D59E926095(int category, Hash emote)
@@ -1857,8 +1861,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__0xE1D356F5A66D0FFA(Hash emote)
 	{
-		auto retval = (bool)PLAYER::_0xE1D356F5A66D0FFA(emote);
-		return retval;
+		auto retval = PLAYER::_0xE1D356F5A66D0FFA(emote);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0x929DDD5538F3DF1F(Any p0, Any p1)
@@ -1881,9 +1885,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0xCB61A63AA53D7D22(p0, p1);
 	}
 
-	static void LUA_NATIVE_PLAYER__0xCFFC3ECCD7A5CCEB(Player player, Hash weapon, bool p2)
+	static void LUA_NATIVE_PLAYER__SET_PLAYER_AIM_WEAPON(Player player, Hash weapon, int weaponDrawOrder)
 	{
-		PLAYER::_0xCFFC3ECCD7A5CCEB(player, weapon, p2);
+		PLAYER::_SET_PLAYER_AIM_WEAPON(player, weapon, weaponDrawOrder);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x76F7E1BCD623A429(Any p0)
@@ -1903,8 +1907,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__GET_PLAYER_RESET_FLAG(Player player, int playerResetFlag)
 	{
-		auto retval = (bool)PLAYER::_GET_PLAYER_RESET_FLAG(player, playerResetFlag);
-		return retval;
+		auto retval = PLAYER::_GET_PLAYER_RESET_FLAG(player, playerResetFlag);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_PLAYER_GET_MOUNT_OWNED_BY_PLAYER(Player player)
@@ -1959,10 +1963,10 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<Hash, Hash> LUA_NATIVE_PLAYER_GET_DISCOVERABLE_NAME_HASH_AND_TYPE_FOR_ENTITY(Entity entity, Hash type)
 	{
-		std::tuple<Hash, Hash> return_values;
-		std::get<0>(return_values) = PLAYER::GET_DISCOVERABLE_NAME_HASH_AND_TYPE_FOR_ENTITY(entity, &type);
+		auto retval = PLAYER::GET_DISCOVERABLE_NAME_HASH_AND_TYPE_FOR_ENTITY(entity, &type);
+		std::tuple<Hash, Hash> return_values{};
+		std::get<0>(return_values) = retval;
 		std::get<1>(return_values) = type;
-
 		return return_values;
 	}
 
@@ -2003,8 +2007,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP(Player player, int p1, Hash discoveryHash)
 	{
-		auto retval = (bool)PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP(player, p1, discoveryHash);
-		return retval;
+		auto retval = PLAYER::_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_SP(player, p1, discoveryHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0xCDDD4B74660E2335(Any p0, Any p1, Any p2)
@@ -2024,8 +2028,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER_GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_MP(Hash discoveryHash)
 	{
-		auto retval = (bool)PLAYER::GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_MP(discoveryHash);
-		return retval;
+		auto retval = PLAYER::GET_HAS_PLAYER_DISCOVERED_CHARACTER_NAME_MP(discoveryHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__MODIFY_PLAYER_DISCOVERED_CHARACTER_NAME_MP_SET_UNDISCOVERED(Hash discoveryHash)
@@ -2114,8 +2118,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PLAYER__0x57028FD99886F6F9()
 	{
-		auto retval = (bool)PLAYER::_0x57028FD99886F6F9();
-		return retval;
+		auto retval = PLAYER::_0x57028FD99886F6F9();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PLAYER__0x35A33783EC3C3448(Any p0)
@@ -2123,9 +2127,9 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER::_0x35A33783EC3C3448(p0);
 	}
 
-	static void LUA_NATIVE_PLAYER__0x39D8D7082BC34B72(Any p0)
+	static void LUA_NATIVE_PLAYER__SET_WANTED_COOLDOWN(int ms)
 	{
-		PLAYER::_0x39D8D7082BC34B72(p0);
+		PLAYER::_SET_WANTED_COOLDOWN(ms);
 	}
 
 	static void LUA_NATIVE_PLAYER__0x1AD8AD999C27F44A(Any p0)
@@ -2188,19 +2192,19 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0x927861B2C08DBEA5", LUA_NATIVE_PLAYER__0x927861B2C08DBEA5);
 		PLAYER.set_function("_IS_PLAYER_FREE_FOCUSING", LUA_NATIVE_PLAYER__IS_PLAYER_FREE_FOCUSING);
 		PLAYER.set_function("GET_PLAYER_INTERACTION_TARGET_ENTITY", LUA_NATIVE_PLAYER_GET_PLAYER_INTERACTION_TARGET_ENTITY);
-		PLAYER.set_function("_0xBEA3A6E5F5F79A6F", LUA_NATIVE_PLAYER__0xBEA3A6E5F5F79A6F);
+		PLAYER.set_function("_GET_PLAYER_INTERACTION_AIM_ENTITY", LUA_NATIVE_PLAYER__GET_PLAYER_INTERACTION_AIM_ENTITY);
 		PLAYER.set_function("_IS_PLAYER_IN_SCOPE", LUA_NATIVE_PLAYER__IS_PLAYER_IN_SCOPE);
 		PLAYER.set_function("IS_PLAYER_FREE_AIMING", LUA_NATIVE_PLAYER_IS_PLAYER_FREE_AIMING);
 		PLAYER.set_function("IS_PLAYER_FREE_AIMING_AT_ENTITY", LUA_NATIVE_PLAYER_IS_PLAYER_FREE_AIMING_AT_ENTITY);
 		PLAYER.set_function("GET_ENTITY_PLAYER_IS_FREE_AIMING_AT", LUA_NATIVE_PLAYER_GET_ENTITY_PLAYER_IS_FREE_AIMING_AT);
-		PLAYER.set_function("_0x3DAABE78A23694BC", LUA_NATIVE_PLAYER__0x3DAABE78A23694BC);
-		PLAYER.set_function("_0x7AE93C45EC14A166", LUA_NATIVE_PLAYER__0x7AE93C45EC14A166);
+		PLAYER.set_function("_GET_PLAYER_FREE_AIM_COORDS", LUA_NATIVE_PLAYER__GET_PLAYER_FREE_AIM_COORDS);
+		PLAYER.set_function("_GET_PLAYER_FREE_AIM_CLOSEST_ENTITY", LUA_NATIVE_PLAYER__GET_PLAYER_FREE_AIM_CLOSEST_ENTITY);
 		PLAYER.set_function("SET_PLAYER_LOCKON_RANGE_OVERRIDE", LUA_NATIVE_PLAYER_SET_PLAYER_LOCKON_RANGE_OVERRIDE);
 		PLAYER.set_function("SET_PLAYER_CAN_BE_HASSLED_BY_GANGS", LUA_NATIVE_PLAYER_SET_PLAYER_CAN_BE_HASSLED_BY_GANGS);
 		PLAYER.set_function("SET_PLAYER_CAN_USE_COVER", LUA_NATIVE_PLAYER_SET_PLAYER_CAN_USE_COVER);
-		PLAYER.set_function("_0xD1A70C1E8D1031FE", LUA_NATIVE_PLAYER__0xD1A70C1E8D1031FE);
-		PLAYER.set_function("_0xACA45DDCEF6071C4", LUA_NATIVE_PLAYER__0xACA45DDCEF6071C4);
-		PLAYER.set_function("_0xA0C683284DF027C7", LUA_NATIVE_PLAYER__0xA0C683284DF027C7);
+		PLAYER.set_function("_SET_PLAYER_CAN_PICKUP_ABILITY", LUA_NATIVE_PLAYER__SET_PLAYER_CAN_PICKUP_ABILITY);
+		PLAYER.set_function("_SET_PLAYER_CAN_PICKUP_HAT", LUA_NATIVE_PLAYER__SET_PLAYER_CAN_PICKUP_HAT);
+		PLAYER.set_function("_SET_PLAYER_HAT_ACCESS", LUA_NATIVE_PLAYER__SET_PLAYER_HAT_ACCESS);
 		PLAYER.set_function("_SET_PLAYER_CAN_MERCY_KILL", LUA_NATIVE_PLAYER__SET_PLAYER_CAN_MERCY_KILL);
 		PLAYER.set_function("_0x4EC8BE63B8A5D4EF", LUA_NATIVE_PLAYER__0x4EC8BE63B8A5D4EF);
 		PLAYER.set_function("GET_MAX_WANTED_LEVEL", LUA_NATIVE_PLAYER_GET_MAX_WANTED_LEVEL);
@@ -2223,10 +2227,10 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0xDD33A82352C4652F", LUA_NATIVE_PLAYER__0xDD33A82352C4652F);
 		PLAYER.set_function("_0x1FDA57E8908F2609", LUA_NATIVE_PLAYER__0x1FDA57E8908F2609);
 		PLAYER.set_function("_0x84481018E668E1B8", LUA_NATIVE_PLAYER__0x84481018E668E1B8);
-		PLAYER.set_function("_0x2009F8AB7A5E9D6D", LUA_NATIVE_PLAYER__0x2009F8AB7A5E9D6D);
+		PLAYER.set_function("_IS_PLAYER_LOCKED_ON_ENTITY_ON_HORSE", LUA_NATIVE_PLAYER__IS_PLAYER_LOCKED_ON_ENTITY_ON_HORSE);
 		PLAYER.set_function("_IS_PLAYER_FOLLOWING_TARGET", LUA_NATIVE_PLAYER__IS_PLAYER_FOLLOWING_TARGET);
 		PLAYER.set_function("_0xE7F8707269544B29", LUA_NATIVE_PLAYER__0xE7F8707269544B29);
-		PLAYER.set_function("_0xE631EAF35828FA67", LUA_NATIVE_PLAYER__0xE631EAF35828FA67);
+		PLAYER.set_function("_GET_PLAYER_MOUNT_IS_SPRINTING_ON_ROAD", LUA_NATIVE_PLAYER__GET_PLAYER_MOUNT_IS_SPRINTING_ON_ROAD);
 		PLAYER.set_function("_0x086549F3B0381CB1", LUA_NATIVE_PLAYER__0x086549F3B0381CB1);
 		PLAYER.set_function("IS_PLAYER_CONTROL_ON", LUA_NATIVE_PLAYER_IS_PLAYER_CONTROL_ON);
 		PLAYER.set_function("IS_PLAYER_SCRIPT_CONTROL_ON", LUA_NATIVE_PLAYER_IS_PLAYER_SCRIPT_CONTROL_ON);
@@ -2236,7 +2240,7 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0x621D1B289CAF5978", LUA_NATIVE_PLAYER__0x621D1B289CAF5978);
 		PLAYER.set_function("IS_PLAYER_BEING_ARRESTED", LUA_NATIVE_PLAYER_IS_PLAYER_BEING_ARRESTED);
 		PLAYER.set_function("RESET_PLAYER_ARREST_STATE", LUA_NATIVE_PLAYER_RESET_PLAYER_ARREST_STATE);
-		PLAYER.set_function("_0xCBB54CC7FFFFAB86", LUA_NATIVE_PLAYER__0xCBB54CC7FFFFAB86);
+		PLAYER.set_function("_SET_PLAYER_COOPERATE_PROMPT_THIS_FRAME", LUA_NATIVE_PLAYER__SET_PLAYER_COOPERATE_PROMPT_THIS_FRAME);
 		PLAYER.set_function("_0xBED386157F65942C", LUA_NATIVE_PLAYER__0xBED386157F65942C);
 		PLAYER.set_function("_0xDAB6A2FC56B7DE65", LUA_NATIVE_PLAYER__0xDAB6A2FC56B7DE65);
 		PLAYER.set_function("_0x0F4EAF69DA41AF43", LUA_NATIVE_PLAYER__0x0F4EAF69DA41AF43);
@@ -2260,10 +2264,10 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0xC71D07C96946E263", LUA_NATIVE_PLAYER__0xC71D07C96946E263);
 		PLAYER.set_function("SET_PLAYER_MAY_NOT_ENTER_ANY_VEHICLE", LUA_NATIVE_PLAYER_SET_PLAYER_MAY_NOT_ENTER_ANY_VEHICLE);
 		PLAYER.set_function("IS_SYSTEM_UI_BEING_DISPLAYED", LUA_NATIVE_PLAYER_IS_SYSTEM_UI_BEING_DISPLAYED);
-		PLAYER.set_function("_0xD48227263E3D06AE", LUA_NATIVE_PLAYER__0xD48227263E3D06AE);
-		PLAYER.set_function("_0x3946FC742AC305CD", LUA_NATIVE_PLAYER__0x3946FC742AC305CD);
+		PLAYER.set_function("_ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET_AT_COORDS", LUA_NATIVE_PLAYER__ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET_AT_COORDS);
+		PLAYER.set_function("_ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET", LUA_NATIVE_PLAYER__ADD_AMBIENT_PLAYER_INTERACTIVE_FOCUS_PRESET);
 		PLAYER.set_function("_0xA28056CD1B04B250", LUA_NATIVE_PLAYER__0xA28056CD1B04B250);
-		PLAYER.set_function("_0xC67A4910425F11F1", LUA_NATIVE_PLAYER__0xC67A4910425F11F1);
+		PLAYER.set_function("_DISABLE_PLAYER_INTERACTIVE_FOCUS_PRESET", LUA_NATIVE_PLAYER__DISABLE_PLAYER_INTERACTIVE_FOCUS_PRESET);
 		PLAYER.set_function("SET_PLAYER_INVINCIBLE", LUA_NATIVE_PLAYER_SET_PLAYER_INVINCIBLE);
 		PLAYER.set_function("GET_PLAYER_INVINCIBLE", LUA_NATIVE_PLAYER_GET_PLAYER_INVINCIBLE);
 		PLAYER.set_function("SET_PLAYER_LOCKON", LUA_NATIVE_PLAYER_SET_PLAYER_LOCKON);
@@ -2278,8 +2282,8 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED", LUA_NATIVE_PLAYER_CLEAR_PLAYER_HAS_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED);
 		PLAYER.set_function("HAS_PLAYER_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED", LUA_NATIVE_PLAYER_HAS_PLAYER_DAMAGED_AT_LEAST_ONE_NON_ANIMAL_PED);
 		PLAYER.set_function("_0xEACEBAAE0A33FB3F", LUA_NATIVE_PLAYER__0xEACEBAAE0A33FB3F);
-		PLAYER.set_function("_0x72AD59F7B7FB6E24", LUA_NATIVE_PLAYER__0x72AD59F7B7FB6E24);
-		PLAYER.set_function("_0x1A6E84F13C952094", LUA_NATIVE_PLAYER__0x1A6E84F13C952094);
+		PLAYER.set_function("_HAS_PLAYER_DAMAGED_RECENTLY_ATTACKED_PED", LUA_NATIVE_PLAYER__HAS_PLAYER_DAMAGED_RECENTLY_ATTACKED_PED);
+		PLAYER.set_function("_GET_PEDS_IN_COMBAT_WITH_RECENTLY", LUA_NATIVE_PLAYER__GET_PEDS_IN_COMBAT_WITH_RECENTLY);
 		PLAYER.set_function("_SET_PLAYER_DAMAGE_INFO_OVERRIDE", LUA_NATIVE_PLAYER__SET_PLAYER_DAMAGE_INFO_OVERRIDE);
 		PLAYER.set_function("_0x1F488807BC8E0630", LUA_NATIVE_PLAYER__0x1F488807BC8E0630);
 		PLAYER.set_function("SET_AIR_DRAG_MULTIPLIER_FOR_PLAYERS_VEHICLE", LUA_NATIVE_PLAYER_SET_AIR_DRAG_MULTIPLIER_FOR_PLAYERS_VEHICLE);
@@ -2292,8 +2296,8 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0xF993373285053D77", LUA_NATIVE_PLAYER__0xF993373285053D77);
 		PLAYER.set_function("_0xE956C2340A76272E", LUA_NATIVE_PLAYER__0xE956C2340A76272E);
 		PLAYER.set_function("_ENABLE_CUSTOM_DEADEYE_ABILITY", LUA_NATIVE_PLAYER__ENABLE_CUSTOM_DEADEYE_ABILITY);
-		PLAYER.set_function("_0xDE6C85975F9D4894", LUA_NATIVE_PLAYER__0xDE6C85975F9D4894);
-		PLAYER.set_function("_0xBBA140062B15A8AC", LUA_NATIVE_PLAYER__0xBBA140062B15A8AC);
+		PLAYER.set_function("_IS_SPECIAL_ABILITY_ENABLED", LUA_NATIVE_PLAYER__IS_SPECIAL_ABILITY_ENABLED);
+		PLAYER.set_function("_SPECIAL_ABILITY_SET_ACTIVATE", LUA_NATIVE_PLAYER__SPECIAL_ABILITY_SET_ACTIVATE);
 		PLAYER.set_function("_SPECIAL_ABILITY_SET_DISABLED", LUA_NATIVE_PLAYER__SPECIAL_ABILITY_SET_DISABLED);
 		PLAYER.set_function("_IS_SPECIAL_ABILITY_ACTIVE", LUA_NATIVE_PLAYER__IS_SPECIAL_ABILITY_ACTIVE);
 		PLAYER.set_function("_MODIFY_INFINITE_TRAIL_VISION", LUA_NATIVE_PLAYER__MODIFY_INFINITE_TRAIL_VISION);
@@ -2321,7 +2325,7 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_GET_PLAYER_MAX_DEAD_EYE", LUA_NATIVE_PLAYER__GET_PLAYER_MAX_DEAD_EYE);
 		PLAYER.set_function("_GET_PLAYER_HEALTH", LUA_NATIVE_PLAYER__GET_PLAYER_HEALTH);
 		PLAYER.set_function("_GET_PLAYER_STAMINA", LUA_NATIVE_PLAYER__GET_PLAYER_STAMINA);
-		PLAYER.set_function("_SET_PLAYER_STAT_FLAG_HASH", LUA_NATIVE_PLAYER__SET_PLAYER_STAT_FLAG_HASH);
+		PLAYER.set_function("_SET_PLAYER_DEAD_EYE_AURA_BY_HASH", LUA_NATIVE_PLAYER__SET_PLAYER_DEAD_EYE_AURA_BY_HASH);
 		PLAYER.set_function("_SET_USED_ITEM_EFFECT", LUA_NATIVE_PLAYER__SET_USED_ITEM_EFFECT);
 		PLAYER.set_function("_0x08E22898A6AF4905", LUA_NATIVE_PLAYER__0x08E22898A6AF4905);
 		PLAYER.set_function("_0xBEFED69CE8317F91", LUA_NATIVE_PLAYER__0xBEFED69CE8317F91);
@@ -2362,7 +2366,7 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0x83C989D5B5B5B466", LUA_NATIVE_PLAYER__0x83C989D5B5B5B466);
 		PLAYER.set_function("_0x03B4B759A8990505", LUA_NATIVE_PLAYER__0x03B4B759A8990505);
 		PLAYER.set_function("_0x67659A8F248E0141", LUA_NATIVE_PLAYER__0x67659A8F248E0141);
-		PLAYER.set_function("_SET_RECEIVED_HORSEBACK_DAMAGE_DECREASE", LUA_NATIVE_PLAYER__SET_RECEIVED_HORSEBACK_DAMAGE_DECREASE);
+		PLAYER.set_function("_SET_RECEIVED_DAMAGE_TAKEN_ON_HORSEBACK_MODIFIER", LUA_NATIVE_PLAYER__SET_RECEIVED_DAMAGE_TAKEN_ON_HORSEBACK_MODIFIER);
 		PLAYER.set_function("_SET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI", LUA_NATIVE_PLAYER__SET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI);
 		PLAYER.set_function("_GET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI", LUA_NATIVE_PLAYER__GET_AI_PLAYER_DEFENSE_MODIFIER_AGAINST_AI);
 		PLAYER.set_function("_0x19B2C7A6C34FAD54", LUA_NATIVE_PLAYER__0x19B2C7A6C34FAD54);
@@ -2403,50 +2407,50 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0x51139D8C17B16FBC", LUA_NATIVE_PLAYER__0x51139D8C17B16FBC);
 		PLAYER.set_function("_0x8F44EBB3BA8F6D44", LUA_NATIVE_PLAYER__0x8F44EBB3BA8F6D44);
 		PLAYER.set_function("_SET_DEADEYE_TAGGING_CONFIG", LUA_NATIVE_PLAYER__SET_DEADEYE_TAGGING_CONFIG);
-		PLAYER.set_function("_0xE92261BD28C0878F", LUA_NATIVE_PLAYER__0xE92261BD28C0878F);
+		PLAYER.set_function("_GET_DEADEYE_ABILITY_DEPLETION_DELAY", LUA_NATIVE_PLAYER__GET_DEADEYE_ABILITY_DEPLETION_DELAY);
 		PLAYER.set_function("_SET_DEADEYE_ABILITY_DEPLETION_DELAY", LUA_NATIVE_PLAYER__SET_DEADEYE_ABILITY_DEPLETION_DELAY);
 		PLAYER.set_function("_0xA54000D4BFD90BDE", LUA_NATIVE_PLAYER__0xA54000D4BFD90BDE);
 		PLAYER.set_function("_0x6EDB5D08CB03E763", LUA_NATIVE_PLAYER__0x6EDB5D08CB03E763);
-		PLAYER.set_function("_0x27AD7162D3FED01E", LUA_NATIVE_PLAYER__0x27AD7162D3FED01E);
+		PLAYER.set_function("_GET_NUM_DEADEYE_MARKS_ON_PED", LUA_NATIVE_PLAYER__GET_NUM_DEADEYE_MARKS_ON_PED);
 		PLAYER.set_function("_GET_NUM_MARKED_DEADEYE_TARGETS", LUA_NATIVE_PLAYER__GET_NUM_MARKED_DEADEYE_TARGETS);
 		PLAYER.set_function("_0xC93A9A45430D484E", LUA_NATIVE_PLAYER__0xC93A9A45430D484E);
 		PLAYER.set_function("_0x570A13A4CA2799BB", LUA_NATIVE_PLAYER__0x570A13A4CA2799BB);
 		PLAYER.set_function("_0x3ACAC8832E77BC93", LUA_NATIVE_PLAYER__0x3ACAC8832E77BC93);
-		PLAYER.set_function("_0x2B12B6FC8B8772AB", LUA_NATIVE_PLAYER__0x2B12B6FC8B8772AB);
-		PLAYER.set_function("_0xE910932F4B30BE23", LUA_NATIVE_PLAYER__0xE910932F4B30BE23);
-		PLAYER.set_function("_0x131E294EF60160DF", LUA_NATIVE_PLAYER__0x131E294EF60160DF);
-		PLAYER.set_function("_0x0E9057A9DA78D0F8", LUA_NATIVE_PLAYER__0x0E9057A9DA78D0F8);
+		PLAYER.set_function("_SET_DEADEYE_ENTITY_AURA_EFFECT", LUA_NATIVE_PLAYER__SET_DEADEYE_ENTITY_AURA_EFFECT);
+		PLAYER.set_function("_RESET_DEADEYE_AURA_EFFECT", LUA_NATIVE_PLAYER__RESET_DEADEYE_AURA_EFFECT);
+		PLAYER.set_function("_SET_DEADEYE_ENTITY_AURA_EFFECT_INTENSITY", LUA_NATIVE_PLAYER__SET_DEADEYE_ENTITY_AURA_EFFECT_INTENSITY);
+		PLAYER.set_function("_CLEAR_DEADEYE_AURA_EFFECT_INTENSITY", LUA_NATIVE_PLAYER__CLEAR_DEADEYE_AURA_EFFECT_INTENSITY);
 		PLAYER.set_function("_0x263D69767F76059C", LUA_NATIVE_PLAYER__0x263D69767F76059C);
 		PLAYER.set_function("_REGISTER_EAGLE_EYE_FOR_ENTITY", LUA_NATIVE_PLAYER__REGISTER_EAGLE_EYE_FOR_ENTITY);
 		PLAYER.set_function("_REGISTER_EAGLE_EYE_TRAILS_FOR_ENTITY", LUA_NATIVE_PLAYER__REGISTER_EAGLE_EYE_TRAILS_FOR_ENTITY);
 		PLAYER.set_function("_UNREGISTER_EAGLE_EYE_FOR_ENTITY", LUA_NATIVE_PLAYER__UNREGISTER_EAGLE_EYE_FOR_ENTITY);
 		PLAYER.set_function("_UNREGISTER_EAGLE_EYE_TRAILS_FOR_ENTITY", LUA_NATIVE_PLAYER__UNREGISTER_EAGLE_EYE_TRAILS_FOR_ENTITY);
-		PLAYER.set_function("_0xE5D3EB37ABC1EB03", LUA_NATIVE_PLAYER__0xE5D3EB37ABC1EB03);
+		PLAYER.set_function("_CLEAR_PED_EAGLE_EYE_TRAILS_FOR_PLAYER", LUA_NATIVE_PLAYER__CLEAR_PED_EAGLE_EYE_TRAILS_FOR_PLAYER);
 		PLAYER.set_function("_IS_EAGLE_EYE_REGISTERED_FOR_ENTITY", LUA_NATIVE_PLAYER__IS_EAGLE_EYE_REGISTERED_FOR_ENTITY);
 		PLAYER.set_function("_0x6852288340B43239", LUA_NATIVE_PLAYER__0x6852288340B43239);
 		PLAYER.set_function("_0xE50A67C33514A390", LUA_NATIVE_PLAYER__0xE50A67C33514A390);
 		PLAYER.set_function("_0xD288E02E364972D2", LUA_NATIVE_PLAYER__0xD288E02E364972D2);
 		PLAYER.set_function("_EAGLE_EYE_DISABLE_TRACKING_TRAIL", LUA_NATIVE_PLAYER__EAGLE_EYE_DISABLE_TRACKING_TRAIL);
-		PLAYER.set_function("_0x6ECFC621A168424C", LUA_NATIVE_PLAYER__0x6ECFC621A168424C);
-		PLAYER.set_function("_0xDC5E09D012D759C4", LUA_NATIVE_PLAYER__0xDC5E09D012D759C4);
+		PLAYER.set_function("_EAGLE_EYE_SET_PARTICLE_FX_TO_ENTITY", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_PARTICLE_FX_TO_ENTITY);
+		PLAYER.set_function("_EAGLE_EYE_REMOVE_PARTICLE_FX_FROM_ENTITY", LUA_NATIVE_PLAYER__EAGLE_EYE_REMOVE_PARTICLE_FX_FROM_ENTITY);
 		PLAYER.set_function("_0x00B156AFEBCC5AE0", LUA_NATIVE_PLAYER__0x00B156AFEBCC5AE0);
 		PLAYER.set_function("_0xC58CE6824E604DEC", LUA_NATIVE_PLAYER__0xC58CE6824E604DEC);
-		PLAYER.set_function("_0x330CA55A3647FA1C", LUA_NATIVE_PLAYER__0x330CA55A3647FA1C);
-		PLAYER.set_function("_0xA62BBAAE67A05BB0", LUA_NATIVE_PLAYER__0xA62BBAAE67A05BB0);
+		PLAYER.set_function("_EAGLE_EYE_SET_HIDE_ALL_TRAILS", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_HIDE_ALL_TRAILS);
+		PLAYER.set_function("_EAGLE_EYE_ARE_ALL_TRAILS_HIDDEN", LUA_NATIVE_PLAYER__EAGLE_EYE_ARE_ALL_TRAILS_HIDDEN);
 		PLAYER.set_function("_EAGLE_EYE_SET_COLOR", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_COLOR);
-		PLAYER.set_function("_0x22C8B10802301381", LUA_NATIVE_PLAYER__0x22C8B10802301381);
+		PLAYER.set_function("_EAGLE_EYE_SET_RANGE", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_RANGE);
 		PLAYER.set_function("_EAGLE_EYE_SET_DRAIN_RATE_MODIFIER", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_DRAIN_RATE_MODIFIER);
 		PLAYER.set_function("_0x06E1FB78B1E59CA5", LUA_NATIVE_PLAYER__0x06E1FB78B1E59CA5);
 		PLAYER.set_function("_EAGLE_EYE_SET_PLUS_FLAG_DISABLED", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_PLUS_FLAG_DISABLED);
-		PLAYER.set_function("_0x3813E11A378958A5", LUA_NATIVE_PLAYER__0x3813E11A378958A5);
+		PLAYER.set_function("_EAGLE_EYE_GET_TRACKED_PED_ID", LUA_NATIVE_PLAYER__EAGLE_EYE_GET_TRACKED_PED_ID);
 		PLAYER.set_function("_EAGLE_EYE_SET_FOCUS_ON_ASSOCIATED_CLUE_TRAIL", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_FOCUS_ON_ASSOCIATED_CLUE_TRAIL);
 		PLAYER.set_function("_0x0F9CF06986300875", LUA_NATIVE_PLAYER__0x0F9CF06986300875);
 		PLAYER.set_function("_EAGLE_EYE_SET_TRACKING_UPGRADE", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_TRACKING_UPGRADE);
 		PLAYER.set_function("_EAGLE_EYE_SET_TRACKING_UPGRADE_2", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_TRACKING_UPGRADE_2);
-		PLAYER.set_function("_0x1DA5C5B0923E1B85", LUA_NATIVE_PLAYER__0x1DA5C5B0923E1B85);
+		PLAYER.set_function("_EAGLE_EYE_CAN_PLAYER_FOCUS_ON_TRACK", LUA_NATIVE_PLAYER__EAGLE_EYE_CAN_PLAYER_FOCUS_ON_TRACK);
 		PLAYER.set_function("_0xAAED694CE814817F", LUA_NATIVE_PLAYER__0xAAED694CE814817F);
 		PLAYER.set_function("EAGLE_EYE_SET_CUSTOM_ENTITY_TINT", LUA_NATIVE_PLAYER_EAGLE_EYE_SET_CUSTOM_ENTITY_TINT);
-		PLAYER.set_function("_0xBC02B3D151D3859F", LUA_NATIVE_PLAYER__0xBC02B3D151D3859F);
+		PLAYER.set_function("_EAGLE_EYE_ADD_FOCUS_SKILL", LUA_NATIVE_PLAYER__EAGLE_EYE_ADD_FOCUS_SKILL);
 		PLAYER.set_function("_EAGLE_EYE_SET_CUSTOM_DISTANCE", LUA_NATIVE_PLAYER__EAGLE_EYE_SET_CUSTOM_DISTANCE);
 		PLAYER.set_function("_0xF21C7A3F3FFBA629", LUA_NATIVE_PLAYER__0xF21C7A3F3FFBA629);
 		PLAYER.set_function("_SET_PLAYER_MANAGE_BUFF_SUPER_JUMP", LUA_NATIVE_PLAYER__SET_PLAYER_MANAGE_BUFF_SUPER_JUMP);
@@ -2455,7 +2459,7 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0xC900A465364A85D6", LUA_NATIVE_PLAYER__0xC900A465364A85D6);
 		PLAYER.set_function("_0xCFB2EED4FCB7BD77", LUA_NATIVE_PLAYER__0xCFB2EED4FCB7BD77);
 		PLAYER.set_function("_0x2BB8D58E88777499", LUA_NATIVE_PLAYER__0x2BB8D58E88777499);
-		PLAYER.set_function("_0x00EB5A760638DB55", LUA_NATIVE_PLAYER__0x00EB5A760638DB55);
+		PLAYER.set_function("_SET_WEAPON_DRAW_SPEED", LUA_NATIVE_PLAYER__SET_WEAPON_DRAW_SPEED);
 		PLAYER.set_function("_0x65887EAC535A0B0C", LUA_NATIVE_PLAYER__0x65887EAC535A0B0C);
 		PLAYER.set_function("_SET_WEAPON_DEGRADATION_MODIFIER", LUA_NATIVE_PLAYER__SET_WEAPON_DEGRADATION_MODIFIER);
 		PLAYER.set_function("_SET_BOW_DRAW_REDUCTION_TIME_IN_DEADEYE", LUA_NATIVE_PLAYER__SET_BOW_DRAW_REDUCTION_TIME_IN_DEADEYE);
@@ -2476,16 +2480,16 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_0xA342495F93B7B838", LUA_NATIVE_PLAYER__0xA342495F93B7B838);
 		PLAYER.set_function("_0x3BB84F812E052C90", LUA_NATIVE_PLAYER__0x3BB84F812E052C90);
 		PLAYER.set_function("_0x9FC5A003FB76EDBD", LUA_NATIVE_PLAYER__0x9FC5A003FB76EDBD);
-		PLAYER.set_function("_0x0FAF95D71ED67ADE", LUA_NATIVE_PLAYER__0x0FAF95D71ED67ADE);
-		PLAYER.set_function("_0x988C9045531B9FCE", LUA_NATIVE_PLAYER__0x988C9045531B9FCE);
-		PLAYER.set_function("_0x06C3DB00B69D5435", LUA_NATIVE_PLAYER__0x06C3DB00B69D5435);
+		PLAYER.set_function("_SET_PLAYER_PROMPT_MELEE_TEXT", LUA_NATIVE_PLAYER__SET_PLAYER_PROMPT_MELEE_TEXT);
+		PLAYER.set_function("_SET_PLAYER_PROMPT_SIT_TEXT", LUA_NATIVE_PLAYER__SET_PLAYER_PROMPT_SIT_TEXT);
+		PLAYER.set_function("_SET_PLAYER_PROMPT_LEAVE_TEXT", LUA_NATIVE_PLAYER__SET_PLAYER_PROMPT_LEAVE_TEXT);
 		PLAYER.set_function("_0xBB6EA5D59E926095", LUA_NATIVE_PLAYER__0xBB6EA5D59E926095);
 		PLAYER.set_function("_0xE1D356F5A66D0FFA", LUA_NATIVE_PLAYER__0xE1D356F5A66D0FFA);
 		PLAYER.set_function("_0x929DDD5538F3DF1F", LUA_NATIVE_PLAYER__0x929DDD5538F3DF1F);
 		PLAYER.set_function("_0xFA7DAAE3959E6C7B", LUA_NATIVE_PLAYER__0xFA7DAAE3959E6C7B);
 		PLAYER.set_function("_0x9461A8FAB0378E5B", LUA_NATIVE_PLAYER__0x9461A8FAB0378E5B);
 		PLAYER.set_function("_0xCB61A63AA53D7D22", LUA_NATIVE_PLAYER__0xCB61A63AA53D7D22);
-		PLAYER.set_function("_0xCFFC3ECCD7A5CCEB", LUA_NATIVE_PLAYER__0xCFFC3ECCD7A5CCEB);
+		PLAYER.set_function("_SET_PLAYER_AIM_WEAPON", LUA_NATIVE_PLAYER__SET_PLAYER_AIM_WEAPON);
 		PLAYER.set_function("_0x76F7E1BCD623A429", LUA_NATIVE_PLAYER__0x76F7E1BCD623A429);
 		PLAYER.set_function("_0x585CE159DB46FADB", LUA_NATIVE_PLAYER__0x585CE159DB46FADB);
 		PLAYER.set_function("_SET_PLAYER_RESET_FLAG", LUA_NATIVE_PLAYER__SET_PLAYER_RESET_FLAG);
@@ -2529,7 +2533,7 @@ namespace Terminus::LuaJIT::Natives
 		PLAYER.set_function("_FORCE_REST_SCENARIO", LUA_NATIVE_PLAYER__FORCE_REST_SCENARIO);
 		PLAYER.set_function("_0x57028FD99886F6F9", LUA_NATIVE_PLAYER__0x57028FD99886F6F9);
 		PLAYER.set_function("_0x35A33783EC3C3448", LUA_NATIVE_PLAYER__0x35A33783EC3C3448);
-		PLAYER.set_function("_0x39D8D7082BC34B72", LUA_NATIVE_PLAYER__0x39D8D7082BC34B72);
+		PLAYER.set_function("_SET_WANTED_COOLDOWN", LUA_NATIVE_PLAYER__SET_WANTED_COOLDOWN);
 		PLAYER.set_function("_0x1AD8AD999C27F44A", LUA_NATIVE_PLAYER__0x1AD8AD999C27F44A);
 	}
 }

@@ -5,65 +5,65 @@ namespace Terminus::LuaJIT::Natives
 {
 	static std::tuple<bool, int, int> LUA_NATIVE_NETSHOPPING_CASHINVENTORY_INIT_SESSION_STATUS(int p0, int p1)
 	{
-		std::tuple<bool, int, int> return_values;
-		std::get<0>(return_values) = (bool)NETSHOPPING::CASHINVENTORY_INIT_SESSION_STATUS(&p0, &p1);
+		auto retval = NETSHOPPING::CASHINVENTORY_INIT_SESSION_STATUS(&p0, &p1);
+		std::tuple<bool, int, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p0;
 		std::get<2>(return_values) = p1;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_IS_SESSION_READY()
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_IS_SESSION_READY();
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_IS_SESSION_READY();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING_CASHINVENTORY_IS_CONNECTION_FAULTED()
 	{
-		auto retval = (bool)NETSHOPPING::CASHINVENTORY_IS_CONNECTION_FAULTED();
-		return retval;
+		auto retval = NETSHOPPING::CASHINVENTORY_IS_CONNECTION_FAULTED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_INIT_SESSION_IS_FAULTED()
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_INIT_SESSION_IS_FAULTED();
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_INIT_SESSION_IS_FAULTED();
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_FIRE_AND_FORGET_ITEM(Hash actionHash, int id, uintptr_t item, int p3)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_FIRE_AND_FORGET_ITEM(actionHash, &id, (Any*)item, p3);
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_FIRE_AND_FORGET_ITEM(actionHash, &id, reinterpret_cast<void*>(item), p3);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = id;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_START(int id, Hash type, Hash actionHash)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_START(&id, type, actionHash);
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_START(&id, type, actionHash);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = id;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_GET_BASKET_IS_VALID(int id)
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_GET_BASKET_IS_VALID(id);
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_GET_BASKET_IS_VALID(id);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_DELETE(int id)
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_DELETE(id);
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_DELETE(id);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_VALIDATE_ITEM(Hash p0, uintptr_t p1)
 	{
-		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_VALIDATE_ITEM(p0, (Any*)p1);
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_VALIDATE_ITEM(p0, reinterpret_cast<void*>(p1));
 		return retval;
 	}
 
@@ -75,20 +75,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETSHOPPING__0xA3B8D31C13CB4239(int p0, Hash p1, uintptr_t p2, int p3, uintptr_t p4, int p5)
 	{
-		auto retval = (bool)NETSHOPPING::_0xA3B8D31C13CB4239(p0, p1, (Any*)p2, p3, (Any*)p4, p5);
-		return retval;
+		auto retval = NETSHOPPING::_0xA3B8D31C13CB4239(p0, p1, reinterpret_cast<void*>(p2), p3, reinterpret_cast<void*>(p4), p5);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_ADD_AWARD(int id, Hash hash, uintptr_t p2, uintptr_t p3)
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_ADD_AWARD(id, hash, (Any*)p2, (Any*)p3);
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_ADD_AWARD(id, hash, reinterpret_cast<void*>(p2), reinterpret_cast<void*>(p3));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_GET_ITEM_INFO(int id, int index, uintptr_t itemInfo)
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_GET_ITEM_INFO(id, index, (Any*)itemInfo);
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_GET_ITEM_INFO(id, index, reinterpret_cast<void*>(itemInfo));
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_GET_NUM_OF_ITEMS(int id)
@@ -105,16 +105,16 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_CHECKOUT(int id)
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_CHECKOUT(id);
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_CHECKOUT(id);
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_CHECKOUT_STATUS(int id, int status)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_CHECKOUT_STATUS(id, &status);
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_CHECKOUT_STATUS(id, &status);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = status;
-
 		return return_values;
 	}
 
@@ -126,38 +126,38 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_NETSHOPPING__CASHINVENTORY_TRANSACTION_RESPONSE_GET_ITEM_INFO(int id, int index, uintptr_t itemInfo)
 	{
-		auto retval = (bool)NETSHOPPING::_CASHINVENTORY_TRANSACTION_RESPONSE_GET_ITEM_INFO(id, index, (Any*)itemInfo);
-		return retval;
+		auto retval = NETSHOPPING::_CASHINVENTORY_TRANSACTION_RESPONSE_GET_ITEM_INFO(id, index, reinterpret_cast<void*>(itemInfo));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__0xCE54C9ABE6FBC6DB(Hash p0)
 	{
-		auto retval = (bool)NETSHOPPING::_0xCE54C9ABE6FBC6DB(p0);
-		return retval;
+		auto retval = NETSHOPPING::_0xCE54C9ABE6FBC6DB(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__0xA0B7094629724974(Hash p0, Any p1)
 	{
-		auto retval = (bool)NETSHOPPING::_0xA0B7094629724974(p0, p1);
-		return retval;
+		auto retval = NETSHOPPING::_0xA0B7094629724974(p0, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__0x92A32BA29622763F(int id, int index, uintptr_t p2)
 	{
-		auto retval = (bool)NETSHOPPING::_0x92A32BA29622763F(id, index, (Any*)p2);
-		return retval;
+		auto retval = NETSHOPPING::_0x92A32BA29622763F(id, index, reinterpret_cast<void*>(p2));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__0x3FA09DD57B93C0DE(Hash p0, int p1, int p2, Any p3, int p4)
 	{
-		auto retval = (bool)NETSHOPPING::_0x3FA09DD57B93C0DE(p0, p1, p2, p3, p4);
-		return retval;
+		auto retval = NETSHOPPING::_0x3FA09DD57B93C0DE(p0, p1, p2, p3, p4);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_NETSHOPPING__0xD1555FBC96C88444(Hash p0, int p1, int p2, Any p3, int p4)
 	{
-		auto retval = (bool)NETSHOPPING::_0xD1555FBC96C88444(p0, p1, p2, p3, p4);
-		return retval;
+		auto retval = NETSHOPPING::_0xD1555FBC96C88444(p0, p1, p2, p3, p4);
+		return (bool)retval;
 	}
 
 	void RegisterNatives_NETSHOPPING(sol::state& L)

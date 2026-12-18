@@ -5,8 +5,8 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_MISSIONDATA_MISSIONDATA_IS_VALID(Any p0)
 	{
-		auto retval = (bool)MISSIONDATA::MISSIONDATA_IS_VALID(p0);
-		return retval;
+		auto retval = MISSIONDATA::MISSIONDATA_IS_VALID(p0);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_MISSIONDATA_MISSIONDATA_GET_CATAGORY(Hash missionId)
@@ -29,8 +29,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MISSIONDATA_MISSIONDATA_WAS_COMPLETED(Hash missionId)
 	{
-		auto retval = (bool)MISSIONDATA::MISSIONDATA_WAS_COMPLETED(missionId);
-		return retval;
+		auto retval = MISSIONDATA::MISSIONDATA_WAS_COMPLETED(missionId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_MISSIONDATA_MISSIONDATA_GET_RATING(Hash missionId)
@@ -46,8 +46,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MISSIONDATA_MISSIONDATA_IS_REQUIRED_STORY_MISSION(Hash missionId)
 	{
-		auto retval = (bool)MISSIONDATA::MISSIONDATA_IS_REQUIRED_STORY_MISSION(missionId);
-		return retval;
+		auto retval = MISSIONDATA::MISSIONDATA_IS_REQUIRED_STORY_MISSION(missionId);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_MISSIONDATA__MISSIONDATA_SET_REPLAY_STATE_LOCKED(Hash missionId, int replayState)
@@ -79,8 +79,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MISSIONDATA__MISSIONDATA_IS_REPLAY_CATEGORY_LOCKED(Hash category)
 	{
-		auto retval = (bool)MISSIONDATA::_MISSIONDATA_IS_REPLAY_CATEGORY_LOCKED(category);
-		return retval;
+		auto retval = MISSIONDATA::_MISSIONDATA_IS_REPLAY_CATEGORY_LOCKED(category);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_MISSIONDATA_MISSIONDATA_SET_REPLAY_LOCKED_FOR_CATEGORY(Hash category, bool locked)
@@ -100,8 +100,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MISSIONDATA__MISSIONDATA_TIMECYCLE_BOX_EXISTS()
 	{
-		auto retval = (bool)MISSIONDATA::_MISSIONDATA_TIMECYCLE_BOX_EXISTS();
-		return retval;
+		auto retval = MISSIONDATA::_MISSIONDATA_TIMECYCLE_BOX_EXISTS();
+		return (bool)retval;
 	}
 
 	void RegisterNatives_MISSIONDATA(sol::state& L)

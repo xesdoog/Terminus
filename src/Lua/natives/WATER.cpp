@@ -13,45 +13,45 @@ namespace Terminus::LuaJIT::Natives
 		WATER::ENABLE_WATER_LOOKUP();
 	}
 
-	static std::tuple<bool, float> LUA_NATIVE_WATER_GET_WATER_HEIGHT(float PosX, float PosY, float PosZ, float Height)
+	static std::tuple<bool, float> LUA_NATIVE_WATER_GET_WATER_HEIGHT(float x, float y, float z, float height)
 	{
-		std::tuple<bool, float> return_values;
-		std::get<0>(return_values) = (bool)WATER::GET_WATER_HEIGHT(PosX, PosY, PosZ, &Height);
-		std::get<1>(return_values) = Height;
-
+		auto retval = WATER::GET_WATER_HEIGHT(x, y, z, &height);
+		std::tuple<bool, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = height;
 		return return_values;
 	}
 
-	static std::tuple<bool, float> LUA_NATIVE_WATER_GET_WATER_HEIGHT_NO_WAVES(float PosX, float PosY, float PosZ, float Height)
+	static std::tuple<bool, float> LUA_NATIVE_WATER_GET_WATER_HEIGHT_NO_WAVES(float x, float y, float z, float height)
 	{
-		std::tuple<bool, float> return_values;
-		std::get<0>(return_values) = (bool)WATER::GET_WATER_HEIGHT_NO_WAVES(PosX, PosY, PosZ, &Height);
-		std::get<1>(return_values) = Height;
-
+		auto retval = WATER::GET_WATER_HEIGHT_NO_WAVES(x, y, z, &height);
+		std::tuple<bool, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = height;
 		return return_values;
 	}
 
-	static std::tuple<int, Vector3> LUA_NATIVE_WATER_TEST_PROBE_AGAINST_ALL_WATER(float StartPosX, float StartPosY, float StartPosZ, float EndPosX, float EndPosY, float EndPosZ, int BlockingFlags, Vector3 IntersectionPos)
+	static std::tuple<int, Vector3> LUA_NATIVE_WATER_TEST_PROBE_AGAINST_ALL_WATER(float x1, float y1, float z1, float x2, float y2, float z2, int flags, Vector3 intersectionPos)
 	{
-		std::tuple<int, Vector3> return_values;
-		std::get<0>(return_values) = WATER::TEST_PROBE_AGAINST_ALL_WATER(StartPosX, StartPosY, StartPosZ, EndPosX, EndPosY, EndPosZ, BlockingFlags, &IntersectionPos);
-		std::get<1>(return_values) = IntersectionPos;
-
+		auto retval = WATER::TEST_PROBE_AGAINST_ALL_WATER(x1, y1, z1, x2, y2, z2, flags, &intersectionPos);
+		std::tuple<int, Vector3> return_values{};
+		std::get<0>(return_values) = retval;
+		std::get<1>(return_values) = intersectionPos;
 		return return_values;
 	}
 
-	static std::tuple<int, float> LUA_NATIVE_WATER_TEST_VERTICAL_PROBE_AGAINST_ALL_WATER(float StartPosX, float StartPosY, float StartPosZ, int BlockingFlags, float Height)
+	static std::tuple<int, float> LUA_NATIVE_WATER_TEST_VERTICAL_PROBE_AGAINST_ALL_WATER(float x, float y, float z, int flags, float waterHeight)
 	{
-		std::tuple<int, float> return_values;
-		std::get<0>(return_values) = WATER::TEST_VERTICAL_PROBE_AGAINST_ALL_WATER(StartPosX, StartPosY, StartPosZ, BlockingFlags, &Height);
-		std::get<1>(return_values) = Height;
-
+		auto retval = WATER::TEST_VERTICAL_PROBE_AGAINST_ALL_WATER(x, y, z, flags, &waterHeight);
+		std::tuple<int, float> return_values{};
+		std::get<0>(return_values) = retval;
+		std::get<1>(return_values) = waterHeight;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_WATER_REMOVE_EXTRA_CALMING_QUAD(int Idx)
+	static void LUA_NATIVE_WATER_REMOVE_EXTRA_CALMING_QUAD(int index)
 	{
-		WATER::REMOVE_EXTRA_CALMING_QUAD(Idx);
+		WATER::REMOVE_EXTRA_CALMING_QUAD(index);
 	}
 
 	static void LUA_NATIVE_WATER__0x09A1C7DFDCE54FBC(int p0)
@@ -74,9 +74,9 @@ namespace Terminus::LuaJIT::Natives
 		WATER::_0xB34A6009A0DB80B8(entity);
 	}
 
-	static void LUA_NATIVE_WATER__SET_OCEAN_GUARMA_WATER_QUADRANT(float wavesHeight, float p1, int p2, float p3, float p4, float p5, float p6, float wavesStrength, int p8)
+	static void LUA_NATIVE_WATER__SET_OCEAN_GUARMA_WATER_QUADRANT(float wavesHeight, float p1, int wavesDirection, float p3, float wavesAmount, float p5, float wavesSpeed, float wavesStrength, bool ignoreHeight)
 	{
-		WATER::_SET_OCEAN_GUARMA_WATER_QUADRANT(wavesHeight, p1, p2, p3, p4, p5, p6, wavesStrength, p8);
+		WATER::_SET_OCEAN_GUARMA_WATER_QUADRANT(wavesHeight, p1, wavesDirection, p3, wavesAmount, p5, wavesSpeed, wavesStrength, ignoreHeight);
 	}
 
 	static void LUA_NATIVE_WATER__RESET_GUARMA_WATER_STATE()

@@ -3,12 +3,14 @@
 #include "core/commands/Commands.hpp"
 #include "core/commands/HotkeySystem.hpp"
 #include "core/commands/LoopedCommand.hpp"
+#include "core/frontend/themes/theme_mgr.hpp"
 #include "game/backend/Self.hpp"
 #include "game/features/Features.hpp"
 #include "game/frontend/items/Items.hpp"
 #include "game/frontend/Menu.hpp"
 #include "game/frontend/fonts/IconDefs.hpp"
 #include "Settings/LuaSettings.hpp"
+#include "game/frontend/fonts/Fonts.hpp"
 
 namespace Terminus::Submenus
 {
@@ -35,6 +37,25 @@ namespace Terminus::Submenus
 		}
 	};
 
+	static void DrawThemes()
+	{
+		auto* currentTheme = ThemeManager::GetCurrentTheme();
+		auto& themes       = ThemeManager::GetThemes();
+		if (ImGui::BeginCombo("Theme", currentTheme ? currentTheme->m_Name.c_str() : "None"))
+		{
+			for (auto& [name, theme] : themes)
+			{
+				bool selected = &theme == currentTheme;
+				if (ImGui::Selectable(name.c_str(), selected))
+					ThemeManager::ApplyTheme(name);
+
+				if (selected)
+					ImGui::SetItemDefaultFocus();
+			}
+			ImGui::EndCombo();
+		}
+	}
+
 	Settings::Settings() :
 	    Submenu::Submenu("Settings", ICON_LC_SETTINGS)
 	{
@@ -54,6 +75,7 @@ namespace Terminus::Submenus
 
 		mainGroup->AddItem(std::make_shared<BoolCommandItem>("moveablewindow"_J));
 		mainGroup->AddItem(std::make_shared<BoolCommandItem>("resizeablewindow"_J));
+		mainGroup->AddItem(std::make_shared<ImGuiItem>(DrawThemes));
 
 		hotkeys->AddItem(std::make_shared<ImGuiItem>(Hotkeys));
 		luaScripts->AddItem(std::make_shared<ImGuiItem>(RenderLuaSettings));

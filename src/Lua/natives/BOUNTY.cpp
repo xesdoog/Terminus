@@ -5,62 +5,62 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_PAY_OFF_BOUNTY(uintptr_t outRpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_PAY_OFF_BOUNTY((Any*)outRpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_PAY_OFF_BOUNTY(reinterpret_cast<void*>(outRpcGuid));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_PAY_OFF_BOUNTY_EX(uintptr_t outRpcGuid, Hash p1, Hash costType)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_PAY_OFF_BOUNTY_EX((Any*)outRpcGuid, p1, costType);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_PAY_OFF_BOUNTY_EX(reinterpret_cast<void*>(outRpcGuid), p1, costType);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_SELF_REPORT_CRIME(uintptr_t outRpcGuid, Hash crimeType, bool p2)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_SELF_REPORT_CRIME((Any*)outRpcGuid, crimeType, p2);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_SELF_REPORT_CRIME(reinterpret_cast<void*>(outRpcGuid), crimeType, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_SELF_REPORT_KILLED_BY_BOUNTY_HUNTER(uintptr_t outRpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_SELF_REPORT_KILLED_BY_BOUNTY_HUNTER((Any*)outRpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_SELF_REPORT_KILLED_BY_BOUNTY_HUNTER(reinterpret_cast<void*>(outRpcGuid));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY_BOUNTY_GET_BOUNTY_ON_PLAYER(uintptr_t gamerHandle, uintptr_t bountyData)
 	{
-		auto retval = (bool)BOUNTY::BOUNTY_GET_BOUNTY_ON_PLAYER((Any*)gamerHandle, (Any*)bountyData);
-		return retval;
+		auto retval = BOUNTY::BOUNTY_GET_BOUNTY_ON_PLAYER(reinterpret_cast<void*>(gamerHandle), reinterpret_cast<void*>(bountyData));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_IS_REQUEST_PENDING(uintptr_t rpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_IS_REQUEST_PENDING((Any*)rpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_IS_REQUEST_PENDING(reinterpret_cast<void*>(rpcGuid));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_BEGIN_WANTED_POSTER(uintptr_t outRpcGuid, int p1)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_BEGIN_WANTED_POSTER((Any*)outRpcGuid, p1);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_BEGIN_WANTED_POSTER(reinterpret_cast<void*>(outRpcGuid), p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__0x81847C2134039BDC(uintptr_t p0)
 	{
-		auto retval = (bool)BOUNTY::_0x81847C2134039BDC((Any*)p0);
-		return retval;
+		auto retval = BOUNTY::_0x81847C2134039BDC(reinterpret_cast<void*>(p0));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_COMPLETE_WANTED_POSTER(uintptr_t outRpcGuid, uintptr_t p1)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_COMPLETE_WANTED_POSTER((Any*)outRpcGuid, (Any*)p1);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_COMPLETE_WANTED_POSTER(reinterpret_cast<void*>(outRpcGuid), reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_COMPLETE_SPLIT_WANTED_POSTER(uintptr_t outRpcGuid, uintptr_t p1)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_COMPLETE_SPLIT_WANTED_POSTER((Any*)outRpcGuid, (Any*)p1);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_COMPLETE_SPLIT_WANTED_POSTER(reinterpret_cast<void*>(outRpcGuid), reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_BOUNTY__BOUNTY_CANCEL_WANTED_POSTER()
@@ -70,20 +70,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_BOUNTY_BOUNTY_REQUEST_BEGIN_LEGENDARY_MISSION(uintptr_t outRpcGuid, int p1, int p2)
 	{
-		auto retval = (bool)BOUNTY::BOUNTY_REQUEST_BEGIN_LEGENDARY_MISSION((Any*)outRpcGuid, p1, p2);
-		return retval;
+		auto retval = BOUNTY::BOUNTY_REQUEST_BEGIN_LEGENDARY_MISSION(reinterpret_cast<void*>(outRpcGuid), p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY_BOUNTY_REQUEST_BEGIN_LEGENDARY_MISSION_FOR_POSSE(uintptr_t outRpcGuid, int p1, int p2)
 	{
-		auto retval = (bool)BOUNTY::BOUNTY_REQUEST_BEGIN_LEGENDARY_MISSION_FOR_POSSE((Any*)outRpcGuid, p1, p2);
-		return retval;
+		auto retval = BOUNTY::BOUNTY_REQUEST_BEGIN_LEGENDARY_MISSION_FOR_POSSE(reinterpret_cast<void*>(outRpcGuid), p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_COMPLETE_LEGENDARY_MISSION(uintptr_t outRpcGuid, uintptr_t p1)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_COMPLETE_LEGENDARY_MISSION((Any*)outRpcGuid, (Any*)p1);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_COMPLETE_LEGENDARY_MISSION(reinterpret_cast<void*>(outRpcGuid), reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_BOUNTY__BOUNTY_CANCEL_LEGENDARY_MISSION()
@@ -93,56 +93,56 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_BOUNTY_BOUNTY_GET_WANTED_POSTER_SLOT(Hash p0, Hash p1, uintptr_t p2)
 	{
-		auto retval = (bool)BOUNTY::BOUNTY_GET_WANTED_POSTER_SLOT(p0, p1, (Any*)p2);
-		return retval;
+		auto retval = BOUNTY::BOUNTY_GET_WANTED_POSTER_SLOT(p0, p1, reinterpret_cast<void*>(p2));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY_BOUNTY_GET_LEGENDARY_TARGET(Any p0, uintptr_t p1)
 	{
-		auto retval = (bool)BOUNTY::BOUNTY_GET_LEGENDARY_TARGET(p0, (Any*)p1);
-		return retval;
+		auto retval = BOUNTY::BOUNTY_GET_LEGENDARY_TARGET(p0, reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__0x86EC5F83867C4B70(uintptr_t p0)
 	{
-		auto retval = (bool)BOUNTY::_0x86EC5F83867C4B70((Any*)p0);
-		return retval;
+		auto retval = BOUNTY::_0x86EC5F83867C4B70(reinterpret_cast<void*>(p0));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY_BOUNTY_GET_COOLDOWN_COLLECTION(uintptr_t p0)
 	{
-		auto retval = (bool)BOUNTY::BOUNTY_GET_COOLDOWN_COLLECTION((Any*)p0);
-		return retval;
+		auto retval = BOUNTY::BOUNTY_GET_COOLDOWN_COLLECTION(reinterpret_cast<void*>(p0));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_BECOME_TARGET_OF_CHARACTER_BOUNTY_HUNT(uintptr_t outRpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_BECOME_TARGET_OF_CHARACTER_BOUNTY_HUNT((Any*)outRpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_BECOME_TARGET_OF_CHARACTER_BOUNTY_HUNT(reinterpret_cast<void*>(outRpcGuid));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__0x27D3A0E1FE090A43(uintptr_t p0)
 	{
-		auto retval = (bool)BOUNTY::_0x27D3A0E1FE090A43((Any*)p0);
-		return retval;
+		auto retval = BOUNTY::_0x27D3A0E1FE090A43(reinterpret_cast<void*>(p0));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_CLAIM_CHARACTER_BOUNTY(uintptr_t outRpcGuid, int p1, uintptr_t p2)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_CLAIM_CHARACTER_BOUNTY((Any*)outRpcGuid, p1, (Any*)p2);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_CLAIM_CHARACTER_BOUNTY(reinterpret_cast<void*>(outRpcGuid), p1, reinterpret_cast<void*>(p2));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_POSSE_LEADER_CLAIM_CHARACTER_BOUNTY(uintptr_t outRpcGuid, int p1, uintptr_t p2)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_POSSE_LEADER_CLAIM_CHARACTER_BOUNTY((Any*)outRpcGuid, p1, (Any*)p2);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_POSSE_LEADER_CLAIM_CHARACTER_BOUNTY(reinterpret_cast<void*>(outRpcGuid), p1, reinterpret_cast<void*>(p2));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_POSSE_MEMBER_CLAIM_CHARACTER_BOUNTY_SHARE(uintptr_t outRpcGuid, uintptr_t p1)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_POSSE_MEMBER_CLAIM_CHARACTER_BOUNTY_SHARE((Any*)outRpcGuid, (Any*)p1);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_POSSE_MEMBER_CLAIM_CHARACTER_BOUNTY_SHARE(reinterpret_cast<void*>(outRpcGuid), reinterpret_cast<void*>(p1));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_BOUNTY__BOUNTY_CLEAR_BEING_BOUNTY_HUNTER()
@@ -152,20 +152,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_ESCAPED_CHARACTER_BOUNTY_HUNT(uintptr_t outRpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_ESCAPED_CHARACTER_BOUNTY_HUNT((Any*)outRpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_ESCAPED_CHARACTER_BOUNTY_HUNT(reinterpret_cast<void*>(outRpcGuid));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_POSSE_LEADER_ESCAPED_CHARACTER_BOUNTY_HUNT(uintptr_t outRpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_POSSE_LEADER_ESCAPED_CHARACTER_BOUNTY_HUNT((Any*)outRpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_POSSE_LEADER_ESCAPED_CHARACTER_BOUNTY_HUNT(reinterpret_cast<void*>(outRpcGuid));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_POSSE_MEMBER_ESCAPED_CHARACTER_BOUNTY_HUNT(uintptr_t outRpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_POSSE_MEMBER_ESCAPED_CHARACTER_BOUNTY_HUNT((Any*)outRpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_POSSE_MEMBER_ESCAPED_CHARACTER_BOUNTY_HUNT(reinterpret_cast<void*>(outRpcGuid));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_BOUNTY__BOUNTY_CLEAR_BEING_TARGET()
@@ -175,14 +175,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_SERVED_FULL_JAIL_SENTENCE(uintptr_t outRpcGuid)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_SERVED_FULL_JAIL_SENTENCE((Any*)outRpcGuid);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_SERVED_FULL_JAIL_SENTENCE(reinterpret_cast<void*>(outRpcGuid));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_BOUNTY__BOUNTY_REQUEST_BRIBE_JAIL_GUARD(uintptr_t outRpcGuid, int p1)
 	{
-		auto retval = (bool)BOUNTY::_BOUNTY_REQUEST_BRIBE_JAIL_GUARD((Any*)outRpcGuid, p1);
-		return retval;
+		auto retval = BOUNTY::_BOUNTY_REQUEST_BRIBE_JAIL_GUARD(reinterpret_cast<void*>(outRpcGuid), p1);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_BOUNTY__0xF8BCC5ECA33AC9C1()

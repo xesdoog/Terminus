@@ -5,14 +5,14 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_UITUTORIAL__UITUTORIAL_GET_IS_THREAT_INDICATOR_CAPABLE_RADAR_SHOWN()
 	{
-		auto retval = (bool)UITUTORIAL::_UITUTORIAL_GET_IS_THREAT_INDICATOR_CAPABLE_RADAR_SHOWN();
-		return retval;
+		auto retval = UITUTORIAL::_UITUTORIAL_GET_IS_THREAT_INDICATOR_CAPABLE_RADAR_SHOWN();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UITUTORIAL__UITUTORIAL_GET_IS_THREAT_INDICATOR_ON()
 	{
-		auto retval = (bool)UITUTORIAL::_UITUTORIAL_GET_IS_THREAT_INDICATOR_ON();
-		return retval;
+		auto retval = UITUTORIAL::_UITUTORIAL_GET_IS_THREAT_INDICATOR_ON();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UITUTORIAL__UITUTORIAL_SET_RPG_ICON_VISIBILITY(int rpgIcon, int visibility)

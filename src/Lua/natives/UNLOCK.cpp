@@ -5,14 +5,14 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_UNLOCK__UNLOCK_IS_UNLOCK_FLAG_SET(Hash unlockHash, int flag)
 	{
-		auto retval = (bool)UNLOCK::_UNLOCK_IS_UNLOCK_FLAG_SET(unlockHash, flag);
-		return retval;
+		auto retval = UNLOCK::_UNLOCK_IS_UNLOCK_FLAG_SET(unlockHash, flag);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UNLOCK_UNLOCK_IS_UNLOCKED(Hash unlockHash)
 	{
-		auto retval = (bool)UNLOCK::UNLOCK_IS_UNLOCKED(unlockHash);
-		return retval;
+		auto retval = UNLOCK::UNLOCK_IS_UNLOCKED(unlockHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UNLOCK_UNLOCK_SET_UNLOCKED(Hash unlockHash, bool toggle)
@@ -22,8 +22,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UNLOCK_UNLOCK_IS_VISIBLE(Hash unlockHash)
 	{
-		auto retval = (bool)UNLOCK::UNLOCK_IS_VISIBLE(unlockHash);
-		return retval;
+		auto retval = UNLOCK::UNLOCK_IS_VISIBLE(unlockHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UNLOCK_UNLOCK_SET_VISIBLE(Hash unlockHash, bool toggle)
@@ -33,8 +33,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UNLOCK__UNLOCK_IS_NEW(Hash unlockHash)
 	{
-		auto retval = (bool)UNLOCK::_UNLOCK_IS_NEW(unlockHash);
-		return retval;
+		auto retval = UNLOCK::_UNLOCK_IS_NEW(unlockHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UNLOCK__UNLOCK_SET_NEW(Hash unlockHash, bool toggle)
@@ -44,13 +44,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UNLOCK__UNLOCK_IS_LOOTABLE(Hash unlockHash)
 	{
-		auto retval = (bool)UNLOCK::_UNLOCK_IS_LOOTABLE(unlockHash);
-		return retval;
+		auto retval = UNLOCK::_UNLOCK_IS_LOOTABLE(unlockHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UNLOCK__UNLOCK_GET_ITEM_ROLE_UNLOCK_INFO(Hash unlockHash, uintptr_t outData)
 	{
-		UNLOCK::_UNLOCK_GET_ITEM_ROLE_UNLOCK_INFO(unlockHash, (Any*)outData);
+		UNLOCK::_UNLOCK_GET_ITEM_ROLE_UNLOCK_INFO(unlockHash, reinterpret_cast<void*>(outData));
 	}
 
 	void RegisterNatives_UNLOCK(sol::state& L)

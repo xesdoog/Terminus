@@ -3,19 +3,18 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static bool LUA_NATIVE_INTERIOR_IS_VALID_INTERIOR(Interior InteriorInstanceIndex)
+	static bool LUA_NATIVE_INTERIOR_IS_VALID_INTERIOR(Interior interior)
 	{
-		auto retval = (bool)INTERIOR::IS_VALID_INTERIOR(InteriorInstanceIndex);
-		return retval;
+		auto retval = INTERIOR::IS_VALID_INTERIOR(interior);
+		return (bool)retval;
 	}
 
 	static std::tuple<Vector3, Hash> LUA_NATIVE_INTERIOR_GET_INTERIOR_LOCATION_AND_NAMEHASH(Interior interior, Vector3 position, Hash nameHash)
 	{
-		std::tuple<Vector3, Hash> return_values;
 		INTERIOR::GET_INTERIOR_LOCATION_AND_NAMEHASH(interior, &position, &nameHash);
+		std::tuple<Vector3, Hash> return_values{};
 		std::get<0>(return_values) = position;
 		std::get<1>(return_values) = nameHash;
-
 		return return_values;
 	}
 
@@ -33,46 +32,46 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_INTERIOR_IS_INTERIOR_SCENE()
 	{
-		auto retval = (bool)INTERIOR::IS_INTERIOR_SCENE();
+		auto retval = INTERIOR::IS_INTERIOR_SCENE();
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_INTERIOR_CLEAR_ROOM_FOR_ENTITY(Entity entity)
+	{
+		INTERIOR::CLEAR_ROOM_FOR_ENTITY(entity);
+	}
+
+	static void LUA_NATIVE_INTERIOR_FORCE_ROOM_FOR_ENTITY(Entity entity, Interior interior, Hash roomHashKey)
+	{
+		INTERIOR::FORCE_ROOM_FOR_ENTITY(entity, interior, roomHashKey);
+	}
+
+	static Hash LUA_NATIVE_INTERIOR_GET_ROOM_KEY_FROM_ENTITY(Entity entity)
+	{
+		auto retval = INTERIOR::GET_ROOM_KEY_FROM_ENTITY(entity);
 		return retval;
 	}
 
-	static void LUA_NATIVE_INTERIOR_CLEAR_ROOM_FOR_ENTITY(Entity EntityIndex)
+	static Hash LUA_NATIVE_INTERIOR_GET_KEY_FOR_ENTITY_IN_ROOM(Entity entity)
 	{
-		INTERIOR::CLEAR_ROOM_FOR_ENTITY(EntityIndex);
-	}
-
-	static void LUA_NATIVE_INTERIOR_FORCE_ROOM_FOR_ENTITY(Entity EntityIndex, Interior InteriorInstanceIndex, Hash RoomKey)
-	{
-		INTERIOR::FORCE_ROOM_FOR_ENTITY(EntityIndex, InteriorInstanceIndex, RoomKey);
-	}
-
-	static Hash LUA_NATIVE_INTERIOR_GET_ROOM_KEY_FROM_ENTITY(Entity EntityIndex)
-	{
-		auto retval = INTERIOR::GET_ROOM_KEY_FROM_ENTITY(EntityIndex);
+		auto retval = INTERIOR::GET_KEY_FOR_ENTITY_IN_ROOM(entity);
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_INTERIOR_GET_KEY_FOR_ENTITY_IN_ROOM(Entity EntityIndex)
+	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_FROM_ENTITY(Entity entity)
 	{
-		auto retval = INTERIOR::GET_KEY_FOR_ENTITY_IN_ROOM(EntityIndex);
+		auto retval = INTERIOR::GET_INTERIOR_FROM_ENTITY(entity);
 		return retval;
 	}
 
-	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_FROM_ENTITY(Entity EntityIndex)
+	static void LUA_NATIVE_INTERIOR_RETAIN_ENTITY_IN_INTERIOR(Entity entity, Interior interior)
 	{
-		auto retval = INTERIOR::GET_INTERIOR_FROM_ENTITY(EntityIndex);
-		return retval;
+		INTERIOR::RETAIN_ENTITY_IN_INTERIOR(entity, interior);
 	}
 
-	static void LUA_NATIVE_INTERIOR_RETAIN_ENTITY_IN_INTERIOR(Entity EntityIndex, Interior InteriorInstanceIndex)
+	static void LUA_NATIVE_INTERIOR_FORCE_ROOM_FOR_GAME_VIEWPORT(int interiorID, Hash roomHashKey)
 	{
-		INTERIOR::RETAIN_ENTITY_IN_INTERIOR(EntityIndex, InteriorInstanceIndex);
-	}
-
-	static void LUA_NATIVE_INTERIOR_FORCE_ROOM_FOR_GAME_VIEWPORT(Interior InteriorInstanceIndex, Hash RoomKey)
-	{
-		INTERIOR::FORCE_ROOM_FOR_GAME_VIEWPORT(InteriorInstanceIndex, RoomKey);
+		INTERIOR::FORCE_ROOM_FOR_GAME_VIEWPORT(interiorID, roomHashKey);
 	}
 
 	static void LUA_NATIVE_INTERIOR_CLEAR_ROOM_FOR_GAME_VIEWPORT()
@@ -86,83 +85,83 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_AT_COORDS(float VecInCoorsX, float VecInCoorsY, float VecInCoorsZ)
+	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_AT_COORDS(float x, float y, float z)
 	{
-		auto retval = INTERIOR::GET_INTERIOR_AT_COORDS(VecInCoorsX, VecInCoorsY, VecInCoorsZ);
+		auto retval = INTERIOR::GET_INTERIOR_AT_COORDS(x, y, z);
 		return retval;
 	}
 
-	static void LUA_NATIVE_INTERIOR_PIN_INTERIOR_IN_MEMORY(Interior InteriorInstanceIndex)
+	static void LUA_NATIVE_INTERIOR_PIN_INTERIOR_IN_MEMORY(Interior interior)
 	{
-		INTERIOR::PIN_INTERIOR_IN_MEMORY(InteriorInstanceIndex);
+		INTERIOR::PIN_INTERIOR_IN_MEMORY(interior);
 	}
 
-	static void LUA_NATIVE_INTERIOR_UNPIN_INTERIOR(Interior InteriorInstanceIndex)
+	static void LUA_NATIVE_INTERIOR_UNPIN_INTERIOR(Interior interior)
 	{
-		INTERIOR::UNPIN_INTERIOR(InteriorInstanceIndex);
+		INTERIOR::UNPIN_INTERIOR(interior);
 	}
 
-	static bool LUA_NATIVE_INTERIOR_IS_INTERIOR_READY(Interior InteriorInstanceIndex)
+	static bool LUA_NATIVE_INTERIOR_IS_INTERIOR_READY(Interior interior)
 	{
-		auto retval = (bool)INTERIOR::IS_INTERIOR_READY(InteriorInstanceIndex);
+		auto retval = INTERIOR::IS_INTERIOR_READY(interior);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_INTERIOR_SET_INTERIOR_IN_USE(Interior interior)
+	{
+		auto retval = INTERIOR::SET_INTERIOR_IN_USE(interior);
+		return (bool)retval;
+	}
+
+	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_AT_COORDS_WITH_TYPE(float x, float y, float z, sol::stack_object interiorType)
+	{
+		auto retval = INTERIOR::GET_INTERIOR_AT_COORDS_WITH_TYPE(x, y, z, interiorType.is<const char*>() ? interiorType.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_INTERIOR_SET_INTERIOR_IN_USE(Interior InteriorInstanceIndex)
+	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_AT_COORDS_WITH_TYPEHASH(float x, float y, float z, Hash typeHash)
 	{
-		auto retval = (bool)INTERIOR::SET_INTERIOR_IN_USE(InteriorInstanceIndex);
+		auto retval = INTERIOR::GET_INTERIOR_AT_COORDS_WITH_TYPEHASH(x, y, z, typeHash);
 		return retval;
 	}
 
-	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_AT_COORDS_WITH_TYPE(float VecInCoorsX, float VecInCoorsY, float VecInCoorsZ, sol::stack_object Name)
+	static bool LUA_NATIVE_INTERIOR_IS_COLLISION_MARKED_OUTSIDE(float x, float y, float z)
 	{
-		auto retval = INTERIOR::GET_INTERIOR_AT_COORDS_WITH_TYPE(VecInCoorsX, VecInCoorsY, VecInCoorsZ, Name.is<const char*>() ? Name.as<const char*>() : nullptr);
+		auto retval = INTERIOR::IS_COLLISION_MARKED_OUTSIDE(x, y, z);
+		return (bool)retval;
+	}
+
+	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_FROM_COLLISION(float x, float y, float z)
+	{
+		auto retval = INTERIOR::GET_INTERIOR_FROM_COLLISION(x, y, z);
 		return retval;
 	}
 
-	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_AT_COORDS_WITH_TYPEHASH(float VecInCoorsX, float VecInCoorsY, float VecInCoorsZ, Hash NameHash)
+	static void LUA_NATIVE_INTERIOR_ACTIVATE_INTERIOR_ENTITY_SET(Interior interior, sol::stack_object entitySetName, int p2)
 	{
-		auto retval = INTERIOR::GET_INTERIOR_AT_COORDS_WITH_TYPEHASH(VecInCoorsX, VecInCoorsY, VecInCoorsZ, NameHash);
-		return retval;
+		INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET(interior, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr, p2);
 	}
 
-	static bool LUA_NATIVE_INTERIOR_IS_COLLISION_MARKED_OUTSIDE(float VecInCoorsX, float VecInCoorsY, float VecInCoorsZ)
+	static void LUA_NATIVE_INTERIOR_DEACTIVATE_INTERIOR_ENTITY_SET(Interior interior, sol::stack_object entitySetName, bool p2)
 	{
-		auto retval = (bool)INTERIOR::IS_COLLISION_MARKED_OUTSIDE(VecInCoorsX, VecInCoorsY, VecInCoorsZ);
-		return retval;
+		INTERIOR::DEACTIVATE_INTERIOR_ENTITY_SET(interior, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr, p2);
 	}
 
-	static Interior LUA_NATIVE_INTERIOR_GET_INTERIOR_FROM_COLLISION(float VecInCoorsX, float VecInCoorsY, float VecInCoorsZ)
+	static bool LUA_NATIVE_INTERIOR_IS_INTERIOR_ENTITY_SET_ACTIVE(Interior interior, sol::stack_object entitySetName)
 	{
-		auto retval = INTERIOR::GET_INTERIOR_FROM_COLLISION(VecInCoorsX, VecInCoorsY, VecInCoorsZ);
-		return retval;
-	}
-
-	static void LUA_NATIVE_INTERIOR_ACTIVATE_INTERIOR_ENTITY_SET(Interior InteriorInstanceIndex, sol::stack_object entitySetName, int p2)
-	{
-		INTERIOR::ACTIVATE_INTERIOR_ENTITY_SET(InteriorInstanceIndex, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr, p2);
-	}
-
-	static void LUA_NATIVE_INTERIOR_DEACTIVATE_INTERIOR_ENTITY_SET(Interior InteriorInstanceIndex, sol::stack_object entitySetName, bool p2)
-	{
-		INTERIOR::DEACTIVATE_INTERIOR_ENTITY_SET(InteriorInstanceIndex, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr, p2);
-	}
-
-	static bool LUA_NATIVE_INTERIOR_IS_INTERIOR_ENTITY_SET_ACTIVE(Interior InteriorInstanceIndex, sol::stack_object entitySetName)
-	{
-		auto retval = (bool)INTERIOR::IS_INTERIOR_ENTITY_SET_ACTIVE(InteriorInstanceIndex, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = INTERIOR::IS_INTERIOR_ENTITY_SET_ACTIVE(interior, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_INTERIOR__IS_INTERIOR_ENTITY_SET_VALID(Interior interior, sol::stack_object entitySetName)
 	{
-		auto retval = (bool)INTERIOR::_IS_INTERIOR_ENTITY_SET_VALID(interior, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = INTERIOR::_IS_INTERIOR_ENTITY_SET_VALID(interior, entitySetName.is<const char*>() ? entitySetName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_INTERIOR_DISABLE_INTERIOR(Interior InteriorInstanceIndex, bool bDisable)
+	static void LUA_NATIVE_INTERIOR_DISABLE_INTERIOR(Interior interior, bool toggle)
 	{
-		INTERIOR::DISABLE_INTERIOR(InteriorInstanceIndex, bDisable);
+		INTERIOR::DISABLE_INTERIOR(interior, toggle);
 	}
 
 	static void LUA_NATIVE_INTERIOR__0x2533F2AB0EB9C6F9(Any p0, Any p1)

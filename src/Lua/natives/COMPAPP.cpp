@@ -20,8 +20,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_COMPAPP__0x7AF1BB4504EA5ED9()
 	{
-		auto retval = (bool)COMPAPP::_0x7AF1BB4504EA5ED9();
-		return retval;
+		auto retval = COMPAPP::_0x7AF1BB4504EA5ED9();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_COMPAPP__0xCCB4635A071FB62D()

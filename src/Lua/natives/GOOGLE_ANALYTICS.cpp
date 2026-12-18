@@ -15,14 +15,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GOOGLE_ANALYTICS__GOOGLE_ANALYTICS_START_EVENT(sol::stack_object eventCategory, sol::stack_object eventAction, sol::stack_object eventLabel, int eventValue)
 	{
-		auto retval = (bool)GOOGLE_ANALYTICS::_GOOGLE_ANALYTICS_START_EVENT(eventCategory.is<const char*>() ? eventCategory.as<const char*>() : nullptr, eventAction.is<const char*>() ? eventAction.as<const char*>() : nullptr, eventLabel.is<const char*>() ? eventLabel.as<const char*>() : nullptr, eventValue);
-		return retval;
+		auto retval = GOOGLE_ANALYTICS::_GOOGLE_ANALYTICS_START_EVENT(eventCategory.is<const char*>() ? eventCategory.as<const char*>() : nullptr, eventAction.is<const char*>() ? eventAction.as<const char*>() : nullptr, eventLabel.is<const char*>() ? eventLabel.as<const char*>() : nullptr, eventValue);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GOOGLE_ANALYTICS__GOOGLE_ANALYTICS_END_EVENT()
 	{
-		auto retval = (bool)GOOGLE_ANALYTICS::_GOOGLE_ANALYTICS_END_EVENT();
-		return retval;
+		auto retval = GOOGLE_ANALYTICS::_GOOGLE_ANALYTICS_END_EVENT();
+		return (bool)retval;
 	}
 
 	void RegisterNatives_GOOGLE_ANALYTICS(sol::state& L)

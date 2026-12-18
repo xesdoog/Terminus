@@ -5,25 +5,25 @@ namespace Terminus::LuaJIT::Natives
 {
 	static int LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_CREATE_ERROR_MESSAGE(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UISTICKYFEED::_UI_STICKY_FEED_CREATE_ERROR_MESSAGE((Any*)p0, (Any*)p1, p2);
+		auto retval = UISTICKYFEED::_UI_STICKY_FEED_CREATE_ERROR_MESSAGE(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_CREATE_DEATH_FAIL_MESSAGE(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UISTICKYFEED::_UI_STICKY_FEED_CREATE_DEATH_FAIL_MESSAGE((Any*)p0, (Any*)p1, p2);
+		auto retval = UISTICKYFEED::_UI_STICKY_FEED_CREATE_DEATH_FAIL_MESSAGE(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_CREATE_WARNING_MESSAGE(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UISTICKYFEED::_UI_STICKY_FEED_CREATE_WARNING_MESSAGE((Any*)p0, (Any*)p1, p2);
+		auto retval = UISTICKYFEED::_UI_STICKY_FEED_CREATE_WARNING_MESSAGE(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static void LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_UPDATE_MESSAGE(int msgId, uintptr_t p1, bool p2)
 	{
-		UISTICKYFEED::_UI_STICKY_FEED_UPDATE_MESSAGE(msgId, (Any*)p1, p2);
+		UISTICKYFEED::_UI_STICKY_FEED_UPDATE_MESSAGE(msgId, reinterpret_cast<void*>(p1), p2);
 	}
 
 	static void LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_CLEAR_MESSAGE(int msgId)
@@ -33,14 +33,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_IS_CHANNEL_ACTIVE(int stickyFeedChannel)
 	{
-		auto retval = (bool)UISTICKYFEED::_UI_STICKY_FEED_IS_CHANNEL_ACTIVE(stickyFeedChannel);
-		return retval;
+		auto retval = UISTICKYFEED::_UI_STICKY_FEED_IS_CHANNEL_ACTIVE(stickyFeedChannel);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_IS_ALERT_SCREEN_ACTIVE()
 	{
-		auto retval = (bool)UISTICKYFEED::_UI_STICKY_FEED_IS_ALERT_SCREEN_ACTIVE();
-		return retval;
+		auto retval = UISTICKYFEED::_UI_STICKY_FEED_IS_ALERT_SCREEN_ACTIVE();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_UISTICKYFEED__UI_STICKY_FEED_GET_MESSAGE_STATE(int msgId)

@@ -8,22 +8,22 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::FREE_MEMORY_FOR_MISSION_CREATOR_PHOTO();
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_LOAD_MISSION_CREATOR_PHOTO(sol::stack_object szContentID, int nFileID, int nFileVersion, int nLanguage)
+	static bool LUA_NATIVE_GRAPHICS_LOAD_MISSION_CREATOR_PHOTO(uintptr_t p0, Any p1, Any p2, Any p3)
 	{
-		auto retval = (bool)GRAPHICS::LOAD_MISSION_CREATOR_PHOTO(szContentID.is<const char*>() ? szContentID.as<const char*>() : nullptr, nFileID, nFileVersion, nLanguage);
-		return retval;
+		auto retval = GRAPHICS::LOAD_MISSION_CREATOR_PHOTO(reinterpret_cast<void*>(p0), p1, p2, p3);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_GET_STATUS_OF_LOAD_MISSION_CREATOR_PHOTO(sol::stack_object szContentID)
+	static int LUA_NATIVE_GRAPHICS_GET_STATUS_OF_LOAD_MISSION_CREATOR_PHOTO(sol::stack_object contentId)
 	{
-		auto retval = GRAPHICS::GET_STATUS_OF_LOAD_MISSION_CREATOR_PHOTO(szContentID.is<const char*>() ? szContentID.as<const char*>() : nullptr);
+		auto retval = GRAPHICS::GET_STATUS_OF_LOAD_MISSION_CREATOR_PHOTO(contentId.is<const char*>() ? contentId.as<const char*>() : nullptr);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS_BEGIN_TAKE_HIGH_QUALITY_PHOTO()
 	{
-		auto retval = (bool)GRAPHICS::BEGIN_TAKE_HIGH_QUALITY_PHOTO();
-		return retval;
+		auto retval = GRAPHICS::BEGIN_TAKE_HIGH_QUALITY_PHOTO();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_GRAPHICS_GET_STATUS_OF_TAKE_HIGH_QUALITY_PHOTO()
@@ -59,8 +59,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS_IS_PHOTO_FRAME()
 	{
-		auto retval = (bool)GRAPHICS::IS_PHOTO_FRAME();
-		return retval;
+		auto retval = GRAPHICS::IS_PHOTO_FRAME();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__SET_PHOTO_IN_PHOTOMODE_STAT(bool p0)
@@ -98,10 +98,10 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_SET_STATE_PHOTO_TAKEN_STAT(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_SAVE_HIGH_QUALITY_PHOTO(int PhotoSlotIndex)
+	static bool LUA_NATIVE_GRAPHICS_SAVE_HIGH_QUALITY_PHOTO(int unused)
 	{
-		auto retval = (bool)GRAPHICS::SAVE_HIGH_QUALITY_PHOTO(PhotoSlotIndex);
-		return retval;
+		auto retval = GRAPHICS::SAVE_HIGH_QUALITY_PHOTO(unused);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_GRAPHICS_GET_STATUS_OF_SAVE_HIGH_QUALITY_PHOTO()
@@ -110,15 +110,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_BEGIN_CREATE_LOW_QUALITY_COPY_OF_PHOTO(int qualitySetting)
+	static bool LUA_NATIVE_GRAPHICS_BEGIN_CREATE_LOW_QUALITY_COPY_OF_PHOTO(int p0)
 	{
-		auto retval = (bool)GRAPHICS::BEGIN_CREATE_LOW_QUALITY_COPY_OF_PHOTO(qualitySetting);
-		return retval;
+		auto retval = GRAPHICS::BEGIN_CREATE_LOW_QUALITY_COPY_OF_PHOTO(p0);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_GET_STATUS_OF_CREATE_LOW_QUALITY_COPY_OF_PHOTO(int qualitySetting)
+	static int LUA_NATIVE_GRAPHICS_GET_STATUS_OF_CREATE_LOW_QUALITY_COPY_OF_PHOTO(Any p0)
 	{
-		auto retval = GRAPHICS::GET_STATUS_OF_CREATE_LOW_QUALITY_COPY_OF_PHOTO(qualitySetting);
+		auto retval = GRAPHICS::GET_STATUS_OF_CREATE_LOW_QUALITY_COPY_OF_PHOTO(p0);
 		return retval;
 	}
 
@@ -127,9 +127,9 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::FREE_MEMORY_FOR_LOW_QUALITY_PHOTO();
 	}
 
-	static void LUA_NATIVE_GRAPHICS_DRAW_LOW_QUALITY_PHOTO_TO_PHONE(bool bDraw, int PhotoRotation)
+	static void LUA_NATIVE_GRAPHICS_DRAW_LOW_QUALITY_PHOTO_TO_PHONE(bool p0, int photoRotation)
 	{
-		GRAPHICS::DRAW_LOW_QUALITY_PHOTO_TO_PHONE(bDraw, PhotoRotation);
+		GRAPHICS::DRAW_LOW_QUALITY_PHOTO_TO_PHONE(p0, photoRotation);
 	}
 
 	static int LUA_NATIVE_GRAPHICS__GET_MAX_NUMBER_OF_LOCAL_PHOTOS()
@@ -146,8 +146,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS_QUEUE_OPERATION_TO_CREATE_SORTED_LIST_OF_PHOTOS()
 	{
-		auto retval = (bool)GRAPHICS::QUEUE_OPERATION_TO_CREATE_SORTED_LIST_OF_PHOTOS();
-		return retval;
+		auto retval = GRAPHICS::QUEUE_OPERATION_TO_CREATE_SORTED_LIST_OF_PHOTOS();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_GRAPHICS_GET_STATUS_OF_SORTED_LIST_OPERATION()
@@ -156,14 +156,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_DRAW_LIGHT_WITH_RANGE(float VecCoorsX, float VecCoorsY, float VecCoorsZ, int R, int G, int B, float Range, float Intensity)
+	static void LUA_NATIVE_GRAPHICS_DRAW_LIGHT_WITH_RANGE(float posX, float posY, float posZ, int colorR, int colorG, int colorB, float range, float intensity)
 	{
-		GRAPHICS::DRAW_LIGHT_WITH_RANGE(VecCoorsX, VecCoorsY, VecCoorsZ, R, G, B, Range, Intensity);
+		GRAPHICS::DRAW_LIGHT_WITH_RANGE(posX, posY, posZ, colorR, colorG, colorB, range, intensity);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_UPDATE_LIGHTS_ON_ENTITY(Entity EntityIndex)
+	static void LUA_NATIVE_GRAPHICS_UPDATE_LIGHTS_ON_ENTITY(Entity entity)
 	{
-		GRAPHICS::UPDATE_LIGHTS_ON_ENTITY(EntityIndex);
+		GRAPHICS::UPDATE_LIGHTS_ON_ENTITY(entity);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__SET_LIGHTS_COLOR_FOR_ENTITY(Entity entity, int red, int green, int blue)
@@ -194,18 +194,18 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__DOES_CHECKPOINT_HAVE_FX(int checkpoint)
 	{
-		auto retval = (bool)GRAPHICS::_DOES_CHECKPOINT_HAVE_FX(checkpoint);
-		return retval;
+		auto retval = GRAPHICS::_DOES_CHECKPOINT_HAVE_FX(checkpoint);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_CHECKPOINT_RGBA(int UniqueCheckpointIndex, int colR, int colG, int colB, int colA)
+	static void LUA_NATIVE_GRAPHICS_SET_CHECKPOINT_RGBA(int checkpoint, int red, int green, int blue, int alpha)
 	{
-		GRAPHICS::SET_CHECKPOINT_RGBA(UniqueCheckpointIndex, colR, colG, colB, colA);
+		GRAPHICS::SET_CHECKPOINT_RGBA(checkpoint, red, green, blue, alpha);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_CHECKPOINT_RGBA2(int UniqueCheckpointIndex, int colR, int colG, int colB, int colA)
+	static void LUA_NATIVE_GRAPHICS_SET_CHECKPOINT_RGBA2(int checkpoint, int red, int green, int blue, int alpha)
 	{
-		GRAPHICS::SET_CHECKPOINT_RGBA2(UniqueCheckpointIndex, colR, colG, colB, colA);
+		GRAPHICS::SET_CHECKPOINT_RGBA2(checkpoint, red, green, blue, alpha);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0xCC3B787E73E64160(Any p0, Any p1, Any p2, Any p3, Any p4)
@@ -218,29 +218,29 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_0x171C18E994C1A395(p0, p1, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_DELETE_CHECKPOINT(int UniqueCheckpointIndex)
+	static void LUA_NATIVE_GRAPHICS_DELETE_CHECKPOINT(int checkpoint)
 	{
-		GRAPHICS::DELETE_CHECKPOINT(UniqueCheckpointIndex);
+		GRAPHICS::DELETE_CHECKPOINT(checkpoint);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_DRAW_RECT(float CentreX, float CentreY, float Width, float Height, int R, int G, int B, int A, bool bStereo, bool p9)
+	static void LUA_NATIVE_GRAPHICS_DRAW_RECT(float x, float y, float width, float height, int red, int green, int blue, int alpha, bool p8, bool p9)
 	{
-		GRAPHICS::DRAW_RECT(CentreX, CentreY, Width, Height, R, G, B, A, bStereo, p9);
+		GRAPHICS::DRAW_RECT(x, y, width, height, red, green, blue, alpha, p8, p9);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_SCRIPT_GFX_DRAW_BEHIND_PAUSEMENU(bool bValue)
+	static void LUA_NATIVE_GRAPHICS_SET_SCRIPT_GFX_DRAW_BEHIND_PAUSEMENU(bool toggle)
 	{
-		GRAPHICS::SET_SCRIPT_GFX_DRAW_BEHIND_PAUSEMENU(bValue);
+		GRAPHICS::SET_SCRIPT_GFX_DRAW_BEHIND_PAUSEMENU(toggle);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_SCRIPT_GFX_DRAW_ORDER(int iDrawOrder)
+	static void LUA_NATIVE_GRAPHICS_SET_SCRIPT_GFX_DRAW_ORDER(int drawOrder)
 	{
-		GRAPHICS::SET_SCRIPT_GFX_DRAW_ORDER(iDrawOrder);
+		GRAPHICS::SET_SCRIPT_GFX_DRAW_ORDER(drawOrder);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_DRAW_SPRITE(sol::stack_object pTextureDictionaryName, sol::stack_object pTextureName, float CentreX, float CentreY, float Width, float Height, float Rotation, int R, int G, int B, int A, bool DoStereorize)
+	static void LUA_NATIVE_GRAPHICS_DRAW_SPRITE(sol::stack_object textureDict, sol::stack_object textureName, float screenX, float screenY, float width, float height, float heading, int red, int green, int blue, int alpha, bool p11)
 	{
-		GRAPHICS::DRAW_SPRITE(pTextureDictionaryName.is<const char*>() ? pTextureDictionaryName.as<const char*>() : nullptr, pTextureName.is<const char*>() ? pTextureName.as<const char*>() : nullptr, CentreX, CentreY, Width, Height, Rotation, R, G, B, A, DoStereorize);
+		GRAPHICS::DRAW_SPRITE(textureDict.is<const char*>() ? textureDict.as<const char*>() : nullptr, textureName.is<const char*>() ? textureName.as<const char*>() : nullptr, screenX, screenY, width, height, heading, red, green, blue, alpha, p11);
 	}
 
 	static void LUA_NATIVE_GRAPHICS_ATTACH_TV_AUDIO_TO_ENTITY(Entity entity)
@@ -248,18 +248,17 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::ATTACH_TV_AUDIO_TO_ENTITY(entity);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TV_AUDIO_FRONTEND(bool frontend)
+	static void LUA_NATIVE_GRAPHICS_SET_TV_AUDIO_FRONTEND(bool toggle)
 	{
-		GRAPHICS::SET_TV_AUDIO_FRONTEND(frontend);
+		GRAPHICS::SET_TV_AUDIO_FRONTEND(toggle);
 	}
 
-	static std::tuple<int, int> LUA_NATIVE_GRAPHICS_GET_SCREEN_RESOLUTION(int X, int Y)
+	static std::tuple<int, int> LUA_NATIVE_GRAPHICS_GET_SCREEN_RESOLUTION(int x, int y)
 	{
-		std::tuple<int, int> return_values;
-		GRAPHICS::GET_SCREEN_RESOLUTION(&X, &Y);
-		std::get<0>(return_values) = X;
-		std::get<1>(return_values) = Y;
-
+		GRAPHICS::GET_SCREEN_RESOLUTION(&x, &y);
+		std::tuple<int, int> return_values{};
+		std::get<0>(return_values) = x;
+		std::get<1>(return_values) = y;
 		return return_values;
 	}
 
@@ -284,25 +283,25 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_0xEB48CE48EEC41FD4(p0);
 	}
 
-	static std::tuple<bool, float, float> LUA_NATIVE_GRAPHICS_GET_SCREEN_COORD_FROM_WORLD_COORD(float vWorldPosX, float vWorldPosY, float vWorldPosZ, float fXpos, float Ypos)
+	static std::tuple<bool, float, float> LUA_NATIVE_GRAPHICS_GET_SCREEN_COORD_FROM_WORLD_COORD(float worldX, float worldY, float worldZ, float screenX, float screenY)
 	{
-		std::tuple<bool, float, float> return_values;
-		std::get<0>(return_values) = (bool)GRAPHICS::GET_SCREEN_COORD_FROM_WORLD_COORD(vWorldPosX, vWorldPosY, vWorldPosZ, &fXpos, &Ypos);
-		std::get<1>(return_values) = fXpos;
-		std::get<2>(return_values) = Ypos;
-
+		auto retval = GRAPHICS::GET_SCREEN_COORD_FROM_WORLD_COORD(worldX, worldY, worldZ, &screenX, &screenY);
+		std::tuple<bool, float, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = screenX;
+		std::get<2>(return_values) = screenY;
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__IS_TEXTURE_IN_DICT(Hash txdHash, Hash dict)
 	{
-		auto retval = (bool)GRAPHICS::_IS_TEXTURE_IN_DICT(txdHash, dict);
-		return retval;
+		auto retval = GRAPHICS::_IS_TEXTURE_IN_DICT(txdHash, dict);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_ARTIFICIAL_LIGHTS_STATE(bool bState)
+	static void LUA_NATIVE_GRAPHICS_SET_ARTIFICIAL_LIGHTS_STATE(bool state)
 	{
-		GRAPHICS::SET_ARTIFICIAL_LIGHTS_STATE(bState);
+		GRAPHICS::SET_ARTIFICIAL_LIGHTS_STATE(state);
 	}
 
 	static void LUA_NATIVE_GRAPHICS_DISABLE_HDTEX_THIS_FRAME()
@@ -321,37 +320,37 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TRACKED_POINT_INFO(int queryIdx, float centerX, float centerY, float centerZ, float radius)
+	static void LUA_NATIVE_GRAPHICS_SET_TRACKED_POINT_INFO(int point, float x, float y, float z, float radius)
 	{
-		GRAPHICS::SET_TRACKED_POINT_INFO(queryIdx, centerX, centerY, centerZ, radius);
+		GRAPHICS::SET_TRACKED_POINT_INFO(point, x, y, z, radius);
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_IS_TRACKED_POINT_VISIBLE(int queryIdx)
+	static bool LUA_NATIVE_GRAPHICS_IS_TRACKED_POINT_VISIBLE(int point)
 	{
-		auto retval = (bool)GRAPHICS::IS_TRACKED_POINT_VISIBLE(queryIdx);
+		auto retval = GRAPHICS::IS_TRACKED_POINT_VISIBLE(point);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_GRAPHICS__NUM_PIXELS_VISIBLE_AT_TRACKED_POINT(int iTrackedPoint)
+	{
+		auto retval = GRAPHICS::_NUM_PIXELS_VISIBLE_AT_TRACKED_POINT(iTrackedPoint);
 		return retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS__0xDFE332A5DA6FE7C9(int iTrackedPoint)
+	static void LUA_NATIVE_GRAPHICS_DESTROY_TRACKED_POINT(int point)
 	{
-		auto retval = GRAPHICS::_0xDFE332A5DA6FE7C9(iTrackedPoint);
-		return retval;
-	}
-
-	static void LUA_NATIVE_GRAPHICS_DESTROY_TRACKED_POINT(int queryIdx)
-	{
-		GRAPHICS::DESTROY_TRACKED_POINT(queryIdx);
+		GRAPHICS::DESTROY_TRACKED_POINT(point);
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__IS_TRACKED_POINT_VALID(int point)
 	{
-		auto retval = (bool)GRAPHICS::_IS_TRACKED_POINT_VALID(point);
-		return retval;
+		auto retval = GRAPHICS::_IS_TRACKED_POINT_VALID(point);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_SET_GRASS_CULL_SPHERE(float centerX, float centerY, float centerZ, float radius, int p4)
+	static int LUA_NATIVE_GRAPHICS_SET_GRASS_CULL_SPHERE(float x, float y, float z, float p3, int p4)
 	{
-		auto retval = GRAPHICS::SET_GRASS_CULL_SPHERE(centerX, centerY, centerZ, radius, p4);
+		auto retval = GRAPHICS::SET_GRASS_CULL_SPHERE(x, y, z, p3, p4);
 		return retval;
 	}
 
@@ -389,8 +388,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__IS_STATIC_VEG_MODIFIER_ENABLED(Hash p0)
 	{
-		auto retval = (bool)GRAPHICS::_IS_STATIC_VEG_MODIFIER_ENABLED(p0);
-		return retval;
+		auto retval = GRAPHICS::_IS_STATIC_VEG_MODIFIER_ENABLED(p0);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0xEC3F7F24EEEB3BA3()
@@ -410,8 +409,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__CREATE_SWATCH_TEXTURE_DICT(int slots)
 	{
-		auto retval = (bool)GRAPHICS::_CREATE_SWATCH_TEXTURE_DICT(slots);
-		return retval;
+		auto retval = GRAPHICS::_CREATE_SWATCH_TEXTURE_DICT(slots);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__DESTROY_SWATCH_TEXTURE_DICT()
@@ -429,19 +428,19 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_GENERATE_SWATCH_TEXTURE(slotId, componentHash, metapedType, p3);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_CASCADE_SHADOWS_SET_CASCADE_BOUNDS(int cascadeIndex, bool bEnabled, float x, float y, float z, float radiusScale, bool interpolateToDisabled, float interpolationTime)
+	static void LUA_NATIVE_GRAPHICS_CASCADE_SHADOWS_SET_CASCADE_BOUNDS(Any p0, bool p1, float p2, float p3, float p4, float p5, bool p6, float p7)
 	{
-		GRAPHICS::CASCADE_SHADOWS_SET_CASCADE_BOUNDS(cascadeIndex, bEnabled, x, y, z, radiusScale, interpolateToDisabled, interpolationTime);
+		GRAPHICS::CASCADE_SHADOWS_SET_CASCADE_BOUNDS(p0, p1, p2, p3, p4, p5, p6, p7);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_CASCADE_SHADOWS_ENABLE_ENTITY_TRACKER(bool scale)
+	static void LUA_NATIVE_GRAPHICS_CASCADE_SHADOWS_ENABLE_ENTITY_TRACKER(bool toggle)
 	{
-		GRAPHICS::CASCADE_SHADOWS_ENABLE_ENTITY_TRACKER(scale);
+		GRAPHICS::CASCADE_SHADOWS_ENABLE_ENTITY_TRACKER(toggle);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_CASCADE_SHADOWS_SET_SHADOW_SAMPLE_TYPE(sol::stack_object typeStr)
+	static void LUA_NATIVE_GRAPHICS_CASCADE_SHADOWS_SET_SHADOW_SAMPLE_TYPE(sol::stack_object type)
 	{
-		GRAPHICS::CASCADE_SHADOWS_SET_SHADOW_SAMPLE_TYPE(typeStr.is<const char*>() ? typeStr.as<const char*>() : nullptr);
+		GRAPHICS::CASCADE_SHADOWS_SET_SHADOW_SAMPLE_TYPE(type.is<const char*>() ? type.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_GRAPHICS_CASCADE_SHADOWS_CLEAR_SHADOW_SAMPLE_TYPE()
@@ -464,20 +463,20 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_0xFF8018C778349234(p0);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_RESET_ADAPTATION(int numFrames)
+	static void LUA_NATIVE_GRAPHICS_RESET_ADAPTATION(int unk)
 	{
-		GRAPHICS::RESET_ADAPTATION(numFrames);
+		GRAPHICS::RESET_ADAPTATION(unk);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_TOGGLE_PAUSED_RENDERPHASES(bool on)
+	static void LUA_NATIVE_GRAPHICS_TOGGLE_PAUSED_RENDERPHASES(bool toggle)
 	{
-		GRAPHICS::TOGGLE_PAUSED_RENDERPHASES(on);
+		GRAPHICS::TOGGLE_PAUSED_RENDERPHASES(toggle);
 	}
 
 	static bool LUA_NATIVE_GRAPHICS_GET_TOGGLE_PAUSED_RENDERPHASES_STATUS()
 	{
-		auto retval = (bool)GRAPHICS::GET_TOGGLE_PAUSED_RENDERPHASES_STATUS();
-		return retval;
+		auto retval = GRAPHICS::GET_TOGGLE_PAUSED_RENDERPHASES_STATUS();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS_RESET_PAUSED_RENDERPHASES()
@@ -485,40 +484,40 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::RESET_PAUSED_RENDERPHASES();
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_HIDOF_OVERRIDE(bool enableOverride, bool enableDOF, float dofNearStart, float dofNearEnd, float dofFarStart, float dofFarEnd)
+	static void LUA_NATIVE_GRAPHICS_SET_HIDOF_OVERRIDE(bool p0, bool p1, float p2, float p3, float p4, float p5)
 	{
-		GRAPHICS::SET_HIDOF_OVERRIDE(enableOverride, enableDOF, dofNearStart, dofNearEnd, dofFarStart, dofFarEnd);
+		GRAPHICS::SET_HIDOF_OVERRIDE(p0, p1, p2, p3, p4, p5);
 	}
 
-	static void LUA_NATIVE_GRAPHICS__0x21F00E08CBB5F37B(sol::stack_object component)
+	static void LUA_NATIVE_GRAPHICS__SET_MASK_OVERLAY(sol::stack_object maskName)
 	{
-		GRAPHICS::_0x21F00E08CBB5F37B(component.is<const char*>() ? component.as<const char*>() : nullptr);
+		GRAPHICS::_SET_MASK_OVERLAY(maskName.is<const char*>() ? maskName.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_GRAPHICS__0x5AC6E0FA028369DE()
+	static void LUA_NATIVE_GRAPHICS__RESET_MASK_OVERLAY()
 	{
-		GRAPHICS::_0x5AC6E0FA028369DE();
+		GRAPHICS::_RESET_MASK_OVERLAY();
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__0xEC3D8C228FE553D7(bool p0)
 	{
-		auto retval = (bool)GRAPHICS::_0xEC3D8C228FE553D7(p0);
-		return retval;
+		auto retval = GRAPHICS::_0xEC3D8C228FE553D7(p0);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS__0xF5793BB386E1FF9C(Any p0)
+	static void LUA_NATIVE_GRAPHICS__SET_PHOTO_MODE_AO_ENHANCED(bool bEnabled)
 	{
-		GRAPHICS::_0xF5793BB386E1FF9C(p0);
+		GRAPHICS::_SET_PHOTO_MODE_AO_ENHANCED(bEnabled);
 	}
 
-	static void LUA_NATIVE_GRAPHICS__0x5CD6A2CCE5087161(Any p0)
+	static void LUA_NATIVE_GRAPHICS__SET_PHOTO_MODE_EXPOSURE_LOCKED(bool locked)
 	{
-		GRAPHICS::_0x5CD6A2CCE5087161(p0);
+		GRAPHICS::_SET_PHOTO_MODE_EXPOSURE_LOCKED(locked);
 	}
 
-	static void LUA_NATIVE_GRAPHICS__0xC8D0611D9A0CF5D3(Any p0)
+	static void LUA_NATIVE_GRAPHICS__CHANGE_PHOTO_MODE_EXPOSURE(float value)
 	{
-		GRAPHICS::_0xC8D0611D9A0CF5D3(p0);
+		GRAPHICS::_CHANGE_PHOTO_MODE_EXPOSURE(value);
 	}
 
 	static float LUA_NATIVE_GRAPHICS__GET_PHOTO_MODE_EXPOSURE()
@@ -527,9 +526,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS__0x62B9F9A1272AED80(Any p0)
+	static void LUA_NATIVE_GRAPHICS__CHANGE_PHOTO_MODE_CONTRAST(float value)
 	{
-		GRAPHICS::_0x62B9F9A1272AED80(p0);
+		GRAPHICS::_CHANGE_PHOTO_MODE_CONTRAST(value);
 	}
 
 	static float LUA_NATIVE_GRAPHICS__GET_PHOTO_MODE_CONTRAST()
@@ -538,55 +537,55 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS__0x9229ED770975BD9E()
+	static void LUA_NATIVE_GRAPHICS__UPDATE_PHOTO_MODE_EXPOSURE()
 	{
-		GRAPHICS::_0x9229ED770975BD9E();
+		GRAPHICS::_UPDATE_PHOTO_MODE_EXPOSURE();
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_AT_COORD(sol::stack_object fxName, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static bool LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_AT_COORD(sol::stack_object effectName, float xPos, float yPos, float zPos, float xRot, float yRot, float zRot, float scale, bool xAxis, bool yAxis, bool zAxis)
 	{
-		auto retval = (bool)GRAPHICS::START_PARTICLE_FX_NON_LOOPED_AT_COORD(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, scale, invertAxisX, invertAxisY, invertAxisZ);
-		return retval;
+		auto retval = GRAPHICS::START_PARTICLE_FX_NON_LOOPED_AT_COORD(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, xPos, yPos, zPos, xRot, yRot, zRot, scale, xAxis, yAxis, zAxis);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_NON_LOOPED_AT_COORD(sol::stack_object fxName, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static bool LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_NON_LOOPED_AT_COORD(sol::stack_object effectName, float xPos, float yPos, float zPos, float xRot, float yRot, float zRot, float scale, bool xAxis, bool yAxis, bool zAxis)
 	{
-		auto retval = (bool)GRAPHICS::START_NETWORKED_PARTICLE_FX_NON_LOOPED_AT_COORD(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, scale, invertAxisX, invertAxisY, invertAxisZ);
-		return retval;
+		auto retval = GRAPHICS::START_NETWORKED_PARTICLE_FX_NON_LOOPED_AT_COORD(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, xPos, yPos, zPos, xRot, yRot, zRot, scale, xAxis, yAxis, zAxis);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE(sol::stack_object fxName, Ped pedIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, int boneTag, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static bool LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE(sol::stack_object effectName, Ped ped, float offsetX, float offsetY, float offsetZ, float rotX, float rotY, float rotZ, int boneIndex, float scale, bool axisX, bool axisY, bool axisZ)
 	{
-		auto retval = (bool)GRAPHICS::START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, pedIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, boneTag, scale, invertAxisX, invertAxisY, invertAxisZ);
-		return retval;
+		auto retval = GRAPHICS::START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, ped, offsetX, offsetY, offsetZ, rotX, rotY, rotZ, boneIndex, scale, axisX, axisY, axisZ);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_ON_ENTITY(sol::stack_object fxName, Entity entityIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static bool LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_ON_ENTITY(sol::stack_object effectName, Entity entity, float offsetX, float offsetY, float offsetZ, float rotX, float rotY, float rotZ, float scale, bool axisX, bool axisY, bool axisZ)
 	{
-		auto retval = (bool)GRAPHICS::START_PARTICLE_FX_NON_LOOPED_ON_ENTITY(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, entityIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, scale, invertAxisX, invertAxisY, invertAxisZ);
-		return retval;
+		auto retval = GRAPHICS::START_PARTICLE_FX_NON_LOOPED_ON_ENTITY(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, entity, offsetX, offsetY, offsetZ, rotX, rotY, rotZ, scale, axisX, axisY, axisZ);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_NON_LOOPED_ON_ENTITY(sol::stack_object fxName, Entity entityIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static bool LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_NON_LOOPED_ON_ENTITY(sol::stack_object effectName, Entity entity, float offsetX, float offsetY, float offsetZ, float rotX, float rotY, float rotZ, float scale, bool axisX, bool axisY, bool axisZ)
 	{
-		auto retval = (bool)GRAPHICS::START_NETWORKED_PARTICLE_FX_NON_LOOPED_ON_ENTITY(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, entityIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, scale, invertAxisX, invertAxisY, invertAxisZ);
-		return retval;
+		auto retval = GRAPHICS::START_NETWORKED_PARTICLE_FX_NON_LOOPED_ON_ENTITY(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, entity, offsetX, offsetY, offsetZ, rotX, rotY, rotZ, scale, axisX, axisY, axisZ);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE_2(sol::stack_object effectName, Ped ped, float offsetX, float offsetY, float offsetZ, float rotX, float rotY, float rotZ, int boneIndex, float scale, bool axisX, bool axisY, bool axisZ)
 	{
-		auto retval = (bool)GRAPHICS::_START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE_2(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, ped, offsetX, offsetY, offsetZ, rotX, rotY, rotZ, boneIndex, scale, axisX, axisY, axisZ);
-		return retval;
+		auto retval = GRAPHICS::_START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE_2(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, ped, offsetX, offsetY, offsetZ, rotX, rotY, rotZ, boneIndex, scale, axisX, axisY, axisZ);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_NON_LOOPED_COLOUR(float colR, float colG, float colB)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_NON_LOOPED_COLOUR(float r, float g, float b)
 	{
-		GRAPHICS::SET_PARTICLE_FX_NON_LOOPED_COLOUR(colR, colG, colB);
+		GRAPHICS::SET_PARTICLE_FX_NON_LOOPED_COLOUR(r, g, b);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_NON_LOOPED_ALPHA(float colA)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_NON_LOOPED_ALPHA(float alpha)
 	{
-		GRAPHICS::SET_PARTICLE_FX_NON_LOOPED_ALPHA(colA);
+		GRAPHICS::SET_PARTICLE_FX_NON_LOOPED_ALPHA(alpha);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__SET_PARTICLE_FX_NON_LOOPED_EMITTER_SCALE(float p0, float p1, float p2)
@@ -594,81 +593,81 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_SET_PARTICLE_FX_NON_LOOPED_EMITTER_SCALE(p0, p1, p2);
 	}
 
-	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_AT_COORD(sol::stack_object fxName, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ, bool localOnly)
+	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_AT_COORD(sol::stack_object effectName, float x, float y, float z, float xRot, float yRot, float zRot, float scale, bool xAxis, bool yAxis, bool zAxis, bool p11)
 	{
-		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_AT_COORD(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, scale, invertAxisX, invertAxisY, invertAxisZ, localOnly);
+		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_AT_COORD(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, x, y, z, xRot, yRot, zRot, scale, xAxis, yAxis, zAxis, p11);
 		return retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_ON_PED_BONE(sol::stack_object fxName, Ped pedIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, int boneTag, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_ON_PED_BONE(sol::stack_object effectName, Ped ped, float xOffset, float yOffset, float zOffset, float xRot, float yRot, float zRot, int boneIndex, float scale, bool xAxis, bool yAxis, bool zAxis)
 	{
-		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_ON_PED_BONE(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, pedIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, boneTag, scale, invertAxisX, invertAxisY, invertAxisZ);
+		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_ON_PED_BONE(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, ped, xOffset, yOffset, zOffset, xRot, yRot, zRot, boneIndex, scale, xAxis, yAxis, zAxis);
 		return retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_ON_ENTITY(sol::stack_object fxName, Entity entityIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_ON_ENTITY(sol::stack_object effectName, Entity entity, float xOffset, float yOffset, float zOffset, float xRot, float yRot, float zRot, float scale, bool xAxis, bool yAxis, bool zAxis)
 	{
-		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_ON_ENTITY(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, entityIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, scale, invertAxisX, invertAxisY, invertAxisZ);
+		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_ON_ENTITY(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, entity, xOffset, yOffset, zOffset, xRot, yRot, zRot, scale, xAxis, yAxis, zAxis);
 		return retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(sol::stack_object fxName, Entity entityIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, int boneIndex, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static int LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(sol::stack_object effectName, Entity entity, float xOffset, float yOffset, float zOffset, float xRot, float yRot, float zRot, int boneIndex, float scale, bool xAxis, bool yAxis, bool zAxis)
 	{
-		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, entityIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, boneIndex, scale, invertAxisX, invertAxisY, invertAxisZ);
+		auto retval = GRAPHICS::START_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, entity, xOffset, yOffset, zOffset, xRot, yRot, zRot, boneIndex, scale, xAxis, yAxis, zAxis);
 		return retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY(sol::stack_object fxName, Entity entityIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static int LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY(sol::stack_object effectName, Entity entity, float xOffset, float yOffset, float zOffset, float xRot, float yRot, float zRot, float scale, bool xAxis, bool yAxis, bool zAxis)
 	{
-		auto retval = GRAPHICS::START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, entityIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, scale, invertAxisX, invertAxisY, invertAxisZ);
+		auto retval = GRAPHICS::START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, entity, xOffset, yOffset, zOffset, xRot, yRot, zRot, scale, xAxis, yAxis, zAxis);
 		return retval;
 	}
 
-	static int LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(sol::stack_object fxName, Entity entityIndex, float vecPositionX, float vecPositionY, float vecPositionZ, float vecRotationX, float vecRotationY, float vecRotationZ, int boneIndex, float scale, bool invertAxisX, bool invertAxisY, bool invertAxisZ)
+	static int LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(sol::stack_object effectName, Entity entity, float xOffset, float yOffset, float zOffset, float xRot, float yRot, float zRot, int boneIndex, float scale, bool xAxis, bool yAxis, bool zAxis)
 	{
-		auto retval = GRAPHICS::START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr, entityIndex, vecPositionX, vecPositionY, vecPositionZ, vecRotationX, vecRotationY, vecRotationZ, boneIndex, scale, invertAxisX, invertAxisY, invertAxisZ);
+		auto retval = GRAPHICS::START_NETWORKED_PARTICLE_FX_LOOPED_ON_ENTITY_BONE(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, entity, xOffset, yOffset, zOffset, xRot, yRot, zRot, boneIndex, scale, xAxis, yAxis, zAxis);
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_STOP_PARTICLE_FX_LOOPED(int ptfxId, bool localOnly)
+	static void LUA_NATIVE_GRAPHICS_STOP_PARTICLE_FX_LOOPED(int ptfxHandle, bool p1)
 	{
-		GRAPHICS::STOP_PARTICLE_FX_LOOPED(ptfxId, localOnly);
+		GRAPHICS::STOP_PARTICLE_FX_LOOPED(ptfxHandle, p1);
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_DOES_PARTICLE_FX_LOOPED_EXIST(int ptfxId)
+	static bool LUA_NATIVE_GRAPHICS_DOES_PARTICLE_FX_LOOPED_EXIST(int ptfxHandle)
 	{
-		auto retval = (bool)GRAPHICS::DOES_PARTICLE_FX_LOOPED_EXIST(ptfxId);
-		return retval;
+		auto retval = GRAPHICS::DOES_PARTICLE_FX_LOOPED_EXIST(ptfxHandle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_OFFSETS(int ptfxId, float positionX, float positionY, float positionZ, float vecRotationX, float vecRotationY, float vecRotationZ)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_OFFSETS(int ptfxHandle, float x, float y, float z, float rotX, float rotY, float rotZ)
 	{
-		GRAPHICS::SET_PARTICLE_FX_LOOPED_OFFSETS(ptfxId, positionX, positionY, positionZ, vecRotationX, vecRotationY, vecRotationZ);
+		GRAPHICS::SET_PARTICLE_FX_LOOPED_OFFSETS(ptfxHandle, x, y, z, rotX, rotY, rotZ);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_EVOLUTION(int ptfxId, sol::stack_object evoName, float evoVal, bool localOnly)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_EVOLUTION(int ptfxHandle, sol::stack_object propertyName, float amount, bool noNetwork)
 	{
-		GRAPHICS::SET_PARTICLE_FX_LOOPED_EVOLUTION(ptfxId, evoName.is<const char*>() ? evoName.as<const char*>() : nullptr, evoVal, localOnly);
+		GRAPHICS::SET_PARTICLE_FX_LOOPED_EVOLUTION(ptfxHandle, propertyName.is<const char*>() ? propertyName.as<const char*>() : nullptr, amount, noNetwork);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_COLOUR(int ptfxId, float colR, float colG, float colB, bool localOnly)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_COLOUR(int ptfxHandle, float r, float g, float b, bool p4)
 	{
-		GRAPHICS::SET_PARTICLE_FX_LOOPED_COLOUR(ptfxId, colR, colG, colB, localOnly);
+		GRAPHICS::SET_PARTICLE_FX_LOOPED_COLOUR(ptfxHandle, r, g, b, p4);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_ALPHA(int ptfxId, float colA)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_ALPHA(int ptfxHandle, float alpha)
 	{
-		GRAPHICS::SET_PARTICLE_FX_LOOPED_ALPHA(ptfxId, colA);
+		GRAPHICS::SET_PARTICLE_FX_LOOPED_ALPHA(ptfxHandle, alpha);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_SCALE(int ptfxId, float scale)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_SCALE(int ptfxHandle, float scale)
 	{
-		GRAPHICS::SET_PARTICLE_FX_LOOPED_SCALE(ptfxId, scale);
+		GRAPHICS::SET_PARTICLE_FX_LOOPED_SCALE(ptfxHandle, scale);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_FAR_CLIP_DIST(int ptfxId, float farClipDist)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_LOOPED_FAR_CLIP_DIST(int ptfxHandle, float range)
 	{
-		GRAPHICS::SET_PARTICLE_FX_LOOPED_FAR_CLIP_DIST(ptfxId, farClipDist);
+		GRAPHICS::SET_PARTICLE_FX_LOOPED_FAR_CLIP_DIST(ptfxHandle, range);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__SET_PARTICLE_FX_LOOPED_UPDATE_DISTANT_SMOKE(int ptfxHandle, float scalar)
@@ -676,34 +675,34 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_SET_PARTICLE_FX_LOOPED_UPDATE_DISTANT_SMOKE(ptfxHandle, scalar);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_REMOVE_PARTICLE_FX(int ptfxId, bool localOnly)
+	static void LUA_NATIVE_GRAPHICS_REMOVE_PARTICLE_FX(int ptfxHandle, bool p1)
 	{
-		GRAPHICS::REMOVE_PARTICLE_FX(ptfxId, localOnly);
+		GRAPHICS::REMOVE_PARTICLE_FX(ptfxHandle, p1);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_REMOVE_PARTICLE_FX_FROM_ENTITY(Entity entityIndex)
+	static void LUA_NATIVE_GRAPHICS_REMOVE_PARTICLE_FX_FROM_ENTITY(Entity entity)
 	{
-		GRAPHICS::REMOVE_PARTICLE_FX_FROM_ENTITY(entityIndex);
+		GRAPHICS::REMOVE_PARTICLE_FX_FROM_ENTITY(entity);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_REMOVE_PARTICLE_FX_IN_RANGE(float posX, float posY, float posZ, float range)
+	static void LUA_NATIVE_GRAPHICS_REMOVE_PARTICLE_FX_IN_RANGE(float X, float Y, float Z, float radius)
 	{
-		GRAPHICS::REMOVE_PARTICLE_FX_IN_RANGE(posX, posY, posZ, range);
+		GRAPHICS::REMOVE_PARTICLE_FX_IN_RANGE(X, Y, Z, radius);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_USE_PARTICLE_FX_ASSET(sol::stack_object ptFxAssetName)
+	static void LUA_NATIVE_GRAPHICS_USE_PARTICLE_FX_ASSET(sol::stack_object fxName)
 	{
-		GRAPHICS::USE_PARTICLE_FX_ASSET(ptFxAssetName.is<const char*>() ? ptFxAssetName.as<const char*>() : nullptr);
+		GRAPHICS::USE_PARTICLE_FX_ASSET(fxName.is<const char*>() ? fxName.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_OVERRIDE(sol::stack_object ptFxToOverride, sol::stack_object ptFxToUseInstead)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_OVERRIDE(sol::stack_object oldAsset, sol::stack_object newAsset)
 	{
-		GRAPHICS::SET_PARTICLE_FX_OVERRIDE(ptFxToOverride.is<const char*>() ? ptFxToOverride.as<const char*>() : nullptr, ptFxToUseInstead.is<const char*>() ? ptFxToUseInstead.as<const char*>() : nullptr);
+		GRAPHICS::SET_PARTICLE_FX_OVERRIDE(oldAsset.is<const char*>() ? oldAsset.as<const char*>() : nullptr, newAsset.is<const char*>() ? newAsset.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_RESET_PARTICLE_FX_OVERRIDE(sol::stack_object ptFxToOverride)
+	static void LUA_NATIVE_GRAPHICS_RESET_PARTICLE_FX_OVERRIDE(sol::stack_object name)
 	{
-		GRAPHICS::RESET_PARTICLE_FX_OVERRIDE(ptFxToOverride.is<const char*>() ? ptFxToOverride.as<const char*>() : nullptr);
+		GRAPHICS::RESET_PARTICLE_FX_OVERRIDE(name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0x4FB67D172C4476F3(Entity entity, sol::stack_object p1, sol::stack_object p2, float p3)
@@ -726,9 +725,9 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::SET_PARTICLE_FX_BULLET_IMPACT_SCALE(scale);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_BULLET_IMPACT_LODRANGE_SCALE(float scale)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_BULLET_IMPACT_LODRANGE_SCALE(float p0)
 	{
-		GRAPHICS::SET_PARTICLE_FX_BULLET_IMPACT_LODRANGE_SCALE(scale);
+		GRAPHICS::SET_PARTICLE_FX_BULLET_IMPACT_LODRANGE_SCALE(p0);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__SET_SNIPER_GLINTS_ENABLED(bool enabled)
@@ -736,9 +735,9 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_SET_SNIPER_GLINTS_ENABLED(enabled);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_FOOT_LODRANGE_SCALE(float scale)
+	static void LUA_NATIVE_GRAPHICS_SET_PARTICLE_FX_FOOT_LODRANGE_SCALE(float p0)
 	{
-		GRAPHICS::SET_PARTICLE_FX_FOOT_LODRANGE_SCALE(scale);
+		GRAPHICS::SET_PARTICLE_FX_FOOT_LODRANGE_SCALE(p0);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0x4046493D2EEACA0E()
@@ -771,19 +770,19 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_SET_PEARLESCENT_FX_ENABLED(object, toggle);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_REMOVE_DECALS_IN_RANGE(float posX, float posY, float posZ, float range)
+	static void LUA_NATIVE_GRAPHICS_REMOVE_DECALS_IN_RANGE(float x, float y, float z, float range)
 	{
-		GRAPHICS::REMOVE_DECALS_IN_RANGE(posX, posY, posZ, range);
+		GRAPHICS::REMOVE_DECALS_IN_RANGE(x, y, z, range);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_REMOVE_DECALS_FROM_OBJECT(Object ObjectIndex)
+	static void LUA_NATIVE_GRAPHICS_REMOVE_DECALS_FROM_OBJECT(Object obj)
 	{
-		GRAPHICS::REMOVE_DECALS_FROM_OBJECT(ObjectIndex);
+		GRAPHICS::REMOVE_DECALS_FROM_OBJECT(obj);
 	}
 
-	static int LUA_NATIVE_GRAPHICS_ADD_DECAL(Any p0, float posX, float posY, float posZ, float dirX, float dirY, float dirZ, float sideX, float sideY, float sideZ, Any p10, float width, float height, float colR, float colG, float colB, float colA, float life, bool isLongRange, bool isDynamic, bool useComplexColn, Any p21)
+	static int LUA_NATIVE_GRAPHICS_ADD_DECAL(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6, Any p7, Any p8, Any p9, Any p10, Any p11, Any p12, Any p13, Any p14, Any p15, Any p16, Any p17, Any p18, Any p19, Any p20, Any p21)
 	{
-		auto retval = GRAPHICS::ADD_DECAL(p0, posX, posY, posZ, dirX, dirY, dirZ, sideX, sideY, sideZ, p10, width, height, colR, colG, colB, colA, life, isLongRange, isDynamic, useComplexColn, p21);
+		auto retval = GRAPHICS::ADD_DECAL(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21);
 		return retval;
 	}
 
@@ -807,14 +806,14 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_ADD_BLOOD_POOLS_FOR_PED_WITH_PARAMS(ped, p1, size, p3);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_START_PETROL_TRAIL_DECALS(Any p0, float width)
+	static void LUA_NATIVE_GRAPHICS_START_PETROL_TRAIL_DECALS(Any p0, Any p1)
 	{
-		GRAPHICS::START_PETROL_TRAIL_DECALS(p0, width);
+		GRAPHICS::START_PETROL_TRAIL_DECALS(p0, p1);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_ADD_PETROL_TRAIL_DECAL_INFO(float posX, float posY, float posZ, float alphaMult)
+	static void LUA_NATIVE_GRAPHICS_ADD_PETROL_TRAIL_DECAL_INFO(float x, float y, float z, float p3)
 	{
-		GRAPHICS::ADD_PETROL_TRAIL_DECAL_INFO(posX, posY, posZ, alphaMult);
+		GRAPHICS::ADD_PETROL_TRAIL_DECAL_INFO(x, y, z, p3);
 	}
 
 	static void LUA_NATIVE_GRAPHICS_END_PETROL_TRAIL_DECALS()
@@ -828,15 +827,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_REMOVE_DECAL(int decalId)
+	static void LUA_NATIVE_GRAPHICS_REMOVE_DECAL(int decal)
 	{
-		GRAPHICS::REMOVE_DECAL(decalId);
+		GRAPHICS::REMOVE_DECAL(decal);
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_IS_DECAL_ALIVE(int decalId)
+	static bool LUA_NATIVE_GRAPHICS_IS_DECAL_ALIVE(int decal)
 	{
-		auto retval = (bool)GRAPHICS::IS_DECAL_ALIVE(decalId);
-		return retval;
+		auto retval = GRAPHICS::IS_DECAL_ALIVE(decal);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS_SET_DISABLE_PETROL_DECALS_IGNITING_THIS_FRAME()
@@ -909,9 +908,9 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_0xC06F2F45A73EABCD(entity);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TIMECYCLE_MODIFIER(sol::stack_object ModifierName)
+	static void LUA_NATIVE_GRAPHICS_SET_TIMECYCLE_MODIFIER(sol::stack_object modifierName)
 	{
-		GRAPHICS::SET_TIMECYCLE_MODIFIER(ModifierName.is<const char*>() ? ModifierName.as<const char*>() : nullptr);
+		GRAPHICS::SET_TIMECYCLE_MODIFIER(modifierName.is<const char*>() ? modifierName.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_GRAPHICS_SET_TIMECYCLE_MODIFIER_STRENGTH(float strength)
@@ -919,14 +918,14 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::SET_TIMECYCLE_MODIFIER_STRENGTH(strength);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TRANSITION_TIMECYCLE_MODIFIER(sol::stack_object ModifierName, float time)
+	static void LUA_NATIVE_GRAPHICS_SET_TRANSITION_TIMECYCLE_MODIFIER(sol::stack_object modifierName, float transitionBlend)
 	{
-		GRAPHICS::SET_TRANSITION_TIMECYCLE_MODIFIER(ModifierName.is<const char*>() ? ModifierName.as<const char*>() : nullptr, time);
+		GRAPHICS::SET_TRANSITION_TIMECYCLE_MODIFIER(modifierName.is<const char*>() ? modifierName.as<const char*>() : nullptr, transitionBlend);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TRANSITION_OUT_OF_TIMECYCLE_MODIFIER(float time)
+	static void LUA_NATIVE_GRAPHICS_SET_TRANSITION_OUT_OF_TIMECYCLE_MODIFIER(float strength)
 	{
-		GRAPHICS::SET_TRANSITION_OUT_OF_TIMECYCLE_MODIFIER(time);
+		GRAPHICS::SET_TRANSITION_OUT_OF_TIMECYCLE_MODIFIER(strength);
 	}
 
 	static void LUA_NATIVE_GRAPHICS_CLEAR_TIMECYCLE_MODIFIER()
@@ -962,14 +961,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_ENABLE_MOON_CYCLE_OVERRIDE(float value)
+	static void LUA_NATIVE_GRAPHICS_ENABLE_MOON_CYCLE_OVERRIDE(float strength)
 	{
-		GRAPHICS::ENABLE_MOON_CYCLE_OVERRIDE(value);
+		GRAPHICS::ENABLE_MOON_CYCLE_OVERRIDE(strength);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TV_CHANNEL(int iChannel)
+	static void LUA_NATIVE_GRAPHICS_SET_TV_CHANNEL(int channel)
 	{
-		GRAPHICS::SET_TV_CHANNEL(iChannel);
+		GRAPHICS::SET_TV_CHANNEL(channel);
 	}
 
 	static int LUA_NATIVE_GRAPHICS_GET_TV_CHANNEL()
@@ -978,25 +977,25 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TV_VOLUME(float vol)
+	static void LUA_NATIVE_GRAPHICS_SET_TV_VOLUME(float volume)
 	{
-		GRAPHICS::SET_TV_VOLUME(vol);
+		GRAPHICS::SET_TV_VOLUME(volume);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_DRAW_TV_CHANNEL(float CentreX, float CentreY, float Width, float Height, float Rotation, int R, int G, int B, int A)
+	static void LUA_NATIVE_GRAPHICS_DRAW_TV_CHANNEL(float xPos, float yPos, float xScale, float yScale, float rotation, int red, int green, int blue, int alpha)
 	{
-		GRAPHICS::DRAW_TV_CHANNEL(CentreX, CentreY, Width, Height, Rotation, R, G, B, A);
+		GRAPHICS::DRAW_TV_CHANNEL(xPos, yPos, xScale, yScale, rotation, red, green, blue, alpha);
 	}
 
-	static void LUA_NATIVE_GRAPHICS_SET_TV_CHANNEL_PLAYLIST(int iChannel, sol::stack_object playlistName, bool startFromNow)
+	static void LUA_NATIVE_GRAPHICS_SET_TV_CHANNEL_PLAYLIST(int tvChannel, sol::stack_object playlistName, bool restart)
 	{
-		GRAPHICS::SET_TV_CHANNEL_PLAYLIST(iChannel, playlistName.is<const char*>() ? playlistName.as<const char*>() : nullptr, startFromNow);
+		GRAPHICS::SET_TV_CHANNEL_PLAYLIST(tvChannel, playlistName.is<const char*>() ? playlistName.as<const char*>() : nullptr, restart);
 	}
 
-	static bool LUA_NATIVE_GRAPHICS_IS_TVSHOW_CURRENTLY_PLAYING(Hash nameHash)
+	static bool LUA_NATIVE_GRAPHICS_IS_TVSHOW_CURRENTLY_PLAYING(Hash videoCliphash)
 	{
-		auto retval = (bool)GRAPHICS::IS_TVSHOW_CURRENTLY_PLAYING(nameHash);
-		return retval;
+		auto retval = GRAPHICS::IS_TVSHOW_CURRENTLY_PLAYING(videoCliphash);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_GRAPHICS__0x5C674EB487891F6B()
@@ -1005,9 +1004,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_GRAPHICS_ENABLE_MOVIE_SUBTITLES(bool bOnOff)
+	static void LUA_NATIVE_GRAPHICS_ENABLE_MOVIE_SUBTITLES(bool toggle)
 	{
-		GRAPHICS::ENABLE_MOVIE_SUBTITLES(bOnOff);
+		GRAPHICS::ENABLE_MOVIE_SUBTITLES(toggle);
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0x32DE2BFFDA43E62A()
@@ -1047,8 +1046,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__ANIMPOSTFX_HAS_LOADED(sol::stack_object effectName)
 	{
-		auto retval = (bool)GRAPHICS::_ANIMPOSTFX_HAS_LOADED(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = GRAPHICS::_ANIMPOSTFX_HAS_LOADED(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__ANIMPOSTFX_SET_TO_UNLOAD(sol::stack_object effectName)
@@ -1083,14 +1082,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS_ANIMPOSTFX_IS_RUNNING(sol::stack_object effectName)
 	{
-		auto retval = (bool)GRAPHICS::ANIMPOSTFX_IS_RUNNING(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = GRAPHICS::ANIMPOSTFX_IS_RUNNING(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__ANIMPOSTFX_IS_TAG_PLAYING(sol::stack_object effectName)
 	{
-		auto retval = (bool)GRAPHICS::_ANIMPOSTFX_IS_TAG_PLAYING(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = GRAPHICS::_ANIMPOSTFX_IS_TAG_PLAYING(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS_ANIMPOSTFX_STOP_ALL()
@@ -1120,8 +1119,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__0xB958D97A0DFAA0C2(sol::stack_object effectName)
 	{
-		auto retval = (bool)GRAPHICS::_0xB958D97A0DFAA0C2(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = GRAPHICS::_0xB958D97A0DFAA0C2(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0xA201A3D0AC087C37(sol::stack_object effectName)
@@ -1129,12 +1128,12 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_0xA201A3D0AC087C37(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr);
 	}
 
-	static std::tuple<bool, bool> LUA_NATIVE_GRAPHICS__0xFBF161FCFEC8589E(sol::stack_object effectName, int p1, bool p2, bool p3)
+	static std::tuple<bool, bool> LUA_NATIVE_GRAPHICS__ANIMPOSTFX_HAS_EVENT_TRIGGERED(sol::stack_object effectName, int eventType, bool bPeekOnly, bool bIsRegistered)
 	{
-		std::tuple<bool, bool> return_values;
-		std::get<0>(return_values) = (bool)GRAPHICS::_0xFBF161FCFEC8589E(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, p1, p2, (BOOL*)&p3);
-		std::get<1>(return_values) = p3;
-
+		auto retval = GRAPHICS::_ANIMPOSTFX_HAS_EVENT_TRIGGERED(effectName.is<const char*>() ? effectName.as<const char*>() : nullptr, eventType, bPeekOnly, (BOOL*)&bIsRegistered);
+		std::tuple<bool, bool> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = bIsRegistered;
 		return return_values;
 	}
 
@@ -1151,8 +1150,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS_ANIMPOSTFX_IS_PRELOADING_BY_STACKHASH(Hash effectNameHash)
 	{
-		auto retval = (bool)GRAPHICS::ANIMPOSTFX_IS_PRELOADING_BY_STACKHASH(effectNameHash);
-		return retval;
+		auto retval = GRAPHICS::ANIMPOSTFX_IS_PRELOADING_BY_STACKHASH(effectNameHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0x38D9D50F2085E9B3(Hash effectNameHash)
@@ -1177,14 +1176,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__ANIMPOSTFX_IS_STACKHASH_PLAYING(Hash effectNameHash)
 	{
-		auto retval = (bool)GRAPHICS::_ANIMPOSTFX_IS_STACKHASH_PLAYING(effectNameHash);
-		return retval;
+		auto retval = GRAPHICS::_ANIMPOSTFX_IS_STACKHASH_PLAYING(effectNameHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__0xE75CDDEBF618C8FF(Hash effectNameHash)
 	{
-		auto retval = (bool)GRAPHICS::_0xE75CDDEBF618C8FF(effectNameHash);
-		return retval;
+		auto retval = GRAPHICS::_0xE75CDDEBF618C8FF(effectNameHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__0x71845905BCCDE781(Hash effectNameHash)
@@ -1192,25 +1191,25 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS::_0x71845905BCCDE781(effectNameHash);
 	}
 
-	static std::tuple<bool, bool> LUA_NATIVE_GRAPHICS_ANIMPOSTFX_HAS_EVENT_TRIGGERED_BY_STACKHASH(Hash effectNameHash, int p1, bool p2, bool p3)
+	static std::tuple<bool, bool> LUA_NATIVE_GRAPHICS_ANIMPOSTFX_HAS_EVENT_TRIGGERED_BY_STACKHASH(Hash effectNameHash, int eventType, bool bPeekOnly, bool bIsRegistered)
 	{
-		std::tuple<bool, bool> return_values;
-		std::get<0>(return_values) = (bool)GRAPHICS::ANIMPOSTFX_HAS_EVENT_TRIGGERED_BY_STACKHASH(effectNameHash, p1, p2, (BOOL*)&p3);
-		std::get<1>(return_values) = p3;
-
+		auto retval = GRAPHICS::ANIMPOSTFX_HAS_EVENT_TRIGGERED_BY_STACKHASH(effectNameHash, eventType, bPeekOnly, (BOOL*)&bIsRegistered);
+		std::tuple<bool, bool> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = bIsRegistered;
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__0xFF584F097C17FA8F()
 	{
-		auto retval = (bool)GRAPHICS::_0xFF584F097C17FA8F();
-		return retval;
+		auto retval = GRAPHICS::_0xFF584F097C17FA8F();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__0x3DA7A10583A4BEC0()
 	{
-		auto retval = (bool)GRAPHICS::_0x3DA7A10583A4BEC0();
-		return retval;
+		auto retval = GRAPHICS::_0x3DA7A10583A4BEC0();
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_GRAPHICS__0xC37792A3F9C90771()
@@ -1236,14 +1235,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS_PEDSHOT_IS_AVAILABLE()
 	{
-		auto retval = (bool)GRAPHICS::PEDSHOT_IS_AVAILABLE();
-		return retval;
+		auto retval = GRAPHICS::PEDSHOT_IS_AVAILABLE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_GRAPHICS__0xFD05B1DDE83749FA(sol::stack_object p0)
 	{
-		auto retval = (bool)GRAPHICS::_0xFD05B1DDE83749FA(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
-		return retval;
+		auto retval = GRAPHICS::_0xFD05B1DDE83749FA(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__PEDSHOT_FINISH_CLEANUP_DATA()
@@ -1263,8 +1262,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__PEDSHOT_GENERATE_PERSONA_PHOTO(sol::stack_object texture, Ped ped, int playerSlot)
 	{
-		auto retval = (bool)GRAPHICS::_PEDSHOT_GENERATE_PERSONA_PHOTO(texture.is<const char*>() ? texture.as<const char*>() : nullptr, ped, playerSlot);
-		return retval;
+		auto retval = GRAPHICS::_PEDSHOT_GENERATE_PERSONA_PHOTO(texture.is<const char*>() ? texture.as<const char*>() : nullptr, ped, playerSlot);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_GRAPHICS__PEDSHOT_SET_PERSONA_PHOTO_TYPE(int personaPhotoLocalCacheType)
@@ -1279,8 +1278,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__0x402E1A61D2587FCD(Any p0, float x, float y, float z, float p4, float p5, float heading)
 	{
-		auto retval = (bool)GRAPHICS::_0x402E1A61D2587FCD(p0, x, y, z, p4, p5, heading);
-		return retval;
+		auto retval = GRAPHICS::_0x402E1A61D2587FCD(p0, x, y, z, p4, p5, heading);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_GRAPHICS__0x5C9C3A466B3296A8(Any p0)
@@ -1308,8 +1307,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_GRAPHICS__IS_PROXY_INTERIOR_INDEX_ARTIFICIAL_LIGHTS_ENABLED(int proxyInteriorIndex)
 	{
-		auto retval = (bool)GRAPHICS::_IS_PROXY_INTERIOR_INDEX_ARTIFICIAL_LIGHTS_ENABLED(proxyInteriorIndex);
-		return retval;
+		auto retval = GRAPHICS::_IS_PROXY_INTERIOR_INDEX_ARTIFICIAL_LIGHTS_ENABLED(proxyInteriorIndex);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_GRAPHICS__GET_PROXY_INTERIOR_INDEX(int interiorId)
@@ -1396,25 +1395,24 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, float, float, float, float> LUA_NATIVE_GRAPHICS__GET_ENTITY_MASK_LAYERS(Entity entity, float layer0, float layer1, float layer2, float layer3)
 	{
-		std::tuple<bool, float, float, float, float> return_values;
-		std::get<0>(return_values) = (bool)GRAPHICS::_GET_ENTITY_MASK_LAYERS(entity, &layer0, &layer1, &layer2, &layer3);
+		auto retval = GRAPHICS::_GET_ENTITY_MASK_LAYERS(entity, &layer0, &layer1, &layer2, &layer3);
+		std::tuple<bool, float, float, float, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = layer0;
 		std::get<2>(return_values) = layer1;
 		std::get<3>(return_values) = layer2;
 		std::get<4>(return_values) = layer3;
-
 		return return_values;
 	}
 
 	static std::tuple<float, float, float, float> LUA_NATIVE_GRAPHICS__SET_ENTITY_MASK_LAYERS(Entity entity, float layer0, float layer1, float layer2, float layer3)
 	{
-		std::tuple<float, float, float, float> return_values;
 		GRAPHICS::_SET_ENTITY_MASK_LAYERS(entity, &layer0, &layer1, &layer2, &layer3);
+		std::tuple<float, float, float, float> return_values{};
 		std::get<0>(return_values) = layer0;
 		std::get<1>(return_values) = layer1;
 		std::get<2>(return_values) = layer2;
 		std::get<3>(return_values) = layer3;
-
 		return return_values;
 	}
 
@@ -1506,7 +1504,7 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS.set_function("CREATE_TRACKED_POINT", LUA_NATIVE_GRAPHICS_CREATE_TRACKED_POINT);
 		GRAPHICS.set_function("SET_TRACKED_POINT_INFO", LUA_NATIVE_GRAPHICS_SET_TRACKED_POINT_INFO);
 		GRAPHICS.set_function("IS_TRACKED_POINT_VISIBLE", LUA_NATIVE_GRAPHICS_IS_TRACKED_POINT_VISIBLE);
-		GRAPHICS.set_function("_0xDFE332A5DA6FE7C9", LUA_NATIVE_GRAPHICS__0xDFE332A5DA6FE7C9);
+		GRAPHICS.set_function("_NUM_PIXELS_VISIBLE_AT_TRACKED_POINT", LUA_NATIVE_GRAPHICS__NUM_PIXELS_VISIBLE_AT_TRACKED_POINT);
 		GRAPHICS.set_function("DESTROY_TRACKED_POINT", LUA_NATIVE_GRAPHICS_DESTROY_TRACKED_POINT);
 		GRAPHICS.set_function("_IS_TRACKED_POINT_VALID", LUA_NATIVE_GRAPHICS__IS_TRACKED_POINT_VALID);
 		GRAPHICS.set_function("SET_GRASS_CULL_SPHERE", LUA_NATIVE_GRAPHICS_SET_GRASS_CULL_SPHERE);
@@ -1536,16 +1534,16 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS.set_function("GET_TOGGLE_PAUSED_RENDERPHASES_STATUS", LUA_NATIVE_GRAPHICS_GET_TOGGLE_PAUSED_RENDERPHASES_STATUS);
 		GRAPHICS.set_function("RESET_PAUSED_RENDERPHASES", LUA_NATIVE_GRAPHICS_RESET_PAUSED_RENDERPHASES);
 		GRAPHICS.set_function("SET_HIDOF_OVERRIDE", LUA_NATIVE_GRAPHICS_SET_HIDOF_OVERRIDE);
-		GRAPHICS.set_function("_0x21F00E08CBB5F37B", LUA_NATIVE_GRAPHICS__0x21F00E08CBB5F37B);
-		GRAPHICS.set_function("_0x5AC6E0FA028369DE", LUA_NATIVE_GRAPHICS__0x5AC6E0FA028369DE);
+		GRAPHICS.set_function("_SET_MASK_OVERLAY", LUA_NATIVE_GRAPHICS__SET_MASK_OVERLAY);
+		GRAPHICS.set_function("_RESET_MASK_OVERLAY", LUA_NATIVE_GRAPHICS__RESET_MASK_OVERLAY);
 		GRAPHICS.set_function("_0xEC3D8C228FE553D7", LUA_NATIVE_GRAPHICS__0xEC3D8C228FE553D7);
-		GRAPHICS.set_function("_0xF5793BB386E1FF9C", LUA_NATIVE_GRAPHICS__0xF5793BB386E1FF9C);
-		GRAPHICS.set_function("_0x5CD6A2CCE5087161", LUA_NATIVE_GRAPHICS__0x5CD6A2CCE5087161);
-		GRAPHICS.set_function("_0xC8D0611D9A0CF5D3", LUA_NATIVE_GRAPHICS__0xC8D0611D9A0CF5D3);
+		GRAPHICS.set_function("_SET_PHOTO_MODE_AO_ENHANCED", LUA_NATIVE_GRAPHICS__SET_PHOTO_MODE_AO_ENHANCED);
+		GRAPHICS.set_function("_SET_PHOTO_MODE_EXPOSURE_LOCKED", LUA_NATIVE_GRAPHICS__SET_PHOTO_MODE_EXPOSURE_LOCKED);
+		GRAPHICS.set_function("_CHANGE_PHOTO_MODE_EXPOSURE", LUA_NATIVE_GRAPHICS__CHANGE_PHOTO_MODE_EXPOSURE);
 		GRAPHICS.set_function("_GET_PHOTO_MODE_EXPOSURE", LUA_NATIVE_GRAPHICS__GET_PHOTO_MODE_EXPOSURE);
-		GRAPHICS.set_function("_0x62B9F9A1272AED80", LUA_NATIVE_GRAPHICS__0x62B9F9A1272AED80);
+		GRAPHICS.set_function("_CHANGE_PHOTO_MODE_CONTRAST", LUA_NATIVE_GRAPHICS__CHANGE_PHOTO_MODE_CONTRAST);
 		GRAPHICS.set_function("_GET_PHOTO_MODE_CONTRAST", LUA_NATIVE_GRAPHICS__GET_PHOTO_MODE_CONTRAST);
-		GRAPHICS.set_function("_0x9229ED770975BD9E", LUA_NATIVE_GRAPHICS__0x9229ED770975BD9E);
+		GRAPHICS.set_function("_UPDATE_PHOTO_MODE_EXPOSURE", LUA_NATIVE_GRAPHICS__UPDATE_PHOTO_MODE_EXPOSURE);
 		GRAPHICS.set_function("START_PARTICLE_FX_NON_LOOPED_AT_COORD", LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_AT_COORD);
 		GRAPHICS.set_function("START_NETWORKED_PARTICLE_FX_NON_LOOPED_AT_COORD", LUA_NATIVE_GRAPHICS_START_NETWORKED_PARTICLE_FX_NON_LOOPED_AT_COORD);
 		GRAPHICS.set_function("START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE", LUA_NATIVE_GRAPHICS_START_PARTICLE_FX_NON_LOOPED_ON_PED_BONE);
@@ -1658,7 +1656,7 @@ namespace Terminus::LuaJIT::Natives
 		GRAPHICS.set_function("_ANIMPOSTFX_SET_POSTFX_COLOR", LUA_NATIVE_GRAPHICS__ANIMPOSTFX_SET_POSTFX_COLOR);
 		GRAPHICS.set_function("_0xB958D97A0DFAA0C2", LUA_NATIVE_GRAPHICS__0xB958D97A0DFAA0C2);
 		GRAPHICS.set_function("_0xA201A3D0AC087C37", LUA_NATIVE_GRAPHICS__0xA201A3D0AC087C37);
-		GRAPHICS.set_function("_0xFBF161FCFEC8589E", LUA_NATIVE_GRAPHICS__0xFBF161FCFEC8589E);
+		GRAPHICS.set_function("_ANIMPOSTFX_HAS_EVENT_TRIGGERED", LUA_NATIVE_GRAPHICS__ANIMPOSTFX_HAS_EVENT_TRIGGERED);
 		GRAPHICS.set_function("_ANIMPOSTFX_GET_STACKHASH", LUA_NATIVE_GRAPHICS__ANIMPOSTFX_GET_STACKHASH);
 		GRAPHICS.set_function("_ANIMPOSTFX_PRELOAD_POSTFX_BY_STACKHASH", LUA_NATIVE_GRAPHICS__ANIMPOSTFX_PRELOAD_POSTFX_BY_STACKHASH);
 		GRAPHICS.set_function("ANIMPOSTFX_IS_PRELOADING_BY_STACKHASH", LUA_NATIVE_GRAPHICS_ANIMPOSTFX_IS_PRELOADING_BY_STACKHASH);

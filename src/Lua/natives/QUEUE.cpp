@@ -5,8 +5,8 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_QUEUE__EVENT_QUEUE_IS_EMPTY(Hash hash)
 	{
-		auto retval = (bool)QUEUE::_EVENT_QUEUE_IS_EMPTY(hash);
-		return retval;
+		auto retval = QUEUE::_EVENT_QUEUE_IS_EMPTY(hash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_QUEUE__EVENT_QUEUE_POP(Hash hash)

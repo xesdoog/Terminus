@@ -16,38 +16,38 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PAD__IS_CONTROL_ACTION_VALID(Hash action, int control)
 	{
-		auto retval = (bool)PAD::_IS_CONTROL_ACTION_VALID(action, control);
-		return retval;
+		auto retval = PAD::_IS_CONTROL_ACTION_VALID(action, control);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_CONTROL_ENABLED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_CONTROL_ENABLED(control, action);
-		return retval;
+		auto retval = PAD::IS_CONTROL_ENABLED(control, action);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_CONTROL_PRESSED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_CONTROL_PRESSED(control, action);
-		return retval;
+		auto retval = PAD::IS_CONTROL_PRESSED(control, action);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_CONTROL_RELEASED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_CONTROL_RELEASED(control, action);
-		return retval;
+		auto retval = PAD::IS_CONTROL_RELEASED(control, action);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_CONTROL_JUST_PRESSED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_CONTROL_JUST_PRESSED(control, action);
-		return retval;
+		auto retval = PAD::IS_CONTROL_JUST_PRESSED(control, action);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_CONTROL_JUST_RELEASED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_CONTROL_JUST_RELEASED(control, action);
-		return retval;
+		auto retval = PAD::IS_CONTROL_JUST_RELEASED(control, action);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_PAD_GET_CONTROL_VALUE(int control, Hash action)
@@ -70,26 +70,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PAD_SET_CONTROL_VALUE_NEXT_FRAME(int control, Hash action, float value)
 	{
-		auto retval = (bool)PAD::SET_CONTROL_VALUE_NEXT_FRAME(control, action, value);
-		return retval;
+		auto retval = PAD::SET_CONTROL_VALUE_NEXT_FRAME(control, action, value);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_DISABLED_CONTROL_PRESSED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_DISABLED_CONTROL_PRESSED(control, action);
-		return retval;
+		auto retval = PAD::IS_DISABLED_CONTROL_PRESSED(control, action);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_DISABLED_CONTROL_JUST_PRESSED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_DISABLED_CONTROL_JUST_PRESSED(control, action);
-		return retval;
+		auto retval = PAD::IS_DISABLED_CONTROL_JUST_PRESSED(control, action);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PAD_IS_DISABLED_CONTROL_JUST_RELEASED(int control, Hash action)
 	{
-		auto retval = (bool)PAD::IS_DISABLED_CONTROL_JUST_RELEASED(control, action);
-		return retval;
+		auto retval = PAD::IS_DISABLED_CONTROL_JUST_RELEASED(control, action);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PAD_GET_DISABLED_CONTROL_NORMAL(int control, Hash action)
@@ -118,8 +118,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PAD_IS_USING_KEYBOARD_AND_MOUSE(int control)
 	{
-		auto retval = (bool)PAD::IS_USING_KEYBOARD_AND_MOUSE(control);
-		return retval;
+		auto retval = PAD::IS_USING_KEYBOARD_AND_MOUSE(control);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PAD__0x43F35DDB2905D945(Any p0, Any p1)
@@ -136,8 +136,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PAD_HAVE_CONTROLS_CHANGED(int control)
 	{
-		auto retval = (bool)PAD::HAVE_CONTROLS_CHANGED(control);
-		return retval;
+		auto retval = PAD::HAVE_CONTROLS_CHANGED(control);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PAD_SET_CONTROL_LIGHT_EFFECT_COLOR(int control, int red, int green, int blue)
@@ -155,9 +155,9 @@ namespace Terminus::LuaJIT::Natives
 		PAD::SET_CONTROL_LIGHT_EFFECT_FLASHING_COLOR(control, red, green, blue);
 	}
 
-	static void LUA_NATIVE_PAD_SET_CONTROL_SHAKE(int control, int Duration, int Frequency)
+	static void LUA_NATIVE_PAD_SET_CONTROL_SHAKE(int control, int duration, int frequency)
 	{
-		PAD::SET_CONTROL_SHAKE(control, Duration, Frequency);
+		PAD::SET_CONTROL_SHAKE(control, duration, frequency);
 	}
 
 	static void LUA_NATIVE_PAD_SET_CONTROL_TRIGGER_SHAKE(int control, int leftDuration, int leftFrequency, int rightDuration, int rightFrequency)
@@ -170,9 +170,9 @@ namespace Terminus::LuaJIT::Natives
 		PAD::STOP_CONTROL_SHAKE(control);
 	}
 
-	static void LUA_NATIVE_PAD_SET_CONTROL_SHAKE_SUPPRESSED_ID(int control, int SupressId)
+	static void LUA_NATIVE_PAD_SET_CONTROL_SHAKE_SUPPRESSED_ID(int control, int uniqueId)
 	{
-		PAD::SET_CONTROL_SHAKE_SUPPRESSED_ID(control, SupressId);
+		PAD::SET_CONTROL_SHAKE_SUPPRESSED_ID(control, uniqueId);
 	}
 
 	static void LUA_NATIVE_PAD_CLEAR_CONTROL_SHAKE_SUPPRESSED_ID(int control)
@@ -182,8 +182,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PAD_IS_LOOK_INVERTED()
 	{
-		auto retval = (bool)PAD::IS_LOOK_INVERTED();
-		return retval;
+		auto retval = PAD::IS_LOOK_INVERTED();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PAD_SET_INPUT_EXCLUSIVE(int control, Hash action)
@@ -218,8 +218,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PAD__0x1252C029FC8EBB4D()
 	{
-		auto retval = (bool)PAD::_0x1252C029FC8EBB4D();
-		return retval;
+		auto retval = PAD::_0x1252C029FC8EBB4D();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PAD__0x52C68E92D6E23ADD(Any p0)

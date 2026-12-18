@@ -5,8 +5,8 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_VOICE__0xCCF71FCFA0070B1A()
 	{
-		auto retval = (bool)VOICE::_0xCCF71FCFA0070B1A();
-		return retval;
+		auto retval = VOICE::_0xCCF71FCFA0070B1A();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VOICE__0x79F478FF5F9F4F05(bool enabled)
@@ -16,44 +16,44 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VOICE__0xAA35FD9ABAB490A3(Player player)
 	{
-		auto retval = (bool)VOICE::_0xAA35FD9ABAB490A3(player);
-		return retval;
+		auto retval = VOICE::_0xAA35FD9ABAB490A3(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOICE__0x356135B9B10A2A82(uintptr_t gamerHandle)
 	{
-		auto retval = (bool)VOICE::_0x356135B9B10A2A82((Any*)gamerHandle);
-		return retval;
+		auto retval = VOICE::_0x356135B9B10A2A82(reinterpret_cast<void*>(gamerHandle));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOICE__0xEF6F2A35FAAF2ED7(Player player)
 	{
-		auto retval = (bool)VOICE::_0xEF6F2A35FAAF2ED7(player);
-		return retval;
+		auto retval = VOICE::_0xEF6F2A35FAAF2ED7(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOICE__0x49623BCFC3A3D829(Player player, bool muted)
 	{
-		auto retval = (bool)VOICE::_0x49623BCFC3A3D829(player, muted);
-		return retval;
+		auto retval = VOICE::_0x49623BCFC3A3D829(player, muted);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOICE__0x919AF2D93E9AA89D(Player player)
 	{
-		auto retval = (bool)VOICE::_0x919AF2D93E9AA89D(player);
-		return retval;
+		auto retval = VOICE::_0x919AF2D93E9AA89D(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOICE__0x0DED260A1958A82E(Player player)
 	{
-		auto retval = (bool)VOICE::_0x0DED260A1958A82E(player);
-		return retval;
+		auto retval = VOICE::_0x0DED260A1958A82E(player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VOICE__0x8E462DB1EAA9C47C(Player player)
 	{
-		auto retval = (bool)VOICE::_0x8E462DB1EAA9C47C(player);
-		return retval;
+		auto retval = VOICE::_0x8E462DB1EAA9C47C(player);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_VOICE__0x5CA7FB7D6DE49DCC(Player player)
@@ -98,10 +98,10 @@ namespace Terminus::LuaJIT::Natives
 		VOICE::_0xEC8703E4536A9952();
 	}
 
-	static Any LUA_NATIVE_VOICE__0xDB622ECD3DCBE078(Player player)
+	static bool LUA_NATIVE_VOICE__0xDB622ECD3DCBE078(Player player)
 	{
 		auto retval = VOICE::_0xDB622ECD3DCBE078(player);
-		return retval;
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VOICE__0xB6E79850B759A30E(int teamId, bool allow)

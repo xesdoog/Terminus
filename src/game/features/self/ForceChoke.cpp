@@ -28,7 +28,7 @@ namespace Terminus::Features
 
 		Vector3 getCameraDirection()
 		{
-			Vector3 cameraRotation = CAM::GET_GAMEPLAY_CAM_ROT(0);
+			Vector3 cameraRotation = CAMERA::GET_GAMEPLAY_CAM_ROT(0);
 
 			float pitch = cameraRotation.x * 0.0174532924f;
 			float yaw = cameraRotation.z * 0.0174532924f;
@@ -42,8 +42,8 @@ namespace Terminus::Features
 
 		Vector3 getCrosshairCoords(float distance)
 		{
-			Vector3 cameraCoords = CAM::GET_GAMEPLAY_CAM_COORD();
-			Vector3 cameraRotation = CAM::GET_GAMEPLAY_CAM_ROT(0);
+			Vector3 cameraCoords = CAMERA::GET_GAMEPLAY_CAM_COORD();
+			Vector3 cameraRotation = CAMERA::GET_GAMEPLAY_CAM_ROT(0);
 
 			float pitch = cameraRotation.x * 0.0174532924f;
 			float yaw = cameraRotation.z * 0.0174532924f;
@@ -69,7 +69,7 @@ namespace Terminus::Features
 		{
 			return getCameraDirection();
 
-			Vector3 rotation = CAM::GET_GAMEPLAY_CAM_ROT(0);
+			Vector3 rotation = CAMERA::GET_GAMEPLAY_CAM_ROT(0);
 
 			float pitch = rotation.x * 0.0174532924f;
 

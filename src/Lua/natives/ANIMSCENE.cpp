@@ -21,8 +21,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__0x4B85B3CF91972222(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::_0x4B85B3CF91972222(animScene);
-		return retval;
+		auto retval = ANIMSCENE::_0x4B85B3CF91972222(animScene);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE__CLEAR_ANIM_SCENE_WAS_SKIPPED(AnimScene animScene)
@@ -32,20 +32,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE_DOES_ANIM_SCENE_EXIST(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::DOES_ANIM_SCENE_EXIST(animScene);
-		return retval;
+		auto retval = ANIMSCENE::DOES_ANIM_SCENE_EXIST(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__DOES_ENTITY_WITH_ID_EXIST_IN_ANIM_SCENE(AnimScene animScene, sol::stack_object entityId)
 	{
-		auto retval = (bool)ANIMSCENE::_DOES_ENTITY_WITH_ID_EXIST_IN_ANIM_SCENE(animScene, entityId.is<const char*>() ? entityId.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_DOES_ENTITY_WITH_ID_EXIST_IN_ANIM_SCENE(animScene, entityId.is<const char*>() ? entityId.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__DOES_ANIM_SCENE_OWNERSHIP_OF_ENTITY_EXIST(AnimScene animScene, sol::stack_object entityName)
 	{
-		auto retval = (bool)ANIMSCENE::_DOES_ANIM_SCENE_OWNERSHIP_OF_ENTITY_EXIST(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_DOES_ANIM_SCENE_OWNERSHIP_OF_ENTITY_EXIST(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE_LOAD_ANIM_SCENE(AnimScene animScene)
@@ -55,26 +55,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ANIM_SCENE_LOADED(AnimScene animScene, bool p1, bool p2)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ANIM_SCENE_LOADED(animScene, p1, p2);
-		return retval;
+		auto retval = ANIMSCENE::IS_ANIM_SCENE_LOADED(animScene, p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_LOADING(AnimScene animScene, bool p1)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_LOADING(animScene, p1);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_LOADING(animScene, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_METADATA_ASSET_IN_RANGE_LOADING(AnimScene animScene, bool p1)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_METADATA_ASSET_IN_RANGE_LOADING(animScene, p1);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_METADATA_ASSET_IN_RANGE_LOADING(animScene, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ANIM_SCENE_METADATA_LOADED(AnimScene animScene, bool p1)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ANIM_SCENE_METADATA_LOADED(animScene, p1);
-		return retval;
+		auto retval = ANIMSCENE::IS_ANIM_SCENE_METADATA_LOADED(animScene, p1);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_ANIMSCENE__GET_ANIM_SCENE_PLAYBACK_LIST_PHASE_AUDIO_LOAD_STRESS(AnimScene animScene, sol::stack_object phaseName)
@@ -105,68 +105,68 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ANIM_SCENE_RUNNING(AnimScene animScene, bool p1)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ANIM_SCENE_RUNNING(animScene, p1);
-		return retval;
+		auto retval = ANIMSCENE::IS_ANIM_SCENE_RUNNING(animScene, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ANIM_SCENE_FINISHED(AnimScene animScene, bool p1)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ANIM_SCENE_FINISHED(animScene, p1);
-		return retval;
+		auto retval = ANIMSCENE::IS_ANIM_SCENE_FINISHED(animScene, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ANIM_SCENE_EXITING_THIS_FRAME(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ANIM_SCENE_EXITING_THIS_FRAME(animScene);
-		return retval;
+		auto retval = ANIMSCENE::IS_ANIM_SCENE_EXITING_THIS_FRAME(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_HAS_ANIM_SCENE_EXITED(AnimScene animScene, bool p1)
 	{
-		auto retval = (bool)ANIMSCENE::HAS_ANIM_SCENE_EXITED(animScene, p1);
-		return retval;
+		auto retval = ANIMSCENE::HAS_ANIM_SCENE_EXITED(animScene, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__0x73616E64696C132E(AnimScene animScene, bool p1)
 	{
-		auto retval = (bool)ANIMSCENE::_0x73616E64696C132E(animScene, p1);
-		return retval;
+		auto retval = ANIMSCENE::_0x73616E64696C132E(animScene, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ANIM_SCENE_IN_SECTION(AnimScene animScene, sol::stack_object sectionName, bool p2)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ANIM_SCENE_IN_SECTION(animScene, sectionName.is<const char*>() ? sectionName.as<const char*>() : nullptr, p2);
-		return retval;
+		auto retval = ANIMSCENE::IS_ANIM_SCENE_IN_SECTION(animScene, sectionName.is<const char*>() ? sectionName.as<const char*>() : nullptr, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_SKIPPABLE(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_SKIPPABLE(animScene);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_SKIPPABLE(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_ABORTED(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_ABORTED(animScene);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_ABORTED(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__0xD70C7A30412F8FA0(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::_0xD70C7A30412F8FA0(animScene);
-		return retval;
+		auto retval = ANIMSCENE::_0xD70C7A30412F8FA0(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__0x9AAE3C1148A09BCA(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::_0x9AAE3C1148A09BCA(animScene);
-		return retval;
+		auto retval = ANIMSCENE::_0x9AAE3C1148A09BCA(animScene);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__0xA96619FE85159ED2(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::_0xA96619FE85159ED2(animScene);
-		return retval;
+		auto retval = ANIMSCENE::_0xA96619FE85159ED2(animScene);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE_FADE_ANIM_SCENE_AUDIO_IN(AnimScene animScene, float p1)
@@ -191,11 +191,10 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<Vector3, Vector3> LUA_NATIVE_ANIMSCENE_GET_ANIM_SCENE_ORIGIN(AnimScene animScene, Vector3 position, Vector3 rotation, int order)
 	{
-		std::tuple<Vector3, Vector3> return_values;
 		ANIMSCENE::GET_ANIM_SCENE_ORIGIN(animScene, &position, &rotation, order);
+		std::tuple<Vector3, Vector3> return_values{};
 		std::get<0>(return_values) = position;
 		std::get<1>(return_values) = rotation;
-
 		return return_values;
 	}
 
@@ -206,8 +205,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_PAUSED(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_PAUSED(animScene);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_PAUSED(animScene);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE_SET_ANIM_SCENE_RATE(AnimScene animScene, float rate)
@@ -251,26 +250,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ENTITY_EXITING_ANIM_SCENE_THIS_FRAME(AnimScene animScene, sol::stack_object entityName)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ENTITY_EXITING_ANIM_SCENE_THIS_FRAME(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::IS_ENTITY_EXITING_ANIM_SCENE_THIS_FRAME(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_COULD_ANIM_SCENE_ENTITY_REACH_EXIT_NEXT_FRAME(AnimScene animScene, sol::stack_object entityName, Any p2, Any p3)
 	{
-		auto retval = (bool)ANIMSCENE::COULD_ANIM_SCENE_ENTITY_REACH_EXIT_NEXT_FRAME(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr, p2, p3);
-		return retval;
+		auto retval = ANIMSCENE::COULD_ANIM_SCENE_ENTITY_REACH_EXIT_NEXT_FRAME(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr, p2, p3);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_HAS_ENTITY_EXITED_ANIM_SCENE(AnimScene animScene, sol::stack_object entityName)
 	{
-		auto retval = (bool)ANIMSCENE::HAS_ENTITY_EXITED_ANIM_SCENE(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::HAS_ENTITY_EXITED_ANIM_SCENE(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__HAS_ENTITY_ENTERED_ANIM_SCENE(AnimScene animScene, sol::stack_object entityName)
 	{
-		auto retval = (bool)ANIMSCENE::_HAS_ENTITY_ENTERED_ANIM_SCENE(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_HAS_ENTITY_ENTERED_ANIM_SCENE(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_ANIMSCENE__GET_ANIM_SCENE_PED(AnimScene animScene, sol::stack_object name, bool isNetwork)
@@ -298,8 +297,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE_GET_ANIM_SCENE_BOOL(AnimScene animScene, sol::stack_object name)
 	{
-		auto retval = (bool)ANIMSCENE::GET_ANIM_SCENE_BOOL(animScene, name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::GET_ANIM_SCENE_BOOL(animScene, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE_SET_ANIM_SCENE_FLOAT(AnimScene animScene, sol::stack_object name, float value, bool p3, bool p4)
@@ -326,17 +325,17 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, Vector3> LUA_NATIVE_ANIMSCENE_GET_ANIM_SCENE_ENTITY_LOCATION_DATA(AnimScene animScene, sol::stack_object entityName, Vector3 matrix, bool p3, sol::stack_object playbackListName, int p5)
 	{
-		std::tuple<bool, Vector3> return_values;
-		std::get<0>(return_values) = (bool)ANIMSCENE::GET_ANIM_SCENE_ENTITY_LOCATION_DATA(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr, &matrix, p3, playbackListName.is<const char*>() ? playbackListName.as<const char*>() : nullptr, p5);
+		auto retval = ANIMSCENE::GET_ANIM_SCENE_ENTITY_LOCATION_DATA(animScene, entityName.is<const char*>() ? entityName.as<const char*>() : nullptr, &matrix, p3, playbackListName.is<const char*>() ? playbackListName.as<const char*>() : nullptr, p5);
+		std::tuple<bool, Vector3> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = matrix;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_IS_ENTITY_PLAYING_ANIM_SCENE(Entity entity, AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::IS_ENTITY_PLAYING_ANIM_SCENE(entity, animScene);
-		return retval;
+		auto retval = ANIMSCENE::IS_ENTITY_PLAYING_ANIM_SCENE(entity, animScene);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE_ATTACH_ANIM_SCENE_TO_ENTITY(AnimScene animScene, Entity entity, int p2)
@@ -366,8 +365,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE_CHECK_OWNERSHIP_OF_ANIM_SCENE(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::CHECK_OWNERSHIP_OF_ANIM_SCENE(animScene);
-		return retval;
+		auto retval = ANIMSCENE::CHECK_OWNERSHIP_OF_ANIM_SCENE(animScene);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE_SET_ANIM_SCENE_PLAYBACK_LIST(AnimScene animScene, sol::stack_object playbackListName)
@@ -377,14 +376,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__0x1C5D33A4293E6DDE(AnimScene animScene, sol::stack_object phaseName)
 	{
-		auto retval = (bool)ANIMSCENE::_0x1C5D33A4293E6DDE(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_0x1C5D33A4293E6DDE(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__DOES_ANIM_SCENE_PLAY_LIST_EXIST(AnimScene animScene, sol::stack_object playbackListName)
 	{
-		auto retval = (bool)ANIMSCENE::_DOES_ANIM_SCENE_PLAY_LIST_EXIST(animScene, playbackListName.is<const char*>() ? playbackListName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_DOES_ANIM_SCENE_PLAY_LIST_EXIST(animScene, playbackListName.is<const char*>() ? playbackListName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE_SET_ANIM_SCENE_PLAY_LIST(AnimScene animScene, sol::stack_object playlistName, bool p2)
@@ -394,20 +393,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_ACTIVE(AnimScene animScene, sol::stack_object phaseName)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_ACTIVE(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_ACTIVE(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE_REQUEST_ANIM_SCENE_PLAY_LIST(AnimScene animScene, sol::stack_object playlistName)
 	{
-		auto retval = (bool)ANIMSCENE::REQUEST_ANIM_SCENE_PLAY_LIST(animScene, playlistName.is<const char*>() ? playlistName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::REQUEST_ANIM_SCENE_PLAY_LIST(animScene, playlistName.is<const char*>() ? playlistName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__RELEASE_ANIM_SCENE_PLAY_LIST(AnimScene animScene, sol::stack_object playlistName)
 	{
-		auto retval = (bool)ANIMSCENE::_RELEASE_ANIM_SCENE_PLAY_LIST(animScene, playlistName.is<const char*>() ? playlistName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_RELEASE_ANIM_SCENE_PLAY_LIST(animScene, playlistName.is<const char*>() ? playlistName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_ANIMSCENE__GET_ANIM_SCENE_DICT(AnimScene animScene)
@@ -418,20 +417,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__0x1407F5115FB9583E(AnimScene animScene, sol::stack_object p1)
 	{
-		auto retval = (bool)ANIMSCENE::_0x1407F5115FB9583E(animScene, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_0x1407F5115FB9583E(animScene, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_LOADED(AnimScene animScene, sol::stack_object phaseName)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_LOADED(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_LOADED(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_LOADING(AnimScene animScene, sol::stack_object phaseName)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_LOADING(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_IS_ANIM_SCENE_PLAYBACK_LIST_PHASE_LOADING(animScene, phaseName.is<const char*>() ? phaseName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE__0x1AD896BF43619551()
@@ -447,20 +446,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__0x5D7BFDA2290B4E39(sol::stack_object p0)
 	{
-		auto retval = (bool)ANIMSCENE::_0x5D7BFDA2290B4E39(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_0x5D7BFDA2290B4E39(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__IS_MGM_SYSTEM_LOADED(sol::stack_object mgmFilename)
 	{
-		auto retval = (bool)ANIMSCENE::_IS_MGM_SYSTEM_LOADED(mgmFilename.is<const char*>() ? mgmFilename.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_IS_MGM_SYSTEM_LOADED(mgmFilename.is<const char*>() ? mgmFilename.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__LOAD_MGM_ASSETS(sol::stack_object mgmFilename)
 	{
-		auto retval = (bool)ANIMSCENE::_LOAD_MGM_ASSETS(mgmFilename.is<const char*>() ? mgmFilename.as<const char*>() : nullptr);
-		return retval;
+		auto retval = ANIMSCENE::_LOAD_MGM_ASSETS(mgmFilename.is<const char*>() ? mgmFilename.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_ANIMSCENE__CREATE_MGM_SYSTEM(sol::stack_object mgmFilename)
@@ -486,8 +485,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__0x61B2AAEF645DDAF0(int mgmEventHandle, sol::stack_object p1, int seatId, int p3, bool p4)
 	{
-		auto retval = (bool)ANIMSCENE::_0x61B2AAEF645DDAF0(mgmEventHandle, p1.is<const char*>() ? p1.as<const char*>() : nullptr, seatId, p3, p4);
-		return retval;
+		auto retval = ANIMSCENE::_0x61B2AAEF645DDAF0(mgmEventHandle, p1.is<const char*>() ? p1.as<const char*>() : nullptr, seatId, p3, p4);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE__SET_MGM_EVENT(int mgmEventHandle, sol::stack_object p1, Any seatId, int p3, float p4)
@@ -512,8 +511,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__0x3B393716C3FD8237(Ped ped)
 	{
-		auto retval = (bool)ANIMSCENE::_0x3B393716C3FD8237(ped);
-		return retval;
+		auto retval = ANIMSCENE::_0x3B393716C3FD8237(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE__0xE12D7B4B959644CD()
@@ -538,14 +537,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE__0x2DB524750DC41ED4()
 	{
-		auto retval = (bool)ANIMSCENE::_0x2DB524750DC41ED4();
-		return retval;
+		auto retval = ANIMSCENE::_0x2DB524750DC41ED4();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ANIMSCENE__0xEA41D44A8D42057B()
 	{
-		auto retval = (bool)ANIMSCENE::_0xEA41D44A8D42057B();
-		return retval;
+		auto retval = ANIMSCENE::_0xEA41D44A8D42057B();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_ANIMSCENE__PAUSE_SCRIPT_THREADS(bool toggle)
@@ -560,8 +559,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ANIMSCENE_WAS_ANIM_SCENE_SKIPPED(AnimScene animScene)
 	{
-		auto retval = (bool)ANIMSCENE::WAS_ANIM_SCENE_SKIPPED(animScene);
-		return retval;
+		auto retval = ANIMSCENE::WAS_ANIM_SCENE_SKIPPED(animScene);
+		return (bool)retval;
 	}
 
 	void RegisterNatives_ANIMSCENE(sol::state& L)

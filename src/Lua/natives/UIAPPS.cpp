@@ -5,32 +5,32 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_UIAPPS_IS_UIAPP_ACTIVE_BY_HASH(Hash appNameHash)
 	{
-		auto retval = (bool)UIAPPS::IS_UIAPP_ACTIVE_BY_HASH(appNameHash);
-		return retval;
+		auto retval = UIAPPS::IS_UIAPP_ACTIVE_BY_HASH(appNameHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIAPPS_IS_ANY_UIAPP_ACTIVE()
 	{
-		auto retval = (bool)UIAPPS::IS_ANY_UIAPP_ACTIVE();
-		return retval;
+		auto retval = UIAPPS::IS_ANY_UIAPP_ACTIVE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIAPPS_IS_UIAPP_RUNNING_BY_HASH(Hash appNameHash)
 	{
-		auto retval = (bool)UIAPPS::IS_UIAPP_RUNNING_BY_HASH(appNameHash);
-		return retval;
+		auto retval = UIAPPS::IS_UIAPP_RUNNING_BY_HASH(appNameHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIAPPS_IS_UIAPP_RUNNING(sol::stack_object appName)
 	{
-		auto retval = (bool)UIAPPS::IS_UIAPP_RUNNING(appName.is<const char*>() ? appName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = UIAPPS::IS_UIAPP_RUNNING(appName.is<const char*>() ? appName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIAPPS_IS_ANY_UIAPP_RUNNING()
 	{
-		auto retval = (bool)UIAPPS::IS_ANY_UIAPP_RUNNING();
-		return retval;
+		auto retval = UIAPPS::IS_ANY_UIAPP_RUNNING();
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_UIAPPS__GET_UIAPP_CURRENT_ACTIVITY_BY_HASH(Hash appNameHash)
@@ -89,26 +89,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UIAPPS_CAN_LAUNCH_UIAPP_BY_HASH_WITH_ENTRY(Hash appNameHash, Hash entryHash)
 	{
-		auto retval = (bool)UIAPPS::CAN_LAUNCH_UIAPP_BY_HASH_WITH_ENTRY(appNameHash, entryHash);
-		return retval;
+		auto retval = UIAPPS::CAN_LAUNCH_UIAPP_BY_HASH_WITH_ENTRY(appNameHash, entryHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIAPPS_CAN_LAUNCH_UIAPP_BY_HASH(Hash appNameHash)
 	{
-		auto retval = (bool)UIAPPS::CAN_LAUNCH_UIAPP_BY_HASH(appNameHash);
-		return retval;
+		auto retval = UIAPPS::CAN_LAUNCH_UIAPP_BY_HASH(appNameHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIAPPS_REQUEST_UIAPP_TRANSITION_BY_HASH(Hash appNameHash, Hash transitionHash)
 	{
-		auto retval = (bool)UIAPPS::REQUEST_UIAPP_TRANSITION_BY_HASH(appNameHash, transitionHash);
-		return retval;
+		auto retval = UIAPPS::REQUEST_UIAPP_TRANSITION_BY_HASH(appNameHash, transitionHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_UIAPPS_IS_UIAPP_TRANSITIONING_BY_HASH(Hash appNameHash)
 	{
-		auto retval = (bool)UIAPPS::IS_UIAPP_TRANSITIONING_BY_HASH(appNameHash);
-		return retval;
+		auto retval = UIAPPS::IS_UIAPP_TRANSITIONING_BY_HASH(appNameHash);
+		return (bool)retval;
 	}
 
 	void RegisterNatives_UIAPPS(sol::state& L)

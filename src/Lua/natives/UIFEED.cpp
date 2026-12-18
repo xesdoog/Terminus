@@ -5,109 +5,109 @@ namespace Terminus::LuaJIT::Natives
 {
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_HELP_TEXT(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_HELP_TEXT((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_HELP_TEXT(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_LOCATION_SHARD(uintptr_t duration, uintptr_t data, bool p2, bool p3)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_LOCATION_SHARD((Any*)duration, (Any*)data, p2, p3);
+		auto retval = UIFEED::_UI_FEED_POST_LOCATION_SHARD(reinterpret_cast<void*>(duration), reinterpret_cast<void*>(data), p2, p3);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_OBJECTIVE(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_OBJECTIVE((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_OBJECTIVE(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_FEED_TICKER(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_FEED_TICKER((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_FEED_TICKER(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_SAMPLE_TOAST(uintptr_t p0, uintptr_t p1, bool p2, bool p3)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_TOAST((Any*)p0, (Any*)p1, p2, p3);
+		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_TOAST(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__0xAFF5BE9BA496CE40(uintptr_t p0, uintptr_t p1, bool p2, bool p3, Hash collectableCategory)
 	{
-		auto retval = UIFEED::_0xAFF5BE9BA496CE40((Any*)p0, (Any*)p1, p2, p3, collectableCategory);
+		auto retval = UIFEED::_0xAFF5BE9BA496CE40(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3, collectableCategory);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_SAMPLE_TOAST_WITH_APP_LINK(uintptr_t p0, uintptr_t p1, bool p2, bool p3, bool p4)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_TOAST_WITH_APP_LINK((Any*)p0, (Any*)p1, p2, p3, p4);
+		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_TOAST_WITH_APP_LINK(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3, p4);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_SAMPLE_NOTIFICATION(uintptr_t p0, uintptr_t p1, int p2, int p3)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_NOTIFICATION((Any*)p0, (Any*)p1, p2, p3);
+		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_NOTIFICATION(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_RANKUP_TOAST(uintptr_t p0, uintptr_t p1, int p2, int p3)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_RANKUP_TOAST((Any*)p0, (Any*)p1, p2, p3);
+		auto retval = UIFEED::_UI_FEED_POST_RANKUP_TOAST(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__0x18D6869FBFFEC0F8(uintptr_t p0, uintptr_t p1, bool p2, bool p3)
 	{
-		auto retval = UIFEED::_0x18D6869FBFFEC0F8((Any*)p0, (Any*)p1, p2, p3);
+		auto retval = UIFEED::_0x18D6869FBFFEC0F8(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_SAMPLE_TOAST_RIGHT(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_TOAST_RIGHT((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_SAMPLE_TOAST_RIGHT(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_MISSION_NAME(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_MISSION_NAME((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_MISSION_NAME(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_RETICLE_MESSAGE(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_RETICLE_MESSAGE((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_RETICLE_MESSAGE(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_ONE_TEXT_SHARD(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_ONE_TEXT_SHARD((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_ONE_TEXT_SHARD(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_TWO_TEXT_SHARD(uintptr_t p0, uintptr_t p1, bool p2, bool p3)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_TWO_TEXT_SHARD((Any*)p0, (Any*)p1, p2, p3);
+		auto retval = UIFEED::_UI_FEED_POST_TWO_TEXT_SHARD(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_THREE_TEXT_SHARD(uintptr_t p0, uintptr_t p1, bool p2, bool p3, bool p4)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_THREE_TEXT_SHARD((Any*)p0, (Any*)p1, p2, p3, p4);
+		auto retval = UIFEED::_UI_FEED_POST_THREE_TEXT_SHARD(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2, p3, p4);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_GAME_UPDATE_SHARD(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_GAME_UPDATE_SHARD((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_GAME_UPDATE_SHARD(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__UI_FEED_POST_VOICE_CHAT_FEED(uintptr_t p0, uintptr_t p1, bool p2)
 	{
-		auto retval = UIFEED::_UI_FEED_POST_VOICE_CHAT_FEED((Any*)p0, (Any*)p1, p2);
+		auto retval = UIFEED::_UI_FEED_POST_VOICE_CHAT_FEED(reinterpret_cast<void*>(p0), reinterpret_cast<void*>(p1), p2);
 		return retval;
 	}
 
@@ -133,13 +133,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static int LUA_NATIVE_UIFEED__0x4E88A65968A55C78(uintptr_t p0, bool p1)
 	{
-		auto retval = UIFEED::_0x4E88A65968A55C78((Any*)p0, p1);
+		auto retval = UIFEED::_0x4E88A65968A55C78(reinterpret_cast<void*>(p0), p1);
 		return retval;
 	}
 
 	static int LUA_NATIVE_UIFEED__0x0FD07141AD048AAE(uintptr_t p0, bool p1)
 	{
-		auto retval = UIFEED::_0x0FD07141AD048AAE((Any*)p0, p1);
+		auto retval = UIFEED::_0x0FD07141AD048AAE(reinterpret_cast<void*>(p0), p1);
 		return retval;
 	}
 
@@ -157,8 +157,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UIFEED__0xB7223B91CD6B7E07(int feedChannel)
 	{
-		auto retval = (bool)UIFEED::_0xB7223B91CD6B7E07(feedChannel);
-		return retval;
+		auto retval = UIFEED::_0xB7223B91CD6B7E07(feedChannel);
+		return (bool)retval;
 	}
 
 	void RegisterNatives_UIFEED(sol::state& L)

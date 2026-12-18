@@ -34,14 +34,14 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_REMOVE_ALL_PED_AMMO(ped);
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_PED_AMMO(Ped PedIndex, Hash TypeOfWeapon, int AmountOfAmmo)
+	static void LUA_NATIVE_WEAPON_SET_PED_AMMO(Ped ped, Hash weaponHash, int ammo)
 	{
-		WEAPON::SET_PED_AMMO(PedIndex, TypeOfWeapon, AmountOfAmmo);
+		WEAPON::SET_PED_AMMO(ped, weaponHash, ammo);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x8A779706DA5CA3DD(Ped ped, bool p1, int p2)
+	static void LUA_NATIVE_WEAPON__SET_VEHICLE_WEAPON_RELOAD_MODE(Vehicle vehicle, bool noReload, int p2)
 	{
-		WEAPON::_0x8A779706DA5CA3DD(ped, p1, p2);
+		WEAPON::_SET_VEHICLE_WEAPON_RELOAD_MODE(vehicle, noReload, p2);
 	}
 
 	static void LUA_NATIVE_WEAPON__0x9409C62504A8F9E9(Vehicle vehicle, bool p1)
@@ -65,9 +65,9 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::SET_VEHICLE_WEAPON_HEADING(vehicle, seatIndex, heading, p3);
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_PED_INFINITE_AMMO(Ped PedIndex, bool Infinite, Hash TypeOfWeapon)
+	static void LUA_NATIVE_WEAPON_SET_PED_INFINITE_AMMO(Ped ped, bool toggle, Hash weaponHash)
 	{
-		WEAPON::SET_PED_INFINITE_AMMO(PedIndex, Infinite, TypeOfWeapon);
+		WEAPON::SET_PED_INFINITE_AMMO(ped, toggle, weaponHash);
 	}
 
 	static void LUA_NATIVE_WEAPON__SET_PED_INFINITE_AMMO_CLIP(Ped ped, bool toggle)
@@ -75,71 +75,71 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_SET_PED_INFINITE_AMMO_CLIP(ped, toggle);
 	}
 
-	static int LUA_NATIVE_WEAPON_GET_AMMO_IN_PED_WEAPON(Ped PedIndex, Hash TypeOfWeapon)
+	static int LUA_NATIVE_WEAPON_GET_AMMO_IN_PED_WEAPON(Ped ped, Hash weaponHash)
 	{
-		auto retval = WEAPON::GET_AMMO_IN_PED_WEAPON(PedIndex, TypeOfWeapon);
+		auto retval = WEAPON::GET_AMMO_IN_PED_WEAPON(ped, weaponHash);
 		return retval;
 	}
 
-	static int LUA_NATIVE_WEAPON_GET_MAX_AMMO_IN_CLIP(Ped PedIndex, Hash WeaponType, bool DoDeadCheck)
+	static int LUA_NATIVE_WEAPON_GET_MAX_AMMO_IN_CLIP(Ped ped, Hash weaponHash, bool p2)
 	{
-		auto retval = WEAPON::GET_MAX_AMMO_IN_CLIP(PedIndex, WeaponType, DoDeadCheck);
+		auto retval = WEAPON::GET_MAX_AMMO_IN_CLIP(ped, weaponHash, p2);
 		return retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_WEAPON_GET_AMMO_IN_CLIP(Ped PedIndex, int ReturnAmmoInClip, Hash WeaponType)
+	static std::tuple<bool, int> LUA_NATIVE_WEAPON_GET_AMMO_IN_CLIP(Ped ped, int ammo, Hash weaponHash)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)WEAPON::GET_AMMO_IN_CLIP(PedIndex, &ReturnAmmoInClip, WeaponType);
-		std::get<1>(return_values) = ReturnAmmoInClip;
-
+		auto retval = WEAPON::GET_AMMO_IN_CLIP(ped, &ammo, weaponHash);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = ammo;
 		return return_values;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_WEAPON__GET_AMMO_IN_CLIP_BY_INVENTORY_UID(Ped ped, int ammo, uintptr_t inventoryUid)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)WEAPON::_GET_AMMO_IN_CLIP_BY_INVENTORY_UID(ped, &ammo, (Any*)inventoryUid);
+		auto retval = WEAPON::_GET_AMMO_IN_CLIP_BY_INVENTORY_UID(ped, &ammo, reinterpret_cast<void*>(inventoryUid));
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = ammo;
-
 		return return_values;
 	}
 
-	static bool LUA_NATIVE_WEAPON_SET_AMMO_IN_CLIP(Ped PedIndex, Hash WeaponType, int AmmoInClip)
+	static bool LUA_NATIVE_WEAPON_SET_AMMO_IN_CLIP(Ped ped, Hash weaponHash, int ammo)
 	{
-		auto retval = (bool)WEAPON::SET_AMMO_IN_CLIP(PedIndex, WeaponType, AmmoInClip);
-		return retval;
+		auto retval = WEAPON::SET_AMMO_IN_CLIP(ped, weaponHash, ammo);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_WEAPON__REFILL_AMMO_IN_CLIP(Ped ped, uintptr_t clipInventoryUid, int p2)
 	{
-		auto retval = WEAPON::_REFILL_AMMO_IN_CLIP(ped, (Any*)clipInventoryUid, p2);
+		auto retval = WEAPON::_REFILL_AMMO_IN_CLIP(ped, reinterpret_cast<void*>(clipInventoryUid), p2);
 		return retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_WEAPON_GET_MAX_AMMO(Ped PedIndex, int ReturnMaxAmmo, Hash WeaponType)
+	static std::tuple<bool, int> LUA_NATIVE_WEAPON_GET_MAX_AMMO(Ped ped, int ammo, Hash weaponHash)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)WEAPON::GET_MAX_AMMO(PedIndex, &ReturnMaxAmmo, WeaponType);
-		std::get<1>(return_values) = ReturnMaxAmmo;
-
+		auto retval = WEAPON::GET_MAX_AMMO(ped, &ammo, weaponHash);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = ammo;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_PED_AMMO_BY_TYPE(Ped PedIndex, Hash AmmoType, int AmmoAmount)
+	static void LUA_NATIVE_WEAPON_SET_PED_AMMO_BY_TYPE(Ped ped, Hash ammoType, int ammo)
 	{
-		WEAPON::SET_PED_AMMO_BY_TYPE(PedIndex, AmmoType, AmmoAmount);
+		WEAPON::SET_PED_AMMO_BY_TYPE(ped, ammoType, ammo);
 	}
 
-	static int LUA_NATIVE_WEAPON_GET_PED_AMMO_BY_TYPE(Ped PedIndex, Hash AmmoType)
+	static int LUA_NATIVE_WEAPON_GET_PED_AMMO_BY_TYPE(Ped ped, Hash ammoType)
 	{
-		auto retval = WEAPON::GET_PED_AMMO_BY_TYPE(PedIndex, AmmoType);
+		auto retval = WEAPON::GET_PED_AMMO_BY_TYPE(ped, ammoType);
 		return retval;
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_PED_AMMO_TO_DROP(Ped PedIndex, int MinAmount, int MaxAmount)
+	static void LUA_NATIVE_WEAPON_SET_PED_AMMO_TO_DROP(Ped ped, int p1, int p2)
 	{
-		WEAPON::SET_PED_AMMO_TO_DROP(PedIndex, MinAmount, MaxAmount);
+		WEAPON::SET_PED_AMMO_TO_DROP(ped, p1, p2);
 	}
 
 	static Hash LUA_NATIVE_WEAPON__GET_AMMO_TYPE_FOR_WEAPON(Hash weaponHash)
@@ -148,9 +148,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_WEAPON_GET_PED_AMMO_TYPE_FROM_WEAPON(Ped PedIndex, Hash WeaponType)
+	static Hash LUA_NATIVE_WEAPON_GET_PED_AMMO_TYPE_FROM_WEAPON(Ped ped, Hash weaponHash)
 	{
-		auto retval = WEAPON::GET_PED_AMMO_TYPE_FROM_WEAPON(PedIndex, WeaponType);
+		auto retval = WEAPON::GET_PED_AMMO_TYPE_FROM_WEAPON(ped, weaponHash);
 		return retval;
 	}
 
@@ -178,9 +178,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_WEAPON_GET_WEAPONTYPE_GROUP(Hash weapon)
+	static Hash LUA_NATIVE_WEAPON_GET_WEAPONTYPE_GROUP(Hash weaponHash)
 	{
-		auto retval = WEAPON::GET_WEAPONTYPE_GROUP(weapon);
+		auto retval = WEAPON::GET_WEAPONTYPE_GROUP(weaponHash);
 		return retval;
 	}
 
@@ -192,38 +192,38 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_KIT(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_KIT(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_KIT(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_KIT_2(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_KIT_2(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_KIT_2(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_BOW(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_BOW(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_BOW(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_LANTERN(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_LANTERN(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_LANTERN(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_TORCH(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_TORCH(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_TORCH(weaponHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_WEAPON_GIVE_WEAPON_TO_PED_WITH_OPTIONS(Ped ped, uintptr_t data, uintptr_t outData)
+	static bool LUA_NATIVE_WEAPON_GIVE_WEAPON_TO_PED_WITH_OPTIONS(Ped ped, uintptr_t inData, uintptr_t outData)
 	{
-		auto retval = (bool)WEAPON::GIVE_WEAPON_TO_PED_WITH_OPTIONS(ped, (Any*)data, (Any*)outData);
-		return retval;
+		auto retval = WEAPON::GIVE_WEAPON_TO_PED_WITH_OPTIONS(ped, reinterpret_cast<void*>(inData), reinterpret_cast<void*>(outData));
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_WEAPON_GIVE_WEAPON_TO_PED(Ped ped, Hash weaponHash, int ammoCount, bool bForceInHand, bool bForceInHolster, int attachPoint, bool bAllowMultipleCopies, float p7, float p8, Hash addReason, bool bIgnoreUnlocks, float permanentDegradation, bool p12)
@@ -237,9 +237,9 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_SET_FORCE_CURRENT_WEAPON_INTO_COCKED_STATE(ped, attachPoint);
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x9F0E1892C7F228A8(bool p0)
+	static Hash LUA_NATIVE_WEAPON__GET_WEAPON_REPLACED_HASH(bool clear)
 	{
-		auto retval = WEAPON::_0x9F0E1892C7F228A8(p0);
+		auto retval = WEAPON::_GET_WEAPON_REPLACED_HASH(clear);
 		return retval;
 	}
 
@@ -253,47 +253,47 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_HIDE_PED_WEAPONS(ped, p0, immediately);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x4820A6939D7CEF28(Any p0, Any p1)
+	static void LUA_NATIVE_WEAPON__SET_WEAPON_HOLSTERED(Ped ped, bool disableAnim)
 	{
-		WEAPON::_0x4820A6939D7CEF28(p0, p1);
+		WEAPON::_SET_WEAPON_HOLSTERED(ped, disableAnim);
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_CURRENT_PED_WEAPON(Ped PedIndex, Hash TypeOfWeapon, bool bForceInHand, int attachPoint, bool p4, bool p5)
+	static void LUA_NATIVE_WEAPON_SET_CURRENT_PED_WEAPON(Ped ped, Hash weaponHash, bool equipNow, int attachPoint, bool p4, bool p5)
 	{
-		WEAPON::SET_CURRENT_PED_WEAPON(PedIndex, TypeOfWeapon, bForceInHand, attachPoint, p4, p5);
+		WEAPON::SET_CURRENT_PED_WEAPON(ped, weaponHash, equipNow, attachPoint, p4, p5);
 	}
 
-	static std::tuple<bool, Hash> LUA_NATIVE_WEAPON_GET_CURRENT_PED_WEAPON(Ped PedIndex, Hash ReturnWeaponType, bool DoDeadCheck, int attachPoint, bool p4)
+	static std::tuple<bool, Hash> LUA_NATIVE_WEAPON_GET_CURRENT_PED_WEAPON(Ped ped, Hash weaponHash, bool p2, int attachPoint, bool p4)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)WEAPON::GET_CURRENT_PED_WEAPON(PedIndex, &ReturnWeaponType, DoDeadCheck, attachPoint, p4);
-		std::get<1>(return_values) = ReturnWeaponType;
-
+		auto retval = WEAPON::GET_CURRENT_PED_WEAPON(ped, &weaponHash, p2, attachPoint, p4);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = weaponHash;
 		return return_values;
 	}
 
-	static Entity LUA_NATIVE_WEAPON_GET_CURRENT_PED_WEAPON_ENTITY_INDEX(Ped PedIndex, int attachPoint)
+	static Entity LUA_NATIVE_WEAPON_GET_CURRENT_PED_WEAPON_ENTITY_INDEX(Ped ped, int attachPoint)
 	{
-		auto retval = WEAPON::GET_CURRENT_PED_WEAPON_ENTITY_INDEX(PedIndex, attachPoint);
+		auto retval = WEAPON::GET_CURRENT_PED_WEAPON_ENTITY_INDEX(ped, attachPoint);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__ENABLE_WEAPON_RESTORE(Ped ped)
 	{
-		auto retval = (bool)WEAPON::_ENABLE_WEAPON_RESTORE(ped);
+		auto retval = WEAPON::_ENABLE_WEAPON_RESTORE(ped);
+		return (bool)retval;
+	}
+
+	static Hash LUA_NATIVE_WEAPON_GET_PED_BACKUP_WEAPON(Ped ped, int attachPoint)
+	{
+		auto retval = WEAPON::GET_PED_BACKUP_WEAPON(ped, attachPoint);
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_WEAPON_GET_PED_BACKUP_WEAPON(Ped ped, bool p1)
+	static bool LUA_NATIVE_WEAPON__IS_PED_CARRYING_BACKUP_WEAPON(Ped ped, int attachPoint)
 	{
-		auto retval = WEAPON::GET_PED_BACKUP_WEAPON(ped, p1);
-		return retval;
-	}
-
-	static Any LUA_NATIVE_WEAPON__0x486C96A0DCD2BC92(Any p0, Any p1)
-	{
-		auto retval = WEAPON::_0x486C96A0DCD2BC92(p0, p1);
-		return retval;
+		auto retval = WEAPON::_IS_PED_CARRYING_BACKUP_WEAPON(ped, attachPoint);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_WEAPON__GET_PED_WORST_WEAPON(Ped ped, bool p1, bool p2, bool p3)
@@ -302,27 +302,27 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_WEAPON_GET_BEST_PED_WEAPON(Ped PedIndex, bool p1, bool p2)
+	static Hash LUA_NATIVE_WEAPON_GET_BEST_PED_WEAPON(Ped ped, bool p1, bool p2)
 	{
-		auto retval = WEAPON::GET_BEST_PED_WEAPON(PedIndex, p1, p2);
+		auto retval = WEAPON::GET_BEST_PED_WEAPON(ped, p1, p2);
 		return retval;
 	}
 
 	static Any LUA_NATIVE_WEAPON__GET_BEST_PED_WEAPON_IN_INVENTORY(Ped ped, Any p1, uintptr_t guidPrimary)
 	{
-		auto retval = WEAPON::_GET_BEST_PED_WEAPON_IN_INVENTORY(ped, p1, (Any*)guidPrimary);
+		auto retval = WEAPON::_GET_BEST_PED_WEAPON_IN_INVENTORY(ped, p1, reinterpret_cast<void*>(guidPrimary));
 		return retval;
 	}
 
 	static void LUA_NATIVE_WEAPON_GET_BEST_PED_SHORTARM_GUID(Ped ped, uintptr_t outGUID, bool p2, bool p3)
 	{
-		WEAPON::GET_BEST_PED_SHORTARM_GUID(ped, (Any*)outGUID, p2, p3);
+		WEAPON::GET_BEST_PED_SHORTARM_GUID(ped, reinterpret_cast<void*>(outGUID), p2, p3);
 	}
 
 	static bool LUA_NATIVE_WEAPON_GET_PED_WEAPON_GUID_AT_ATTACH_POINT(Ped ped, int attachPoint, uintptr_t weaponGuid)
 	{
-		auto retval = (bool)WEAPON::GET_PED_WEAPON_GUID_AT_ATTACH_POINT(ped, attachPoint, (Any*)weaponGuid);
-		return retval;
+		auto retval = WEAPON::GET_PED_WEAPON_GUID_AT_ATTACH_POINT(ped, attachPoint, reinterpret_cast<void*>(weaponGuid));
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_WEAPON__GET_BEST_PED_WEAPON_IN_GROUP(Ped ped, Hash weaponGroup, bool p2, bool p3)
@@ -342,25 +342,25 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_SET_AMMO_IN_TURRET(vehicle, turretHash, ammo);
 	}
 
-	static bool LUA_NATIVE_WEAPON_SET_CURRENT_PED_VEHICLE_WEAPON(Ped PedIndex, Hash TypeOfWeapon)
+	static bool LUA_NATIVE_WEAPON_SET_CURRENT_PED_VEHICLE_WEAPON(Ped ped, Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::SET_CURRENT_PED_VEHICLE_WEAPON(PedIndex, TypeOfWeapon);
-		return retval;
+		auto retval = WEAPON::SET_CURRENT_PED_VEHICLE_WEAPON(ped, weaponHash);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, Hash> LUA_NATIVE_WEAPON_GET_CURRENT_PED_VEHICLE_WEAPON(Ped PedIndex, Hash ReturnWeaponType)
+	static std::tuple<bool, Hash> LUA_NATIVE_WEAPON_GET_CURRENT_PED_VEHICLE_WEAPON(Ped ped, Hash weaponHash)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)WEAPON::GET_CURRENT_PED_VEHICLE_WEAPON(PedIndex, &ReturnWeaponType);
-		std::get<1>(return_values) = ReturnWeaponType;
-
+		auto retval = WEAPON::GET_CURRENT_PED_VEHICLE_WEAPON(ped, &weaponHash);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = weaponHash;
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_PED_ARMED(Ped ped, int flags)
 	{
-		auto retval = (bool)WEAPON::IS_PED_ARMED(ped, flags);
-		return retval;
+		auto retval = WEAPON::IS_PED_ARMED(ped, flags);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_WEAPON__0xA2091482ED42EF85(Any p0, Any p1)
@@ -371,50 +371,50 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_HOLSTER_STATE_CHANGING(Ped ped)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_HOLSTER_STATE_CHANGING(ped);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_HOLSTER_STATE_CHANGING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_WEAPON_IS_WEAPON_VALID(Hash TypeOfWeapon)
+	static bool LUA_NATIVE_WEAPON_IS_WEAPON_VALID(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_VALID(TypeOfWeapon);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_VALID(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_AMMO_VALID(Hash ammoHash)
 	{
-		auto retval = (bool)WEAPON::_IS_AMMO_VALID(ammoHash);
-		return retval;
+		auto retval = WEAPON::_IS_AMMO_VALID(ammoHash);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x23BF601A42F329A0(Any p0)
+	static bool LUA_NATIVE_WEAPON__CAN_PED_ACCESS_MOUNT_WEAPONS(Ped ped)
 	{
-		auto retval = WEAPON::_0x23BF601A42F329A0(p0);
-		return retval;
+		auto retval = WEAPON::_CAN_PED_ACCESS_MOUNT_WEAPONS(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_PED_CARRYING_WEAPON(Ped ped, Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_PED_CARRYING_WEAPON(ped, weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_PED_CARRYING_WEAPON(ped, weaponHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_WEAPON_HAS_PED_GOT_WEAPON(Ped PedIndex, Hash TypeOfWeapon, int GeneralWeaponType, bool p3)
+	static bool LUA_NATIVE_WEAPON_HAS_PED_GOT_WEAPON(Ped ped, Hash weaponHash, int p2, bool onlyCheckPlayerInventory)
 	{
-		auto retval = (bool)WEAPON::HAS_PED_GOT_WEAPON(PedIndex, TypeOfWeapon, GeneralWeaponType, p3);
-		return retval;
+		auto retval = WEAPON::HAS_PED_GOT_WEAPON(ped, weaponHash, p2, onlyCheckPlayerInventory);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__0x07E1C35F0078C3F9(Ped ped, Hash weapon)
 	{
-		auto retval = (bool)WEAPON::_0x07E1C35F0078C3F9(ped, weapon);
-		return retval;
+		auto retval = WEAPON::_0x07E1C35F0078C3F9(ped, weapon);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_WEAPON_IS_PED_WEAPON_READY_TO_SHOOT(Ped PedIndex)
+	static bool LUA_NATIVE_WEAPON_IS_PED_WEAPON_READY_TO_SHOOT(Ped ped)
 	{
-		auto retval = (bool)WEAPON::IS_PED_WEAPON_READY_TO_SHOOT(PedIndex);
-		return retval;
+		auto retval = WEAPON::IS_PED_WEAPON_READY_TO_SHOOT(ped);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_WEAPON__GET_PED_WEAPON_IN_SLOT(Ped ped, Hash slotHash)
@@ -423,34 +423,34 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_WEAPON_GIVE_DELAYED_WEAPON_TO_PED(Ped PedIndex, Hash TypeOfWeapon, int AmountOfAmmo, bool bSetAsCurrentWeapon, Hash addReason)
+	static void LUA_NATIVE_WEAPON_GIVE_DELAYED_WEAPON_TO_PED(Ped ped, Hash weaponHash, int ammoCount, bool p3, Hash addReason)
 	{
-		WEAPON::GIVE_DELAYED_WEAPON_TO_PED(PedIndex, TypeOfWeapon, AmountOfAmmo, bSetAsCurrentWeapon, addReason);
+		WEAPON::GIVE_DELAYED_WEAPON_TO_PED(ped, weaponHash, ammoCount, p3, addReason);
 	}
 
-	static void LUA_NATIVE_WEAPON_REMOVE_ALL_PED_WEAPONS(Ped PedIndex, bool p1, bool p2)
+	static void LUA_NATIVE_WEAPON_REMOVE_ALL_PED_WEAPONS(Ped ped, bool p1, bool p2)
 	{
-		WEAPON::REMOVE_ALL_PED_WEAPONS(PedIndex, p1, p2);
+		WEAPON::REMOVE_ALL_PED_WEAPONS(ped, p1, p2);
 	}
 
-	static void LUA_NATIVE_WEAPON_REMOVE_WEAPON_FROM_PED(Ped PedIndex, Hash TypeOfWeapon, bool p2, Hash removeReason)
+	static void LUA_NATIVE_WEAPON_REMOVE_WEAPON_FROM_PED(Ped ped, Hash weaponHash, bool p2, Hash removeReason)
 	{
-		WEAPON::REMOVE_WEAPON_FROM_PED(PedIndex, TypeOfWeapon, p2, removeReason);
+		WEAPON::REMOVE_WEAPON_FROM_PED(ped, weaponHash, p2, removeReason);
 	}
 
 	static void LUA_NATIVE_WEAPON__REMOVE_WEAPON_FROM_PED_BY_GUID(Ped ped, uintptr_t weaponGuid, Hash removeReason)
 	{
-		WEAPON::_REMOVE_WEAPON_FROM_PED_BY_GUID(ped, (Any*)weaponGuid, removeReason);
+		WEAPON::_REMOVE_WEAPON_FROM_PED_BY_GUID(ped, reinterpret_cast<void*>(weaponGuid), removeReason);
 	}
 
-	static void LUA_NATIVE_WEAPON_HIDE_PED_WEAPON_FOR_SCRIPTED_CUTSCENE(Ped PedIndex, bool HideWeaponFlag)
+	static void LUA_NATIVE_WEAPON_HIDE_PED_WEAPON_FOR_SCRIPTED_CUTSCENE(Ped ped, bool toggle)
 	{
-		WEAPON::HIDE_PED_WEAPON_FOR_SCRIPTED_CUTSCENE(PedIndex, HideWeaponFlag);
+		WEAPON::HIDE_PED_WEAPON_FOR_SCRIPTED_CUTSCENE(ped, toggle);
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_PED_CURRENT_WEAPON_VISIBLE(Ped PedIndex, bool VisibleFlag, bool DestroyObject, bool DeadCheck, bool StoreDestroyedWeaponClipValue)
+	static void LUA_NATIVE_WEAPON_SET_PED_CURRENT_WEAPON_VISIBLE(Ped ped, bool visible, bool deselectWeapon, bool p3, bool p4)
 	{
-		WEAPON::SET_PED_CURRENT_WEAPON_VISIBLE(PedIndex, VisibleFlag, DestroyObject, DeadCheck, StoreDestroyedWeaponClipValue);
+		WEAPON::SET_PED_CURRENT_WEAPON_VISIBLE(ped, visible, deselectWeapon, p3, p4);
 	}
 
 	static void LUA_NATIVE_WEAPON__SET_PED_WEAPON_ATTACH_POINT_VISIBILITY(Ped ped, int attachPoint, bool visible)
@@ -463,9 +463,9 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_SET_PED_ALL_WEAPONS_VISIBILITY(ped, visible);
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_PED_DROPS_WEAPONS_WHEN_DEAD(Ped PedIndex, bool DropsWeaponsFlag)
+	static void LUA_NATIVE_WEAPON_SET_PED_DROPS_WEAPONS_WHEN_DEAD(Ped ped, bool toggle)
 	{
-		WEAPON::SET_PED_DROPS_WEAPONS_WHEN_DEAD(PedIndex, DropsWeaponsFlag);
+		WEAPON::SET_PED_DROPS_WEAPONS_WHEN_DEAD(ped, toggle);
 	}
 
 	static void LUA_NATIVE_WEAPON__0x431240A58484D5D0(Ped ped, bool toggle)
@@ -488,12 +488,12 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_0x16D9841A85FA627E(ped, toggle);
 	}
 
-	static std::tuple<bool, Vector3> LUA_NATIVE_WEAPON_GET_PED_LAST_WEAPON_IMPACT_COORD(Ped PedIndex, Vector3 ImpactCoord)
+	static std::tuple<bool, Vector3> LUA_NATIVE_WEAPON_GET_PED_LAST_WEAPON_IMPACT_COORD(Ped ped, Vector3 coords)
 	{
-		std::tuple<bool, Vector3> return_values;
-		std::get<0>(return_values) = (bool)WEAPON::GET_PED_LAST_WEAPON_IMPACT_COORD(PedIndex, &ImpactCoord);
-		std::get<1>(return_values) = ImpactCoord;
-
+		auto retval = WEAPON::GET_PED_LAST_WEAPON_IMPACT_COORD(ped, &coords);
+		std::tuple<bool, Vector3> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = coords;
 		return return_values;
 	}
 
@@ -504,13 +504,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON(Entity entity, Hash weaponName, int weaponType)
 	{
-		auto retval = (bool)WEAPON::_HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON(entity, weaponName, weaponType);
-		return retval;
+		auto retval = WEAPON::_HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON(entity, weaponName, weaponType);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_WEAPON_SET_PED_DROPS_INVENTORY_WEAPON(Ped PedIndex, Hash WeaponType, float offsetX, float offsetY, float offsetZ, int ammoAmount)
+	static void LUA_NATIVE_WEAPON_SET_PED_DROPS_INVENTORY_WEAPON(Ped ped, Hash weaponHash, float xOffset, float yOffset, float zOffset, int ammoCount)
 	{
-		WEAPON::SET_PED_DROPS_INVENTORY_WEAPON(PedIndex, WeaponType, offsetX, offsetY, offsetZ, ammoAmount);
+		WEAPON::SET_PED_DROPS_INVENTORY_WEAPON(ped, weaponHash, xOffset, yOffset, zOffset, ammoCount);
 	}
 
 	static void LUA_NATIVE_WEAPON__0xB0FB9B196A3D13F0(Any p0, Any p1, Any p2)
@@ -518,9 +518,9 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_0xB0FB9B196A3D13F0(p0, p1, p2);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x2EBF70E1D8C06683(Ped ped, Hash p1)
+	static void LUA_NATIVE_WEAPON__SET_ARROW_TRAIL_FX(Ped ped, Hash trailHash)
 	{
-		WEAPON::_0x2EBF70E1D8C06683(ped, p1);
+		WEAPON::_SET_ARROW_TRAIL_FX(ped, trailHash);
 	}
 
 	static void LUA_NATIVE_WEAPON__0x63B83A526329AFBC(Any p0)
@@ -567,9 +567,9 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_0x457B16951AD77C1B(p0);
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x3799EFCC3C8CD5E1(Any p0)
+	static float LUA_NATIVE_WEAPON__GET_LOCKON_RANGE_CURRENT_WEAPON(Ped ped)
 	{
-		auto retval = WEAPON::_0x3799EFCC3C8CD5E1(p0);
+		auto retval = WEAPON::_GET_LOCKON_RANGE_CURRENT_WEAPON(ped);
 		return retval;
 	}
 
@@ -586,20 +586,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__HAS_PED_GOT_WEAPON_COMPONENT(Ped ped, Hash componentHash, Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_HAS_PED_GOT_WEAPON_COMPONENT(ped, componentHash, weaponHash);
-		return retval;
+		auto retval = WEAPON::_HAS_PED_GOT_WEAPON_COMPONENT(ped, componentHash, weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_PED_CURRENT_WEAPON_HOLSTERED(Ped ped)
 	{
-		auto retval = (bool)WEAPON::_IS_PED_CURRENT_WEAPON_HOLSTERED(ped);
-		return retval;
+		auto retval = WEAPON::_IS_PED_CURRENT_WEAPON_HOLSTERED(ped);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0xD2209866B0CB72EA(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__IS_PED_CARRYING_WEAPON_SNIPER_AT_ATTACH_POINT(Ped ped, int attachPoint)
 	{
-		auto retval = WEAPON::_0xD2209866B0CB72EA(p0, p1);
-		return retval;
+		auto retval = WEAPON::_IS_PED_CARRYING_WEAPON_SNIPER_AT_ATTACH_POINT(ped, attachPoint);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_WEAPON__REQUEST_WEAPON_ASSET(Hash weaponHash, int p1, bool p2)
@@ -609,8 +609,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__HAS_WEAPON_ASSET_LOADED(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_HAS_WEAPON_ASSET_LOADED(weaponHash);
-		return retval;
+		auto retval = WEAPON::_HAS_WEAPON_ASSET_LOADED(weaponHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_WEAPON__REMOVE_WEAPON_ASSET(Hash weaponHash)
@@ -647,15 +647,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_WEAPON__0xB832F1A686B9B810(Any p0, Any p1, Any p2)
+	static void LUA_NATIVE_WEAPON__SET_INSTANTLY_STORE_LONGARMS_ON_DISMOUNT(Ped ped, bool storeLongarms, int p2)
 	{
-		WEAPON::_0xB832F1A686B9B810(p0, p1, p2);
+		WEAPON::_SET_INSTANTLY_STORE_LONGARMS_ON_DISMOUNT(ped, storeLongarms, p2);
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x5A695BD328586B44(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__GET_LONGARMS_INSTANTLY_STORE_ON_DISMOUNT(Ped ped, int p1)
 	{
-		auto retval = WEAPON::_0x5A695BD328586B44(p0, p1);
-		return retval;
+		auto retval = WEAPON::_GET_LONGARMS_INSTANTLY_STORE_ON_DISMOUNT(ped, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_WEAPON__0x641351E9AD103890(Any p0, Any p1)
@@ -678,19 +678,19 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_SEND_WEAPON_TO_INVENTORY(ped, weaponHash);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x14FF0C2545527F9B(Ped horse, Hash weaponHash, Ped ped)
+	static void LUA_NATIVE_WEAPON__ATTACH_WEAPON_TO_HORSE_HOLSTER(Ped horse, Hash weaponHash, Ped ownerPed)
 	{
-		WEAPON::_0x14FF0C2545527F9B(horse, weaponHash, ped);
+		WEAPON::_ATTACH_WEAPON_TO_HORSE_HOLSTER(horse, weaponHash, ownerPed);
 	}
 
-	static void LUA_NATIVE_WEAPON__0xD4C6E24D955FF061(Any p0)
+	static void LUA_NATIVE_WEAPON__DELETE_WEAPON_OBJECTS_ON_HORSE(Ped horse)
 	{
-		WEAPON::_0xD4C6E24D955FF061(p0);
+		WEAPON::_DELETE_WEAPON_OBJECTS_ON_HORSE(horse);
 	}
 
-	static Any LUA_NATIVE_WEAPON__0xAFFD0CCF31F469B8(Any p0)
+	static Hash LUA_NATIVE_WEAPON__GET_WEAPON_FROM_HORSE_HOLSTER(Ped horse)
 	{
-		auto retval = WEAPON::_0xAFFD0CCF31F469B8(p0);
+		auto retval = WEAPON::_GET_WEAPON_FROM_HORSE_HOLSTER(horse);
 		return retval;
 	}
 
@@ -702,8 +702,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON_RECENTLY(Entity entity, Hash weaponHash, int ms)
 	{
-		auto retval = (bool)WEAPON::_HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON_RECENTLY(entity, weaponHash, ms);
-		return retval;
+		auto retval = WEAPON::_HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON_RECENTLY(entity, weaponHash, ms);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_WEAPON__GET_PED_HOGTIE_WEAPON(Ped ped)
@@ -718,15 +718,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_WEAPON_REMOVE_WEAPON_COMPONENT_FROM_WEAPON_OBJECT(Object WeaponObjectIndex, Hash WeaponComponent)
+	static void LUA_NATIVE_WEAPON_REMOVE_WEAPON_COMPONENT_FROM_WEAPON_OBJECT(Object weaponObject, Hash component)
 	{
-		WEAPON::REMOVE_WEAPON_COMPONENT_FROM_WEAPON_OBJECT(WeaponObjectIndex, WeaponComponent);
+		WEAPON::REMOVE_WEAPON_COMPONENT_FROM_WEAPON_OBJECT(weaponObject, component);
 	}
 
-	static bool LUA_NATIVE_WEAPON_HAS_WEAPON_GOT_WEAPON_COMPONENT(Object WeaponObjectIndex, Hash WeaponComponent)
+	static bool LUA_NATIVE_WEAPON_HAS_WEAPON_GOT_WEAPON_COMPONENT(Object weapon, Hash addonHash)
 	{
-		auto retval = (bool)WEAPON::HAS_WEAPON_GOT_WEAPON_COMPONENT(WeaponObjectIndex, WeaponComponent);
-		return retval;
+		auto retval = WEAPON::HAS_WEAPON_GOT_WEAPON_COMPONENT(weapon, addonHash);
+		return (bool)retval;
 	}
 
 	static Object LUA_NATIVE_WEAPON__GIVE_WEAPON_COMPONENT_TO_WEAPON_OBJECT(Object weaponObject, Ped ped, Hash componentHash, bool p3)
@@ -752,14 +752,14 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_GIVE_WEAPON_COMPONENT_TO_ENTITY(entity, componentHash, weaponHash, p3);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x74C9080FDD1BB48E(Any p0, Any p1)
+	static void LUA_NATIVE_WEAPON__SET_PROJECTILE_FUSE_TIME(Entity projectile, float time)
 	{
-		WEAPON::_0x74C9080FDD1BB48E(p0, p1);
+		WEAPON::_SET_PROJECTILE_FUSE_TIME(projectile, time);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x74C9080FDD1BB48F(Any p0, Any p1)
+	static void LUA_NATIVE_WEAPON__SET_PROJECTILE_EFFECT_RADIUS(Entity projectile, float radius)
 	{
-		WEAPON::_0x74C9080FDD1BB48F(p0, p1);
+		WEAPON::_SET_PROJECTILE_EFFECT_RADIUS(projectile, radius);
 	}
 
 	static void LUA_NATIVE_WEAPON__0x74C2365FDD1BB48F(Any p0, Any p1)
@@ -767,21 +767,27 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_0x74C2365FDD1BB48F(p0, p1);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x74C90AAACC1DD48F(Any p0)
+	static void LUA_NATIVE_WEAPON__REGISTER_WEAPON_OBJECT_FOR_IGNITION(Entity weaponObject)
 	{
-		WEAPON::_0x74C90AAACC1DD48F(p0);
+		WEAPON::_REGISTER_WEAPON_OBJECT_FOR_IGNITION(weaponObject);
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x74C8000FDD1BB111(Any p0, Any p1)
+	static std::tuple<bool, Entity> LUA_NATIVE_WEAPON__GET_PROJECTILE_IGNITED_IN_VOLUME(Volume volume, Entity outEntity)
 	{
-		auto retval = WEAPON::_0x74C8000FDD1BB111(p0, p1);
-		return retval;
+		auto retval = WEAPON::_GET_PROJECTILE_IGNITED_IN_VOLUME(volume, &outEntity);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = outEntity;
+		return return_values;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x74C8000FDD1BB222(Any p0, Any p1)
+	static std::tuple<bool, Entity> LUA_NATIVE_WEAPON__GET_PROJECTILE_IN_VOLUME(Volume volume, Entity outEntity)
 	{
-		auto retval = WEAPON::_0x74C8000FDD1BB222(p0, p1);
-		return retval;
+		auto retval = WEAPON::_GET_PROJECTILE_IN_VOLUME(volume, &outEntity);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = outEntity;
+		return return_values;
 	}
 
 	static Hash LUA_NATIVE_WEAPON__GET_WEAPON_GUN_SPINNING_WEAPON_EMOTE_TRICK_TYPE_HASH(Hash emote, int weaponEmoteTrickType)
@@ -825,20 +831,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__GET_CAN_TWIRL_WEAPON(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_GET_CAN_TWIRL_WEAPON(weaponHash);
-		return retval;
+		auto retval = WEAPON::_GET_CAN_TWIRL_WEAPON(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__GET_CORRECT_KIT_EMOTE_TWIRL_GUN(Ped ped, uintptr_t weaponGuid)
 	{
-		auto retval = (bool)WEAPON::_GET_CORRECT_KIT_EMOTE_TWIRL_GUN(ped, (Any*)weaponGuid);
-		return retval;
+		auto retval = WEAPON::_GET_CORRECT_KIT_EMOTE_TWIRL_GUN(ped, reinterpret_cast<void*>(weaponGuid));
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0xBC9444F2FF94A9C0(Any p0)
+	static bool LUA_NATIVE_WEAPON__GET_CAN_SWITCH_WEAPON(Ped ped)
 	{
-		auto retval = WEAPON::_0xBC9444F2FF94A9C0(p0);
-		return retval;
+		auto retval = WEAPON::_GET_CAN_SWITCH_WEAPON(ped);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_WEAPON__GET_DEFAULT_PED_WEAPON_COLLECTION(Hash pedModel)
@@ -854,13 +860,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON__0xF252A85B8F3F8C58(Hash weaponCollection, Hash dualwieldVariant)
 	{
-		auto retval = (bool)WEAPON::_0xF252A85B8F3F8C58(weaponCollection, dualwieldVariant);
-		return retval;
+		auto retval = WEAPON::_0xF252A85B8F3F8C58(weaponCollection, dualwieldVariant);
+		return (bool)retval;
 	}
 
-	static Hash LUA_NATIVE_WEAPON__0x9EEFD670F10656D7(Hash weaponCollection, Hash weaponGroup)
+	static Hash LUA_NATIVE_WEAPON__GET_WEAPON_FROM_DEFAULT_PED_WEAPON_COLLECTION(Hash weaponCollection, Hash weaponGroup)
 	{
-		auto retval = WEAPON::_0x9EEFD670F10656D7(weaponCollection, weaponGroup);
+		auto retval = WEAPON::_GET_WEAPON_FROM_DEFAULT_PED_WEAPON_COLLECTION(weaponCollection, weaponGroup);
 		return retval;
 	}
 
@@ -888,8 +894,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_WEAPON_GET_ALLOW_DUAL_WIELD(Ped ped)
 	{
-		auto retval = (bool)WEAPON::GET_ALLOW_DUAL_WIELD(ped);
-		return retval;
+		auto retval = WEAPON::GET_ALLOW_DUAL_WIELD(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_WEAPON__SET_ALLOW_DUAL_WIELD(Ped ped, bool allow)
@@ -897,160 +903,160 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_SET_ALLOW_DUAL_WIELD(ped, allow);
 	}
 
-	static bool LUA_NATIVE_WEAPON__0x44C8F4908F1B2622(Ped ped, Hash ammoHash)
+	static bool LUA_NATIVE_WEAPON__EXPLODE_PED_AMMO_TYPE(Ped ped, Hash ammoHash)
 	{
-		auto retval = (bool)WEAPON::_0x44C8F4908F1B2622(ped, ammoHash);
-		return retval;
+		auto retval = WEAPON::_EXPLODE_PED_AMMO_TYPE(ped, ammoHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_KNIFE(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_KNIFE(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_KNIFE(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_REVOLVER(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_REVOLVER(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_REVOLVER(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_PISTOL(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_PISTOL(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_PISTOL(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_REPEATER(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_REPEATER(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_REPEATER(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_RIFLE(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_RIFLE(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_RIFLE(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_SHOTGUN(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_SHOTGUN(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_SHOTGUN(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_SNIPER(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_SNIPER(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_SNIPER(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_MELEE_WEAPON(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_MELEE_WEAPON(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_MELEE_WEAPON(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_THROWABLE(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_THROWABLE(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_THROWABLE(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_LASSO(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_LASSO(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_LASSO(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_BINOCULARS(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_BINOCULARS(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_BINOCULARS(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_IS_WEAPON_A_GUN(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::IS_WEAPON_A_GUN(weaponHash);
-		return retval;
+		auto retval = WEAPON::IS_WEAPON_A_GUN(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_TWO_HANDED(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_TWO_HANDED(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_TWO_HANDED(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_ONE_HANDED(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_ONE_HANDED(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_ONE_HANDED(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_WEAPON_SILENT(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::_IS_WEAPON_SILENT(weaponHash);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_SILENT(weaponHash);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0xEA522F991E120D45(Any p0)
+	static bool LUA_NATIVE_WEAPON__IS_WEAPON_CLOSE_RANGE(Hash weaponHash)
 	{
-		auto retval = WEAPON::_0xEA522F991E120D45(p0);
-		return retval;
+		auto retval = WEAPON::_IS_WEAPON_CLOSE_RANGE(weaponHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_AMMO_SILENT(Hash ammoHash)
 	{
-		auto retval = (bool)WEAPON::_IS_AMMO_SILENT(ammoHash);
-		return retval;
+		auto retval = WEAPON::_IS_AMMO_SILENT(ammoHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_AMMO_SILENT_2(Hash ammoHash)
 	{
-		auto retval = (bool)WEAPON::_IS_AMMO_SILENT_2(ammoHash);
-		return retval;
+		auto retval = WEAPON::_IS_AMMO_SILENT_2(ammoHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON_SHOULD_WEAPON_BE_DISCARDED_WHEN_SWAPPED(Hash weaponHash)
 	{
-		auto retval = (bool)WEAPON::SHOULD_WEAPON_BE_DISCARDED_WHEN_SWAPPED(weaponHash);
-		return retval;
+		auto retval = WEAPON::SHOULD_WEAPON_BE_DISCARDED_WHEN_SWAPPED(weaponHash);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x5B235F24472F2C3B(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__DOES_PED_HAVE_REVOLVER(Ped ped, bool p1)
 	{
-		auto retval = WEAPON::_0x5B235F24472F2C3B(p0, p1);
-		return retval;
+		auto retval = WEAPON::_DOES_PED_HAVE_REVOLVER(ped, p1);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0xBFCA7AFABF9D7967(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__DOES_PED_HAVE_PISTOL(Ped ped, bool p1)
 	{
-		auto retval = WEAPON::_0xBFCA7AFABF9D7967(p0, p1);
-		return retval;
+		auto retval = WEAPON::_DOES_PED_HAVE_PISTOL(ped, p1);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x495A04CAEC263AF8(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__DOES_PED_HAVE_REPEATER(Ped ped, bool p1)
 	{
-		auto retval = WEAPON::_0x495A04CAEC263AF8(p0, p1);
-		return retval;
+		auto retval = WEAPON::_DOES_PED_HAVE_REPEATER(ped, p1);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x95CA12E2C68043E5(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__DOES_PED_HAVE_RIFLE(Ped ped, bool p1)
 	{
-		auto retval = WEAPON::_0x95CA12E2C68043E5(p0, p1);
-		return retval;
+		auto retval = WEAPON::_DOES_PED_HAVE_RIFLE(ped, p1);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0xABC18A28BAD4B46F(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__DOES_PED_HAVE_SHOTGUN(Ped ped, bool p1)
 	{
-		auto retval = WEAPON::_0xABC18A28BAD4B46F(p0, p1);
-		return retval;
+		auto retval = WEAPON::_DOES_PED_HAVE_SHOTGUN(ped, p1);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x80BB243789008A82(Any p0, Any p1)
+	static bool LUA_NATIVE_WEAPON__DOES_PED_HAVE_SNIPER(Ped ped, bool p1)
 	{
-		auto retval = WEAPON::_0x80BB243789008A82(p0, p1);
-		return retval;
+		auto retval = WEAPON::_DOES_PED_HAVE_SNIPER(ped, p1);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_WEAPON__GET_WEAPON_DAMAGE(Object weaponObject)
@@ -1124,15 +1130,15 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_SET_WEAPON_SCALE(weaponObject, scale);
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x58425FCA3D3A2D15(Any p0)
+	static bool LUA_NATIVE_WEAPON__GET_WEAPON_HAS_MULTIPLE_AMMO_TYPES(Hash weaponHash)
 	{
-		auto retval = WEAPON::_0x58425FCA3D3A2D15(p0);
-		return retval;
+		auto retval = WEAPON::_GET_WEAPON_HAS_MULTIPLE_AMMO_TYPES(weaponHash);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0xEC97101A8F311282(Any p0)
+	static Hash LUA_NATIVE_WEAPON__GET_AMMO_RECOMMENDED_TYPE_FOR_WEAPON(Hash weaponHash)
 	{
-		auto retval = WEAPON::_0xEC97101A8F311282(p0);
+		auto retval = WEAPON::_GET_AMMO_RECOMMENDED_TYPE_FOR_WEAPON(weaponHash);
 		return retval;
 	}
 
@@ -1144,14 +1150,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static Hash LUA_NATIVE_WEAPON__GET_CURRENT_AMMO_TYPE_FROM_GUID(Ped ped, uintptr_t weaponGuid)
 	{
-		auto retval = WEAPON::_GET_CURRENT_AMMO_TYPE_FROM_GUID(ped, (Any*)weaponGuid);
+		auto retval = WEAPON::_GET_CURRENT_AMMO_TYPE_FROM_GUID(ped, reinterpret_cast<void*>(weaponGuid));
 		return retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_AMMO_TYPE_VALID_FOR_WEAPON(Hash weaponHash, Hash ammoHash)
 	{
-		auto retval = (bool)WEAPON::_IS_AMMO_TYPE_VALID_FOR_WEAPON(weaponHash, ammoHash);
-		return retval;
+		auto retval = WEAPON::_IS_AMMO_TYPE_VALID_FOR_WEAPON(weaponHash, ammoHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_WEAPON__SET_AMMO_TYPE_FOR_PED_WEAPON(Ped ped, Hash weaponHash, Hash ammoHash)
@@ -1166,7 +1172,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_WEAPON__SET_AMMO_TYPE_FOR_PED_WEAPON_INVENTORY(Ped ped, uintptr_t weaponInventoryUid, Hash ammoHash)
 	{
-		WEAPON::_SET_AMMO_TYPE_FOR_PED_WEAPON_INVENTORY(ped, (Any*)weaponInventoryUid, ammoHash);
+		WEAPON::_SET_AMMO_TYPE_FOR_PED_WEAPON_INVENTORY(ped, reinterpret_cast<void*>(weaponInventoryUid), ammoHash);
 	}
 
 	static void LUA_NATIVE_WEAPON__DISABLE_AMMO_TYPE_FOR_PED_WEAPON(Ped ped, Hash weaponHash, Hash ammoHash)
@@ -1179,9 +1185,9 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_DISABLE_AMMO_TYPE_FOR_PED(ped, ammoHash);
 	}
 
-	static void LUA_NATIVE_WEAPON__0xD63B4BA3A02A99E0(Any p0, Any p1)
+	static void LUA_NATIVE_WEAPON__DISABLE_ALL_SPECIAL_AMMO_FOR_PED(Ped ped, Hash weaponHash)
 	{
-		WEAPON::_0xD63B4BA3A02A99E0(p0, p1);
+		WEAPON::_DISABLE_ALL_SPECIAL_AMMO_FOR_PED(ped, weaponHash);
 	}
 
 	static void LUA_NATIVE_WEAPON__ENABLE_AMMO_TYPE_FOR_PED_WEAPON(Ped ped, Hash weaponHash, Hash ammoHash)
@@ -1194,9 +1200,9 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON::_ENABLE_AMMO_TYPE_FOR_PED(ped, weaponHash);
 	}
 
-	static void LUA_NATIVE_WEAPON__0x404514D231DB27A0(Any p0, Any p1)
+	static void LUA_NATIVE_WEAPON__ENABLE_ALL_SPECIAL_AMMO_FOR_PED(Ped ped, Hash weaponHash)
 	{
-		WEAPON::_0x404514D231DB27A0(p0, p1);
+		WEAPON::_ENABLE_ALL_SPECIAL_AMMO_FOR_PED(ped, weaponHash);
 	}
 
 	static void LUA_NATIVE_WEAPON__0xD53846B9C931C181(Any p0, Any p1, Any p2)
@@ -1220,48 +1226,48 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x4823F13A21F51964(Any p0, Any p1)
+	static int LUA_NATIVE_WEAPON__GET_AMMO_IN_PED_WEAPON_FROM_GUID(Ped ped, uintptr_t itemGuid)
 	{
-		auto retval = WEAPON::_0x4823F13A21F51964(p0, p1);
+		auto retval = WEAPON::_GET_AMMO_IN_PED_WEAPON_FROM_GUID(ped, reinterpret_cast<void*>(itemGuid));
 		return retval;
 	}
 
 	static void LUA_NATIVE_WEAPON_SET_CURRENT_PED_WEAPON_BY_GUID(Ped ped, uintptr_t weaponUid, bool p2, bool p3, bool p4, bool p5)
 	{
-		WEAPON::SET_CURRENT_PED_WEAPON_BY_GUID(ped, (Any*)weaponUid, p2, p3, p4, p5);
+		WEAPON::SET_CURRENT_PED_WEAPON_BY_GUID(ped, reinterpret_cast<void*>(weaponUid), p2, p3, p4, p5);
 	}
 
 	static void LUA_NATIVE_WEAPON_SET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID(Ped ped, uintptr_t guidPrimary, uintptr_t guidSecondary)
 	{
-		WEAPON::SET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID(ped, (Any*)guidPrimary, (Any*)guidSecondary);
+		WEAPON::SET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID(ped, reinterpret_cast<void*>(guidPrimary), reinterpret_cast<void*>(guidSecondary));
 	}
 
 	static void LUA_NATIVE_WEAPON__GET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID(Ped ped, uintptr_t guidPrimary, uintptr_t guidSecondary)
 	{
-		WEAPON::_GET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID(ped, (Any*)guidPrimary, (Any*)guidSecondary);
+		WEAPON::_GET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID(ped, reinterpret_cast<void*>(guidPrimary), reinterpret_cast<void*>(guidSecondary));
 	}
 
-	static bool LUA_NATIVE_WEAPON__0x0DE0944ECCB3DF5D(Ped ped)
+	static bool LUA_NATIVE_WEAPON__GET_IS_PED_TAKING_POISON_GAS_DAMAGE(Ped ped)
 	{
-		auto retval = (bool)WEAPON::_0x0DE0944ECCB3DF5D(ped);
-		return retval;
+		auto retval = WEAPON::_GET_IS_PED_TAKING_POISON_GAS_DAMAGE(ped);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_WEAPON__0x46D42883E873C1D7(Ped ped)
+	static int LUA_NATIVE_WEAPON__GET_NUM_PEDS_RESTRAINED_FROM_BOLAS(Ped ped)
 	{
-		auto retval = WEAPON::_0x46D42883E873C1D7(ped);
+		auto retval = WEAPON::_GET_NUM_PEDS_RESTRAINED_FROM_BOLAS(ped);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_WEAPON__IS_TARGET_PED_CONSTRAINED_BY_PED_USING_BOLAS(Ped ped, Ped targetPed)
 	{
-		auto retval = (bool)WEAPON::_IS_TARGET_PED_CONSTRAINED_BY_PED_USING_BOLAS(ped, targetPed);
-		return retval;
+		auto retval = WEAPON::_IS_TARGET_PED_CONSTRAINED_BY_PED_USING_BOLAS(ped, targetPed);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_WEAPON__0x65DC4AC5B96614CB(Hash weaponHash)
+	static int LUA_NATIVE_WEAPON__GET_DEFAULT_WEAPON_ATTACH_POINT(Hash weaponHash)
 	{
-		auto retval = WEAPON::_0x65DC4AC5B96614CB(weaponHash);
+		auto retval = WEAPON::_GET_DEFAULT_WEAPON_ATTACH_POINT(weaponHash);
 		return retval;
 	}
 
@@ -1275,7 +1281,7 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_REMOVE_AMMO_FROM_PED_BY_TYPE", LUA_NATIVE_WEAPON__REMOVE_AMMO_FROM_PED_BY_TYPE);
 		WEAPON.set_function("_REMOVE_ALL_PED_AMMO", LUA_NATIVE_WEAPON__REMOVE_ALL_PED_AMMO);
 		WEAPON.set_function("SET_PED_AMMO", LUA_NATIVE_WEAPON_SET_PED_AMMO);
-		WEAPON.set_function("_0x8A779706DA5CA3DD", LUA_NATIVE_WEAPON__0x8A779706DA5CA3DD);
+		WEAPON.set_function("_SET_VEHICLE_WEAPON_RELOAD_MODE", LUA_NATIVE_WEAPON__SET_VEHICLE_WEAPON_RELOAD_MODE);
 		WEAPON.set_function("_0x9409C62504A8F9E9", LUA_NATIVE_WEAPON__0x9409C62504A8F9E9);
 		WEAPON.set_function("_SET_VEHICLE_WEAPON_HEADING_LIMITS", LUA_NATIVE_WEAPON__SET_VEHICLE_WEAPON_HEADING_LIMITS);
 		WEAPON.set_function("_SET_VEHICLE_WEAPON_HEADING_LIMITS_2", LUA_NATIVE_WEAPON__SET_VEHICLE_WEAPON_HEADING_LIMITS_2);
@@ -1308,16 +1314,16 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("GIVE_WEAPON_TO_PED_WITH_OPTIONS", LUA_NATIVE_WEAPON_GIVE_WEAPON_TO_PED_WITH_OPTIONS);
 		WEAPON.set_function("GIVE_WEAPON_TO_PED", LUA_NATIVE_WEAPON_GIVE_WEAPON_TO_PED);
 		WEAPON.set_function("_SET_FORCE_CURRENT_WEAPON_INTO_COCKED_STATE", LUA_NATIVE_WEAPON__SET_FORCE_CURRENT_WEAPON_INTO_COCKED_STATE);
-		WEAPON.set_function("_0x9F0E1892C7F228A8", LUA_NATIVE_WEAPON__0x9F0E1892C7F228A8);
+		WEAPON.set_function("_GET_WEAPON_REPLACED_HASH", LUA_NATIVE_WEAPON__GET_WEAPON_REPLACED_HASH);
 		WEAPON.set_function("_HOLSTER_PED_WEAPONS", LUA_NATIVE_WEAPON__HOLSTER_PED_WEAPONS);
 		WEAPON.set_function("_HIDE_PED_WEAPONS", LUA_NATIVE_WEAPON__HIDE_PED_WEAPONS);
-		WEAPON.set_function("_0x4820A6939D7CEF28", LUA_NATIVE_WEAPON__0x4820A6939D7CEF28);
+		WEAPON.set_function("_SET_WEAPON_HOLSTERED", LUA_NATIVE_WEAPON__SET_WEAPON_HOLSTERED);
 		WEAPON.set_function("SET_CURRENT_PED_WEAPON", LUA_NATIVE_WEAPON_SET_CURRENT_PED_WEAPON);
 		WEAPON.set_function("GET_CURRENT_PED_WEAPON", LUA_NATIVE_WEAPON_GET_CURRENT_PED_WEAPON);
 		WEAPON.set_function("GET_CURRENT_PED_WEAPON_ENTITY_INDEX", LUA_NATIVE_WEAPON_GET_CURRENT_PED_WEAPON_ENTITY_INDEX);
 		WEAPON.set_function("_ENABLE_WEAPON_RESTORE", LUA_NATIVE_WEAPON__ENABLE_WEAPON_RESTORE);
 		WEAPON.set_function("GET_PED_BACKUP_WEAPON", LUA_NATIVE_WEAPON_GET_PED_BACKUP_WEAPON);
-		WEAPON.set_function("_0x486C96A0DCD2BC92", LUA_NATIVE_WEAPON__0x486C96A0DCD2BC92);
+		WEAPON.set_function("_IS_PED_CARRYING_BACKUP_WEAPON", LUA_NATIVE_WEAPON__IS_PED_CARRYING_BACKUP_WEAPON);
 		WEAPON.set_function("_GET_PED_WORST_WEAPON", LUA_NATIVE_WEAPON__GET_PED_WORST_WEAPON);
 		WEAPON.set_function("GET_BEST_PED_WEAPON", LUA_NATIVE_WEAPON_GET_BEST_PED_WEAPON);
 		WEAPON.set_function("_GET_BEST_PED_WEAPON_IN_INVENTORY", LUA_NATIVE_WEAPON__GET_BEST_PED_WEAPON_IN_INVENTORY);
@@ -1333,7 +1339,7 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_IS_WEAPON_HOLSTER_STATE_CHANGING", LUA_NATIVE_WEAPON__IS_WEAPON_HOLSTER_STATE_CHANGING);
 		WEAPON.set_function("IS_WEAPON_VALID", LUA_NATIVE_WEAPON_IS_WEAPON_VALID);
 		WEAPON.set_function("_IS_AMMO_VALID", LUA_NATIVE_WEAPON__IS_AMMO_VALID);
-		WEAPON.set_function("_0x23BF601A42F329A0", LUA_NATIVE_WEAPON__0x23BF601A42F329A0);
+		WEAPON.set_function("_CAN_PED_ACCESS_MOUNT_WEAPONS", LUA_NATIVE_WEAPON__CAN_PED_ACCESS_MOUNT_WEAPONS);
 		WEAPON.set_function("IS_PED_CARRYING_WEAPON", LUA_NATIVE_WEAPON_IS_PED_CARRYING_WEAPON);
 		WEAPON.set_function("HAS_PED_GOT_WEAPON", LUA_NATIVE_WEAPON_HAS_PED_GOT_WEAPON);
 		WEAPON.set_function("_0x07E1C35F0078C3F9", LUA_NATIVE_WEAPON__0x07E1C35F0078C3F9);
@@ -1357,7 +1363,7 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON", LUA_NATIVE_WEAPON__HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON);
 		WEAPON.set_function("SET_PED_DROPS_INVENTORY_WEAPON", LUA_NATIVE_WEAPON_SET_PED_DROPS_INVENTORY_WEAPON);
 		WEAPON.set_function("_0xB0FB9B196A3D13F0", LUA_NATIVE_WEAPON__0xB0FB9B196A3D13F0);
-		WEAPON.set_function("_0x2EBF70E1D8C06683", LUA_NATIVE_WEAPON__0x2EBF70E1D8C06683);
+		WEAPON.set_function("_SET_ARROW_TRAIL_FX", LUA_NATIVE_WEAPON__SET_ARROW_TRAIL_FX);
 		WEAPON.set_function("_0x63B83A526329AFBC", LUA_NATIVE_WEAPON__0x63B83A526329AFBC);
 		WEAPON.set_function("_MAKE_PED_RELOAD", LUA_NATIVE_WEAPON__MAKE_PED_RELOAD);
 		WEAPON.set_function("_REFILL_AMMO_IN_CURRENT_PED_WEAPON", LUA_NATIVE_WEAPON__REFILL_AMMO_IN_CURRENT_PED_WEAPON);
@@ -1366,12 +1372,12 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("SET_ALLOW_ANY_WEAPON_DROP", LUA_NATIVE_WEAPON_SET_ALLOW_ANY_WEAPON_DROP);
 		WEAPON.set_function("_0xA3716A77DCF17424", LUA_NATIVE_WEAPON__0xA3716A77DCF17424);
 		WEAPON.set_function("_0x457B16951AD77C1B", LUA_NATIVE_WEAPON__0x457B16951AD77C1B);
-		WEAPON.set_function("_0x3799EFCC3C8CD5E1", LUA_NATIVE_WEAPON__0x3799EFCC3C8CD5E1);
+		WEAPON.set_function("_GET_LOCKON_RANGE_CURRENT_WEAPON", LUA_NATIVE_WEAPON__GET_LOCKON_RANGE_CURRENT_WEAPON);
 		WEAPON.set_function("_GET_MAX_LOCKON_DISTANCE_OF_CURRENT_PED_WEAPON", LUA_NATIVE_WEAPON__GET_MAX_LOCKON_DISTANCE_OF_CURRENT_PED_WEAPON);
 		WEAPON.set_function("_REMOVE_WEAPON_COMPONENT_FROM_PED", LUA_NATIVE_WEAPON__REMOVE_WEAPON_COMPONENT_FROM_PED);
 		WEAPON.set_function("_HAS_PED_GOT_WEAPON_COMPONENT", LUA_NATIVE_WEAPON__HAS_PED_GOT_WEAPON_COMPONENT);
 		WEAPON.set_function("_IS_PED_CURRENT_WEAPON_HOLSTERED", LUA_NATIVE_WEAPON__IS_PED_CURRENT_WEAPON_HOLSTERED);
-		WEAPON.set_function("_0xD2209866B0CB72EA", LUA_NATIVE_WEAPON__0xD2209866B0CB72EA);
+		WEAPON.set_function("_IS_PED_CARRYING_WEAPON_SNIPER_AT_ATTACH_POINT", LUA_NATIVE_WEAPON__IS_PED_CARRYING_WEAPON_SNIPER_AT_ATTACH_POINT);
 		WEAPON.set_function("_REQUEST_WEAPON_ASSET", LUA_NATIVE_WEAPON__REQUEST_WEAPON_ASSET);
 		WEAPON.set_function("_HAS_WEAPON_ASSET_LOADED", LUA_NATIVE_WEAPON__HAS_WEAPON_ASSET_LOADED);
 		WEAPON.set_function("_REMOVE_WEAPON_ASSET", LUA_NATIVE_WEAPON__REMOVE_WEAPON_ASSET);
@@ -1380,15 +1386,15 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_GET_WEAPON_NAME_2", LUA_NATIVE_WEAPON__GET_WEAPON_NAME_2);
 		WEAPON.set_function("_GET_WEAPON_NAME", LUA_NATIVE_WEAPON__GET_WEAPON_NAME);
 		WEAPON.set_function("_GET_WEAPON_NAME_WITH_PERMANENT_DEGRADATION", LUA_NATIVE_WEAPON__GET_WEAPON_NAME_WITH_PERMANENT_DEGRADATION);
-		WEAPON.set_function("_0xB832F1A686B9B810", LUA_NATIVE_WEAPON__0xB832F1A686B9B810);
-		WEAPON.set_function("_0x5A695BD328586B44", LUA_NATIVE_WEAPON__0x5A695BD328586B44);
+		WEAPON.set_function("_SET_INSTANTLY_STORE_LONGARMS_ON_DISMOUNT", LUA_NATIVE_WEAPON__SET_INSTANTLY_STORE_LONGARMS_ON_DISMOUNT);
+		WEAPON.set_function("_GET_LONGARMS_INSTANTLY_STORE_ON_DISMOUNT", LUA_NATIVE_WEAPON__GET_LONGARMS_INSTANTLY_STORE_ON_DISMOUNT);
 		WEAPON.set_function("_0x641351E9AD103890", LUA_NATIVE_WEAPON__0x641351E9AD103890);
 		WEAPON.set_function("SET_INSTANTLY_EQUIP_WEAPON_PICKUPS", LUA_NATIVE_WEAPON_SET_INSTANTLY_EQUIP_WEAPON_PICKUPS);
 		WEAPON.set_function("_SET_FORCE_AUTO_EQUIP", LUA_NATIVE_WEAPON__SET_FORCE_AUTO_EQUIP);
 		WEAPON.set_function("_SEND_WEAPON_TO_INVENTORY", LUA_NATIVE_WEAPON__SEND_WEAPON_TO_INVENTORY);
-		WEAPON.set_function("_0x14FF0C2545527F9B", LUA_NATIVE_WEAPON__0x14FF0C2545527F9B);
-		WEAPON.set_function("_0xD4C6E24D955FF061", LUA_NATIVE_WEAPON__0xD4C6E24D955FF061);
-		WEAPON.set_function("_0xAFFD0CCF31F469B8", LUA_NATIVE_WEAPON__0xAFFD0CCF31F469B8);
+		WEAPON.set_function("_ATTACH_WEAPON_TO_HORSE_HOLSTER", LUA_NATIVE_WEAPON__ATTACH_WEAPON_TO_HORSE_HOLSTER);
+		WEAPON.set_function("_DELETE_WEAPON_OBJECTS_ON_HORSE", LUA_NATIVE_WEAPON__DELETE_WEAPON_OBJECTS_ON_HORSE);
+		WEAPON.set_function("_GET_WEAPON_FROM_HORSE_HOLSTER", LUA_NATIVE_WEAPON__GET_WEAPON_FROM_HORSE_HOLSTER);
 		WEAPON.set_function("_GET_WEAPON_STAT_ID", LUA_NATIVE_WEAPON__GET_WEAPON_STAT_ID);
 		WEAPON.set_function("_HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON_RECENTLY", LUA_NATIVE_WEAPON__HAS_ENTITY_BEEN_DAMAGED_BY_WEAPON_RECENTLY);
 		WEAPON.set_function("_GET_PED_HOGTIE_WEAPON", LUA_NATIVE_WEAPON__GET_PED_HOGTIE_WEAPON);
@@ -1399,12 +1405,12 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_GET_WEAPON_OBJECT_FROM_PED", LUA_NATIVE_WEAPON__GET_WEAPON_OBJECT_FROM_PED);
 		WEAPON.set_function("_GET_PED_WEAPON_OBJECT", LUA_NATIVE_WEAPON__GET_PED_WEAPON_OBJECT);
 		WEAPON.set_function("_GIVE_WEAPON_COMPONENT_TO_ENTITY", LUA_NATIVE_WEAPON__GIVE_WEAPON_COMPONENT_TO_ENTITY);
-		WEAPON.set_function("_0x74C9080FDD1BB48E", LUA_NATIVE_WEAPON__0x74C9080FDD1BB48E);
-		WEAPON.set_function("_0x74C9080FDD1BB48F", LUA_NATIVE_WEAPON__0x74C9080FDD1BB48F);
+		WEAPON.set_function("_SET_PROJECTILE_FUSE_TIME", LUA_NATIVE_WEAPON__SET_PROJECTILE_FUSE_TIME);
+		WEAPON.set_function("_SET_PROJECTILE_EFFECT_RADIUS", LUA_NATIVE_WEAPON__SET_PROJECTILE_EFFECT_RADIUS);
 		WEAPON.set_function("_0x74C2365FDD1BB48F", LUA_NATIVE_WEAPON__0x74C2365FDD1BB48F);
-		WEAPON.set_function("_0x74C90AAACC1DD48F", LUA_NATIVE_WEAPON__0x74C90AAACC1DD48F);
-		WEAPON.set_function("_0x74C8000FDD1BB111", LUA_NATIVE_WEAPON__0x74C8000FDD1BB111);
-		WEAPON.set_function("_0x74C8000FDD1BB222", LUA_NATIVE_WEAPON__0x74C8000FDD1BB222);
+		WEAPON.set_function("_REGISTER_WEAPON_OBJECT_FOR_IGNITION", LUA_NATIVE_WEAPON__REGISTER_WEAPON_OBJECT_FOR_IGNITION);
+		WEAPON.set_function("_GET_PROJECTILE_IGNITED_IN_VOLUME", LUA_NATIVE_WEAPON__GET_PROJECTILE_IGNITED_IN_VOLUME);
+		WEAPON.set_function("_GET_PROJECTILE_IN_VOLUME", LUA_NATIVE_WEAPON__GET_PROJECTILE_IN_VOLUME);
 		WEAPON.set_function("_GET_WEAPON_GUN_SPINNING_WEAPON_EMOTE_TRICK_TYPE_HASH", LUA_NATIVE_WEAPON__GET_WEAPON_GUN_SPINNING_WEAPON_EMOTE_TRICK_TYPE_HASH);
 		WEAPON.set_function("_SET_ACTIVE_GUN_SPINNING_EQUIP_KIT_EMOTE_TWIRL", LUA_NATIVE_WEAPON__SET_ACTIVE_GUN_SPINNING_EQUIP_KIT_EMOTE_TWIRL);
 		WEAPON.set_function("_GET_PED_GUN_SPINNING_EQUIPPED_KIT_EMOTE_TWIRL", LUA_NATIVE_WEAPON__GET_PED_GUN_SPINNING_EQUIPPED_KIT_EMOTE_TWIRL);
@@ -1414,18 +1420,18 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_SET_GUN_SPINNING_INVENTORY_SLOT_ID_ACTIVATE", LUA_NATIVE_WEAPON__SET_GUN_SPINNING_INVENTORY_SLOT_ID_ACTIVATE);
 		WEAPON.set_function("_GET_CAN_TWIRL_WEAPON", LUA_NATIVE_WEAPON__GET_CAN_TWIRL_WEAPON);
 		WEAPON.set_function("_GET_CORRECT_KIT_EMOTE_TWIRL_GUN", LUA_NATIVE_WEAPON__GET_CORRECT_KIT_EMOTE_TWIRL_GUN);
-		WEAPON.set_function("_0xBC9444F2FF94A9C0", LUA_NATIVE_WEAPON__0xBC9444F2FF94A9C0);
+		WEAPON.set_function("_GET_CAN_SWITCH_WEAPON", LUA_NATIVE_WEAPON__GET_CAN_SWITCH_WEAPON);
 		WEAPON.set_function("_GET_DEFAULT_PED_WEAPON_COLLECTION", LUA_NATIVE_WEAPON__GET_DEFAULT_PED_WEAPON_COLLECTION);
 		WEAPON.set_function("_GIVE_WEAPON_COLLECTION_TO_PED", LUA_NATIVE_WEAPON__GIVE_WEAPON_COLLECTION_TO_PED);
 		WEAPON.set_function("_0xF252A85B8F3F8C58", LUA_NATIVE_WEAPON__0xF252A85B8F3F8C58);
-		WEAPON.set_function("_0x9EEFD670F10656D7", LUA_NATIVE_WEAPON__0x9EEFD670F10656D7);
+		WEAPON.set_function("_GET_WEAPON_FROM_DEFAULT_PED_WEAPON_COLLECTION", LUA_NATIVE_WEAPON__GET_WEAPON_FROM_DEFAULT_PED_WEAPON_COLLECTION);
 		WEAPON.set_function("_0xF2F585411E748B9C", LUA_NATIVE_WEAPON__0xF2F585411E748B9C);
 		WEAPON.set_function("GET_WEAPON_CLIP_SIZE", LUA_NATIVE_WEAPON_GET_WEAPON_CLIP_SIZE);
 		WEAPON.set_function("_0xA769D753922B031B", LUA_NATIVE_WEAPON__0xA769D753922B031B);
 		WEAPON.set_function("_0xC5899C4CD2E2495D", LUA_NATIVE_WEAPON__0xC5899C4CD2E2495D);
 		WEAPON.set_function("GET_ALLOW_DUAL_WIELD", LUA_NATIVE_WEAPON_GET_ALLOW_DUAL_WIELD);
 		WEAPON.set_function("_SET_ALLOW_DUAL_WIELD", LUA_NATIVE_WEAPON__SET_ALLOW_DUAL_WIELD);
-		WEAPON.set_function("_0x44C8F4908F1B2622", LUA_NATIVE_WEAPON__0x44C8F4908F1B2622);
+		WEAPON.set_function("_EXPLODE_PED_AMMO_TYPE", LUA_NATIVE_WEAPON__EXPLODE_PED_AMMO_TYPE);
 		WEAPON.set_function("_IS_WEAPON_KNIFE", LUA_NATIVE_WEAPON__IS_WEAPON_KNIFE);
 		WEAPON.set_function("IS_WEAPON_REVOLVER", LUA_NATIVE_WEAPON_IS_WEAPON_REVOLVER);
 		WEAPON.set_function("IS_WEAPON_PISTOL", LUA_NATIVE_WEAPON_IS_WEAPON_PISTOL);
@@ -1441,16 +1447,16 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_IS_WEAPON_TWO_HANDED", LUA_NATIVE_WEAPON__IS_WEAPON_TWO_HANDED);
 		WEAPON.set_function("_IS_WEAPON_ONE_HANDED", LUA_NATIVE_WEAPON__IS_WEAPON_ONE_HANDED);
 		WEAPON.set_function("_IS_WEAPON_SILENT", LUA_NATIVE_WEAPON__IS_WEAPON_SILENT);
-		WEAPON.set_function("_0xEA522F991E120D45", LUA_NATIVE_WEAPON__0xEA522F991E120D45);
+		WEAPON.set_function("_IS_WEAPON_CLOSE_RANGE", LUA_NATIVE_WEAPON__IS_WEAPON_CLOSE_RANGE);
 		WEAPON.set_function("_IS_AMMO_SILENT", LUA_NATIVE_WEAPON__IS_AMMO_SILENT);
 		WEAPON.set_function("_IS_AMMO_SILENT_2", LUA_NATIVE_WEAPON__IS_AMMO_SILENT_2);
 		WEAPON.set_function("SHOULD_WEAPON_BE_DISCARDED_WHEN_SWAPPED", LUA_NATIVE_WEAPON_SHOULD_WEAPON_BE_DISCARDED_WHEN_SWAPPED);
-		WEAPON.set_function("_0x5B235F24472F2C3B", LUA_NATIVE_WEAPON__0x5B235F24472F2C3B);
-		WEAPON.set_function("_0xBFCA7AFABF9D7967", LUA_NATIVE_WEAPON__0xBFCA7AFABF9D7967);
-		WEAPON.set_function("_0x495A04CAEC263AF8", LUA_NATIVE_WEAPON__0x495A04CAEC263AF8);
-		WEAPON.set_function("_0x95CA12E2C68043E5", LUA_NATIVE_WEAPON__0x95CA12E2C68043E5);
-		WEAPON.set_function("_0xABC18A28BAD4B46F", LUA_NATIVE_WEAPON__0xABC18A28BAD4B46F);
-		WEAPON.set_function("_0x80BB243789008A82", LUA_NATIVE_WEAPON__0x80BB243789008A82);
+		WEAPON.set_function("_DOES_PED_HAVE_REVOLVER", LUA_NATIVE_WEAPON__DOES_PED_HAVE_REVOLVER);
+		WEAPON.set_function("_DOES_PED_HAVE_PISTOL", LUA_NATIVE_WEAPON__DOES_PED_HAVE_PISTOL);
+		WEAPON.set_function("_DOES_PED_HAVE_REPEATER", LUA_NATIVE_WEAPON__DOES_PED_HAVE_REPEATER);
+		WEAPON.set_function("_DOES_PED_HAVE_RIFLE", LUA_NATIVE_WEAPON__DOES_PED_HAVE_RIFLE);
+		WEAPON.set_function("_DOES_PED_HAVE_SHOTGUN", LUA_NATIVE_WEAPON__DOES_PED_HAVE_SHOTGUN);
+		WEAPON.set_function("_DOES_PED_HAVE_SNIPER", LUA_NATIVE_WEAPON__DOES_PED_HAVE_SNIPER);
 		WEAPON.set_function("_GET_WEAPON_DAMAGE", LUA_NATIVE_WEAPON__GET_WEAPON_DAMAGE);
 		WEAPON.set_function("_SET_WEAPON_DAMAGE", LUA_NATIVE_WEAPON__SET_WEAPON_DAMAGE);
 		WEAPON.set_function("_GET_WEAPON_DIRT", LUA_NATIVE_WEAPON__GET_WEAPON_DIRT);
@@ -1464,8 +1470,8 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_LISTEN_PROJECTILE_HIT_EVENTS", LUA_NATIVE_WEAPON__LISTEN_PROJECTILE_HIT_EVENTS);
 		WEAPON.set_function("_GET_WEAPON_SCALE", LUA_NATIVE_WEAPON__GET_WEAPON_SCALE);
 		WEAPON.set_function("_SET_WEAPON_SCALE", LUA_NATIVE_WEAPON__SET_WEAPON_SCALE);
-		WEAPON.set_function("_0x58425FCA3D3A2D15", LUA_NATIVE_WEAPON__0x58425FCA3D3A2D15);
-		WEAPON.set_function("_0xEC97101A8F311282", LUA_NATIVE_WEAPON__0xEC97101A8F311282);
+		WEAPON.set_function("_GET_WEAPON_HAS_MULTIPLE_AMMO_TYPES", LUA_NATIVE_WEAPON__GET_WEAPON_HAS_MULTIPLE_AMMO_TYPES);
+		WEAPON.set_function("_GET_AMMO_RECOMMENDED_TYPE_FOR_WEAPON", LUA_NATIVE_WEAPON__GET_AMMO_RECOMMENDED_TYPE_FOR_WEAPON);
 		WEAPON.set_function("_GET_CURRENT_PED_WEAPON_AMMO_TYPE", LUA_NATIVE_WEAPON__GET_CURRENT_PED_WEAPON_AMMO_TYPE);
 		WEAPON.set_function("_GET_CURRENT_AMMO_TYPE_FROM_GUID", LUA_NATIVE_WEAPON__GET_CURRENT_AMMO_TYPE_FROM_GUID);
 		WEAPON.set_function("_IS_AMMO_TYPE_VALID_FOR_WEAPON", LUA_NATIVE_WEAPON__IS_AMMO_TYPE_VALID_FOR_WEAPON);
@@ -1474,21 +1480,21 @@ namespace Terminus::LuaJIT::Natives
 		WEAPON.set_function("_SET_AMMO_TYPE_FOR_PED_WEAPON_INVENTORY", LUA_NATIVE_WEAPON__SET_AMMO_TYPE_FOR_PED_WEAPON_INVENTORY);
 		WEAPON.set_function("_DISABLE_AMMO_TYPE_FOR_PED_WEAPON", LUA_NATIVE_WEAPON__DISABLE_AMMO_TYPE_FOR_PED_WEAPON);
 		WEAPON.set_function("_DISABLE_AMMO_TYPE_FOR_PED", LUA_NATIVE_WEAPON__DISABLE_AMMO_TYPE_FOR_PED);
-		WEAPON.set_function("_0xD63B4BA3A02A99E0", LUA_NATIVE_WEAPON__0xD63B4BA3A02A99E0);
+		WEAPON.set_function("_DISABLE_ALL_SPECIAL_AMMO_FOR_PED", LUA_NATIVE_WEAPON__DISABLE_ALL_SPECIAL_AMMO_FOR_PED);
 		WEAPON.set_function("_ENABLE_AMMO_TYPE_FOR_PED_WEAPON", LUA_NATIVE_WEAPON__ENABLE_AMMO_TYPE_FOR_PED_WEAPON);
 		WEAPON.set_function("_ENABLE_AMMO_TYPE_FOR_PED", LUA_NATIVE_WEAPON__ENABLE_AMMO_TYPE_FOR_PED);
-		WEAPON.set_function("_0x404514D231DB27A0", LUA_NATIVE_WEAPON__0x404514D231DB27A0);
+		WEAPON.set_function("_ENABLE_ALL_SPECIAL_AMMO_FOR_PED", LUA_NATIVE_WEAPON__ENABLE_ALL_SPECIAL_AMMO_FOR_PED);
 		WEAPON.set_function("_0xD53846B9C931C181", LUA_NATIVE_WEAPON__0xD53846B9C931C181);
 		WEAPON.set_function("_0x000FA7A4A8443AF7", LUA_NATIVE_WEAPON__0x000FA7A4A8443AF7);
 		WEAPON.set_function("_0xECBB26529A737EF6", LUA_NATIVE_WEAPON__0xECBB26529A737EF6);
 		WEAPON.set_function("_GET_WEAPON_ATTACH_POINT", LUA_NATIVE_WEAPON__GET_WEAPON_ATTACH_POINT);
-		WEAPON.set_function("_0x4823F13A21F51964", LUA_NATIVE_WEAPON__0x4823F13A21F51964);
+		WEAPON.set_function("_GET_AMMO_IN_PED_WEAPON_FROM_GUID", LUA_NATIVE_WEAPON__GET_AMMO_IN_PED_WEAPON_FROM_GUID);
 		WEAPON.set_function("SET_CURRENT_PED_WEAPON_BY_GUID", LUA_NATIVE_WEAPON_SET_CURRENT_PED_WEAPON_BY_GUID);
 		WEAPON.set_function("SET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID", LUA_NATIVE_WEAPON_SET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID);
 		WEAPON.set_function("_GET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID", LUA_NATIVE_WEAPON__GET_PLAYER_PED_QUICK_SWAP_WEAPON_BY_GUID);
-		WEAPON.set_function("_0x0DE0944ECCB3DF5D", LUA_NATIVE_WEAPON__0x0DE0944ECCB3DF5D);
-		WEAPON.set_function("_0x46D42883E873C1D7", LUA_NATIVE_WEAPON__0x46D42883E873C1D7);
+		WEAPON.set_function("_GET_IS_PED_TAKING_POISON_GAS_DAMAGE", LUA_NATIVE_WEAPON__GET_IS_PED_TAKING_POISON_GAS_DAMAGE);
+		WEAPON.set_function("_GET_NUM_PEDS_RESTRAINED_FROM_BOLAS", LUA_NATIVE_WEAPON__GET_NUM_PEDS_RESTRAINED_FROM_BOLAS);
 		WEAPON.set_function("_IS_TARGET_PED_CONSTRAINED_BY_PED_USING_BOLAS", LUA_NATIVE_WEAPON__IS_TARGET_PED_CONSTRAINED_BY_PED_USING_BOLAS);
-		WEAPON.set_function("_0x65DC4AC5B96614CB", LUA_NATIVE_WEAPON__0x65DC4AC5B96614CB);
+		WEAPON.set_function("_GET_DEFAULT_WEAPON_ATTACH_POINT", LUA_NATIVE_WEAPON__GET_DEFAULT_WEAPON_ATTACH_POINT);
 	}
 }

@@ -13,9 +13,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_VEHICLE_IS_IN_HURRY(vehicle, enabled);
 	}
 
-	static Vehicle LUA_NATIVE_VEHICLE_CREATE_VEHICLE(Hash ModelHashKey, float VecCoorsX, float VecCoorsY, float VecCoorsZ, float fVehicleHeading, bool RegisterAsNetworkObject, bool ScriptHostObject, bool bDontAutoCreateDraftAnimals, bool p8)
+	static Vehicle LUA_NATIVE_VEHICLE_CREATE_VEHICLE(Hash modelHash, float x, float y, float z, float heading, bool isNetwork, bool bScriptHostVeh, bool bDontAutoCreateDraftAnimals, bool p8)
 	{
-		auto retval = VEHICLE::CREATE_VEHICLE(ModelHashKey, VecCoorsX, VecCoorsY, VecCoorsZ, fVehicleHeading, RegisterAsNetworkObject, ScriptHostObject, bDontAutoCreateDraftAnimals, p8);
+		auto retval = VEHICLE::CREATE_VEHICLE(modelHash, x, y, z, heading, isNetwork, bScriptHostVeh, bDontAutoCreateDraftAnimals, p8);
 		return retval;
 	}
 
@@ -25,10 +25,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Vehicle LUA_NATIVE_VEHICLE_DELETE_VEHICLE(Vehicle VehicleIndex)
+	static Vehicle LUA_NATIVE_VEHICLE_DELETE_VEHICLE(Vehicle vehicle)
 	{
-		VEHICLE::DELETE_VEHICLE(&VehicleIndex);
-		return VehicleIndex;
+		VEHICLE::DELETE_VEHICLE(&vehicle);
+		return vehicle;
 	}
 
 	static Vehicle LUA_NATIVE_VEHICLE__FADE_AND_DESTROY_VEHICLE(Vehicle vehicle)
@@ -39,24 +39,24 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__IS_VEHICLE_FADING_OUT(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::_IS_VEHICLE_FADING_OUT(vehicle);
-		return retval;
+		auto retval = VEHICLE::_IS_VEHICLE_FADING_OUT(vehicle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ALLOW_HOMING_MISSLE_LOCKON(Vehicle VehicleIndex, bool bAllowHomingMissileLockon)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ALLOW_HOMING_MISSLE_LOCKON(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_ALLOW_HOMING_MISSLE_LOCKON(VehicleIndex, bAllowHomingMissileLockon);
+		VEHICLE::SET_VEHICLE_ALLOW_HOMING_MISSLE_LOCKON(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ALLOW_NO_PASSENGERS_LOCKON(Vehicle VehicleIndex, bool bAllowLockon)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ALLOW_NO_PASSENGERS_LOCKON(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_ALLOW_NO_PASSENGERS_LOCKON(VehicleIndex, bAllowLockon);
+		VEHICLE::SET_VEHICLE_ALLOW_NO_PASSENGERS_LOCKON(vehicle, toggle);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_MODEL(Vehicle VehicleIndex, Hash ModelHashKey)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_MODEL(Vehicle vehicle, Hash model)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_MODEL(VehicleIndex, ModelHashKey);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_MODEL(vehicle, model);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_ALL_VEHICLE_GENERATORS_DISABLED_FOR_VOLUME(Volume volume, bool toggle)
@@ -64,9 +64,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_ALL_VEHICLE_GENERATORS_DISABLED_FOR_VOLUME(volume, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_ALL_VEHICLE_GENERATORS_ACTIVE_IN_AREA(float VecMinCoorsX, float VecMinCoorsY, float VecMinCoorsZ, float VecMaxCoorsX, float VecMaxCoorsY, float VecMaxCoorsZ, bool bActive, bool bSyncOverNetwork)
+	static void LUA_NATIVE_VEHICLE_SET_ALL_VEHICLE_GENERATORS_ACTIVE_IN_AREA(float x1, float y1, float z1, float x2, float y2, float z2, bool p6, bool p7)
 	{
-		VEHICLE::SET_ALL_VEHICLE_GENERATORS_ACTIVE_IN_AREA(VecMinCoorsX, VecMinCoorsY, VecMinCoorsZ, VecMaxCoorsX, VecMaxCoorsY, VecMaxCoorsZ, bActive, bSyncOverNetwork);
+		VEHICLE::SET_ALL_VEHICLE_GENERATORS_ACTIVE_IN_AREA(x1, y1, z1, x2, y2, z2, p6, p7);
 	}
 
 	static void LUA_NATIVE_VEHICLE_SET_ALL_VEHICLE_GENERATORS_ACTIVE()
@@ -74,16 +74,16 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::SET_ALL_VEHICLE_GENERATORS_ACTIVE();
 	}
 
-	static bool LUA_NATIVE_VEHICLE_SET_VEHICLE_ON_GROUND_PROPERLY(Vehicle VehicleIndex, float hightSampleRangeUp)
+	static bool LUA_NATIVE_VEHICLE_SET_VEHICLE_ON_GROUND_PROPERLY(Vehicle vehicle, bool p1)
 	{
-		auto retval = (bool)VEHICLE::SET_VEHICLE_ON_GROUND_PROPERLY(VehicleIndex, hightSampleRangeUp);
-		return retval;
+		auto retval = VEHICLE::SET_VEHICLE_ON_GROUND_PROPERLY(vehicle, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_STOPPED(Vehicle VehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_STOPPED(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_STOPPED(VehicleIndex);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_STOPPED(vehicle);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_VEHICLE_GET_VEHICLE_NUMBER_OF_PASSENGERS(Vehicle vehicle)
@@ -92,30 +92,30 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_VEHICLE_GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS(Vehicle VehicleIndex)
+	static int LUA_NATIVE_VEHICLE_GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS(VehicleIndex);
+		auto retval = VEHICLE::GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS(vehicle);
 		return retval;
 	}
 
-	static int LUA_NATIVE_VEHICLE_GET_VEHICLE_MODEL_NUMBER_OF_SEATS(Hash VehicleModelHashKey)
+	static int LUA_NATIVE_VEHICLE_GET_VEHICLE_MODEL_NUMBER_OF_SEATS(Hash modelHash)
 	{
-		auto retval = VEHICLE::GET_VEHICLE_MODEL_NUMBER_OF_SEATS(VehicleModelHashKey);
+		auto retval = VEHICLE::GET_VEHICLE_MODEL_NUMBER_OF_SEATS(modelHash);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_SEAT_WARP_ONLY(Vehicle VehicleIndex, int seat)
+	static bool LUA_NATIVE_VEHICLE_IS_SEAT_WARP_ONLY(Vehicle vehicle, int seatIndex)
 	{
-		auto retval = (bool)VEHICLE::IS_SEAT_WARP_ONLY(VehicleIndex, seat);
-		return retval;
+		auto retval = VEHICLE::IS_SEAT_WARP_ONLY(vehicle, seatIndex);
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_VEHICLE__GET_VEHICLE_TURRET_SEAT(Vehicle vehicle, int seatIndex)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)VEHICLE::_GET_VEHICLE_TURRET_SEAT(vehicle, &seatIndex);
+		auto retval = VEHICLE::_GET_VEHICLE_TURRET_SEAT(vehicle, &seatIndex);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = seatIndex;
-
 		return return_values;
 	}
 
@@ -125,66 +125,66 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(float DensityMultiplier)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(float multiplier)
 	{
-		VEHICLE::SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(DensityMultiplier);
+		VEHICLE::SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(multiplier);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(float DensityMultiplier)
+	static void LUA_NATIVE_VEHICLE_SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(float multiplier)
 	{
-		VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(DensityMultiplier);
+		VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(multiplier);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(float DensityMultiplier)
+	static void LUA_NATIVE_VEHICLE_SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(float multiplier)
 	{
-		VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(DensityMultiplier);
+		VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(multiplier);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_DISABLE_RANDOM_TRAINS_THIS_FRAME(bool bVal)
+	static void LUA_NATIVE_VEHICLE_SET_DISABLE_RANDOM_TRAINS_THIS_FRAME(bool toggle)
 	{
-		VEHICLE::SET_DISABLE_RANDOM_TRAINS_THIS_FRAME(bVal);
+		VEHICLE::SET_DISABLE_RANDOM_TRAINS_THIS_FRAME(toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED(Vehicle VehicleIndex, int NewLockState)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED(Vehicle vehicle, int doorLockStatus)
 	{
-		VEHICLE::SET_VEHICLE_DOORS_LOCKED(VehicleIndex, NewLockState);
+		VEHICLE::SET_VEHICLE_DOORS_LOCKED(vehicle, doorLockStatus);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_INDIVIDUAL_DOORS_LOCKED(Vehicle VehicleIndex, int DoorIndex, int NewLockState)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_INDIVIDUAL_DOORS_LOCKED(Vehicle vehicle, int doorId, int doorLockStatus)
 	{
-		VEHICLE::SET_VEHICLE_INDIVIDUAL_DOORS_LOCKED(VehicleIndex, DoorIndex, NewLockState);
+		VEHICLE::SET_VEHICLE_INDIVIDUAL_DOORS_LOCKED(vehicle, doorId, doorLockStatus);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(Vehicle VehicleIndex, Player PlayerIndex, bool Locked)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(Vehicle vehicle, Player player, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(VehicleIndex, PlayerIndex, Locked);
+		VEHICLE::SET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(vehicle, player, toggle);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_GET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(Vehicle VehicleIndex, Player PlayerIndex)
+	static bool LUA_NATIVE_VEHICLE_GET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(Vehicle vehicle, Player player)
 	{
-		auto retval = (bool)VEHICLE::GET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(VehicleIndex, PlayerIndex);
-		return retval;
+		auto retval = VEHICLE::GET_VEHICLE_DOORS_LOCKED_FOR_PLAYER(vehicle, player);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED_FOR_ALL_PLAYERS(Vehicle VehicleIndex, bool Locked)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED_FOR_ALL_PLAYERS(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_DOORS_LOCKED_FOR_ALL_PLAYERS(VehicleIndex, Locked);
+		VEHICLE::SET_VEHICLE_DOORS_LOCKED_FOR_ALL_PLAYERS(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED_FOR_TEAM(Vehicle VehicleIndex, int TeamIndex, bool Locked)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_LOCKED_FOR_TEAM(Vehicle vehicle, int team, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_DOORS_LOCKED_FOR_TEAM(VehicleIndex, TeamIndex, Locked);
+		VEHICLE::SET_VEHICLE_DOORS_LOCKED_FOR_TEAM(vehicle, team, toggle);
 	}
 
 	static bool LUA_NATIVE_VEHICLE__GET_VEHICLE_DOORS_LOCKED_FOR_TEAM(Vehicle vehicle, int team)
 	{
-		auto retval = (bool)VEHICLE::_GET_VEHICLE_DOORS_LOCKED_FOR_TEAM(vehicle, team);
-		return retval;
+		auto retval = VEHICLE::_GET_VEHICLE_DOORS_LOCKED_FOR_TEAM(vehicle, team);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_EXPLODE_VEHICLE(Vehicle VehicleIndex, bool isAudible, bool isInvisible, Any p3, Any p4)
+	static void LUA_NATIVE_VEHICLE_EXPLODE_VEHICLE(Vehicle vehicle, bool isAudible, bool isInvisible, Any p3, Any p4)
 	{
-		VEHICLE::EXPLODE_VEHICLE(VehicleIndex, isAudible, isInvisible, p3, p4);
+		VEHICLE::EXPLODE_VEHICLE(vehicle, isAudible, isInvisible, p3, p4);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x750D42C013F64AE7(Any p0, Any p1)
@@ -217,9 +217,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0xD21A3D421E7F09F7(p0, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0xA13028E22564A1BD(Any p0, Any p1)
+	static void LUA_NATIVE_VEHICLE__SET_VEHICLE_STOP_DISTANCE_BUFFER(Vehicle vehicle, float bufferDistance)
 	{
-		VEHICLE::_0xA13028E22564A1BD(p0, p1);
+		VEHICLE::_SET_VEHICLE_STOP_DISTANCE_BUFFER(vehicle, bufferDistance);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x485B05EF05B9AEE9(Any p0, Any p1)
@@ -227,9 +227,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x485B05EF05B9AEE9(p0, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_BOAT_ANCHOR(Vehicle VehicleIndex, bool AnchoredFlag)
+	static void LUA_NATIVE_VEHICLE_SET_BOAT_ANCHOR(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_BOAT_ANCHOR(VehicleIndex, AnchoredFlag);
+		VEHICLE::SET_BOAT_ANCHOR(vehicle, toggle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x6B53F4B811E583D2(Vehicle vehicle, bool toggle)
@@ -237,30 +237,30 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x6B53F4B811E583D2(vehicle, toggle);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_CAN_ANCHOR_BOAT_HERE(Vehicle VehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_CAN_ANCHOR_BOAT_HERE(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::CAN_ANCHOR_BOAT_HERE(VehicleIndex);
-		return retval;
+		auto retval = VEHICLE::CAN_ANCHOR_BOAT_HERE(vehicle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_BOAT_REMAINS_ANCHORED_WHILE_PLAYER_IS_DRIVER(Vehicle VehicleIndex, bool ForcePlayerBoatAnchorFlag, bool p2)
+	static void LUA_NATIVE_VEHICLE_SET_BOAT_REMAINS_ANCHORED_WHILE_PLAYER_IS_DRIVER(Vehicle vehicle, bool p1, bool p2)
 	{
-		VEHICLE::SET_BOAT_REMAINS_ANCHORED_WHILE_PLAYER_IS_DRIVER(VehicleIndex, ForcePlayerBoatAnchorFlag, p2);
+		VEHICLE::SET_BOAT_REMAINS_ANCHORED_WHILE_PLAYER_IS_DRIVER(vehicle, p1, p2);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_FORCE_LOW_LOD_ANCHOR_MODE(Vehicle VehicleIndex, bool ForcePlayerLowLodAnchorFlag)
+	static void LUA_NATIVE_VEHICLE_SET_FORCE_LOW_LOD_ANCHOR_MODE(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_FORCE_LOW_LOD_ANCHOR_MODE(VehicleIndex, ForcePlayerLowLodAnchorFlag);
+		VEHICLE::SET_FORCE_LOW_LOD_ANCHOR_MODE(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_BOAT_LOW_LOD_ANCHOR_DISTANCE(Vehicle VehicleIndex, float LodDistance)
+	static void LUA_NATIVE_VEHICLE_SET_BOAT_LOW_LOD_ANCHOR_DISTANCE(Vehicle vehicle, float value)
 	{
-		VEHICLE::SET_BOAT_LOW_LOD_ANCHOR_DISTANCE(VehicleIndex, LodDistance);
+		VEHICLE::SET_BOAT_LOW_LOD_ANCHOR_DISTANCE(vehicle, value);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_BOAT_SINKS_WHEN_WRECKED(Vehicle VehicleIndex, bool ShouldSink)
+	static void LUA_NATIVE_VEHICLE_SET_BOAT_SINKS_WHEN_WRECKED(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_BOAT_SINKS_WHEN_WRECKED(VehicleIndex, ShouldSink);
+		VEHICLE::SET_BOAT_SINKS_WHEN_WRECKED(vehicle, toggle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_FORCE_HIGH_LOD_VEHICLE(Vehicle vehicle, bool p1)
@@ -278,33 +278,33 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x9E8711C81AA17876(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STRONG(Vehicle VehicleIndex, bool StrongFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STRONG(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_STRONG(VehicleIndex, StrongFlag);
+		VEHICLE::SET_VEHICLE_STRONG(vehicle, toggle);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_SEAT_FREE(Vehicle VehicleIndex, int seat)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_SEAT_FREE(Vehicle vehicle, int seatIndex)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_SEAT_FREE(VehicleIndex, seat);
+		auto retval = VEHICLE::IS_VEHICLE_SEAT_FREE(vehicle, seatIndex);
+		return (bool)retval;
+	}
+
+	static Ped LUA_NATIVE_VEHICLE_GET_PED_IN_VEHICLE_SEAT(Vehicle vehicle, int seatIndex)
+	{
+		auto retval = VEHICLE::GET_PED_IN_VEHICLE_SEAT(vehicle, seatIndex);
 		return retval;
 	}
 
-	static Ped LUA_NATIVE_VEHICLE_GET_PED_IN_VEHICLE_SEAT(Vehicle VehicleIndex, int seat)
+	static Ped LUA_NATIVE_VEHICLE_GET_LAST_PED_IN_VEHICLE_SEAT(Vehicle vehicle, int seatIndex)
 	{
-		auto retval = VEHICLE::GET_PED_IN_VEHICLE_SEAT(VehicleIndex, seat);
-		return retval;
-	}
-
-	static Ped LUA_NATIVE_VEHICLE_GET_LAST_PED_IN_VEHICLE_SEAT(Vehicle VehicleIndex, int seat)
-	{
-		auto retval = VEHICLE::GET_LAST_PED_IN_VEHICLE_SEAT(VehicleIndex, seat);
+		auto retval = VEHICLE::GET_LAST_PED_IN_VEHICLE_SEAT(vehicle, seatIndex);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE_IS_DRAFT_VEHICLE(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::IS_DRAFT_VEHICLE(vehicle);
-		return retval;
+		auto retval = VEHICLE::IS_DRAFT_VEHICLE(vehicle);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_VEHICLE__GET_PED_IN_DRAFT_HARNESS(Vehicle vehicle, int harnessId)
@@ -313,25 +313,25 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_FORWARD_SPEED(Vehicle VehicleIndex, float CarSpeed)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_FORWARD_SPEED(Vehicle vehicle, float speed)
 	{
-		VEHICLE::SET_VEHICLE_FORWARD_SPEED(VehicleIndex, CarSpeed);
+		VEHICLE::SET_VEHICLE_FORWARD_SPEED(vehicle, speed);
 	}
 
-	static void LUA_NATIVE_VEHICLE_BRING_VEHICLE_TO_HALT(Vehicle VehicleIndex, float StoppingDistance, int nTimeToStopFor, bool ControlVerticalVelocity)
+	static void LUA_NATIVE_VEHICLE_BRING_VEHICLE_TO_HALT(Vehicle vehicle, float distance, int duration, bool unknown)
 	{
-		VEHICLE::BRING_VEHICLE_TO_HALT(VehicleIndex, StoppingDistance, nTimeToStopFor, ControlVerticalVelocity);
+		VEHICLE::BRING_VEHICLE_TO_HALT(vehicle, distance, duration, unknown);
 	}
 
 	static bool LUA_NATIVE_VEHICLE__IS_VEHICLE_BROUGHT_TO_HALT(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::_IS_VEHICLE_BROUGHT_TO_HALT(vehicle);
-		return retval;
+		auto retval = VEHICLE::_IS_VEHICLE_BROUGHT_TO_HALT(vehicle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_STOP_BRINGING_VEHICLE_TO_HALT(Vehicle VehicleIndex)
+	static void LUA_NATIVE_VEHICLE_STOP_BRINGING_VEHICLE_TO_HALT(Vehicle vehicle)
 	{
-		VEHICLE::STOP_BRINGING_VEHICLE_TO_HALT(VehicleIndex);
+		VEHICLE::STOP_BRINGING_VEHICLE_TO_HALT(vehicle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0xE12F5ED49F44D40D(Any p0)
@@ -339,24 +339,24 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0xE12F5ED49F44D40D(p0);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0xF6E3D38869D0F7AD(Any p0)
+	static void LUA_NATIVE_VEHICLE__SET_CARGO_COMPARTMENT_OPEN(Vehicle vehicle)
 	{
-		VEHICLE::_0xF6E3D38869D0F7AD(p0);
+		VEHICLE::_SET_CARGO_COMPARTMENT_OPEN(vehicle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_SHUT(Vehicle VehicleIndex, bool bShutInstantly)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_SHUT(Vehicle vehicle, bool closeInstantly)
 	{
-		VEHICLE::SET_VEHICLE_DOORS_SHUT(VehicleIndex, bShutInstantly);
+		VEHICLE::SET_VEHICLE_DOORS_SHUT(vehicle, closeInstantly);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_TYRES_CAN_BURST(Vehicle VehicleIndex, bool CanBurstTyresFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_TYRES_CAN_BURST(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_TYRES_CAN_BURST(VehicleIndex, CanBurstTyresFlag);
+		VEHICLE::SET_VEHICLE_TYRES_CAN_BURST(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_WHEELS_CAN_BREAK(Vehicle VehicleIndex, bool CanBreakWheelsFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_WHEELS_CAN_BREAK(Vehicle vehicle, bool enabled)
 	{
-		VEHICLE::SET_VEHICLE_WHEELS_CAN_BREAK(VehicleIndex, CanBreakWheelsFlag);
+		VEHICLE::SET_VEHICLE_WHEELS_CAN_BREAK(vehicle, enabled);
 	}
 
 	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_TO_OPEN_AT_ANY_DISTANCE(Vehicle vehicle, bool toggle)
@@ -364,14 +364,14 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::SET_VEHICLE_DOORS_TO_OPEN_AT_ANY_DISTANCE(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_OPEN(Vehicle VehicleIndex, int DoorNumber, bool SwingFree, bool Instant)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_OPEN(Vehicle vehicle, int doorId, bool loose, bool openInstantly)
 	{
-		VEHICLE::SET_VEHICLE_DOOR_OPEN(VehicleIndex, DoorNumber, SwingFree, Instant);
+		VEHICLE::SET_VEHICLE_DOOR_OPEN(vehicle, doorId, loose, openInstantly);
 	}
 
-	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLE_WINDOW(Vehicle VehicleIndex, int WindowNumber)
+	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLE_WINDOW(Vehicle vehicle, int windowIndex)
 	{
-		VEHICLE::REMOVE_VEHICLE_WINDOW(VehicleIndex, WindowNumber);
+		VEHICLE::REMOVE_VEHICLE_WINDOW(vehicle, windowIndex);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x8878FF3EEE2868A9(Any p0, Any p1)
@@ -389,14 +389,14 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_VEHICLE_MUD_LEVEL(vehicle, mudLevel);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_LIGHTS(Vehicle VehicleIndex, int CarLightSetting)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_LIGHTS(Vehicle vehicle, int state)
 	{
-		VEHICLE::SET_VEHICLE_LIGHTS(VehicleIndex, CarLightSetting);
+		VEHICLE::SET_VEHICLE_LIGHTS(vehicle, state);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_RANDOM_TRAINS(bool RandomTrainsFlag)
+	static void LUA_NATIVE_VEHICLE_SET_RANDOM_TRAINS(bool toggle)
 	{
-		VEHICLE::SET_RANDOM_TRAINS(RandomTrainsFlag);
+		VEHICLE::SET_RANDOM_TRAINS(toggle);
 	}
 
 	static int LUA_NATIVE_VEHICLE__0x331CBD247FC5DAA8(Hash configHash, float x, float y, float z, bool direction, bool p5)
@@ -407,8 +407,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__0x0516FAE561276EFC(int trackIndex)
 	{
-		auto retval = (bool)VEHICLE::_0x0516FAE561276EFC(trackIndex);
-		return retval;
+		auto retval = VEHICLE::_0x0516FAE561276EFC(trackIndex);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_VEHICLE__GET_TRAIN_TRACK_FROM_TRAIN_VEHICLE(Vehicle train)
@@ -438,9 +438,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x6B34BE961F639E21(trackIndex, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0xE6BD7DD3FD474415(Vehicle train, bool p1)
+	static void LUA_NATIVE_VEHICLE__SET_TRAIN_COLLISION_AVOIDANCE_ENABLED(Vehicle train, bool toggle)
 	{
-		VEHICLE::_0xE6BD7DD3FD474415(train, p1);
+		VEHICLE::_SET_TRAIN_COLLISION_AVOIDANCE_ENABLED(train, toggle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x615B3B8E73634509(int trackIndex, float p1)
@@ -480,8 +480,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__DOES_TRAIN_EXIST_ON_TRACK(int trackIndex)
 	{
-		auto retval = (bool)VEHICLE::_DOES_TRAIN_EXIST_ON_TRACK(trackIndex);
-		return retval;
+		auto retval = VEHICLE::_DOES_TRAIN_EXIST_ON_TRACK(trackIndex);
+		return (bool)retval;
 	}
 
 	static Vector3 LUA_NATIVE_VEHICLE__GET_TRAIN_POSITION_ON_TRACK(int trackIndex)
@@ -492,8 +492,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__0xB4241AD8F5AEE9ED(int trackIndex)
 	{
-		auto retval = (bool)VEHICLE::_0xB4241AD8F5AEE9ED(trackIndex);
-		return retval;
+		auto retval = VEHICLE::_0xB4241AD8F5AEE9ED(trackIndex);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__0xA230A5DDE12ED374(Any p0)
@@ -516,10 +516,10 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x718EB706B6E998A0(trackIndex);
 	}
 
-	static bool LUA_NATIVE_VEHICLE__0xF05DFAF1ADFEF2CD(Hash trainConfig, float x, float y, float z, bool direction, bool p5)
+	static bool LUA_NATIVE_VEHICLE__IS_POSITION_VALID_FOR_TRAIN(Hash trainConfig, float x, float y, float z, bool direction, bool p5)
 	{
-		auto retval = (bool)VEHICLE::_0xF05DFAF1ADFEF2CD(trainConfig, x, y, z, direction, p5);
-		return retval;
+		auto retval = VEHICLE::_IS_POSITION_VALID_FOR_TRAIN(trainConfig, x, y, z, direction, p5);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_VEHICLE__0xD1DF5E54F4ACBE1A(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6)
@@ -598,9 +598,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::DELETE_ALL_TRAINS();
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x0E558D3A49D759D6(Any p0, Any p1)
+	static int LUA_NATIVE_VEHICLE__GET_ALL_WAGON_PASSENGERS(Vehicle wagon, ItemSet itemSet)
 	{
-		auto retval = VEHICLE::_0x0E558D3A49D759D6(p0, p1);
+		auto retval = VEHICLE::_GET_ALL_WAGON_PASSENGERS(wagon, itemSet);
 		return retval;
 	}
 
@@ -614,9 +614,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x68830738A6BFB370(p0, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_TRAIN_SPEED(Vehicle VehicleIndex, float NewTrainSpeed)
+	static void LUA_NATIVE_VEHICLE_SET_TRAIN_SPEED(Vehicle train, float speed)
 	{
-		VEHICLE::SET_TRAIN_SPEED(VehicleIndex, NewTrainSpeed);
+		VEHICLE::SET_TRAIN_SPEED(train, speed);
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_TRAIN_MAX_SPEED(Vehicle train, float speed)
@@ -624,9 +624,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_TRAIN_MAX_SPEED(train, speed);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_TRAIN_CRUISE_SPEED(Vehicle VehicleIndex, float NewTrainCruiseSpeed)
+	static void LUA_NATIVE_VEHICLE_SET_TRAIN_CRUISE_SPEED(Vehicle train, float speed)
 	{
-		VEHICLE::SET_TRAIN_CRUISE_SPEED(VehicleIndex, NewTrainCruiseSpeed);
+		VEHICLE::SET_TRAIN_CRUISE_SPEED(train, speed);
 	}
 
 	static int LUA_NATIVE_VEHICLE__GET_TRAIN_CARRIAGE_TRAILER_NUMBER(Vehicle train)
@@ -670,8 +670,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE_IS_TRAIN_WAITING_AT_STATION(Vehicle train)
 	{
-		auto retval = (bool)VEHICLE::IS_TRAIN_WAITING_AT_STATION(train);
-		return retval;
+		auto retval = VEHICLE::IS_TRAIN_WAITING_AT_STATION(train);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_TRAIN_HALT(Vehicle train)
@@ -684,109 +684,109 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_TRAIN_LEAVE_STATION(train);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_RANDOM_BOATS(bool RandomBoatsFlag)
+	static void LUA_NATIVE_VEHICLE_SET_RANDOM_BOATS(bool toggle)
 	{
-		VEHICLE::SET_RANDOM_BOATS(RandomBoatsFlag);
+		VEHICLE::SET_RANDOM_BOATS(toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_RECORDING(int FileNumber, sol::stack_object pRecordingName)
+	static void LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_RECORDING(int recording, sol::stack_object script)
 	{
-		VEHICLE::REQUEST_VEHICLE_RECORDING(FileNumber, pRecordingName.is<const char*>() ? pRecordingName.as<const char*>() : nullptr);
+		VEHICLE::REQUEST_VEHICLE_RECORDING(recording, script.is<const char*>() ? script.as<const char*>() : nullptr);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_HAS_VEHICLE_RECORDING_BEEN_LOADED(int FileNumber, sol::stack_object pRecordingName)
+	static bool LUA_NATIVE_VEHICLE_HAS_VEHICLE_RECORDING_BEEN_LOADED(int recording, sol::stack_object script)
 	{
-		auto retval = (bool)VEHICLE::HAS_VEHICLE_RECORDING_BEEN_LOADED(FileNumber, pRecordingName.is<const char*>() ? pRecordingName.as<const char*>() : nullptr);
+		auto retval = VEHICLE::HAS_VEHICLE_RECORDING_BEEN_LOADED(recording, script.is<const char*>() ? script.as<const char*>() : nullptr);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLE_RECORDING(Any p0, uintptr_t p1)
+	{
+		VEHICLE::REMOVE_VEHICLE_RECORDING(p0, reinterpret_cast<void*>(p1));
+	}
+
+	static Vector3 LUA_NATIVE_VEHICLE_GET_POSITION_OF_VEHICLE_RECORDING_AT_TIME(int recording, float time, sol::stack_object script)
+	{
+		auto retval = VEHICLE::GET_POSITION_OF_VEHICLE_RECORDING_AT_TIME(recording, time, script.is<const char*>() ? script.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLE_RECORDING(int FileNumber, sol::stack_object pRecordingName)
+	static Vector3 LUA_NATIVE_VEHICLE_GET_ROTATION_OF_VEHICLE_RECORDING_AT_TIME(int recording, float time, sol::stack_object script)
 	{
-		VEHICLE::REMOVE_VEHICLE_RECORDING(FileNumber, pRecordingName.is<const char*>() ? pRecordingName.as<const char*>() : nullptr);
-	}
-
-	static Vector3 LUA_NATIVE_VEHICLE_GET_POSITION_OF_VEHICLE_RECORDING_AT_TIME(int iRecordingNumber, float fTime, sol::stack_object pRecordingName)
-	{
-		auto retval = VEHICLE::GET_POSITION_OF_VEHICLE_RECORDING_AT_TIME(iRecordingNumber, fTime, pRecordingName.is<const char*>() ? pRecordingName.as<const char*>() : nullptr);
+		auto retval = VEHICLE::GET_ROTATION_OF_VEHICLE_RECORDING_AT_TIME(recording, time, script.is<const char*>() ? script.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_VEHICLE_GET_ROTATION_OF_VEHICLE_RECORDING_AT_TIME(int iRecordingNumber, float fTime, sol::stack_object pRecordingName)
+	static float LUA_NATIVE_VEHICLE_GET_TIME_POSITION_IN_RECORDING(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::GET_ROTATION_OF_VEHICLE_RECORDING_AT_TIME(iRecordingNumber, fTime, pRecordingName.is<const char*>() ? pRecordingName.as<const char*>() : nullptr);
+		auto retval = VEHICLE::GET_TIME_POSITION_IN_RECORDING(vehicle);
 		return retval;
 	}
 
-	static float LUA_NATIVE_VEHICLE_GET_TIME_POSITION_IN_RECORDING(Vehicle VehicleIndex)
+	static void LUA_NATIVE_VEHICLE_START_PLAYBACK_RECORDED_VEHICLE(Vehicle vehicle, int recording, sol::stack_object script, bool p3)
 	{
-		auto retval = VEHICLE::GET_TIME_POSITION_IN_RECORDING(VehicleIndex);
+		VEHICLE::START_PLAYBACK_RECORDED_VEHICLE(vehicle, recording, script.is<const char*>() ? script.as<const char*>() : nullptr, p3);
+	}
+
+	static void LUA_NATIVE_VEHICLE_FORCE_PLAYBACK_RECORDED_VEHICLE_UPDATE(Vehicle vehicle, bool p1)
+	{
+		VEHICLE::FORCE_PLAYBACK_RECORDED_VEHICLE_UPDATE(vehicle, p1);
+	}
+
+	static void LUA_NATIVE_VEHICLE_STOP_PLAYBACK_RECORDED_VEHICLE(Vehicle vehicle)
+	{
+		VEHICLE::STOP_PLAYBACK_RECORDED_VEHICLE(vehicle);
+	}
+
+	static bool LUA_NATIVE_VEHICLE_IS_PLAYBACK_GOING_ON_FOR_VEHICLE(Vehicle vehicle)
+	{
+		auto retval = VEHICLE::IS_PLAYBACK_GOING_ON_FOR_VEHICLE(vehicle);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_VEHICLE_IS_PLAYBACK_USING_AI_GOING_ON_FOR_VEHICLE(Vehicle vehicle)
+	{
+		auto retval = VEHICLE::IS_PLAYBACK_USING_AI_GOING_ON_FOR_VEHICLE(vehicle);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_VEHICLE_SET_PLAYBACK_SPEED(Vehicle vehicle, float speed)
+	{
+		VEHICLE::SET_PLAYBACK_SPEED(vehicle, speed);
+	}
+
+	static void LUA_NATIVE_VEHICLE_SKIP_TIME_IN_PLAYBACK_RECORDED_VEHICLE(Vehicle vehicle, float time)
+	{
+		VEHICLE::SKIP_TIME_IN_PLAYBACK_RECORDED_VEHICLE(vehicle, time);
+	}
+
+	static Vehicle LUA_NATIVE_VEHICLE_GET_CLOSEST_VEHICLE(float x, float y, float z, float radius, Hash modelHash, int flags)
+	{
+		auto retval = VEHICLE::GET_CLOSEST_VEHICLE(x, y, z, radius, modelHash, flags);
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_START_PLAYBACK_RECORDED_VEHICLE(Vehicle VehicleIndex, int FileNumber, sol::stack_object pRecordingName, bool DoPlaceOnRoadAdjustment)
+	static Vehicle LUA_NATIVE_VEHICLE_GET_TRAIN_CARRIAGE(Vehicle train, int trailerNumber)
 	{
-		VEHICLE::START_PLAYBACK_RECORDED_VEHICLE(VehicleIndex, FileNumber, pRecordingName.is<const char*>() ? pRecordingName.as<const char*>() : nullptr, DoPlaceOnRoadAdjustment);
-	}
-
-	static void LUA_NATIVE_VEHICLE_FORCE_PLAYBACK_RECORDED_VEHICLE_UPDATE(Vehicle VehicleIndex, bool DoPlaceOnRoadAdjustment)
-	{
-		VEHICLE::FORCE_PLAYBACK_RECORDED_VEHICLE_UPDATE(VehicleIndex, DoPlaceOnRoadAdjustment);
-	}
-
-	static void LUA_NATIVE_VEHICLE_STOP_PLAYBACK_RECORDED_VEHICLE(Vehicle VehicleIndex)
-	{
-		VEHICLE::STOP_PLAYBACK_RECORDED_VEHICLE(VehicleIndex);
-	}
-
-	static bool LUA_NATIVE_VEHICLE_IS_PLAYBACK_GOING_ON_FOR_VEHICLE(Vehicle VehicleIndex)
-	{
-		auto retval = (bool)VEHICLE::IS_PLAYBACK_GOING_ON_FOR_VEHICLE(VehicleIndex);
+		auto retval = VEHICLE::GET_TRAIN_CARRIAGE(train, trailerNumber);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_PLAYBACK_USING_AI_GOING_ON_FOR_VEHICLE(Vehicle VehicleIndex)
+	static Vehicle LUA_NATIVE_VEHICLE_DELETE_MISSION_TRAIN(Vehicle train)
 	{
-		auto retval = (bool)VEHICLE::IS_PLAYBACK_USING_AI_GOING_ON_FOR_VEHICLE(VehicleIndex);
-		return retval;
+		VEHICLE::DELETE_MISSION_TRAIN(&train);
+		return train;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_PLAYBACK_SPEED(Vehicle VehicleIndex, float PlaybackSpeed)
+	static Vehicle LUA_NATIVE_VEHICLE_SET_MISSION_TRAIN_AS_NO_LONGER_NEEDED(Vehicle train, int flags)
 	{
-		VEHICLE::SET_PLAYBACK_SPEED(VehicleIndex, PlaybackSpeed);
+		VEHICLE::SET_MISSION_TRAIN_AS_NO_LONGER_NEEDED(&train, flags);
+		return train;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SKIP_TIME_IN_PLAYBACK_RECORDED_VEHICLE(Vehicle VehicleIndex, float TimeSkip)
+	static void LUA_NATIVE_VEHICLE_SET_MISSION_TRAIN_COORDS(Vehicle train, float x, float y, float z)
 	{
-		VEHICLE::SKIP_TIME_IN_PLAYBACK_RECORDED_VEHICLE(VehicleIndex, TimeSkip);
-	}
-
-	static Vehicle LUA_NATIVE_VEHICLE_GET_CLOSEST_VEHICLE(float CentreX, float CentreY, float CentreZ, float Radius, Hash VehicleModelHashKey, int SearchFlags)
-	{
-		auto retval = VEHICLE::GET_CLOSEST_VEHICLE(CentreX, CentreY, CentreZ, Radius, VehicleModelHashKey, SearchFlags);
-		return retval;
-	}
-
-	static Vehicle LUA_NATIVE_VEHICLE_GET_TRAIN_CARRIAGE(Vehicle TrainEngineIndex, int CarriageNumber)
-	{
-		auto retval = VEHICLE::GET_TRAIN_CARRIAGE(TrainEngineIndex, CarriageNumber);
-		return retval;
-	}
-
-	static Vehicle LUA_NATIVE_VEHICLE_DELETE_MISSION_TRAIN(Vehicle TrainIndex)
-	{
-		VEHICLE::DELETE_MISSION_TRAIN(&TrainIndex);
-		return TrainIndex;
-	}
-
-	static Vehicle LUA_NATIVE_VEHICLE_SET_MISSION_TRAIN_AS_NO_LONGER_NEEDED(Vehicle TrainIndex, int iFlags)
-	{
-		VEHICLE::SET_MISSION_TRAIN_AS_NO_LONGER_NEEDED(&TrainIndex, iFlags);
-		return TrainIndex;
-	}
-
-	static void LUA_NATIVE_VEHICLE_SET_MISSION_TRAIN_COORDS(Vehicle TrainIndex, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ)
-	{
-		VEHICLE::SET_MISSION_TRAIN_COORDS(TrainIndex, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ);
+		VEHICLE::SET_MISSION_TRAIN_COORDS(train, x, y, z);
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_MISSION_TRAIN_WARP_TO_COORDS(Vehicle train, float x, float y, float z, bool direction)
@@ -801,76 +801,76 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__IS_THIS_MODEL_A_DRAFT_VEHICLE(Hash model)
 	{
-		auto retval = (bool)VEHICLE::_IS_THIS_MODEL_A_DRAFT_VEHICLE(model);
-		return retval;
+		auto retval = VEHICLE::_IS_THIS_MODEL_A_DRAFT_VEHICLE(model);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_THIS_MODEL_A_BOAT(Hash VehicleModelHashKey)
+	static bool LUA_NATIVE_VEHICLE_IS_THIS_MODEL_A_BOAT(Hash model)
 	{
-		auto retval = (bool)VEHICLE::IS_THIS_MODEL_A_BOAT(VehicleModelHashKey);
-		return retval;
+		auto retval = VEHICLE::IS_THIS_MODEL_A_BOAT(model);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_THIS_MODEL_A_TRAIN(Hash VehicleModelHashKey)
+	static bool LUA_NATIVE_VEHICLE_IS_THIS_MODEL_A_TRAIN(Hash model)
 	{
-		auto retval = (bool)VEHICLE::IS_THIS_MODEL_A_TRAIN(VehicleModelHashKey);
-		return retval;
+		auto retval = VEHICLE::IS_THIS_MODEL_A_TRAIN(model);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BE_TARGETTED(Vehicle VehicleIndex, bool CanBeTargettedFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BE_TARGETTED(Vehicle vehicle, bool state)
 	{
-		VEHICLE::SET_VEHICLE_CAN_BE_TARGETTED(VehicleIndex, CanBeTargettedFlag);
+		VEHICLE::SET_VEHICLE_CAN_BE_TARGETTED(vehicle, state);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_DONT_ALLOW_PLAYER_TO_ENTER_VEHICLE_IF_LOCKED_FOR_PLAYER(Vehicle VehicleIndex, bool DontAllowPlayerToEnter)
+	static void LUA_NATIVE_VEHICLE_SET_DONT_ALLOW_PLAYER_TO_ENTER_VEHICLE_IF_LOCKED_FOR_PLAYER(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_DONT_ALLOW_PLAYER_TO_ENTER_VEHICLE_IF_LOCKED_FOR_PLAYER(VehicleIndex, DontAllowPlayerToEnter);
+		VEHICLE::SET_DONT_ALLOW_PLAYER_TO_ENTER_VEHICLE_IF_LOCKED_FOR_PLAYER(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED(Vehicle VehicleIndex, bool VisibleDamageFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED(Vehicle vehicle, bool state)
 	{
-		VEHICLE::SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED(VehicleIndex, VisibleDamageFlag);
+		VEHICLE::SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED(vehicle, state);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HAS_UNBREAKABLE_LIGHTS(Vehicle VehicleIndex, bool UnbreakableLightFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HAS_UNBREAKABLE_LIGHTS(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_HAS_UNBREAKABLE_LIGHTS(VehicleIndex, UnbreakableLightFlag);
+		VEHICLE::SET_VEHICLE_HAS_UNBREAKABLE_LIGHTS(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_RESPECTS_LOCKS_WHEN_HAS_DRIVER(Vehicle VehicleIndex, bool RespectLocks)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_RESPECTS_LOCKS_WHEN_HAS_DRIVER(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_RESPECTS_LOCKS_WHEN_HAS_DRIVER(VehicleIndex, RespectLocks);
+		VEHICLE::SET_VEHICLE_RESPECTS_LOCKS_WHEN_HAS_DRIVER(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_EJECT_PASSENGERS_IF_LOCKED(Vehicle VehicleIndex, bool RespectLocks)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_EJECT_PASSENGERS_IF_LOCKED(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_CAN_EJECT_PASSENGERS_IF_LOCKED(VehicleIndex, RespectLocks);
+		VEHICLE::SET_VEHICLE_CAN_EJECT_PASSENGERS_IF_LOCKED(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DIRT_LEVEL(Vehicle VehicleIndex, float DirtLevel)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DIRT_LEVEL(Vehicle vehicle, float dirtLevel)
 	{
-		VEHICLE::SET_VEHICLE_DIRT_LEVEL(VehicleIndex, DirtLevel);
+		VEHICLE::SET_VEHICLE_DIRT_LEVEL(vehicle, dirtLevel);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_DOOR_FULLY_OPEN(Vehicle VehicleIndex, int DoorNumber)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_DOOR_FULLY_OPEN(Vehicle vehicle, int doorId)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_DOOR_FULLY_OPEN(VehicleIndex, DoorNumber);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_DOOR_FULLY_OPEN(vehicle, doorId);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ENGINE_ON(Vehicle VehicleIndex, bool EngineOnFlag, bool bNoDelay)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ENGINE_ON(Vehicle vehicle, bool value, bool instantly)
 	{
-		VEHICLE::SET_VEHICLE_ENGINE_ON(VehicleIndex, EngineOnFlag, bNoDelay);
+		VEHICLE::SET_VEHICLE_ENGINE_ON(vehicle, value, instantly);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_UNDRIVEABLE(Vehicle VehicleIndex, bool UnDriveableFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_UNDRIVEABLE(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_UNDRIVEABLE(VehicleIndex, UnDriveableFlag);
+		VEHICLE::SET_VEHICLE_UNDRIVEABLE(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_PROVIDES_COVER(Vehicle VehicleIndex, bool ProvidesCoverFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_PROVIDES_COVER(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_PROVIDES_COVER(VehicleIndex, ProvidesCoverFlag);
+		VEHICLE::SET_VEHICLE_PROVIDES_COVER(vehicle, toggle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x3053064F909B5F42(Any p0, Any p1)
@@ -878,86 +878,86 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x3053064F909B5F42(p0, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_CONTROL(Vehicle VehicleIndex, int DoorNumber, int DoorStatus, float AngleRatio)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_CONTROL(Vehicle vehicle, int doorId, int speed, float angle)
 	{
-		VEHICLE::SET_VEHICLE_DOOR_CONTROL(VehicleIndex, DoorNumber, DoorStatus, AngleRatio);
+		VEHICLE::SET_VEHICLE_DOOR_CONTROL(vehicle, doorId, speed, angle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_LATCHED(Vehicle VehicleIndex, int DoorNumber, bool SetLatched, bool WillAutoLatch, bool bApplyForceForDoorClosed)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_LATCHED(Vehicle vehicle, int doorId, bool p2, bool p3, bool p4)
 	{
-		VEHICLE::SET_VEHICLE_DOOR_LATCHED(VehicleIndex, DoorNumber, SetLatched, WillAutoLatch, bApplyForceForDoorClosed);
+		VEHICLE::SET_VEHICLE_DOOR_LATCHED(vehicle, doorId, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_SHUT(Vehicle VehicleIndex, int DoorNumber, bool bShutInstantly)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_SHUT(Vehicle vehicle, int doorId, bool closeInstantly)
 	{
-		VEHICLE::SET_VEHICLE_DOOR_SHUT(VehicleIndex, DoorNumber, bShutInstantly);
+		VEHICLE::SET_VEHICLE_DOOR_SHUT(vehicle, doorId, closeInstantly);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_BROKEN(Vehicle VehicleIndex, int DoorNumber, bool bDissapear)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DOOR_BROKEN(Vehicle vehicle, int doorId, bool deleteDoor)
 	{
-		VEHICLE::SET_VEHICLE_DOOR_BROKEN(VehicleIndex, DoorNumber, bDissapear);
+		VEHICLE::SET_VEHICLE_DOOR_BROKEN(vehicle, doorId, deleteDoor);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BREAK(Vehicle VehicleIndex, bool bAllowBreaking)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BREAK(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_CAN_BREAK(VehicleIndex, bAllowBreaking);
+		VEHICLE::SET_VEHICLE_CAN_BREAK(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_IS_CONSIDERED_BY_PLAYER(Vehicle VehicleIndex, bool ConsideredByPlayerFlag)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_IS_CONSIDERED_BY_PLAYER(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_IS_CONSIDERED_BY_PLAYER(VehicleIndex, ConsideredByPlayerFlag);
+		VEHICLE::SET_VEHICLE_IS_CONSIDERED_BY_PLAYER(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_MAY_BE_USED_BY_GOTO_POINT_ANY_MEANS(Vehicle VehicleIndex, bool bState)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_MAY_BE_USED_BY_GOTO_POINT_ANY_MEANS(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_MAY_BE_USED_BY_GOTO_POINT_ANY_MEANS(VehicleIndex, bState);
+		VEHICLE::SET_VEHICLE_MAY_BE_USED_BY_GOTO_POINT_ANY_MEANS(vehicle, p1);
 	}
 
-	static int LUA_NATIVE_VEHICLE_GET_VEHICLE_DOOR_LOCK_STATUS(Vehicle VehicleIndex)
+	static int LUA_NATIVE_VEHICLE_GET_VEHICLE_DOOR_LOCK_STATUS(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::GET_VEHICLE_DOOR_LOCK_STATUS(VehicleIndex);
+		auto retval = VEHICLE::GET_VEHICLE_DOOR_LOCK_STATUS(vehicle);
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_DOOR_ALLOWED_TO_BE_BROKEN_OFF(Vehicle VehicleIndex, int DoorNumber, bool bDoorBreakageAllowed)
+	static void LUA_NATIVE_VEHICLE_SET_DOOR_ALLOWED_TO_BE_BROKEN_OFF(Vehicle vehicle, int doorId, bool isBreakable)
 	{
-		VEHICLE::SET_DOOR_ALLOWED_TO_BE_BROKEN_OFF(VehicleIndex, DoorNumber, bDoorBreakageAllowed);
+		VEHICLE::SET_DOOR_ALLOWED_TO_BE_BROKEN_OFF(vehicle, doorId, isBreakable);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_ON_ALL_WHEELS(Vehicle VehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_ON_ALL_WHEELS(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_ON_ALL_WHEELS(VehicleIndex);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_ON_ALL_WHEELS(vehicle);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE__GET_TRAIN_DIRECTION(Vehicle train)
 	{
-		auto retval = (bool)VEHICLE::_GET_TRAIN_DIRECTION(train);
-		return retval;
+		auto retval = VEHICLE::_GET_TRAIN_DIRECTION(train);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE__GET_TRAIN_DIRECTION_FROM_INDEX(int trackIndex)
 	{
-		auto retval = (bool)VEHICLE::_GET_TRAIN_DIRECTION_FROM_INDEX(trackIndex);
-		return retval;
+		auto retval = VEHICLE::_GET_TRAIN_DIRECTION_FROM_INDEX(trackIndex);
+		return (bool)retval;
 	}
 
-	static std::tuple<Any, Hash, int> LUA_NATIVE_VEHICLE__0x09034479E6E3E269(Vehicle train, Hash trainTrack, int junctionIndex)
+	static std::tuple<bool, Hash, int> LUA_NATIVE_VEHICLE__RETURN_TRAIN_INFO_FROM_HANDLE(Vehicle train, Hash trainTrack, int junctionIndex)
 	{
-		std::tuple<Any, Hash, int> return_values;
-		std::get<0>(return_values) = VEHICLE::_0x09034479E6E3E269(train, &trainTrack, &junctionIndex);
+		auto retval = VEHICLE::_RETURN_TRAIN_INFO_FROM_HANDLE(train, &trainTrack, &junctionIndex);
+		std::tuple<bool, Hash, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = trainTrack;
 		std::get<2>(return_values) = junctionIndex;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_VEHICLE__GET_TRAIN_TRACK_JUNCTION_AT_COORDS(Hash trainTrack, float x, float y, float z, int junctionIndex)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)VEHICLE::_GET_TRAIN_TRACK_JUNCTION_AT_COORDS(trainTrack, x, y, z, &junctionIndex);
+		auto retval = VEHICLE::_GET_TRAIN_TRACK_JUNCTION_AT_COORDS(trainTrack, x, y, z, &junctionIndex);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = junctionIndex;
-
 		return return_values;
 	}
 
@@ -967,9 +967,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_VEHICLE__0x785639D89F8451AB(Any p0, Any p1)
+	static Vector3 LUA_NATIVE_VEHICLE__GET_JUNCTION_COORDS_FOR_TRAIN_TRACK(Hash trainTrack, int junctionIndex)
 	{
-		auto retval = VEHICLE::_0x785639D89F8451AB(p0, p1);
+		auto retval = VEHICLE::_GET_JUNCTION_COORDS_FOR_TRAIN_TRACK(trainTrack, junctionIndex);
 		return retval;
 	}
 
@@ -1048,9 +1048,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_VEHICLE__0x9CC94A948EAF5372(int trackIndex, int stationIndex)
+	static Hash LUA_NATIVE_VEHICLE__GET_STATION_AT_INDEX(int trackIndex, int stationIndex)
 	{
-		auto retval = VEHICLE::_0x9CC94A948EAF5372(trackIndex, stationIndex);
+		auto retval = VEHICLE::_GET_STATION_AT_INDEX(trackIndex, stationIndex);
 		return retval;
 	}
 
@@ -1103,9 +1103,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x6703872EC09BC158(p0, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x1BFBAFCC6760FF02(Vehicle train, bool p1)
+	static void LUA_NATIVE_VEHICLE__SET_RANDOM_TRAINS_WHISTLE_ENABLED(Vehicle train, bool enabled)
 	{
-		VEHICLE::_0x1BFBAFCC6760FF02(train, p1);
+		VEHICLE::_SET_RANDOM_TRAINS_WHISTLE_ENABLED(train, enabled);
 	}
 
 	static Any LUA_NATIVE_VEHICLE__0xF5EA41C1408695FB(Any p0, Any p1, Any p2, Any p3)
@@ -1114,132 +1114,132 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_FIXED(Vehicle VehicleIndex)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_FIXED(Vehicle vehicle)
 	{
-		VEHICLE::SET_VEHICLE_FIXED(VehicleIndex);
+		VEHICLE::SET_VEHICLE_FIXED(vehicle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_DISABLE_VEHICLE_PETROL_TANK_FIRES(Vehicle VehicleIndex, bool bVal)
+	static void LUA_NATIVE_VEHICLE_SET_DISABLE_VEHICLE_PETROL_TANK_FIRES(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_DISABLE_VEHICLE_PETROL_TANK_FIRES(VehicleIndex, bVal);
+		VEHICLE::SET_DISABLE_VEHICLE_PETROL_TANK_FIRES(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_DISABLE_VEHICLE_PETROL_TANK_DAMAGE(Vehicle VehicleIndex, bool bVal)
+	static void LUA_NATIVE_VEHICLE_SET_DISABLE_VEHICLE_PETROL_TANK_DAMAGE(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_DISABLE_VEHICLE_PETROL_TANK_DAMAGE(VehicleIndex, bVal);
+		VEHICLE::SET_DISABLE_VEHICLE_PETROL_TANK_DAMAGE(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_DISABLE_VEHICLE_ENGINE_FIRES(Vehicle VehicleIndex, bool bVal)
+	static void LUA_NATIVE_VEHICLE_SET_DISABLE_VEHICLE_ENGINE_FIRES(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_DISABLE_VEHICLE_ENGINE_FIRES(VehicleIndex, bVal);
+		VEHICLE::SET_DISABLE_VEHICLE_ENGINE_FIRES(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_LIMIT_SPEED_WHEN_PLAYER_INACTIVE(Vehicle VehicleIndex, bool bVal)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_LIMIT_SPEED_WHEN_PLAYER_INACTIVE(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_LIMIT_SPEED_WHEN_PLAYER_INACTIVE(VehicleIndex, bVal);
+		VEHICLE::SET_VEHICLE_LIMIT_SPEED_WHEN_PLAYER_INACTIVE(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STOP_INSTANTLY_WHEN_PLAYER_INACTIVE(Vehicle VehicleIndex, bool bVal)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STOP_INSTANTLY_WHEN_PLAYER_INACTIVE(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_STOP_INSTANTLY_WHEN_PLAYER_INACTIVE(VehicleIndex, bVal);
+		VEHICLE::SET_VEHICLE_STOP_INSTANTLY_WHEN_PLAYER_INACTIVE(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLES_FROM_GENERATORS_IN_AREA(float VecMinCoorsX, float VecMinCoorsY, float VecMinCoorsZ, float VecMaxCoorsX, float VecMaxCoorsY, float VecMaxCoorsZ)
+	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLES_FROM_GENERATORS_IN_AREA(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5)
 	{
-		VEHICLE::REMOVE_VEHICLES_FROM_GENERATORS_IN_AREA(VecMinCoorsX, VecMinCoorsY, VecMinCoorsZ, VecMaxCoorsX, VecMaxCoorsY, VecMaxCoorsZ);
+		VEHICLE::REMOVE_VEHICLES_FROM_GENERATORS_IN_AREA(p0, p1, p2, p3, p4, p5);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STEER_BIAS(Vehicle VehicleIndex, float Bias)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STEER_BIAS(Vehicle vehicle, float value)
 	{
-		VEHICLE::SET_VEHICLE_STEER_BIAS(VehicleIndex, Bias);
+		VEHICLE::SET_VEHICLE_STEER_BIAS(vehicle, value);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_EXTRA_TURNED_ON(Vehicle VehicleIndex, int Extra)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_EXTRA_TURNED_ON(Vehicle vehicle, int extraId)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_EXTRA_TURNED_ON(VehicleIndex, Extra);
+		auto retval = VEHICLE::IS_VEHICLE_EXTRA_TURNED_ON(vehicle, extraId);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_EXTRA(Vehicle vehicle, int extraId, bool disable)
+	{
+		VEHICLE::SET_VEHICLE_EXTRA(vehicle, extraId, disable);
+	}
+
+	static bool LUA_NATIVE_VEHICLE_DOES_EXTRA_EXIST(Vehicle vehicle, int extraId)
+	{
+		auto retval = VEHICLE::DOES_EXTRA_EXIST(vehicle, extraId);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DAMAGE(Vehicle vehicle, float xOffset, float yOffset, float zOffset, float damage, float radius, bool p6)
+	{
+		VEHICLE::SET_VEHICLE_DAMAGE(vehicle, xOffset, yOffset, zOffset, damage, radius, p6);
+	}
+
+	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_ENGINE_HEALTH(Vehicle vehicle)
+	{
+		auto retval = VEHICLE::GET_VEHICLE_ENGINE_HEALTH(vehicle);
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_EXTRA(Vehicle VehicleIndex, int Extra, bool TurnOff)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ENGINE_HEALTH(Vehicle vehicle, float health)
 	{
-		VEHICLE::SET_VEHICLE_EXTRA(VehicleIndex, Extra, TurnOff);
+		VEHICLE::SET_VEHICLE_ENGINE_HEALTH(vehicle, health);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_DOES_EXTRA_EXIST(Vehicle VehicleIndex, int Extra)
+	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_PETROL_TANK_HEALTH(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::DOES_EXTRA_EXIST(VehicleIndex, Extra);
+		auto retval = VEHICLE::GET_VEHICLE_PETROL_TANK_HEALTH(vehicle);
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_DAMAGE(Vehicle TrainIndex, float VecDamageCoorsX, float VecDamageCoorsY, float VecDamageCoorsZ, float Damage, float Deformation, bool localDamage)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_PETROL_TANK_HEALTH(Vehicle vehicle, float health)
 	{
-		VEHICLE::SET_VEHICLE_DAMAGE(TrainIndex, VecDamageCoorsX, VecDamageCoorsY, VecDamageCoorsZ, Damage, Deformation, localDamage);
+		VEHICLE::SET_VEHICLE_PETROL_TANK_HEALTH(vehicle, health);
 	}
 
-	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_ENGINE_HEALTH(Vehicle VehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_STUCK_TIMER_UP(Vehicle vehicle, int stuckType, int ms)
 	{
-		auto retval = VEHICLE::GET_VEHICLE_ENGINE_HEALTH(VehicleIndex);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_STUCK_TIMER_UP(vehicle, stuckType, ms);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ENGINE_HEALTH(Vehicle VehicleIndex, float health)
+	static void LUA_NATIVE_VEHICLE_RESET_VEHICLE_STUCK_TIMER(Vehicle vehicle, int nullAttributes)
 	{
-		VEHICLE::SET_VEHICLE_ENGINE_HEALTH(VehicleIndex, health);
+		VEHICLE::RESET_VEHICLE_STUCK_TIMER(vehicle, nullAttributes);
 	}
 
-	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_PETROL_TANK_HEALTH(Vehicle VehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_DRIVEABLE(Vehicle vehicle, bool p1, bool p2)
 	{
-		auto retval = VEHICLE::GET_VEHICLE_PETROL_TANK_HEALTH(VehicleIndex);
-		return retval;
-	}
-
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_PETROL_TANK_HEALTH(Vehicle VehicleIndex, float health)
-	{
-		VEHICLE::SET_VEHICLE_PETROL_TANK_HEALTH(VehicleIndex, health);
-	}
-
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_STUCK_TIMER_UP(Vehicle VehicleIndex, int StuckType, int RequiredTime)
-	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_STUCK_TIMER_UP(VehicleIndex, StuckType, RequiredTime);
-		return retval;
-	}
-
-	static void LUA_NATIVE_VEHICLE_RESET_VEHICLE_STUCK_TIMER(Vehicle VehicleIndex, int StuckType)
-	{
-		VEHICLE::RESET_VEHICLE_STUCK_TIMER(VehicleIndex, StuckType);
-	}
-
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_DRIVEABLE(Vehicle VehicleIndex, bool bCheckFire, bool p2)
-	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_DRIVEABLE(VehicleIndex, bCheckFire, p2);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_DRIVEABLE(vehicle, p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_WRECKED(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_WRECKED(vehicle);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_WRECKED(vehicle);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE__IS_VEHICLE_ON_FIRE(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::_IS_VEHICLE_ON_FIRE(vehicle);
-		return retval;
+		auto retval = VEHICLE::_IS_VEHICLE_ON_FIRE(vehicle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER(Vehicle VehicleIndex, bool bNewVal)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER(Vehicle vehicle, bool owned)
 	{
-		VEHICLE::SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER(VehicleIndex, bNewVal);
+		VEHICLE::SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER(vehicle, owned);
 	}
 
-	static void LUA_NATIVE_VEHICLE_START_VEHICLE_HORN(Vehicle VehicleIndex, int TimeToSoundHorn, Hash HornTypeHash, bool isMusicalHorn)
+	static void LUA_NATIVE_VEHICLE_START_VEHICLE_HORN(Vehicle vehicle, int duration, Hash mode, bool forever)
 	{
-		VEHICLE::START_VEHICLE_HORN(VehicleIndex, TimeToSoundHorn, HornTypeHash, isMusicalHorn);
+		VEHICLE::START_VEHICLE_HORN(vehicle, duration, mode, forever);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HAS_STRONG_AXLES(Vehicle VehicleIndex, bool bSet)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HAS_STRONG_AXLES(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_HAS_STRONG_AXLES(VehicleIndex, bSet);
+		VEHICLE::SET_VEHICLE_HAS_STRONG_AXLES(vehicle, toggle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_VEHICLE_SNOW_LEVEL(Vehicle vehicle, float snowLevel)
@@ -1274,63 +1274,63 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_WINDOW_INTACT(Vehicle VehicleIndex, int WindowNumber)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_WINDOW_INTACT(Vehicle vehicle, int windowIndex)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_WINDOW_INTACT(VehicleIndex, WindowNumber);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_WINDOW_INTACT(vehicle, windowIndex);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_ARE_ANY_VEHICLE_SEATS_FREE(Vehicle VehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_ARE_ANY_VEHICLE_SEATS_FREE(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::ARE_ANY_VEHICLE_SEATS_FREE(VehicleIndex);
-		return retval;
+		auto retval = VEHICLE::ARE_ANY_VEHICLE_SEATS_FREE(vehicle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_EXPLODES_ON_HIGH_EXPLOSION_DAMAGE(Vehicle VehicleIndex, bool bSet)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_EXPLODES_ON_HIGH_EXPLOSION_DAMAGE(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_EXPLODES_ON_HIGH_EXPLOSION_DAMAGE(VehicleIndex, bSet);
+		VEHICLE::SET_VEHICLE_EXPLODES_ON_HIGH_EXPLOSION_DAMAGE(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_ALLOW_VEHICLE_EXPLODES_ON_CONTACT(Vehicle VehicleIndex, bool bSet)
+	static void LUA_NATIVE_VEHICLE_SET_ALLOW_VEHICLE_EXPLODES_ON_CONTACT(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_ALLOW_VEHICLE_EXPLODES_ON_CONTACT(VehicleIndex, bSet);
+		VEHICLE::SET_ALLOW_VEHICLE_EXPLODES_ON_CONTACT(vehicle, p1);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_ANY_VEHICLE_NEAR_POINT(float pointX, float pointY, float pointZ, float radius)
+	static bool LUA_NATIVE_VEHICLE_IS_ANY_VEHICLE_NEAR_POINT(float x, float y, float z, float radius)
 	{
-		auto retval = (bool)VEHICLE::IS_ANY_VEHICLE_NEAR_POINT(pointX, pointY, pointZ, radius);
-		return retval;
+		auto retval = VEHICLE::IS_ANY_VEHICLE_NEAR_POINT(x, y, z, radius);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_HIGH_DETAIL_MODEL(Vehicle Vehicle)
+	static void LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_HIGH_DETAIL_MODEL(Vehicle vehicle)
 	{
-		VEHICLE::REQUEST_VEHICLE_HIGH_DETAIL_MODEL(Vehicle);
+		VEHICLE::REQUEST_VEHICLE_HIGH_DETAIL_MODEL(vehicle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_ASSET(Hash VehicleModelHashKey, int iVehicleRequestFlags)
+	static void LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_ASSET(Hash vehicleHash, int vehicleAsset)
 	{
-		VEHICLE::REQUEST_VEHICLE_ASSET(VehicleModelHashKey, iVehicleRequestFlags);
+		VEHICLE::REQUEST_VEHICLE_ASSET(vehicleHash, vehicleAsset);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0xCF9DA72002FC16BF(Any p0, Any p1, Any p2)
+	static void LUA_NATIVE_VEHICLE__REQUEST_VEHICLE_ASSET_ANIMS(Ped ped, Entity entity, int vehicleAsset)
 	{
-		VEHICLE::_0xCF9DA72002FC16BF(p0, p1, p2);
+		VEHICLE::_REQUEST_VEHICLE_ASSET_ANIMS(ped, entity, vehicleAsset);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_HAS_VEHICLE_ASSET_LOADED(Hash VehicleModelHashKey)
+	static bool LUA_NATIVE_VEHICLE_HAS_VEHICLE_ASSET_LOADED(Hash vehicleAsset)
 	{
-		auto retval = (bool)VEHICLE::HAS_VEHICLE_ASSET_LOADED(VehicleModelHashKey);
-		return retval;
+		auto retval = VEHICLE::HAS_VEHICLE_ASSET_LOADED(vehicleAsset);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLE_ASSET(Hash VehicleModelHashKey)
+	static void LUA_NATIVE_VEHICLE_REMOVE_VEHICLE_ASSET(Hash vehicleAsset)
 	{
-		VEHICLE::REMOVE_VEHICLE_ASSET(VehicleModelHashKey);
+		VEHICLE::REMOVE_VEHICLE_ASSET(vehicleAsset);
 	}
 
-	static Any LUA_NATIVE_VEHICLE_SET_VEHICLE_AUTOMATICALLY_ATTACHES(Entity TowTruckVehicleIndex, bool AutomaticallyAttach, bool ScanWithNonPlayerDriver)
+	static Any LUA_NATIVE_VEHICLE_SET_VEHICLE_AUTOMATICALLY_ATTACHES(Vehicle vehicle, bool p1, Any p2)
 	{
-		auto retval = VEHICLE::SET_VEHICLE_AUTOMATICALLY_ATTACHES(TowTruckVehicleIndex, AutomaticallyAttach, ScanWithNonPlayerDriver);
+		auto retval = VEHICLE::SET_VEHICLE_AUTOMATICALLY_ATTACHES(vehicle, p1, p2);
 		return retval;
 	}
 
@@ -1339,15 +1339,15 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x104D9A7B1C0D0783(vehicle, p1);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_IN_BURNOUT(Vehicle VehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_IN_BURNOUT(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_IN_BURNOUT(VehicleIndex);
-		return retval;
+		auto retval = VEHICLE::IS_VEHICLE_IN_BURNOUT(vehicle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HANDBRAKE(Vehicle VehicleIndex, bool bOn)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_HANDBRAKE(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_HANDBRAKE(VehicleIndex, bOn);
+		VEHICLE::SET_VEHICLE_HANDBRAKE(vehicle, toggle);
 	}
 
 	static void LUA_NATIVE_VEHICLE_INSTANTLY_FILL_VEHICLE_POPULATION()
@@ -1357,22 +1357,22 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE_HAS_INSTANT_FILL_VEHICLE_POPULATION_FINISHED()
 	{
-		auto retval = (bool)VEHICLE::HAS_INSTANT_FILL_VEHICLE_POPULATION_FINISHED();
-		return retval;
+		auto retval = VEHICLE::HAS_INSTANT_FILL_VEHICLE_POPULATION_FINISHED();
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, Vehicle> LUA_NATIVE_VEHICLE_GET_VEHICLE_TRAILER_VEHICLE(Vehicle vehicle, Vehicle trailer)
 	{
-		std::tuple<bool, Vehicle> return_values;
-		std::get<0>(return_values) = (bool)VEHICLE::GET_VEHICLE_TRAILER_VEHICLE(vehicle, &trailer);
+		auto retval = VEHICLE::GET_VEHICLE_TRAILER_VEHICLE(vehicle, &trailer);
+		std::tuple<bool, Vehicle> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = trailer;
-
 		return return_values;
 	}
 
-	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_ESTIMATED_MAX_SPEED(Vehicle VehicleIndex)
+	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_ESTIMATED_MAX_SPEED(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(VehicleIndex);
+		auto retval = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(vehicle);
 		return retval;
 	}
 
@@ -1382,48 +1382,48 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_REMOVE_ROAD_NODE_SPEED_ZONE(int index)
+	static bool LUA_NATIVE_VEHICLE_REMOVE_ROAD_NODE_SPEED_ZONE(int speedzone)
 	{
-		auto retval = (bool)VEHICLE::REMOVE_ROAD_NODE_SPEED_ZONE(index);
-		return retval;
+		auto retval = VEHICLE::REMOVE_ROAD_NODE_SPEED_ZONE(speedzone);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_ENTRY_POINT_FOR_SEAT_CLEAR(Ped PedIndex, Vehicle VehicleIndex, int Seat, bool CheckSide, bool LeftSide)
+	static bool LUA_NATIVE_VEHICLE_IS_ENTRY_POINT_FOR_SEAT_CLEAR(Ped ped, Vehicle vehicle, int seatIndex, bool side, bool onEnter)
 	{
-		auto retval = (bool)VEHICLE::IS_ENTRY_POINT_FOR_SEAT_CLEAR(PedIndex, VehicleIndex, Seat, CheckSide, LeftSide);
-		return retval;
+		auto retval = VEHICLE::IS_ENTRY_POINT_FOR_SEAT_CLEAR(ped, vehicle, seatIndex, side, onEnter);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE_CAN_SHUFFLE_SEAT(Vehicle VehicleIndex, int Seat)
+	static bool LUA_NATIVE_VEHICLE_CAN_SHUFFLE_SEAT(Vehicle vehicle, int seatIndex)
 	{
-		auto retval = (bool)VEHICLE::CAN_SHUFFLE_SEAT(VehicleIndex, Seat);
-		return retval;
+		auto retval = VEHICLE::CAN_SHUFFLE_SEAT(vehicle, seatIndex);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_MODIFY_VEHICLE_TOP_SPEED(Vehicle vehicle, float PercentChange)
+	static void LUA_NATIVE_VEHICLE_MODIFY_VEHICLE_TOP_SPEED(Vehicle vehicle, float value)
 	{
-		VEHICLE::MODIFY_VEHICLE_TOP_SPEED(vehicle, PercentChange);
+		VEHICLE::MODIFY_VEHICLE_TOP_SPEED(vehicle, value);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STAYS_FROZEN_WHEN_CLEANED_UP(Vehicle VehicleIndex, bool bStaysFrozen)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_STAYS_FROZEN_WHEN_CLEANED_UP(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_STAYS_FROZEN_WHEN_CLEANED_UP(VehicleIndex, bStaysFrozen);
+		VEHICLE::SET_VEHICLE_STAYS_FROZEN_WHEN_CLEANED_UP(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_INFLUENCES_WANTED_LEVEL(Vehicle VehicleIndex, bool bInfluenceWantedLevel)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_INFLUENCES_WANTED_LEVEL(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_INFLUENCES_WANTED_LEVEL(VehicleIndex, bInfluenceWantedLevel);
+		VEHICLE::SET_VEHICLE_INFLUENCES_WANTED_LEVEL(vehicle, toggle);
 	}
 
 	static bool LUA_NATIVE_VEHICLE__IS_BOAT_GROUNDED(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::_IS_BOAT_GROUNDED(vehicle);
-		return retval;
+		auto retval = VEHICLE::_IS_BOAT_GROUNDED(vehicle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_NOT_STEALABLE_AMBIENTLY(Vehicle vehicle, bool bStealable)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_NOT_STEALABLE_AMBIENTLY(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_NOT_STEALABLE_AMBIENTLY(vehicle, bStealable);
+		VEHICLE::SET_VEHICLE_NOT_STEALABLE_AMBIENTLY(vehicle, p1);
 	}
 
 	static void LUA_NATIVE_VEHICLE_LOCK_DOORS_WHEN_NO_LONGER_NEEDED(Vehicle vehicle)
@@ -1463,61 +1463,61 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_VEHICLE_LOD_LEVEL(vehicle, lodLevel);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_FORCE_VEHICLE_ENGINE_DAMAGE_BY_BULLET(Vehicle vehicle, bool forceEngineDamage)
+	static void LUA_NATIVE_VEHICLE_SET_FORCE_VEHICLE_ENGINE_DAMAGE_BY_BULLET(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_FORCE_VEHICLE_ENGINE_DAMAGE_BY_BULLET(vehicle, forceEngineDamage);
+		VEHICLE::SET_FORCE_VEHICLE_ENGINE_DAMAGE_BY_BULLET(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_COPY_VEHICLE_DAMAGES(Vehicle srcVehicle, Vehicle dstVehicle)
+	static void LUA_NATIVE_VEHICLE_COPY_VEHICLE_DAMAGES(Vehicle sourceVehicle, Vehicle targetVehicle)
 	{
-		VEHICLE::COPY_VEHICLE_DAMAGES(srcVehicle, dstVehicle);
+		VEHICLE::COPY_VEHICLE_DAMAGES(sourceVehicle, targetVehicle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_SHOOT_AT_TARGET(Ped pedIndex, Entity targetEntity, float vecTargetCoorsX, float vecTargetCoorsY, float vecTargetCoorsZ, Any p5)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_SHOOT_AT_TARGET(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5)
 	{
-		VEHICLE::SET_VEHICLE_SHOOT_AT_TARGET(pedIndex, targetEntity, vecTargetCoorsX, vecTargetCoorsY, vecTargetCoorsZ, p5);
+		VEHICLE::SET_VEHICLE_SHOOT_AT_TARGET(p0, p1, p2, p3, p4, p5);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_FORCE_HD_VEHICLE(Vehicle vehicleIndex, bool forceHd)
+	static void LUA_NATIVE_VEHICLE_SET_FORCE_HD_VEHICLE(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_FORCE_HD_VEHICLE(vehicleIndex, forceHd);
+		VEHICLE::SET_FORCE_HD_VEHICLE(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_TRACK_VEHICLE_VISIBILITY(Vehicle vehicleIndex)
+	static void LUA_NATIVE_VEHICLE_TRACK_VEHICLE_VISIBILITY(Vehicle vehicle)
 	{
-		VEHICLE::TRACK_VEHICLE_VISIBILITY(vehicleIndex);
+		VEHICLE::TRACK_VEHICLE_VISIBILITY(vehicle);
 	}
 
-	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_VISIBLE(Vehicle vehicleIndex)
+	static bool LUA_NATIVE_VEHICLE_IS_VEHICLE_VISIBLE(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::IS_VEHICLE_VISIBLE(vehicleIndex);
+		auto retval = VEHICLE::IS_VEHICLE_VISIBLE(vehicle);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_VEHICLE__GET_TRACK_AMOUNT_OF_VISIBLE_PIXELS(Vehicle vehicle)
+	{
+		auto retval = VEHICLE::_GET_TRACK_AMOUNT_OF_VISIBLE_PIXELS(vehicle);
 		return retval;
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x13C190302369308B(Any p0)
+	static void LUA_NATIVE_VEHICLE_SET_ENABLE_VEHICLE_SLIPSTREAMING(bool p0)
 	{
-		auto retval = VEHICLE::_0x13C190302369308B(p0);
-		return retval;
+		VEHICLE::SET_ENABLE_VEHICLE_SLIPSTREAMING(p0);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_ENABLE_VEHICLE_SLIPSTREAMING(bool EnableSlipstreaming)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_INACTIVE_DURING_PLAYBACK(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_ENABLE_VEHICLE_SLIPSTREAMING(EnableSlipstreaming);
+		VEHICLE::SET_VEHICLE_INACTIVE_DURING_PLAYBACK(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_INACTIVE_DURING_PLAYBACK(Vehicle vehicleIndex, bool bForceInactive)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ENGINE_CAN_DEGRADE(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_INACTIVE_DURING_PLAYBACK(vehicleIndex, bForceInactive);
+		VEHICLE::SET_VEHICLE_ENGINE_CAN_DEGRADE(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_ENGINE_CAN_DEGRADE(Vehicle vehicleIndex, bool bEnableDegrading)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_IS_STOLEN(Vehicle vehicle, bool isStolen)
 	{
-		VEHICLE::SET_VEHICLE_ENGINE_CAN_DEGRADE(vehicleIndex, bEnableDegrading);
-	}
-
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_IS_STOLEN(Vehicle vehicleIndex, bool bIsStolen)
-	{
-		VEHICLE::SET_VEHICLE_IS_STOLEN(vehicleIndex, bIsStolen);
+		VEHICLE::SET_VEHICLE_IS_STOLEN(vehicle, isStolen);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0xCBF88256E44D5D39(Vehicle vehicle, bool p1)
@@ -1535,14 +1535,14 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x0CD7914D17A970AB(p0, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x23F66C36F8E5EAAB(Any p0, Any p1)
+	static void LUA_NATIVE_VEHICLE__BALLOON_ATTACH_CHAIN_TO_PILOT(Vehicle balloon, bool attachToLeftHand)
 	{
-		VEHICLE::_0x23F66C36F8E5EAAB(p0, p1);
+		VEHICLE::_BALLOON_ATTACH_CHAIN_TO_PILOT(balloon, attachToLeftHand);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x697DF68F3A761A50(Any p0)
+	static void LUA_NATIVE_VEHICLE__BALLOON_DETACH_CHAIN_FROM_PILOT(Vehicle balloon)
 	{
-		VEHICLE::_0x697DF68F3A761A50(p0);
+		VEHICLE::_BALLOON_DETACH_CHAIN_FROM_PILOT(balloon);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x27E3F2B57209FA54(Any p0, Any p1)
@@ -1550,24 +1550,24 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x27E3F2B57209FA54(p0, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_DISABLE_VEHICLE_WEAPON(bool disable, Hash TypeOfWeapon, Vehicle vehicleIndex, Ped PedIndex)
+	static void LUA_NATIVE_VEHICLE_DISABLE_VEHICLE_WEAPON(bool disabled, Hash weaponHash, Vehicle vehicle, Ped owner)
 	{
-		VEHICLE::DISABLE_VEHICLE_WEAPON(disable, TypeOfWeapon, vehicleIndex, PedIndex);
+		VEHICLE::DISABLE_VEHICLE_WEAPON(disabled, weaponHash, vehicle, owner);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BE_USED_BY_FLEEING_PEDS(Vehicle vehicle, bool canBeUsed)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BE_USED_BY_FLEEING_PEDS(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_CAN_BE_USED_BY_FLEEING_PEDS(vehicle, canBeUsed);
+		VEHICLE::SET_VEHICLE_CAN_BE_USED_BY_FLEEING_PEDS(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_KEEP_ENGINE_ON_WHEN_ABANDONED(Vehicle vehicle, bool keepEngineOn)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_KEEP_ENGINE_ON_WHEN_ABANDONED(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_KEEP_ENGINE_ON_WHEN_ABANDONED(vehicle, keepEngineOn);
+		VEHICLE::SET_VEHICLE_KEEP_ENGINE_ON_WHEN_ABANDONED(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP(Vehicle vehicle, bool bCanWheelsBreakoff)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP(vehicle, bCanWheelsBreakoff);
+		VEHICLE::SET_VEHICLE_WHEELS_CAN_BREAK_OFF_WHEN_BLOW_UP(vehicle, toggle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x15CC8C33D7FFCC4A(Vehicle vehicle, int p1)
@@ -1575,22 +1575,22 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x15CC8C33D7FFCC4A(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_AI_CAN_USE_EXCLUSIVE_SEATS(Vehicle vehicle, bool canUse)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_AI_CAN_USE_EXCLUSIVE_SEATS(Vehicle vehicle, bool toggle)
 	{
-		VEHICLE::SET_VEHICLE_AI_CAN_USE_EXCLUSIVE_SEATS(vehicle, canUse);
+		VEHICLE::SET_VEHICLE_AI_CAN_USE_EXCLUSIVE_SEATS(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_EXCLUSIVE_DRIVER(Vehicle vehicle, Ped PedIndex, int driverIndex)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_EXCLUSIVE_DRIVER(Vehicle vehicle, Ped ped, int index)
 	{
-		VEHICLE::SET_VEHICLE_EXCLUSIVE_DRIVER(vehicle, PedIndex, driverIndex);
+		VEHICLE::SET_VEHICLE_EXCLUSIVE_DRIVER(vehicle, ped, index);
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_VEHICLE__IS_PED_EXCLUSIVE_DRIVER_OF_VEHICLE(Ped ped, Vehicle vehicle, int outIndex)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)VEHICLE::_IS_PED_EXCLUSIVE_DRIVER_OF_VEHICLE(ped, vehicle, &outIndex);
+		auto retval = VEHICLE::_IS_PED_EXCLUSIVE_DRIVER_OF_VEHICLE(ped, vehicle, &outIndex);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = outIndex;
-
 		return return_values;
 	}
 
@@ -1599,20 +1599,20 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0xDC0556D0F484ECAA(p0);
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_DISABLE_SUPERDUMMY(Vehicle vehicle, bool disabled)
+	static void LUA_NATIVE_VEHICLE_SET_DISABLE_SUPERDUMMY(Vehicle vehicle, bool disable)
 	{
-		VEHICLE::SET_DISABLE_SUPERDUMMY(vehicle, disabled);
+		VEHICLE::SET_DISABLE_SUPERDUMMY(vehicle, disable);
 	}
 
-	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_BODY_HEALTH(Vehicle VehicleIndex)
+	static float LUA_NATIVE_VEHICLE_GET_VEHICLE_BODY_HEALTH(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::GET_VEHICLE_BODY_HEALTH(VehicleIndex);
+		auto retval = VEHICLE::GET_VEHICLE_BODY_HEALTH(vehicle);
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_BODY_HEALTH(Vehicle VehicleIndex, float health)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_BODY_HEALTH(Vehicle vehicle, float value)
 	{
-		VEHICLE::SET_VEHICLE_BODY_HEALTH(VehicleIndex, health);
+		VEHICLE::SET_VEHICLE_BODY_HEALTH(vehicle, value);
 	}
 
 	static Any LUA_NATIVE_VEHICLE__0xE777DDF3E78397E8(Any p0)
@@ -1621,9 +1621,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_BROKEN_PARTS_DONT_AFFECT_AI_HANDLING(Vehicle vehicle, bool bIgnoreBrokenParts)
+	static void LUA_NATIVE_VEHICLE_SET_VEHICLE_BROKEN_PARTS_DONT_AFFECT_AI_HANDLING(Vehicle vehicle, bool p1)
 	{
-		VEHICLE::SET_VEHICLE_BROKEN_PARTS_DONT_AFFECT_AI_HANDLING(vehicle, bIgnoreBrokenParts);
+		VEHICLE::SET_VEHICLE_BROKEN_PARTS_DONT_AFFECT_AI_HANDLING(vehicle, p1);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x012701ED938B85DE(float p0, float p1)
@@ -1643,20 +1643,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__ATTACH_DRAFT_VEHICLE_HARNESS_PED(Ped mount, Vehicle draft, int harnessId)
 	{
-		auto retval = (bool)VEHICLE::_ATTACH_DRAFT_VEHICLE_HARNESS_PED(mount, draft, harnessId);
-		return retval;
+		auto retval = VEHICLE::_ATTACH_DRAFT_VEHICLE_HARNESS_PED(mount, draft, harnessId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE__DETACH_DRAFT_VEHICLE_HARNESS_FROM_INDEX(Vehicle draft, int harnessId)
 	{
-		auto retval = (bool)VEHICLE::_DETACH_DRAFT_VEHICLE_HARNESS_FROM_INDEX(draft, harnessId);
-		return retval;
+		auto retval = VEHICLE::_DETACH_DRAFT_VEHICLE_HARNESS_FROM_INDEX(draft, harnessId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE__DETACH_DRAFT_VEHICLE_HARNESS_PED(Vehicle draft, Ped ped)
 	{
-		auto retval = (bool)VEHICLE::_DETACH_DRAFT_VEHICLE_HARNESS_PED(draft, ped);
-		return retval;
+		auto retval = VEHICLE::_DETACH_DRAFT_VEHICLE_HARNESS_PED(draft, ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x0F7F603BDE08C4D3(Any p0)
@@ -1683,11 +1683,10 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<Entity, Entity> LUA_NATIVE_VEHICLE__GET_ROWING_OARS(Vehicle vehicle, Entity left, Entity right)
 	{
-		std::tuple<Entity, Entity> return_values;
 		VEHICLE::_GET_ROWING_OARS(vehicle, &left, &right);
+		std::tuple<Entity, Entity> return_values{};
 		std::get<0>(return_values) = left;
 		std::get<1>(return_values) = right;
-
 		return return_values;
 	}
 
@@ -1702,20 +1701,20 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_FORCE_COACH_ROBBERY_LOOT(vehicle, coachrobberyLoot);
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x0BA4250D20007C2E(Any p0)
+	static Entity LUA_NATIVE_VEHICLE__GET_BALLOON_OBJECT_FROM_VEHICLE(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::_0x0BA4250D20007C2E(p0);
+		auto retval = VEHICLE::_GET_BALLOON_OBJECT_FROM_VEHICLE(vehicle);
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x2200AB13CBD10F4E(Vehicle vehicle, float x, float y, float z, bool p4, float p5)
+	static void LUA_NATIVE_VEHICLE__SET_BALLOON_GO_TO_COORD(Vehicle balloon, float x, float y, float z, bool autoPower, float speed)
 	{
-		VEHICLE::_0x2200AB13CBD10F4E(vehicle, x, y, z, p4, p5);
+		VEHICLE::_SET_BALLOON_GO_TO_COORD(balloon, x, y, z, autoPower, speed);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0xB42C87521D1BDD2F(Vehicle vehicle, float x, float y, float z)
+	static void LUA_NATIVE_VEHICLE__SET_BALLOON_FACE_COORD(Vehicle balloon, float x, float y, float z)
 	{
-		VEHICLE::_0xB42C87521D1BDD2F(vehicle, x, y, z);
+		VEHICLE::_SET_BALLOON_FACE_COORD(balloon, x, y, z);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0xC351394B932A6A50(Any p0)
@@ -1734,10 +1733,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x877EA24EB1614495(Any p0, Any p1, Any p2)
+	static bool LUA_NATIVE_VEHICLE__DETERMINE_VEHICLE_COMPARTMENT_STATE(uintptr_t outState, Vehicle vehicle, Ped ped)
 	{
-		auto retval = VEHICLE::_0x877EA24EB1614495(p0, p1, p2);
-		return retval;
+		auto retval = VEHICLE::_DETERMINE_VEHICLE_COMPARTMENT_STATE(reinterpret_cast<void*>(outState), vehicle, ped);
+		return (bool)retval;
 	}
 
 	static Object LUA_NATIVE_VEHICLE__GET_BREAKABLE_VEHICLE_LOCK_OBJECT(Vehicle vehicle, int index)
@@ -1757,9 +1756,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::SET_BREAKABLE_VEHICLE_LOCKS_UNBREAKABLE(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x9D12796EF4BF9EA9(Any p0)
+	static void LUA_NATIVE_VEHICLE__BREAK_LOCKS_ON_VEHICLE(Vehicle vehicle)
 	{
-		VEHICLE::_0x9D12796EF4BF9EA9(p0);
+		VEHICLE::_BREAK_LOCKS_ON_VEHICLE(vehicle);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x850CE59DEC2028F3(Vehicle vehicle, Any p1)
@@ -1789,11 +1788,11 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, int, int> LUA_NATIVE_VEHICLE_GET_DRAFT_ANIMAL_COUNT(Vehicle vehicle, int expected, int actual)
 	{
-		std::tuple<bool, int, int> return_values;
-		std::get<0>(return_values) = (bool)VEHICLE::GET_DRAFT_ANIMAL_COUNT(vehicle, &expected, &actual);
+		auto retval = VEHICLE::GET_DRAFT_ANIMAL_COUNT(vehicle, &expected, &actual);
+		std::tuple<bool, int, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = expected;
 		std::get<2>(return_values) = actual;
-
 		return return_values;
 	}
 
@@ -1829,20 +1828,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__0xE1C0F8781BF130C2(Vehicle wagon, int p1)
 	{
-		auto retval = (bool)VEHICLE::_0xE1C0F8781BF130C2(wagon, p1);
-		return retval;
+		auto retval = VEHICLE::_0xE1C0F8781BF130C2(wagon, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_VEHICLE__IS_VEHICLE_WHEEL_DESTROYED(Vehicle vehicle, int wheel)
 	{
-		auto retval = (bool)VEHICLE::_IS_VEHICLE_WHEEL_DESTROYED(vehicle, wheel);
-		return retval;
+		auto retval = VEHICLE::_IS_VEHICLE_WHEEL_DESTROYED(vehicle, wheel);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_VEHICLE__0x18714953CCED17D3(Vehicle vehicle)
+	static bool LUA_NATIVE_VEHICLE__ARE_ANY_VEHICLE_WHEELS_DESTROYED(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::_0x18714953CCED17D3(vehicle);
-		return retval;
+		auto retval = VEHICLE::_ARE_ANY_VEHICLE_WHEELS_DESTROYED(vehicle);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x41F0B254DDF71473(Vehicle wagon)
@@ -1857,8 +1856,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__IS_VEHICLE_DOOR_BROKEN(Vehicle vehicle, int doorId)
 	{
-		auto retval = (bool)VEHICLE::_IS_VEHICLE_DOOR_BROKEN(vehicle, doorId);
-		return retval;
+		auto retval = VEHICLE::_IS_VEHICLE_DOOR_BROKEN(vehicle, doorId);
+		return (bool)retval;
 	}
 
 	static Entity LUA_NATIVE_VEHICLE__BREAK_OFF_VEHICLE_WHEEL(Vehicle vehicle, int wheelIndex)
@@ -1869,8 +1868,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__DELETE_VEHICLE_LANTERNS(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::_DELETE_VEHICLE_LANTERNS(vehicle);
-		return retval;
+		auto retval = VEHICLE::_DELETE_VEHICLE_LANTERNS(vehicle);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x6DE072AC8A95FFC1(Vehicle vehicle, bool p1)
@@ -1909,9 +1908,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0xCF342503CA4C8DF1(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x06A09A6E0C6D2A84(Vehicle train, bool p1)
+	static void LUA_NATIVE_VEHICLE__SET_TRAIN_REVERSE_ENABLED(Vehicle train, bool enable)
 	{
-		VEHICLE::_0x06A09A6E0C6D2A84(train, p1);
+		VEHICLE::_SET_TRAIN_REVERSE_ENABLED(train, enable);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0xAE7E66A61E7C17A5(Vehicle train, bool p1)
@@ -1929,9 +1928,9 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x04F0579DBDD32F34(vehicle);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x12F6C6ED3EFF42DE(Vehicle vehicle, float x, float y, float z)
+	static void LUA_NATIVE_VEHICLE__SET_VELOCITY_FOR_BALLOON(Vehicle balloon, float x, float y, float z)
 	{
-		VEHICLE::_0x12F6C6ED3EFF42DE(vehicle, x, y, z);
+		VEHICLE::_SET_VELOCITY_FOR_BALLOON(balloon, x, y, z);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x87B974E54C71BA7B(Vehicle vehicle, bool p1)
@@ -1941,8 +1940,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__HAS_TRAIN_LOADED(Vehicle train)
 	{
-		auto retval = (bool)VEHICLE::_HAS_TRAIN_LOADED(train);
-		return retval;
+		auto retval = VEHICLE::_HAS_TRAIN_LOADED(train);
+		return (bool)retval;
 	}
 
 	static Vehicle LUA_NATIVE_VEHICLE__CREATE_MISSION_TRAIN(Hash configHash, float x, float y, float z, bool direction, bool passengers, bool p6, bool conductor)
@@ -1951,26 +1950,26 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_VEHICLE__0xD1EFA8D68BF5D63D(Any p0, Any p1, Any p2, Any p3)
+	static void LUA_NATIVE_VEHICLE__BREAK_VEHICLE_STRAPS(Vehicle vehicle, float x, float y, float z)
 	{
-		VEHICLE::_0xD1EFA8D68BF5D63D(p0, p1, p2, p3);
+		VEHICLE::_BREAK_VEHICLE_STRAPS(vehicle, x, y, z);
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x1121B07088ED3013(Any p0)
+	static int LUA_NATIVE_VEHICLE__GET_NUM_DRAFT_VEHICLE_STRAPS(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::_0x1121B07088ED3013(p0);
+		auto retval = VEHICLE::_GET_NUM_DRAFT_VEHICLE_STRAPS(vehicle);
 		return retval;
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x42404D57D621601A(Any p0)
+	static Entity LUA_NATIVE_VEHICLE__RECOVER_DRAFT_VEHICLE_FALLING_LOG(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::_0x42404D57D621601A(p0);
+		auto retval = VEHICLE::_RECOVER_DRAFT_VEHICLE_FALLING_LOG(vehicle);
 		return retval;
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x288CBB414C3C2FBB(Any p0)
+	static int LUA_NATIVE_VEHICLE__GET_NUM_DRAFT_VEHICLE_LOGS(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::_0x288CBB414C3C2FBB(p0);
+		auto retval = VEHICLE::_GET_NUM_DRAFT_VEHICLE_LOGS(vehicle);
 		return retval;
 	}
 
@@ -1995,25 +1994,14 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_BALLOON_HOVER_STATE(balloon, p1);
 	}
 
-	static void LUA_NATIVE_VEHICLE__SET_BALLOON_ROUTE(Vehicle balloon, float x, float y, float z, bool autoDrive, float speedMultiplier)
-	{
-		VEHICLE::_SET_BALLOON_ROUTE(balloon, x, y, z, autoDrive, speedMultiplier);
-	}
-
-	static Entity LUA_NATIVE_VEHICLE__GET_BALLOON_OBJECT_FROM_VEHICLE(Vehicle vehicle)
-	{
-		auto retval = VEHICLE::_GET_BALLOON_OBJECT_FROM_VEHICLE(vehicle);
-		return retval;
-	}
-
 	static void LUA_NATIVE_VEHICLE__SET_DRAFT_VEHICLE_ALLOW_DRAFT_ANIMAL_AUTO_CREATION(Vehicle vehicle, bool allow)
 	{
 		VEHICLE::_SET_DRAFT_VEHICLE_ALLOW_DRAFT_ANIMAL_AUTO_CREATION(vehicle, allow);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x6835AFEA10E186F4(Any p0, Any p1)
+	static void LUA_NATIVE_VEHICLE__SET_OARS_ROWING_SPEED(Vehicle boat, int speed)
 	{
-		VEHICLE::_0x6835AFEA10E186F4(p0, p1);
+		VEHICLE::_SET_OARS_ROWING_SPEED(boat, speed);
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_DRAFT_ANIMAL_RANDOM_SEED(Vehicle vehicle, int seed)
@@ -2045,8 +2033,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__GET_VEHICLE_IS_PROP_SET_APPLIED(Vehicle vehicle)
 	{
-		auto retval = (bool)VEHICLE::_GET_VEHICLE_IS_PROP_SET_APPLIED(vehicle);
-		return retval;
+		auto retval = VEHICLE::_GET_VEHICLE_IS_PROP_SET_APPLIED(vehicle);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__SET_BATCH_TARP_HEIGHT(Vehicle vehicle, float height, bool immediately)
@@ -2054,14 +2042,14 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_SET_BATCH_TARP_HEIGHT(vehicle, height, immediately);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0x07E2E21E799080A0(Any p0, Any p1)
+	static void LUA_NATIVE_VEHICLE__SET_TRAIN_DESTRUCTION_ENABLED(Vehicle train, bool enabled)
 	{
-		VEHICLE::_0x07E2E21E799080A0(p0, p1);
+		VEHICLE::_SET_TRAIN_DESTRUCTION_ENABLED(train, enabled);
 	}
 
-	static void LUA_NATIVE_VEHICLE__0xC2E62678D602853C(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6)
+	static void LUA_NATIVE_VEHICLE__SET_VEHICLE_ROAD_LINK_FORCED(Vehicle vehicle, float startX, float startY, float startZ, float endX, float endY, float endZ)
 	{
-		VEHICLE::_0xC2E62678D602853C(p0, p1, p2, p3, p4, p5, p6);
+		VEHICLE::_SET_VEHICLE_ROAD_LINK_FORCED(vehicle, startX, startY, startZ, endX, endY, endZ);
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x873AAF600CC36DAC(Any p0)
@@ -2069,10 +2057,10 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE::_0x873AAF600CC36DAC(p0);
 	}
 
-	static Any LUA_NATIVE_VEHICLE__0x51C7694E140FAE43(Any p0)
+	static bool LUA_NATIVE_VEHICLE__IS_VEHICLE_TOUCHING_VEGETATION(Vehicle vehicle)
 	{
-		auto retval = VEHICLE::_0x51C7694E140FAE43(p0);
-		return retval;
+		auto retval = VEHICLE::_IS_VEHICLE_TOUCHING_VEGETATION(vehicle);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x8DECD262602548B9(Any p0, Any p1)
@@ -2087,8 +2075,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_VEHICLE__0x37D238BE69F7378A(int trackIndex)
 	{
-		auto retval = (bool)VEHICLE::_0x37D238BE69F7378A(trackIndex);
-		return retval;
+		auto retval = VEHICLE::_0x37D238BE69F7378A(trackIndex);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_VEHICLE__0x703D4FB366DA4452(Any p0, Any p1)
@@ -2154,7 +2142,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_HIDE_HORSE_REINS", LUA_NATIVE_VEHICLE__HIDE_HORSE_REINS);
 		VEHICLE.set_function("_SHOW_HORSE_REINS", LUA_NATIVE_VEHICLE__SHOW_HORSE_REINS);
 		VEHICLE.set_function("_0xD21A3D421E7F09F7", LUA_NATIVE_VEHICLE__0xD21A3D421E7F09F7);
-		VEHICLE.set_function("_0xA13028E22564A1BD", LUA_NATIVE_VEHICLE__0xA13028E22564A1BD);
+		VEHICLE.set_function("_SET_VEHICLE_STOP_DISTANCE_BUFFER", LUA_NATIVE_VEHICLE__SET_VEHICLE_STOP_DISTANCE_BUFFER);
 		VEHICLE.set_function("_0x485B05EF05B9AEE9", LUA_NATIVE_VEHICLE__0x485B05EF05B9AEE9);
 		VEHICLE.set_function("SET_BOAT_ANCHOR", LUA_NATIVE_VEHICLE_SET_BOAT_ANCHOR);
 		VEHICLE.set_function("_0x6B53F4B811E583D2", LUA_NATIVE_VEHICLE__0x6B53F4B811E583D2);
@@ -2177,7 +2165,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_IS_VEHICLE_BROUGHT_TO_HALT", LUA_NATIVE_VEHICLE__IS_VEHICLE_BROUGHT_TO_HALT);
 		VEHICLE.set_function("STOP_BRINGING_VEHICLE_TO_HALT", LUA_NATIVE_VEHICLE_STOP_BRINGING_VEHICLE_TO_HALT);
 		VEHICLE.set_function("_0xE12F5ED49F44D40D", LUA_NATIVE_VEHICLE__0xE12F5ED49F44D40D);
-		VEHICLE.set_function("_0xF6E3D38869D0F7AD", LUA_NATIVE_VEHICLE__0xF6E3D38869D0F7AD);
+		VEHICLE.set_function("_SET_CARGO_COMPARTMENT_OPEN", LUA_NATIVE_VEHICLE__SET_CARGO_COMPARTMENT_OPEN);
 		VEHICLE.set_function("SET_VEHICLE_DOORS_SHUT", LUA_NATIVE_VEHICLE_SET_VEHICLE_DOORS_SHUT);
 		VEHICLE.set_function("SET_VEHICLE_TYRES_CAN_BURST", LUA_NATIVE_VEHICLE_SET_VEHICLE_TYRES_CAN_BURST);
 		VEHICLE.set_function("SET_VEHICLE_WHEELS_CAN_BREAK", LUA_NATIVE_VEHICLE_SET_VEHICLE_WHEELS_CAN_BREAK);
@@ -2196,7 +2184,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_0x15206E88FF7617DF", LUA_NATIVE_VEHICLE__0x15206E88FF7617DF);
 		VEHICLE.set_function("_0xA7966807953A18EE", LUA_NATIVE_VEHICLE__0xA7966807953A18EE);
 		VEHICLE.set_function("_0x6B34BE961F639E21", LUA_NATIVE_VEHICLE__0x6B34BE961F639E21);
-		VEHICLE.set_function("_0xE6BD7DD3FD474415", LUA_NATIVE_VEHICLE__0xE6BD7DD3FD474415);
+		VEHICLE.set_function("_SET_TRAIN_COLLISION_AVOIDANCE_ENABLED", LUA_NATIVE_VEHICLE__SET_TRAIN_COLLISION_AVOIDANCE_ENABLED);
 		VEHICLE.set_function("_0x615B3B8E73634509", LUA_NATIVE_VEHICLE__0x615B3B8E73634509);
 		VEHICLE.set_function("_0x38E7DD70A242D5CB", LUA_NATIVE_VEHICLE__0x38E7DD70A242D5CB);
 		VEHICLE.set_function("_0x63509DDF102E08E8", LUA_NATIVE_VEHICLE__0x63509DDF102E08E8);
@@ -2211,7 +2199,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_0x0D5FDF0D36FA10CD", LUA_NATIVE_VEHICLE__0x0D5FDF0D36FA10CD);
 		VEHICLE.set_function("_0xE682002DB1F30669", LUA_NATIVE_VEHICLE__0xE682002DB1F30669);
 		VEHICLE.set_function("_0x718EB706B6E998A0", LUA_NATIVE_VEHICLE__0x718EB706B6E998A0);
-		VEHICLE.set_function("_0xF05DFAF1ADFEF2CD", LUA_NATIVE_VEHICLE__0xF05DFAF1ADFEF2CD);
+		VEHICLE.set_function("_IS_POSITION_VALID_FOR_TRAIN", LUA_NATIVE_VEHICLE__IS_POSITION_VALID_FOR_TRAIN);
 		VEHICLE.set_function("_0xD1DF5E54F4ACBE1A", LUA_NATIVE_VEHICLE__0xD1DF5E54F4ACBE1A);
 		VEHICLE.set_function("_0x0FDDEE66E3465726", LUA_NATIVE_VEHICLE__0x0FDDEE66E3465726);
 		VEHICLE.set_function("_0x4C05B42A8D937796", LUA_NATIVE_VEHICLE__0x4C05B42A8D937796);
@@ -2226,7 +2214,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_GET_TRACK_INDEX_FROM_COORDS", LUA_NATIVE_VEHICLE__GET_TRACK_INDEX_FROM_COORDS);
 		VEHICLE.set_function("_GET_NEAREST_TRAIN_TRACK_POSITION", LUA_NATIVE_VEHICLE__GET_NEAREST_TRAIN_TRACK_POSITION);
 		VEHICLE.set_function("DELETE_ALL_TRAINS", LUA_NATIVE_VEHICLE_DELETE_ALL_TRAINS);
-		VEHICLE.set_function("_0x0E558D3A49D759D6", LUA_NATIVE_VEHICLE__0x0E558D3A49D759D6);
+		VEHICLE.set_function("_GET_ALL_WAGON_PASSENGERS", LUA_NATIVE_VEHICLE__GET_ALL_WAGON_PASSENGERS);
 		VEHICLE.set_function("_0xD4907EF4334C7602", LUA_NATIVE_VEHICLE__0xD4907EF4334C7602);
 		VEHICLE.set_function("_0x68830738A6BFB370", LUA_NATIVE_VEHICLE__0x68830738A6BFB370);
 		VEHICLE.set_function("SET_TRAIN_SPEED", LUA_NATIVE_VEHICLE_SET_TRAIN_SPEED);
@@ -2290,10 +2278,10 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("IS_VEHICLE_ON_ALL_WHEELS", LUA_NATIVE_VEHICLE_IS_VEHICLE_ON_ALL_WHEELS);
 		VEHICLE.set_function("_GET_TRAIN_DIRECTION", LUA_NATIVE_VEHICLE__GET_TRAIN_DIRECTION);
 		VEHICLE.set_function("_GET_TRAIN_DIRECTION_FROM_INDEX", LUA_NATIVE_VEHICLE__GET_TRAIN_DIRECTION_FROM_INDEX);
-		VEHICLE.set_function("_0x09034479E6E3E269", LUA_NATIVE_VEHICLE__0x09034479E6E3E269);
+		VEHICLE.set_function("_RETURN_TRAIN_INFO_FROM_HANDLE", LUA_NATIVE_VEHICLE__RETURN_TRAIN_INFO_FROM_HANDLE);
 		VEHICLE.set_function("_GET_TRAIN_TRACK_JUNCTION_AT_COORDS", LUA_NATIVE_VEHICLE__GET_TRAIN_TRACK_JUNCTION_AT_COORDS);
 		VEHICLE.set_function("_0xD9BF3ED8EFB67EA3", LUA_NATIVE_VEHICLE__0xD9BF3ED8EFB67EA3);
-		VEHICLE.set_function("_0x785639D89F8451AB", LUA_NATIVE_VEHICLE__0x785639D89F8451AB);
+		VEHICLE.set_function("_GET_JUNCTION_COORDS_FOR_TRAIN_TRACK", LUA_NATIVE_VEHICLE__GET_JUNCTION_COORDS_FOR_TRAIN_TRACK);
 		VEHICLE.set_function("_SET_TRAIN_TRACK_JUNCTION_SWITCH", LUA_NATIVE_VEHICLE__SET_TRAIN_TRACK_JUNCTION_SWITCH);
 		VEHICLE.set_function("_0x3ABFA128F5BF5A70", LUA_NATIVE_VEHICLE__0x3ABFA128F5BF5A70);
 		VEHICLE.set_function("_0x2C46D2A591D8C322", LUA_NATIVE_VEHICLE__0x2C46D2A591D8C322);
@@ -2308,7 +2296,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_DETACH_WAGON_ENTITY_FROM_TRAIN", LUA_NATIVE_VEHICLE__DETACH_WAGON_ENTITY_FROM_TRAIN);
 		VEHICLE.set_function("_0x1180A2974D251B7B", LUA_NATIVE_VEHICLE__0x1180A2974D251B7B);
 		VEHICLE.set_function("GET_CURRENT_STATION_FOR_TRAIN", LUA_NATIVE_VEHICLE_GET_CURRENT_STATION_FOR_TRAIN);
-		VEHICLE.set_function("_0x9CC94A948EAF5372", LUA_NATIVE_VEHICLE__0x9CC94A948EAF5372);
+		VEHICLE.set_function("_GET_STATION_AT_INDEX", LUA_NATIVE_VEHICLE__GET_STATION_AT_INDEX);
 		VEHICLE.set_function("_0xDE8C5B9F65017FA1", LUA_NATIVE_VEHICLE__0xDE8C5B9F65017FA1);
 		VEHICLE.set_function("_GET_CURRENT_TRACK_FOR_TRAIN", LUA_NATIVE_VEHICLE__GET_CURRENT_TRACK_FOR_TRAIN);
 		VEHICLE.set_function("_GET_STATION_COORDS_FROM_TRAIN_STATION_DATA", LUA_NATIVE_VEHICLE__GET_STATION_COORDS_FROM_TRAIN_STATION_DATA);
@@ -2318,7 +2306,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_TRIGGER_TRAIN_WHISTLE", LUA_NATIVE_VEHICLE__TRIGGER_TRAIN_WHISTLE);
 		VEHICLE.set_function("_0x2BB2B5BCF0DF8008", LUA_NATIVE_VEHICLE__0x2BB2B5BCF0DF8008);
 		VEHICLE.set_function("_0x6703872EC09BC158", LUA_NATIVE_VEHICLE__0x6703872EC09BC158);
-		VEHICLE.set_function("_0x1BFBAFCC6760FF02", LUA_NATIVE_VEHICLE__0x1BFBAFCC6760FF02);
+		VEHICLE.set_function("_SET_RANDOM_TRAINS_WHISTLE_ENABLED", LUA_NATIVE_VEHICLE__SET_RANDOM_TRAINS_WHISTLE_ENABLED);
 		VEHICLE.set_function("_0xF5EA41C1408695FB", LUA_NATIVE_VEHICLE__0xF5EA41C1408695FB);
 		VEHICLE.set_function("SET_VEHICLE_FIXED", LUA_NATIVE_VEHICLE_SET_VEHICLE_FIXED);
 		VEHICLE.set_function("SET_DISABLE_VEHICLE_PETROL_TANK_FIRES", LUA_NATIVE_VEHICLE_SET_DISABLE_VEHICLE_PETROL_TANK_FIRES);
@@ -2357,7 +2345,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("IS_ANY_VEHICLE_NEAR_POINT", LUA_NATIVE_VEHICLE_IS_ANY_VEHICLE_NEAR_POINT);
 		VEHICLE.set_function("REQUEST_VEHICLE_HIGH_DETAIL_MODEL", LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_HIGH_DETAIL_MODEL);
 		VEHICLE.set_function("REQUEST_VEHICLE_ASSET", LUA_NATIVE_VEHICLE_REQUEST_VEHICLE_ASSET);
-		VEHICLE.set_function("_0xCF9DA72002FC16BF", LUA_NATIVE_VEHICLE__0xCF9DA72002FC16BF);
+		VEHICLE.set_function("_REQUEST_VEHICLE_ASSET_ANIMS", LUA_NATIVE_VEHICLE__REQUEST_VEHICLE_ASSET_ANIMS);
 		VEHICLE.set_function("HAS_VEHICLE_ASSET_LOADED", LUA_NATIVE_VEHICLE_HAS_VEHICLE_ASSET_LOADED);
 		VEHICLE.set_function("REMOVE_VEHICLE_ASSET", LUA_NATIVE_VEHICLE_REMOVE_VEHICLE_ASSET);
 		VEHICLE.set_function("SET_VEHICLE_AUTOMATICALLY_ATTACHES", LUA_NATIVE_VEHICLE_SET_VEHICLE_AUTOMATICALLY_ATTACHES);
@@ -2390,7 +2378,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("SET_FORCE_HD_VEHICLE", LUA_NATIVE_VEHICLE_SET_FORCE_HD_VEHICLE);
 		VEHICLE.set_function("TRACK_VEHICLE_VISIBILITY", LUA_NATIVE_VEHICLE_TRACK_VEHICLE_VISIBILITY);
 		VEHICLE.set_function("IS_VEHICLE_VISIBLE", LUA_NATIVE_VEHICLE_IS_VEHICLE_VISIBLE);
-		VEHICLE.set_function("_0x13C190302369308B", LUA_NATIVE_VEHICLE__0x13C190302369308B);
+		VEHICLE.set_function("_GET_TRACK_AMOUNT_OF_VISIBLE_PIXELS", LUA_NATIVE_VEHICLE__GET_TRACK_AMOUNT_OF_VISIBLE_PIXELS);
 		VEHICLE.set_function("SET_ENABLE_VEHICLE_SLIPSTREAMING", LUA_NATIVE_VEHICLE_SET_ENABLE_VEHICLE_SLIPSTREAMING);
 		VEHICLE.set_function("SET_VEHICLE_INACTIVE_DURING_PLAYBACK", LUA_NATIVE_VEHICLE_SET_VEHICLE_INACTIVE_DURING_PLAYBACK);
 		VEHICLE.set_function("SET_VEHICLE_ENGINE_CAN_DEGRADE", LUA_NATIVE_VEHICLE_SET_VEHICLE_ENGINE_CAN_DEGRADE);
@@ -2398,8 +2386,8 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_0xCBF88256E44D5D39", LUA_NATIVE_VEHICLE__0xCBF88256E44D5D39);
 		VEHICLE.set_function("_0xC325A6BAA62CF8A2", LUA_NATIVE_VEHICLE__0xC325A6BAA62CF8A2);
 		VEHICLE.set_function("_0x0CD7914D17A970AB", LUA_NATIVE_VEHICLE__0x0CD7914D17A970AB);
-		VEHICLE.set_function("_0x23F66C36F8E5EAAB", LUA_NATIVE_VEHICLE__0x23F66C36F8E5EAAB);
-		VEHICLE.set_function("_0x697DF68F3A761A50", LUA_NATIVE_VEHICLE__0x697DF68F3A761A50);
+		VEHICLE.set_function("_BALLOON_ATTACH_CHAIN_TO_PILOT", LUA_NATIVE_VEHICLE__BALLOON_ATTACH_CHAIN_TO_PILOT);
+		VEHICLE.set_function("_BALLOON_DETACH_CHAIN_FROM_PILOT", LUA_NATIVE_VEHICLE__BALLOON_DETACH_CHAIN_FROM_PILOT);
 		VEHICLE.set_function("_0x27E3F2B57209FA54", LUA_NATIVE_VEHICLE__0x27E3F2B57209FA54);
 		VEHICLE.set_function("DISABLE_VEHICLE_WEAPON", LUA_NATIVE_VEHICLE_DISABLE_VEHICLE_WEAPON);
 		VEHICLE.set_function("SET_VEHICLE_CAN_BE_USED_BY_FLEEING_PEDS", LUA_NATIVE_VEHICLE_SET_VEHICLE_CAN_BE_USED_BY_FLEEING_PEDS);
@@ -2428,17 +2416,17 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_GET_ROWING_OARS", LUA_NATIVE_VEHICLE__GET_ROWING_OARS);
 		VEHICLE.set_function("GET_DRIVER_OF_VEHICLE", LUA_NATIVE_VEHICLE_GET_DRIVER_OF_VEHICLE);
 		VEHICLE.set_function("_SET_FORCE_COACH_ROBBERY_LOOT", LUA_NATIVE_VEHICLE__SET_FORCE_COACH_ROBBERY_LOOT);
-		VEHICLE.set_function("_0x0BA4250D20007C2E", LUA_NATIVE_VEHICLE__0x0BA4250D20007C2E);
-		VEHICLE.set_function("_0x2200AB13CBD10F4E", LUA_NATIVE_VEHICLE__0x2200AB13CBD10F4E);
-		VEHICLE.set_function("_0xB42C87521D1BDD2F", LUA_NATIVE_VEHICLE__0xB42C87521D1BDD2F);
+		VEHICLE.set_function("_GET_BALLOON_OBJECT_FROM_VEHICLE", LUA_NATIVE_VEHICLE__GET_BALLOON_OBJECT_FROM_VEHICLE);
+		VEHICLE.set_function("_SET_BALLOON_GO_TO_COORD", LUA_NATIVE_VEHICLE__SET_BALLOON_GO_TO_COORD);
+		VEHICLE.set_function("_SET_BALLOON_FACE_COORD", LUA_NATIVE_VEHICLE__SET_BALLOON_FACE_COORD);
 		VEHICLE.set_function("_0xC351394B932A6A50", LUA_NATIVE_VEHICLE__0xC351394B932A6A50);
 		VEHICLE.set_function("_0x172E9DD35858DCD7", LUA_NATIVE_VEHICLE__0x172E9DD35858DCD7);
 		VEHICLE.set_function("_GET_BREAKABLE_VEHICLE_LOCKS_STATE", LUA_NATIVE_VEHICLE__GET_BREAKABLE_VEHICLE_LOCKS_STATE);
-		VEHICLE.set_function("_0x877EA24EB1614495", LUA_NATIVE_VEHICLE__0x877EA24EB1614495);
+		VEHICLE.set_function("_DETERMINE_VEHICLE_COMPARTMENT_STATE", LUA_NATIVE_VEHICLE__DETERMINE_VEHICLE_COMPARTMENT_STATE);
 		VEHICLE.set_function("_GET_BREAKABLE_VEHICLE_LOCK_OBJECT", LUA_NATIVE_VEHICLE__GET_BREAKABLE_VEHICLE_LOCK_OBJECT);
 		VEHICLE.set_function("_GET_NUM_BREAKABLE_VEHICLE_LOCK_OBJECTS", LUA_NATIVE_VEHICLE__GET_NUM_BREAKABLE_VEHICLE_LOCK_OBJECTS);
 		VEHICLE.set_function("SET_BREAKABLE_VEHICLE_LOCKS_UNBREAKABLE", LUA_NATIVE_VEHICLE_SET_BREAKABLE_VEHICLE_LOCKS_UNBREAKABLE);
-		VEHICLE.set_function("_0x9D12796EF4BF9EA9", LUA_NATIVE_VEHICLE__0x9D12796EF4BF9EA9);
+		VEHICLE.set_function("_BREAK_LOCKS_ON_VEHICLE", LUA_NATIVE_VEHICLE__BREAK_LOCKS_ON_VEHICLE);
 		VEHICLE.set_function("_0x850CE59DEC2028F3", LUA_NATIVE_VEHICLE__0x850CE59DEC2028F3);
 		VEHICLE.set_function("_0x0355FE37240E2C77", LUA_NATIVE_VEHICLE__0x0355FE37240E2C77);
 		VEHICLE.set_function("_0x3D86997A86FEEF0D", LUA_NATIVE_VEHICLE__0x3D86997A86FEEF0D);
@@ -2453,7 +2441,7 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_0x73118A3EE9C9B6DB", LUA_NATIVE_VEHICLE__0x73118A3EE9C9B6DB);
 		VEHICLE.set_function("_0xE1C0F8781BF130C2", LUA_NATIVE_VEHICLE__0xE1C0F8781BF130C2);
 		VEHICLE.set_function("_IS_VEHICLE_WHEEL_DESTROYED", LUA_NATIVE_VEHICLE__IS_VEHICLE_WHEEL_DESTROYED);
-		VEHICLE.set_function("_0x18714953CCED17D3", LUA_NATIVE_VEHICLE__0x18714953CCED17D3);
+		VEHICLE.set_function("_ARE_ANY_VEHICLE_WHEELS_DESTROYED", LUA_NATIVE_VEHICLE__ARE_ANY_VEHICLE_WHEELS_DESTROYED);
 		VEHICLE.set_function("_0x41F0B254DDF71473", LUA_NATIVE_VEHICLE__0x41F0B254DDF71473);
 		VEHICLE.set_function("_SET_VEHICLE_DETERIORATION", LUA_NATIVE_VEHICLE__SET_VEHICLE_DETERIORATION);
 		VEHICLE.set_function("_IS_VEHICLE_DOOR_BROKEN", LUA_NATIVE_VEHICLE__IS_VEHICLE_DOOR_BROKEN);
@@ -2466,26 +2454,24 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_0xFC4F15A7DDDC47B1", LUA_NATIVE_VEHICLE__0xFC4F15A7DDDC47B1);
 		VEHICLE.set_function("_0x4C60C333F9CCA2B6", LUA_NATIVE_VEHICLE__0x4C60C333F9CCA2B6);
 		VEHICLE.set_function("_0xCF342503CA4C8DF1", LUA_NATIVE_VEHICLE__0xCF342503CA4C8DF1);
-		VEHICLE.set_function("_0x06A09A6E0C6D2A84", LUA_NATIVE_VEHICLE__0x06A09A6E0C6D2A84);
+		VEHICLE.set_function("_SET_TRAIN_REVERSE_ENABLED", LUA_NATIVE_VEHICLE__SET_TRAIN_REVERSE_ENABLED);
 		VEHICLE.set_function("_0xAE7E66A61E7C17A5", LUA_NATIVE_VEHICLE__0xAE7E66A61E7C17A5);
 		VEHICLE.set_function("_0xEF28A614B4B264B8", LUA_NATIVE_VEHICLE__0xEF28A614B4B264B8);
 		VEHICLE.set_function("_0x04F0579DBDD32F34", LUA_NATIVE_VEHICLE__0x04F0579DBDD32F34);
-		VEHICLE.set_function("_0x12F6C6ED3EFF42DE", LUA_NATIVE_VEHICLE__0x12F6C6ED3EFF42DE);
+		VEHICLE.set_function("_SET_VELOCITY_FOR_BALLOON", LUA_NATIVE_VEHICLE__SET_VELOCITY_FOR_BALLOON);
 		VEHICLE.set_function("_0x87B974E54C71BA7B", LUA_NATIVE_VEHICLE__0x87B974E54C71BA7B);
 		VEHICLE.set_function("_HAS_TRAIN_LOADED", LUA_NATIVE_VEHICLE__HAS_TRAIN_LOADED);
 		VEHICLE.set_function("_CREATE_MISSION_TRAIN", LUA_NATIVE_VEHICLE__CREATE_MISSION_TRAIN);
-		VEHICLE.set_function("_0xD1EFA8D68BF5D63D", LUA_NATIVE_VEHICLE__0xD1EFA8D68BF5D63D);
-		VEHICLE.set_function("_0x1121B07088ED3013", LUA_NATIVE_VEHICLE__0x1121B07088ED3013);
-		VEHICLE.set_function("_0x42404D57D621601A", LUA_NATIVE_VEHICLE__0x42404D57D621601A);
-		VEHICLE.set_function("_0x288CBB414C3C2FBB", LUA_NATIVE_VEHICLE__0x288CBB414C3C2FBB);
+		VEHICLE.set_function("_BREAK_VEHICLE_STRAPS", LUA_NATIVE_VEHICLE__BREAK_VEHICLE_STRAPS);
+		VEHICLE.set_function("_GET_NUM_DRAFT_VEHICLE_STRAPS", LUA_NATIVE_VEHICLE__GET_NUM_DRAFT_VEHICLE_STRAPS);
+		VEHICLE.set_function("_RECOVER_DRAFT_VEHICLE_FALLING_LOG", LUA_NATIVE_VEHICLE__RECOVER_DRAFT_VEHICLE_FALLING_LOG);
+		VEHICLE.set_function("_GET_NUM_DRAFT_VEHICLE_LOGS", LUA_NATIVE_VEHICLE__GET_NUM_DRAFT_VEHICLE_LOGS);
 		VEHICLE.set_function("_0x6FD7BDF10304363A", LUA_NATIVE_VEHICLE__0x6FD7BDF10304363A);
 		VEHICLE.set_function("_0xCEB1F1EED484A5B4", LUA_NATIVE_VEHICLE__0xCEB1F1EED484A5B4);
 		VEHICLE.set_function("_0xF57DB8E83DCD8349", LUA_NATIVE_VEHICLE__0xF57DB8E83DCD8349);
 		VEHICLE.set_function("_SET_BALLOON_HOVER_STATE", LUA_NATIVE_VEHICLE__SET_BALLOON_HOVER_STATE);
-		VEHICLE.set_function("_SET_BALLOON_ROUTE", LUA_NATIVE_VEHICLE__SET_BALLOON_ROUTE);
-		VEHICLE.set_function("_GET_BALLOON_OBJECT_FROM_VEHICLE", LUA_NATIVE_VEHICLE__GET_BALLOON_OBJECT_FROM_VEHICLE);
 		VEHICLE.set_function("_SET_DRAFT_VEHICLE_ALLOW_DRAFT_ANIMAL_AUTO_CREATION", LUA_NATIVE_VEHICLE__SET_DRAFT_VEHICLE_ALLOW_DRAFT_ANIMAL_AUTO_CREATION);
-		VEHICLE.set_function("_0x6835AFEA10E186F4", LUA_NATIVE_VEHICLE__0x6835AFEA10E186F4);
+		VEHICLE.set_function("_SET_OARS_ROWING_SPEED", LUA_NATIVE_VEHICLE__SET_OARS_ROWING_SPEED);
 		VEHICLE.set_function("_SET_DRAFT_ANIMAL_RANDOM_SEED", LUA_NATIVE_VEHICLE__SET_DRAFT_ANIMAL_RANDOM_SEED);
 		VEHICLE.set_function("_0x14DA8C4BC2CCD90A", LUA_NATIVE_VEHICLE__0x14DA8C4BC2CCD90A);
 		VEHICLE.set_function("_0xCACAB2B123BBDBD6", LUA_NATIVE_VEHICLE__0xCACAB2B123BBDBD6);
@@ -2493,10 +2479,10 @@ namespace Terminus::LuaJIT::Natives
 		VEHICLE.set_function("_0x5AADC7BBBB1BCEEB", LUA_NATIVE_VEHICLE__0x5AADC7BBBB1BCEEB);
 		VEHICLE.set_function("_GET_VEHICLE_IS_PROP_SET_APPLIED", LUA_NATIVE_VEHICLE__GET_VEHICLE_IS_PROP_SET_APPLIED);
 		VEHICLE.set_function("_SET_BATCH_TARP_HEIGHT", LUA_NATIVE_VEHICLE__SET_BATCH_TARP_HEIGHT);
-		VEHICLE.set_function("_0x07E2E21E799080A0", LUA_NATIVE_VEHICLE__0x07E2E21E799080A0);
-		VEHICLE.set_function("_0xC2E62678D602853C", LUA_NATIVE_VEHICLE__0xC2E62678D602853C);
+		VEHICLE.set_function("_SET_TRAIN_DESTRUCTION_ENABLED", LUA_NATIVE_VEHICLE__SET_TRAIN_DESTRUCTION_ENABLED);
+		VEHICLE.set_function("_SET_VEHICLE_ROAD_LINK_FORCED", LUA_NATIVE_VEHICLE__SET_VEHICLE_ROAD_LINK_FORCED);
 		VEHICLE.set_function("_0x873AAF600CC36DAC", LUA_NATIVE_VEHICLE__0x873AAF600CC36DAC);
-		VEHICLE.set_function("_0x51C7694E140FAE43", LUA_NATIVE_VEHICLE__0x51C7694E140FAE43);
+		VEHICLE.set_function("_IS_VEHICLE_TOUCHING_VEGETATION", LUA_NATIVE_VEHICLE__IS_VEHICLE_TOUCHING_VEGETATION);
 		VEHICLE.set_function("_0x8DECD262602548B9", LUA_NATIVE_VEHICLE__0x8DECD262602548B9);
 		VEHICLE.set_function("_0xCBC7B6F9A56B79F6", LUA_NATIVE_VEHICLE__0xCBC7B6F9A56B79F6);
 		VEHICLE.set_function("_0x37D238BE69F7378A", LUA_NATIVE_VEHICLE__0x37D238BE69F7378A);

@@ -11,8 +11,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_SOCIALCLUBFEED_SC_FEED_HUB_HAS_NEW_DATA()
 	{
-		auto retval = (bool)SOCIALCLUBFEED::SC_FEED_HUB_HAS_NEW_DATA();
-		return retval;
+		auto retval = SOCIALCLUBFEED::SC_FEED_HUB_HAS_NEW_DATA();
+		return (bool)retval;
 	}
 
 	void RegisterNatives_SOCIALCLUBFEED(sol::state& L)

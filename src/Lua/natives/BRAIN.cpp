@@ -3,9 +3,9 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static void LUA_NATIVE_BRAIN_REGISTER_OBJECT_SCRIPT_BRAIN(sol::stack_object pScriptName, Hash ObjectModelHashKey, int PercentageChance, float fActivationRange, int ObjectGroupingID, int SetToWhichThisBrainBelongs)
+	static void LUA_NATIVE_BRAIN_REGISTER_OBJECT_SCRIPT_BRAIN(sol::stack_object scriptName, Hash modelHash, int p2, float activationRange, int p4, int p5)
 	{
-		BRAIN::REGISTER_OBJECT_SCRIPT_BRAIN(pScriptName.is<const char*>() ? pScriptName.as<const char*>() : nullptr, ObjectModelHashKey, PercentageChance, fActivationRange, ObjectGroupingID, SetToWhichThisBrainBelongs);
+		BRAIN::REGISTER_OBJECT_SCRIPT_BRAIN(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, modelHash, p2, activationRange, p4, p5);
 	}
 
 	static int LUA_NATIVE_BRAIN__START_PRELOADED_SCRIPT_BRAIN(Entity entity, sol::stack_object scriptName, int scriptStackSize, bool p3)
@@ -16,7 +16,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static int LUA_NATIVE_BRAIN__START_SCRIPT_BRAIN(Entity entity, sol::stack_object scriptName, int p2, uintptr_t p3, int p4, bool p5)
 	{
-		auto retval = BRAIN::_START_SCRIPT_BRAIN(entity, scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, p2, (Any*)p3, p4, p5);
+		auto retval = BRAIN::_START_SCRIPT_BRAIN(entity, scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr, p2, reinterpret_cast<void*>(p3), p4, p5);
 		return retval;
 	}
 
@@ -41,14 +41,14 @@ namespace Terminus::LuaJIT::Natives
 		BRAIN::_0x4AA5EA1EDFB25786(flag);
 	}
 
-	static void LUA_NATIVE_BRAIN_ENABLE_SCRIPT_BRAIN_SET(int set)
+	static void LUA_NATIVE_BRAIN_ENABLE_SCRIPT_BRAIN_SET(int brainSet)
 	{
-		BRAIN::ENABLE_SCRIPT_BRAIN_SET(set);
+		BRAIN::ENABLE_SCRIPT_BRAIN_SET(brainSet);
 	}
 
-	static void LUA_NATIVE_BRAIN_DISABLE_SCRIPT_BRAIN_SET(int set)
+	static void LUA_NATIVE_BRAIN_DISABLE_SCRIPT_BRAIN_SET(int brainSet)
 	{
-		BRAIN::DISABLE_SCRIPT_BRAIN_SET(set);
+		BRAIN::DISABLE_SCRIPT_BRAIN_SET(brainSet);
 	}
 
 	static void LUA_NATIVE_BRAIN_REACTIVATE_ALL_OBJECT_BRAINS_THAT_ARE_WAITING_TILL_OUT_OF_RANGE()
@@ -56,9 +56,9 @@ namespace Terminus::LuaJIT::Natives
 		BRAIN::REACTIVATE_ALL_OBJECT_BRAINS_THAT_ARE_WAITING_TILL_OUT_OF_RANGE();
 	}
 
-	static void LUA_NATIVE_BRAIN_REACTIVATE_NAMED_OBJECT_BRAINS_WAITING_TILL_OUT_OF_RANGE(sol::stack_object pScriptName)
+	static void LUA_NATIVE_BRAIN_REACTIVATE_NAMED_OBJECT_BRAINS_WAITING_TILL_OUT_OF_RANGE(sol::stack_object scriptName)
 	{
-		BRAIN::REACTIVATE_NAMED_OBJECT_BRAINS_WAITING_TILL_OUT_OF_RANGE(pScriptName.is<const char*>() ? pScriptName.as<const char*>() : nullptr);
+		BRAIN::REACTIVATE_NAMED_OBJECT_BRAINS_WAITING_TILL_OUT_OF_RANGE(scriptName.is<const char*>() ? scriptName.as<const char*>() : nullptr);
 	}
 
 	void RegisterNatives_BRAIN(sol::state& L)

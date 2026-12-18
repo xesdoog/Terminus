@@ -104,8 +104,8 @@ namespace Terminus::Features
 			}
 
 			const Vector3 playerPos = self.GetPosition();
-			const Vector3 camPos    = CAM::GET_GAMEPLAY_CAM_COORD();
-			const Vector3 camRot    = CAM::GET_GAMEPLAY_CAM_ROT(0);
+			const Vector3 camPos    = CAMERA::GET_GAMEPLAY_CAM_COORD();
+			const Vector3 camRot    = CAMERA::GET_GAMEPLAY_CAM_ROT(0);
 			const Vector3 camDir    = NormalizeVector3(Math::RotationToDirection(camRot));
 
 			const float distance      = _AimbotDistance.GetState();
@@ -216,7 +216,7 @@ namespace Terminus::Features
 				return;
 			}
 
-			Vector3 targetDir = targetPos - CAM::GET_GAMEPLAY_CAM_COORD();
+			Vector3 targetDir = targetPos - CAMERA::GET_GAMEPLAY_CAM_COORD();
 			float magnitude   = std::hypot(targetDir.x, targetDir.y, targetDir.z);
 			if (magnitude < 0.001f)
 			{
@@ -234,7 +234,7 @@ namespace Terminus::Features
 			{
 				if (!initialized)
 				{
-					smoothing   = Math::RotationToDirection(CAM::GET_GAMEPLAY_CAM_ROT(0));
+					smoothing   = Math::RotationToDirection(CAMERA::GET_GAMEPLAY_CAM_ROT(0));
 					initialized = true;
 				}
 
@@ -280,15 +280,15 @@ namespace Terminus::Features
 
 			float headingDelta = camHeading - selfHeading;
 			float pitchDelta   = camPitch - selfPitch;
-			if (CAM::IS_FIRST_PERSON_CAMERA_ACTIVE(0, 0, 0))
+			if (CAMERA::IS_FIRST_PERSON_CAMERA_ACTIVE(0, 0, 0))
 			{
-				CAM::SET_FIRST_PERSON_AIM_CAM_RELATIVE_HEADING_LIMITS_THIS_UPDATE(headingDelta, headingDelta);
-				CAM::SET_FIRST_PERSON_AIM_CAM_RELATIVE_PITCH_LIMITS_THIS_UPDATE(pitchDelta, pitchDelta);
+				CAMERA::SET_FIRST_PERSON_AIM_CAM_RELATIVE_HEADING_LIMITS_THIS_UPDATE(headingDelta, headingDelta);
+				CAMERA::SET_FIRST_PERSON_AIM_CAM_RELATIVE_PITCH_LIMITS_THIS_UPDATE(pitchDelta, pitchDelta);
 			}
 			else
 			{
-				CAM::SET_GAMEPLAY_CAM_RELATIVE_HEADING(headingDelta, 1.0f);
-				CAM::SET_GAMEPLAY_CAM_RELATIVE_PITCH(pitchDelta, 1.0f);
+				CAMERA::SET_GAMEPLAY_CAM_RELATIVE_HEADING(headingDelta, 1.0f);
+				CAMERA::SET_GAMEPLAY_CAM_RELATIVE_PITCH(pitchDelta, 1.0f);
 			}
 		}
 

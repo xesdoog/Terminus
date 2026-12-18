@@ -1,10 +1,11 @@
 #include "World.hpp"
 
 #include "World/PedSpawner.hpp"
-#include "World/Shows.hpp"
-#include "World/Train.hpp"
 #include "World/VehicleSpawner.hpp"
 #include "World/ObjectSpawner.hpp"
+#include "World/CompositeSpawner.hpp"
+#include "World/Shows.hpp"
+#include "World/Train.hpp"
 #include "World/Weather.hpp"
 #include "core/commands/Commands.hpp"
 #include "core/commands/HotkeySystem.hpp"
@@ -129,11 +130,16 @@ namespace Terminus::Submenus
 		}));
 
 
-		auto spawners            = std::make_shared<Category>("Spawners", ICON_LC_WAND);
-		auto pedSpawnerGroup     = std::make_shared<Group>("Ped Spawner", ICON_LC_PERSON);
-		auto vehicleSpawnerGroup = std::make_shared<Group>("Vehicle Spawner", ICON_LC_CAR);
-		auto objectSpawnerGroup  = std::make_shared<Group>("Object Spawner", ICON_LC_BOX);
-		auto trainSpawnerGroup   = std::make_shared<Group>("Train Spawner", ICON_LC_TRAIN);
+		auto spawners              = std::make_shared<Category>("Spawners", ICON_LC_WAND);
+		auto compositeSpawnerGroup = std::make_shared<Group>("Composite Spawner", ICON_LC_VEGAN);
+		auto pedSpawnerGroup       = std::make_shared<Group>("Ped Spawner", ICON_LC_PERSON);
+		auto vehicleSpawnerGroup   = std::make_shared<Group>("Vehicle Spawner", ICON_LC_CAR);
+		auto objectSpawnerGroup    = std::make_shared<Group>("Object Spawner", ICON_LC_BOX);
+		auto trainSpawnerGroup     = std::make_shared<Group>("Train Spawner", ICON_LC_TRAIN);
+
+		compositeSpawnerGroup->AddItem(std::make_shared<ImGuiItem>([] {
+			RenderCompositeSpawnerMenu();
+		}));
 
 		pedSpawnerGroup->AddItem(std::make_shared<ImGuiItem>([] {
 			RenderPedSpawnerMenu();
@@ -151,6 +157,7 @@ namespace Terminus::Submenus
 			RenderTrainsMenu();
 		}));
 
+		spawners->AddItem(compositeSpawnerGroup);
 		spawners->AddItem(pedSpawnerGroup);
 		spawners->AddItem(vehicleSpawnerGroup);
 		spawners->AddItem(objectSpawnerGroup);

@@ -11,8 +11,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AICOVERPOINT__DOES_COVER_POINT_EXIST(ScrHandle handle)
 	{
-		auto retval = (bool)AICOVERPOINT::_DOES_COVER_POINT_EXIST(handle);
-		return retval;
+		auto retval = AICOVERPOINT::_DOES_COVER_POINT_EXIST(handle);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_AICOVERPOINT__GET_COVER_POINT_STATE_FROM_PED(Ped ped)
@@ -39,7 +39,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_AICOVERPOINT__TASK_AI_SEEK_COVER_TO_COVER_POINT(uintptr_t args)
 	{
-		AICOVERPOINT::_TASK_AI_SEEK_COVER_TO_COVER_POINT((Any*)args);
+		AICOVERPOINT::_TASK_AI_SEEK_COVER_TO_COVER_POINT(reinterpret_cast<void*>(args));
 	}
 
 	static void LUA_NATIVE_AICOVERPOINT__0x64340DC208D671D5(sol::stack_object coverLayer)
@@ -64,7 +64,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_AICOVERPOINT__0xEBA51A294C73292E(uintptr_t args)
 	{
-		AICOVERPOINT::_0xEBA51A294C73292E((Any*)args);
+		AICOVERPOINT::_0xEBA51A294C73292E(reinterpret_cast<void*>(args));
 	}
 
 	static void LUA_NATIVE_AICOVERPOINT__0x140B3CB1D424A945(Ped ped, Hash weaponHash)
@@ -74,8 +74,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AICOVERPOINT__ARE_LOAD_COVER_ANIMS_LOADED(Ped ped)
 	{
-		auto retval = (bool)AICOVERPOINT::_ARE_LOAD_COVER_ANIMS_LOADED(ped);
-		return retval;
+		auto retval = AICOVERPOINT::_ARE_LOAD_COVER_ANIMS_LOADED(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AICOVERPOINT__STOP_RUNNING_COVER_ANIMS(Ped ped)
@@ -83,14 +83,14 @@ namespace Terminus::LuaJIT::Natives
 		AICOVERPOINT::_STOP_RUNNING_COVER_ANIMS(ped);
 	}
 
-	static void LUA_NATIVE_AICOVERPOINT__0x733077295AB51304(uintptr_t args)
+	static void LUA_NATIVE_AICOVERPOINT__ADD_COVER_BLOCKING_AREA(uintptr_t args)
 	{
-		AICOVERPOINT::_0x733077295AB51304((Any*)args);
+		AICOVERPOINT::_ADD_COVER_BLOCKING_AREA(reinterpret_cast<void*>(args));
 	}
 
 	static ScrHandle LUA_NATIVE_AICOVERPOINT__ADD_SCRIPTED_COVER_POINT(uintptr_t data)
 	{
-		auto retval = AICOVERPOINT::_ADD_SCRIPTED_COVER_POINT((Any*)data);
+		auto retval = AICOVERPOINT::_ADD_SCRIPTED_COVER_POINT(reinterpret_cast<void*>(data));
 		return retval;
 	}
 
@@ -112,7 +112,7 @@ namespace Terminus::LuaJIT::Natives
 		AICOVERPOINT.set_function("_0x140B3CB1D424A945", LUA_NATIVE_AICOVERPOINT__0x140B3CB1D424A945);
 		AICOVERPOINT.set_function("_ARE_LOAD_COVER_ANIMS_LOADED", LUA_NATIVE_AICOVERPOINT__ARE_LOAD_COVER_ANIMS_LOADED);
 		AICOVERPOINT.set_function("_STOP_RUNNING_COVER_ANIMS", LUA_NATIVE_AICOVERPOINT__STOP_RUNNING_COVER_ANIMS);
-		AICOVERPOINT.set_function("_0x733077295AB51304", LUA_NATIVE_AICOVERPOINT__0x733077295AB51304);
+		AICOVERPOINT.set_function("_ADD_COVER_BLOCKING_AREA", LUA_NATIVE_AICOVERPOINT__ADD_COVER_BLOCKING_AREA);
 		AICOVERPOINT.set_function("_ADD_SCRIPTED_COVER_POINT", LUA_NATIVE_AICOVERPOINT__ADD_SCRIPTED_COVER_POINT);
 	}
 }

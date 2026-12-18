@@ -9,4 +9,5 @@ namespace ImGui
 	void WarningMarker(const char* text, ImFont* font = nullptr);
 	void ErrorMarker(const char* text, ImFont* font = nullptr);
 	void TextCentered(const char* text, ImFont* font = nullptr, float availWidth = 0.0f);
+	bool SearchBar(const char* label, char* searchBuffer, ImGuiInputTextFlags flags = ImGuiInputTextFlags_None);
 }

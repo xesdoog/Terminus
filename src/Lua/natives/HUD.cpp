@@ -28,9 +28,9 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_DISABLE_HUD_CONTEXT(component);
 	}
 
-	static int LUA_NATIVE_HUD__0x7EC0D68233E391AC(int p0)
+	static int LUA_NATIVE_HUD__GET_HUD_VISIBILITY_SLOT_STATE(int hudSlot)
 	{
-		auto retval = HUD::_0x7EC0D68233E391AC(p0);
+		auto retval = HUD::_GET_HUD_VISIBILITY_SLOT_STATE(hudSlot);
 		return retval;
 	}
 
@@ -46,19 +46,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD_BUSYSPINNER_IS_ON()
 	{
-		auto retval = (bool)HUD::BUSYSPINNER_IS_ON();
+		auto retval = HUD::BUSYSPINNER_IS_ON();
+		return (bool)retval;
+	}
+
+	static const char* LUA_NATIVE_HUD_GET_CHARACTER_FROM_AUDIO_CONVERSATION_FILENAME(sol::stack_object text, int position, int length)
+	{
+		auto retval = HUD::GET_CHARACTER_FROM_AUDIO_CONVERSATION_FILENAME(text.is<const char*>() ? text.as<const char*>() : nullptr, position, length);
 		return retval;
 	}
 
-	static const char* LUA_NATIVE_HUD_GET_CHARACTER_FROM_AUDIO_CONVERSATION_FILENAME(sol::stack_object pText, int startPoint, int endPoint)
+	static const char* LUA_NATIVE_HUD_GET_FILENAME_FOR_AUDIO_CONVERSATION(sol::stack_object labelName)
 	{
-		auto retval = HUD::GET_CHARACTER_FROM_AUDIO_CONVERSATION_FILENAME(pText.is<const char*>() ? pText.as<const char*>() : nullptr, startPoint, endPoint);
-		return retval;
-	}
-
-	static const char* LUA_NATIVE_HUD_GET_FILENAME_FOR_AUDIO_CONVERSATION(sol::stack_object pTextLabelOfAudioConversation)
-	{
-		auto retval = HUD::GET_FILENAME_FOR_AUDIO_CONVERSATION(pTextLabelOfAudioConversation.is<const char*>() ? pTextLabelOfAudioConversation.as<const char*>() : nullptr);
+		auto retval = HUD::GET_FILENAME_FOR_AUDIO_CONVERSATION(labelName.is<const char*>() ? labelName.as<const char*>() : nullptr);
 		return retval;
 	}
 
@@ -69,14 +69,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD_TEXT_BLOCK_IS_LOADED(sol::stack_object textBlock)
 	{
-		auto retval = (bool)HUD::TEXT_BLOCK_IS_LOADED(textBlock.is<const char*>() ? textBlock.as<const char*>() : nullptr);
-		return retval;
+		auto retval = HUD::TEXT_BLOCK_IS_LOADED(textBlock.is<const char*>() ? textBlock.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__TEXT_BLOCK_IS_STREAMED(sol::stack_object textBlock)
 	{
-		auto retval = (bool)HUD::_TEXT_BLOCK_IS_STREAMED(textBlock.is<const char*>() ? textBlock.as<const char*>() : nullptr);
-		return retval;
+		auto retval = HUD::_TEXT_BLOCK_IS_STREAMED(textBlock.is<const char*>() ? textBlock.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD_TEXT_BLOCK_REQUEST(sol::stack_object textBlock)
@@ -91,14 +91,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__DOES_TEXT_BLOCK_EXIST(sol::stack_object textDatabase)
 	{
-		auto retval = (bool)HUD::_DOES_TEXT_BLOCK_EXIST(textDatabase.is<const char*>() ? textDatabase.as<const char*>() : nullptr);
-		return retval;
+		auto retval = HUD::_DOES_TEXT_BLOCK_EXIST(textDatabase.is<const char*>() ? textDatabase.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_HUD_DOES_TEXT_LABEL_EXIST(sol::stack_object pTextLabel)
+	static bool LUA_NATIVE_HUD_DOES_TEXT_LABEL_EXIST(sol::stack_object label)
 	{
-		auto retval = (bool)HUD::DOES_TEXT_LABEL_EXIST(pTextLabel.is<const char*>() ? pTextLabel.as<const char*>() : nullptr);
-		return retval;
+		auto retval = HUD::DOES_TEXT_LABEL_EXIST(label.is<const char*>() ? label.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static const char* LUA_NATIVE_HUD__GET_LABEL_TEXT_2(sol::stack_object label)
@@ -113,21 +113,21 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_HUD__0x806862E5D266CF38(Any p0, Any p1, Any p2)
+	static const char* LUA_NATIVE_HUD__GET_TEXT_SUBSTRING_3(sol::stack_object text, int begin, int length)
 	{
-		auto retval = HUD::_0x806862E5D266CF38(p0, p1, p2);
+		auto retval = HUD::_GET_TEXT_SUBSTRING_3(text.is<const char*>() ? text.as<const char*>() : nullptr, begin, length);
 		return retval;
 	}
 
-	static int LUA_NATIVE_HUD_GET_LENGTH_OF_LITERAL_STRING(sol::stack_object pLiteralString)
+	static int LUA_NATIVE_HUD_GET_LENGTH_OF_LITERAL_STRING(sol::stack_object string)
 	{
-		auto retval = HUD::GET_LENGTH_OF_LITERAL_STRING(pLiteralString.is<const char*>() ? pLiteralString.as<const char*>() : nullptr);
+		auto retval = HUD::GET_LENGTH_OF_LITERAL_STRING(string.is<const char*>() ? string.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static int LUA_NATIVE_HUD_GET_LENGTH_OF_LITERAL_STRING_IN_BYTES(sol::stack_object pLiteralString)
+	static int LUA_NATIVE_HUD_GET_LENGTH_OF_LITERAL_STRING_IN_BYTES(sol::stack_object string)
 	{
-		auto retval = HUD::GET_LENGTH_OF_LITERAL_STRING_IN_BYTES(pLiteralString.is<const char*>() ? pLiteralString.as<const char*>() : nullptr);
+		auto retval = HUD::GET_LENGTH_OF_LITERAL_STRING_IN_BYTES(string.is<const char*>() ? string.as<const char*>() : nullptr);
 		return retval;
 	}
 
@@ -139,48 +139,47 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD_IS_RADAR_PREFERENCE_SWITCHED_ON()
 	{
-		auto retval = (bool)HUD::IS_RADAR_PREFERENCE_SWITCHED_ON();
-		return retval;
+		auto retval = HUD::IS_RADAR_PREFERENCE_SWITCHED_ON();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD_IS_SUBTITLE_PREFERENCE_SWITCHED_ON()
 	{
-		auto retval = (bool)HUD::IS_SUBTITLE_PREFERENCE_SWITCHED_ON();
-		return retval;
+		auto retval = HUD::IS_SUBTITLE_PREFERENCE_SWITCHED_ON();
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_HUD_DISPLAY_HUD(bool bDisplayHudFlag)
+	static void LUA_NATIVE_HUD_DISPLAY_HUD(bool toggle)
 	{
-		HUD::DISPLAY_HUD(bDisplayHudFlag);
+		HUD::DISPLAY_HUD(toggle);
 	}
 
 	static bool LUA_NATIVE_HUD_IS_HUD_HIDDEN()
 	{
-		auto retval = (bool)HUD::IS_HUD_HIDDEN();
-		return retval;
+		auto retval = HUD::IS_HUD_HIDDEN();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD_IS_RADAR_HIDDEN()
 	{
-		auto retval = (bool)HUD::IS_RADAR_HIDDEN();
-		return retval;
+		auto retval = HUD::IS_RADAR_HIDDEN();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD_IS_RADAR_HIDDEN_BY_SCRIPT()
 	{
-		auto retval = (bool)HUD::IS_RADAR_HIDDEN_BY_SCRIPT();
-		return retval;
+		auto retval = HUD::IS_RADAR_HIDDEN_BY_SCRIPT();
+		return (bool)retval;
 	}
 
 	static std::tuple<int, int, int, int> LUA_NATIVE_HUD__GET_COLOR_FROM_NAME(Hash colorNameHash, int red, int green, int blue, int alpha)
 	{
-		std::tuple<int, int, int, int> return_values;
 		HUD::_GET_COLOR_FROM_NAME(colorNameHash, &red, &green, &blue, &alpha);
+		std::tuple<int, int, int, int> return_values{};
 		std::get<0>(return_values) = red;
 		std::get<1>(return_values) = green;
 		std::get<2>(return_values) = blue;
 		std::get<3>(return_values) = alpha;
-
 		return return_values;
 	}
 
@@ -194,32 +193,32 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_SET_TEXT_COLOR(r, g, b, a);
 	}
 
-	static void LUA_NATIVE_HUD_SET_TEXT_RENDER_ID(int RenderIndex)
+	static void LUA_NATIVE_HUD_SET_TEXT_RENDER_ID(int renderId)
 	{
-		HUD::SET_TEXT_RENDER_ID(RenderIndex);
+		HUD::SET_TEXT_RENDER_ID(renderId);
 	}
 
-	static bool LUA_NATIVE_HUD_REGISTER_NAMED_RENDERTARGET(sol::stack_object name, bool delay)
+	static bool LUA_NATIVE_HUD_REGISTER_NAMED_RENDERTARGET(sol::stack_object name, bool p1)
 	{
-		auto retval = (bool)HUD::REGISTER_NAMED_RENDERTARGET(name.is<const char*>() ? name.as<const char*>() : nullptr, delay);
-		return retval;
+		auto retval = HUD::REGISTER_NAMED_RENDERTARGET(name.is<const char*>() ? name.as<const char*>() : nullptr, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD_IS_NAMED_RENDERTARGET_REGISTERED(sol::stack_object name)
 	{
-		auto retval = (bool)HUD::IS_NAMED_RENDERTARGET_REGISTERED(name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = HUD::IS_NAMED_RENDERTARGET_REGISTERED(name.is<const char*>() ? name.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD_RELEASE_NAMED_RENDERTARGET(sol::stack_object name)
 	{
-		auto retval = (bool)HUD::RELEASE_NAMED_RENDERTARGET(name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = HUD::RELEASE_NAMED_RENDERTARGET(name.is<const char*>() ? name.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_HUD_LINK_NAMED_RENDERTARGET(Hash ModelHash)
+	static void LUA_NATIVE_HUD_LINK_NAMED_RENDERTARGET(Hash modelHash)
 	{
-		HUD::LINK_NAMED_RENDERTARGET(ModelHash);
+		HUD::LINK_NAMED_RENDERTARGET(modelHash);
 	}
 
 	static int LUA_NATIVE_HUD_GET_NAMED_RENDERTARGET_RENDER_ID(sol::stack_object name)
@@ -228,15 +227,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_HUD_IS_NAMED_RENDERTARGET_LINKED(Hash ModelHash)
+	static bool LUA_NATIVE_HUD_IS_NAMED_RENDERTARGET_LINKED(Hash modelHash)
 	{
-		auto retval = (bool)HUD::IS_NAMED_RENDERTARGET_LINKED(ModelHash);
-		return retval;
+		auto retval = HUD::IS_NAMED_RENDERTARGET_LINKED(modelHash);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_HUD__0x9D37EB5003E0F2CF(Any p0, Any p1)
+	static void LUA_NATIVE_HUD__0x9D37EB5003E0F2CF(int renderId, int p1)
 	{
-		HUD::_0x9D37EB5003E0F2CF(p0, p1);
+		HUD::_0x9D37EB5003E0F2CF(renderId, p1);
 	}
 
 	static void LUA_NATIVE_HUD_HIDE_LOADING_ON_FADE_THIS_FRAME()
@@ -264,15 +263,15 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_0x160825DADF1B04B3();
 	}
 
-	static Any LUA_NATIVE_HUD__0x9C409BBC492CB5B1()
+	static Hash LUA_NATIVE_HUD__HUD_GET_INVENTORY_WHEEL_CURRENTLY_HIGHLIGHTED()
 	{
-		auto retval = HUD::_0x9C409BBC492CB5B1();
+		auto retval = HUD::_HUD_GET_INVENTORY_WHEEL_CURRENTLY_HIGHLIGHTED();
 		return retval;
 	}
 
-	static Any LUA_NATIVE_HUD__0x0501D52D24EA8934(Any p0)
+	static Entity LUA_NATIVE_HUD__HUD_CHECK_CLOSEST_HORSE(bool p0)
 	{
-		auto retval = HUD::_0x0501D52D24EA8934(p0);
+		auto retval = HUD::_HUD_CHECK_CLOSEST_HORSE(p0);
 		return retval;
 	}
 
@@ -298,34 +297,34 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_0xBFFF81E12A745A5F();
 	}
 
-	static void LUA_NATIVE_HUD_SET_MISSION_NAME(bool bActive, sol::stack_object pTextLabel)
+	static void LUA_NATIVE_HUD_SET_MISSION_NAME(bool p0, sol::stack_object name)
 	{
-		HUD::SET_MISSION_NAME(bActive, pTextLabel.is<const char*>() ? pTextLabel.as<const char*>() : nullptr);
+		HUD::SET_MISSION_NAME(p0, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_HUD_SET_MISSION_NAME_FOR_UGC_MISSION(bool bActive, sol::stack_object pMissionName)
+	static void LUA_NATIVE_HUD_SET_MISSION_NAME_FOR_UGC_MISSION(bool p0, sol::stack_object name)
 	{
-		HUD::SET_MISSION_NAME_FOR_UGC_MISSION(bActive, pMissionName.is<const char*>() ? pMissionName.as<const char*>() : nullptr);
+		HUD::SET_MISSION_NAME_FOR_UGC_MISSION(p0, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_HUD__0xCE0D2F5586627CCE(Any p0, Any p1, Any p2, Any p3, Any p4)
+	static void LUA_NATIVE_HUD__SET_CURRENT_UGC_MISSION_DESCRIPTION(bool active, sol::stack_object string1, sol::stack_object string2, sol::stack_object string3, sol::stack_object string4)
 	{
-		HUD::_0xCE0D2F5586627CCE(p0, p1, p2, p3, p4);
+		HUD::_SET_CURRENT_UGC_MISSION_DESCRIPTION(active, string1.is<const char*>() ? string1.as<const char*>() : nullptr, string2.is<const char*>() ? string2.as<const char*>() : nullptr, string3.is<const char*>() ? string3.as<const char*>() : nullptr, string4.is<const char*>() ? string4.as<const char*>() : nullptr);
 	}
 
-	static std::tuple<int, float, float> LUA_NATIVE_HUD_GET_HUD_SCREEN_POSITION_FROM_WORLD_POSITION(float vWorldPosX, float vWorldPosY, float vWorldPosZ, float fScreenPosX, float fScreenPosY)
+	static std::tuple<int, float, float> LUA_NATIVE_HUD_GET_HUD_SCREEN_POSITION_FROM_WORLD_POSITION(float worldX, float worldY, float worldZ, float screenX, float screenY)
 	{
-		std::tuple<int, float, float> return_values;
-		std::get<0>(return_values) = HUD::GET_HUD_SCREEN_POSITION_FROM_WORLD_POSITION(vWorldPosX, vWorldPosY, vWorldPosZ, &fScreenPosX, &fScreenPosY);
-		std::get<1>(return_values) = fScreenPosX;
-		std::get<2>(return_values) = fScreenPosY;
-
+		auto retval = HUD::GET_HUD_SCREEN_POSITION_FROM_WORLD_POSITION(worldX, worldY, worldZ, &screenX, &screenY);
+		std::tuple<int, float, float> return_values{};
+		std::get<0>(return_values) = retval;
+		std::get<1>(return_values) = screenX;
+		std::get<2>(return_values) = screenY;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_HUD__HIDE_HUD_THIS_FRAME()
+	static void LUA_NATIVE_HUD__HUD_HIDE_THIS_FRAME()
 	{
-		HUD::_HIDE_HUD_THIS_FRAME();
+		HUD::_HUD_HIDE_THIS_FRAME();
 	}
 
 	static void LUA_NATIVE_HUD_DISABLE_FRONTEND_THIS_FRAME()
@@ -343,15 +342,15 @@ namespace Terminus::LuaJIT::Natives
 		HUD::ALLOW_PAUSE_WHEN_NOT_IN_STATE_OF_PLAY_THIS_FRAME();
 	}
 
-	static void LUA_NATIVE_HUD_SET_FRONTEND_ACTIVE(bool bActive)
+	static void LUA_NATIVE_HUD_SET_FRONTEND_ACTIVE(bool active)
 	{
-		HUD::SET_FRONTEND_ACTIVE(bActive);
+		HUD::SET_FRONTEND_ACTIVE(active);
 	}
 
 	static bool LUA_NATIVE_HUD_IS_PAUSE_MENU_ACTIVE()
 	{
-		auto retval = (bool)HUD::IS_PAUSE_MENU_ACTIVE();
-		return retval;
+		auto retval = HUD::IS_PAUSE_MENU_ACTIVE();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__SHOW_PLAYER_CORES(bool state)
@@ -482,8 +481,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_STANDARD_MODE_COMPLETED(Prompt prompt, int p1)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_STANDARD_MODE_COMPLETED(prompt, p1);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_STANDARD_MODE_COMPLETED(prompt, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_SET_PRESSED_TIMED_MODE(Prompt prompt, int depletionTimeMs)
@@ -493,14 +492,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_PRESSED_TIMED_MODE_COMPLETED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_PRESSED_TIMED_MODE_COMPLETED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_PRESSED_TIMED_MODE_COMPLETED(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_PRESSED_TIMED_MODE_FAILED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_PRESSED_TIMED_MODE_FAILED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_PRESSED_TIMED_MODE_FAILED(prompt);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_SET_HOLD_MODE(Prompt prompt, int holdTimeMs)
@@ -508,9 +507,9 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_UI_PROMPT_SET_HOLD_MODE(prompt, holdTimeMs);
 	}
 
-	static void LUA_NATIVE_HUD__UI_PROMPT_SET_STANDARDIZED_HOLD_MODE(Prompt prompt, Hash timedEventHash)
+	static void LUA_NATIVE_HUD__UI_PROMPT_SET_STANDARDIZED_HOLD_MODE(Prompt prompt, Hash holdType)
 	{
-		HUD::_UI_PROMPT_SET_STANDARDIZED_HOLD_MODE(prompt, timedEventHash);
+		HUD::_UI_PROMPT_SET_STANDARDIZED_HOLD_MODE(prompt, holdType);
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_SET_HOLD_INDEFINITELY_MODE(Prompt prompt)
@@ -530,26 +529,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_HOLD_AUTO_FILL_MODE(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_HOLD_AUTO_FILL_MODE(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_HOLD_AUTO_FILL_MODE(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_HOLD_MODE(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_HOLD_MODE(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_HOLD_MODE(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_HOLD_MODE_RUNNING(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_HOLD_MODE_RUNNING(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_HOLD_MODE_RUNNING(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_HOLD_MODE_COMPLETED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_HOLD_MODE_COMPLETED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_HOLD_MODE_COMPLETED(prompt);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_HUD__UI_PROMPT_GET_PROGRESS(Prompt prompt)
@@ -573,9 +572,9 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_UI_PROMPT_SET_MASH_WITH_RESISTANCE_MODE(prompt, mashes, p2, p3);
 	}
 
-	static void LUA_NATIVE_HUD__UI_PROMPT_SET_MASH_WITH_RESISTANCE_CAN_FAIL_MODE(Prompt prompt, int mashes, float p2, float p3)
+	static void LUA_NATIVE_HUD__UI_PROMPT_SET_MASH_WITH_RESISTANCE_CAN_FAIL_MODE(Prompt prompt, int mashes, float decreaseSpeed, float startProgress)
 	{
-		HUD::_UI_PROMPT_SET_MASH_WITH_RESISTANCE_CAN_FAIL_MODE(prompt, mashes, p2, p3);
+		HUD::_UI_PROMPT_SET_MASH_WITH_RESISTANCE_CAN_FAIL_MODE(prompt, mashes, decreaseSpeed, startProgress);
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_SET_MASH_AUTO_FILL_MODE(Prompt prompt, int autoFillTimeMs, int mashes)
@@ -595,32 +594,32 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_MANUAL_MASH_MODE(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_MANUAL_MASH_MODE(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_MANUAL_MASH_MODE(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_MASH_MODE(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_MASH_MODE(prompt);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_HUD__0xB0E8599243B3F568(Any p0)
+	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE_JUST_PRESSED(Prompt prompt)
 	{
-		auto retval = HUD::_0xB0E8599243B3F568(p0);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_MASH_MODE_JUST_PRESSED(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE_COMPLETED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_MASH_MODE_COMPLETED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_MASH_MODE_COMPLETED(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE_FAILED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_HAS_MASH_MODE_FAILED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_HAS_MASH_MODE_FAILED(prompt);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_HUD__UI_PROMPT_GET_MASH_MODE_PROGRESS(Prompt prompt)
@@ -671,8 +670,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_WAS_BEAT_MODE_PRESSED_IN_TIME_WINDOW(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_WAS_BEAT_MODE_PRESSED_IN_TIME_WINDOW(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_WAS_BEAT_MODE_PRESSED_IN_TIME_WINDOW(prompt);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_SET_BEAT_MODE_GRAYED_OUT(Prompt prompt, Any p1)
@@ -702,8 +701,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_GET_URGENT_PULSING_ENABLED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_GET_URGENT_PULSING_ENABLED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_GET_URGENT_PULSING_ENABLED(prompt);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_SET_TAG(Prompt prompt, Any p1)
@@ -759,8 +758,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_DOES_AMBIENT_GROUP_EXIST(Hash hash)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_DOES_AMBIENT_GROUP_EXIST(hash);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_DOES_AMBIENT_GROUP_EXIST(hash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_ADD_GROUP_LINK(Any p0, Prompt prompt, Any p2)
@@ -790,14 +789,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_VALID(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_VALID(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_VALID(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_ACTIVE(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_ACTIVE(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_ACTIVE(prompt);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_SET_VISIBLE(Prompt prompt, bool toggle)
@@ -852,26 +851,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_PRESSED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_PRESSED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_PRESSED(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_JUST_PRESSED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_JUST_PRESSED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_JUST_PRESSED(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_JUST_RELEASED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_JUST_RELEASED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_JUST_RELEASED(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_RELEASED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_RELEASED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_RELEASED(prompt);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__UI_PROMPT_ENABLE_PROMPT_TYPE_THIS_FRAME(int p0)
@@ -901,14 +900,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_HUD__UI_PROMPT_IS_ENABLED(Prompt prompt)
 	{
-		auto retval = (bool)HUD::_UI_PROMPT_IS_ENABLED(prompt);
-		return retval;
+		auto retval = HUD::_UI_PROMPT_IS_ENABLED(prompt);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD_UI_PROMPT_IS_CONTROL_ACTION_ACTIVE(Hash controlAction)
 	{
-		auto retval = (bool)HUD::UI_PROMPT_IS_CONTROL_ACTION_ACTIVE(controlAction);
-		return retval;
+		auto retval = HUD::UI_PROMPT_IS_CONTROL_ACTION_ACTIVE(controlAction);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_HUD__0xD6BD313CFA41E57A(Any p0)
@@ -950,9 +949,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_HUD_CREATE_FAKE_MP_GAMER_TAG(Ped ped, sol::stack_object PlayerName, bool bCrewTypeIsPrivate, bool bCrewTagContainsRockstar, sol::stack_object CrewTag, int iCrewRank)
+	static int LUA_NATIVE_HUD_CREATE_FAKE_MP_GAMER_TAG(Ped ped, sol::stack_object username, bool pointedClanTag, bool isRockstarClan, sol::stack_object clanTag, int clanFlag)
 	{
-		auto retval = HUD::CREATE_FAKE_MP_GAMER_TAG(ped, PlayerName.is<const char*>() ? PlayerName.as<const char*>() : nullptr, bCrewTypeIsPrivate, bCrewTagContainsRockstar, CrewTag.is<const char*>() ? CrewTag.as<const char*>() : nullptr, iCrewRank);
+		auto retval = HUD::CREATE_FAKE_MP_GAMER_TAG(ped, username.is<const char*>() ? username.as<const char*>() : nullptr, pointedClanTag, isRockstarClan, clanTag.is<const char*>() ? clanTag.as<const char*>() : nullptr, clanFlag);
 		return retval;
 	}
 
@@ -962,21 +961,21 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_HUD_REMOVE_MP_GAMER_TAG(int iPlayerNum)
+	static void LUA_NATIVE_HUD_REMOVE_MP_GAMER_TAG(int gamerTagId)
 	{
-		HUD::REMOVE_MP_GAMER_TAG(iPlayerNum);
+		HUD::REMOVE_MP_GAMER_TAG(gamerTagId);
 	}
 
-	static bool LUA_NATIVE_HUD_IS_MP_GAMER_TAG_ACTIVE(int iPlayerNum)
+	static bool LUA_NATIVE_HUD_IS_MP_GAMER_TAG_ACTIVE(int gamerTagId)
 	{
-		auto retval = (bool)HUD::IS_MP_GAMER_TAG_ACTIVE(iPlayerNum);
-		return retval;
+		auto retval = HUD::IS_MP_GAMER_TAG_ACTIVE(gamerTagId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_HUD__IS_MP_GAMER_TAG_ACTIVE_ON_ENTITY(int gamerTagId, Entity entity)
 	{
-		auto retval = (bool)HUD::_IS_MP_GAMER_TAG_ACTIVE_ON_ENTITY(gamerTagId, entity);
-		return retval;
+		auto retval = HUD::_IS_MP_GAMER_TAG_ACTIVE_ON_ENTITY(gamerTagId, entity);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_HUD__SET_MP_GAMER_TAG_VISIBILITY(int gamerTagId, int visibility)
@@ -999,9 +998,9 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_SET_MP_GAMER_TAG_UNK_ALLOW_LOCALIZED(gamerTagId, allow);
 	}
 
-	static void LUA_NATIVE_HUD_SET_MP_GAMER_TAG_NAME(int iPlayerNum, sol::stack_object PlayerName)
+	static void LUA_NATIVE_HUD_SET_MP_GAMER_TAG_NAME(int gamerTagId, sol::stack_object string)
 	{
-		HUD::SET_MP_GAMER_TAG_NAME(iPlayerNum, PlayerName.is<const char*>() ? PlayerName.as<const char*>() : nullptr);
+		HUD::SET_MP_GAMER_TAG_NAME(gamerTagId, string.is<const char*>() ? string.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_HUD__SET_MP_GAMER_TAG_NAME_POSSE(int gamerTagId, sol::stack_object text)
@@ -1009,9 +1008,9 @@ namespace Terminus::LuaJIT::Natives
 		HUD::_SET_MP_GAMER_TAG_NAME_POSSE(gamerTagId, text.is<const char*>() ? text.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_HUD_SET_MP_GAMER_TAG_BIG_TEXT(int iPlayerNum, sol::stack_object BigText)
+	static void LUA_NATIVE_HUD_SET_MP_GAMER_TAG_BIG_TEXT(int gamerTagId, sol::stack_object string)
 	{
-		HUD::SET_MP_GAMER_TAG_BIG_TEXT(iPlayerNum, BigText.is<const char*>() ? BigText.as<const char*>() : nullptr);
+		HUD::SET_MP_GAMER_TAG_BIG_TEXT(gamerTagId, string.is<const char*>() ? string.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_HUD__SET_MP_GAMER_TAG_TOP_ICON(int gamerTagId, Hash icon)
@@ -1042,7 +1041,7 @@ namespace Terminus::LuaJIT::Natives
 		HUD.set_function("_ENABLE_HUD_CONTEXT_THIS_FRAME", LUA_NATIVE_HUD__ENABLE_HUD_CONTEXT_THIS_FRAME);
 		HUD.set_function("_ENABLE_HUD_CONTEXT", LUA_NATIVE_HUD__ENABLE_HUD_CONTEXT);
 		HUD.set_function("_DISABLE_HUD_CONTEXT", LUA_NATIVE_HUD__DISABLE_HUD_CONTEXT);
-		HUD.set_function("_0x7EC0D68233E391AC", LUA_NATIVE_HUD__0x7EC0D68233E391AC);
+		HUD.set_function("_GET_HUD_VISIBILITY_SLOT_STATE", LUA_NATIVE_HUD__GET_HUD_VISIBILITY_SLOT_STATE);
 		HUD.set_function("_BUSYSPINNER_SET_TEXT", LUA_NATIVE_HUD__BUSYSPINNER_SET_TEXT);
 		HUD.set_function("BUSYSPINNER_OFF", LUA_NATIVE_HUD_BUSYSPINNER_OFF);
 		HUD.set_function("BUSYSPINNER_IS_ON", LUA_NATIVE_HUD_BUSYSPINNER_IS_ON);
@@ -1057,7 +1056,7 @@ namespace Terminus::LuaJIT::Natives
 		HUD.set_function("DOES_TEXT_LABEL_EXIST", LUA_NATIVE_HUD_DOES_TEXT_LABEL_EXIST);
 		HUD.set_function("_GET_LABEL_TEXT_2", LUA_NATIVE_HUD__GET_LABEL_TEXT_2);
 		HUD.set_function("_GET_TEXT_SUBSTRING_2", LUA_NATIVE_HUD__GET_TEXT_SUBSTRING_2);
-		HUD.set_function("_0x806862E5D266CF38", LUA_NATIVE_HUD__0x806862E5D266CF38);
+		HUD.set_function("_GET_TEXT_SUBSTRING_3", LUA_NATIVE_HUD__GET_TEXT_SUBSTRING_3);
 		HUD.set_function("GET_LENGTH_OF_LITERAL_STRING", LUA_NATIVE_HUD_GET_LENGTH_OF_LITERAL_STRING);
 		HUD.set_function("GET_LENGTH_OF_LITERAL_STRING_IN_BYTES", LUA_NATIVE_HUD_GET_LENGTH_OF_LITERAL_STRING_IN_BYTES);
 		HUD.set_function("GET_STRING_FROM_HASH_KEY", LUA_NATIVE_HUD_GET_STRING_FROM_HASH_KEY);
@@ -1083,17 +1082,17 @@ namespace Terminus::LuaJIT::Natives
 		HUD.set_function("HIDE_HUD_AND_RADAR_THIS_FRAME", LUA_NATIVE_HUD_HIDE_HUD_AND_RADAR_THIS_FRAME);
 		HUD.set_function("_0x8A59D44189AF2BC5", LUA_NATIVE_HUD__0x8A59D44189AF2BC5);
 		HUD.set_function("_0x160825DADF1B04B3", LUA_NATIVE_HUD__0x160825DADF1B04B3);
-		HUD.set_function("_0x9C409BBC492CB5B1", LUA_NATIVE_HUD__0x9C409BBC492CB5B1);
-		HUD.set_function("_0x0501D52D24EA8934", LUA_NATIVE_HUD__0x0501D52D24EA8934);
+		HUD.set_function("_HUD_GET_INVENTORY_WHEEL_CURRENTLY_HIGHLIGHTED", LUA_NATIVE_HUD__HUD_GET_INVENTORY_WHEEL_CURRENTLY_HIGHLIGHTED);
+		HUD.set_function("_HUD_CHECK_CLOSEST_HORSE", LUA_NATIVE_HUD__HUD_CHECK_CLOSEST_HORSE);
 		HUD.set_function("_0x100157D6D7FE32CA", LUA_NATIVE_HUD__0x100157D6D7FE32CA);
 		HUD.set_function("_0x28AE29D909C8FDCE", LUA_NATIVE_HUD__0x28AE29D909C8FDCE);
 		HUD.set_function("_0x2F7BB105144ACF30", LUA_NATIVE_HUD__0x2F7BB105144ACF30);
 		HUD.set_function("_0xBFFF81E12A745A5F", LUA_NATIVE_HUD__0xBFFF81E12A745A5F);
 		HUD.set_function("SET_MISSION_NAME", LUA_NATIVE_HUD_SET_MISSION_NAME);
 		HUD.set_function("SET_MISSION_NAME_FOR_UGC_MISSION", LUA_NATIVE_HUD_SET_MISSION_NAME_FOR_UGC_MISSION);
-		HUD.set_function("_0xCE0D2F5586627CCE", LUA_NATIVE_HUD__0xCE0D2F5586627CCE);
+		HUD.set_function("_SET_CURRENT_UGC_MISSION_DESCRIPTION", LUA_NATIVE_HUD__SET_CURRENT_UGC_MISSION_DESCRIPTION);
 		HUD.set_function("GET_HUD_SCREEN_POSITION_FROM_WORLD_POSITION", LUA_NATIVE_HUD_GET_HUD_SCREEN_POSITION_FROM_WORLD_POSITION);
-		HUD.set_function("_HIDE_HUD_THIS_FRAME", LUA_NATIVE_HUD__HIDE_HUD_THIS_FRAME);
+		HUD.set_function("_HUD_HIDE_THIS_FRAME", LUA_NATIVE_HUD__HUD_HIDE_THIS_FRAME);
 		HUD.set_function("DISABLE_FRONTEND_THIS_FRAME", LUA_NATIVE_HUD_DISABLE_FRONTEND_THIS_FRAME);
 		HUD.set_function("_0x5651516D947ABC53", LUA_NATIVE_HUD__0x5651516D947ABC53);
 		HUD.set_function("ALLOW_PAUSE_WHEN_NOT_IN_STATE_OF_PLAY_THIS_FRAME", LUA_NATIVE_HUD_ALLOW_PAUSE_WHEN_NOT_IN_STATE_OF_PLAY_THIS_FRAME);
@@ -1145,7 +1144,7 @@ namespace Terminus::LuaJIT::Natives
 		HUD.set_function("_UI_PROMPT_SET_MASH_MANUAL_CAN_FAIL_MODE", LUA_NATIVE_HUD__UI_PROMPT_SET_MASH_MANUAL_CAN_FAIL_MODE);
 		HUD.set_function("_UI_PROMPT_HAS_MANUAL_MASH_MODE", LUA_NATIVE_HUD__UI_PROMPT_HAS_MANUAL_MASH_MODE);
 		HUD.set_function("_UI_PROMPT_HAS_MASH_MODE", LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE);
-		HUD.set_function("_0xB0E8599243B3F568", LUA_NATIVE_HUD__0xB0E8599243B3F568);
+		HUD.set_function("_UI_PROMPT_HAS_MASH_MODE_JUST_PRESSED", LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE_JUST_PRESSED);
 		HUD.set_function("_UI_PROMPT_HAS_MASH_MODE_COMPLETED", LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE_COMPLETED);
 		HUD.set_function("_UI_PROMPT_HAS_MASH_MODE_FAILED", LUA_NATIVE_HUD__UI_PROMPT_HAS_MASH_MODE_FAILED);
 		HUD.set_function("_UI_PROMPT_GET_MASH_MODE_PROGRESS", LUA_NATIVE_HUD__UI_PROMPT_GET_MASH_MODE_PROGRESS);

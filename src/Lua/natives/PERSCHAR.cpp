@@ -3,9 +3,9 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static void LUA_NATIVE_PERSCHAR__0x63AA2B8EB087886A(Any p0, Any p1)
+	static void LUA_NATIVE_PERSCHAR__0x63AA2B8EB087886A(Hash persCharHash, Hash p1)
 	{
-		PERSCHAR::_0x63AA2B8EB087886A(p0, p1);
+		PERSCHAR::_0x63AA2B8EB087886A(persCharHash, p1);
 	}
 
 	static Hash LUA_NATIVE_PERSCHAR__GET_PERSCHAR_MODEL_NAME(Hash persCharHash)
@@ -14,9 +14,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PERSCHAR__0x8BC555034A5A5E8C(Any p0, Any p1)
+	static void LUA_NATIVE_PERSCHAR__0x8BC555034A5A5E8C(Hash persCharHash, Hash modelHash)
 	{
-		PERSCHAR::_0x8BC555034A5A5E8C(p0, p1);
+		PERSCHAR::_0x8BC555034A5A5E8C(persCharHash, modelHash);
 	}
 
 	static void LUA_NATIVE_PERSCHAR__0x70605812ABC9FF0F(Any p0, Any p1)
@@ -24,15 +24,15 @@ namespace Terminus::LuaJIT::Natives
 		PERSCHAR::_0x70605812ABC9FF0F(p0, p1);
 	}
 
-	static Any LUA_NATIVE_PERSCHAR__0xDC9655D47DEC0353(Any p0)
+	static Hash LUA_NATIVE_PERSCHAR__GET_PERSCHAR_OUTFIT(Hash persCharHash)
 	{
-		auto retval = PERSCHAR::_0xDC9655D47DEC0353(p0);
+		auto retval = PERSCHAR::_GET_PERSCHAR_OUTFIT(persCharHash);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PERSCHAR__0x2DF89CD2ED1D0BDE(Any p0, Any p1)
+	static void LUA_NATIVE_PERSCHAR__SET_PERSCHAR_OUTFIT(Hash persCharHash, Hash outfit)
 	{
-		PERSCHAR::_0x2DF89CD2ED1D0BDE(p0, p1);
+		PERSCHAR::_SET_PERSCHAR_OUTFIT(persCharHash, outfit);
 	}
 
 	static void LUA_NATIVE_PERSCHAR__0x535A66AAD2BF68F9(Any p0, Any p1)
@@ -51,9 +51,9 @@ namespace Terminus::LuaJIT::Natives
 		PERSCHAR::_SET_PERSCHAR_SCHEDULE(persCharHash, schedule.is<const char*>() ? schedule.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PERSCHAR__0x8B44273A92CD406C(Any p0)
+	static void LUA_NATIVE_PERSCHAR__RESET_PERSCHAR_SCHEDULE(Hash persCharHash)
 	{
-		PERSCHAR::_0x8B44273A92CD406C(p0);
+		PERSCHAR::_RESET_PERSCHAR_SCHEDULE(persCharHash);
 	}
 
 	static void LUA_NATIVE_PERSCHAR__0xE0E65E0D261F7507(Any p0)
@@ -61,9 +61,9 @@ namespace Terminus::LuaJIT::Natives
 		PERSCHAR::_0xE0E65E0D261F7507(p0);
 	}
 
-	static Any LUA_NATIVE_PERSCHAR__0x112DDF56300BC6E5(Any p0)
+	static PersChar LUA_NATIVE_PERSCHAR__0x112DDF56300BC6E5(Hash persCharHash)
 	{
-		auto retval = PERSCHAR::_0x112DDF56300BC6E5(p0);
+		auto retval = PERSCHAR::_0x112DDF56300BC6E5(persCharHash);
 		return retval;
 	}
 
@@ -75,8 +75,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PERSCHAR__IS_PERSISTENT_CHARACTER_VALID(PersChar persChar)
 	{
-		auto retval = (bool)PERSCHAR::_IS_PERSISTENT_CHARACTER_VALID(persChar);
-		return retval;
+		auto retval = PERSCHAR::_IS_PERSISTENT_CHARACTER_VALID(persChar);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PERSCHAR__DELETE_PERSCHAR(PersChar persChar)
@@ -90,9 +90,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PERSCHAR__0x59C7AD6FEA2AC449(Any p0, Any p1, Any p2, Any p3)
+	static void LUA_NATIVE_PERSCHAR__0x59C7AD6FEA2AC449(PersChar persChar, float x, float y, float z)
 	{
-		PERSCHAR::_0x59C7AD6FEA2AC449(p0, p1, p2, p3);
+		PERSCHAR::_0x59C7AD6FEA2AC449(persChar, x, y, z);
 	}
 
 	static void LUA_NATIVE_PERSCHAR__0xBB68908CD11AEBDC(PersChar persChar)
@@ -141,19 +141,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PERSCHAR__IS_PERSISTENT_CHARACTER_DEAD(PersChar persChar)
 	{
-		auto retval = (bool)PERSCHAR::_IS_PERSISTENT_CHARACTER_DEAD(persChar);
-		return retval;
+		auto retval = PERSCHAR::_IS_PERSISTENT_CHARACTER_DEAD(persChar);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PERSCHAR__REVIVE_PERSCHAR(PersChar persChar)
 	{
-		auto retval = (bool)PERSCHAR::_REVIVE_PERSCHAR(persChar);
-		return retval;
+		auto retval = PERSCHAR::_REVIVE_PERSCHAR(persChar);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PERSCHAR__0xD4B614179BCD0654(Any p0)
+	static void LUA_NATIVE_PERSCHAR__0xD4B614179BCD0654(PersChar persChar)
 	{
-		PERSCHAR::_0xD4B614179BCD0654(p0);
+		PERSCHAR::_0xD4B614179BCD0654(persChar);
 	}
 
 	static void LUA_NATIVE_PERSCHAR__0x406808610220405B(Any p0)
@@ -207,9 +207,9 @@ namespace Terminus::LuaJIT::Natives
 		PERSCHAR::_0xB173599D61FAEB31();
 	}
 
-	static Entity LUA_NATIVE_PERSCHAR__0x08FC896D2CB31FCC(Any p0, bool p1)
+	static Entity LUA_NATIVE_PERSCHAR__0x08FC896D2CB31FCC(PersChar persChar, bool p1)
 	{
-		auto retval = PERSCHAR::_0x08FC896D2CB31FCC(p0, p1);
+		auto retval = PERSCHAR::_0x08FC896D2CB31FCC(persChar, p1);
 		return retval;
 	}
 
@@ -255,10 +255,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_PERSCHAR__0xA8120EBEAF290C7A(Any p0)
+	static bool LUA_NATIVE_PERSCHAR__0xA8120EBEAF290C7A(PersChar persChar)
 	{
-		auto retval = PERSCHAR::_0xA8120EBEAF290C7A(p0);
-		return retval;
+		auto retval = PERSCHAR::_0xA8120EBEAF290C7A(persChar);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PERSCHAR__0x69786495C92A3044(Any p0)
@@ -286,12 +286,12 @@ namespace Terminus::LuaJIT::Natives
 		PERSCHAR.set_function("_GET_PERSCHAR_MODEL_NAME", LUA_NATIVE_PERSCHAR__GET_PERSCHAR_MODEL_NAME);
 		PERSCHAR.set_function("_0x8BC555034A5A5E8C", LUA_NATIVE_PERSCHAR__0x8BC555034A5A5E8C);
 		PERSCHAR.set_function("_0x70605812ABC9FF0F", LUA_NATIVE_PERSCHAR__0x70605812ABC9FF0F);
-		PERSCHAR.set_function("_0xDC9655D47DEC0353", LUA_NATIVE_PERSCHAR__0xDC9655D47DEC0353);
-		PERSCHAR.set_function("_0x2DF89CD2ED1D0BDE", LUA_NATIVE_PERSCHAR__0x2DF89CD2ED1D0BDE);
+		PERSCHAR.set_function("_GET_PERSCHAR_OUTFIT", LUA_NATIVE_PERSCHAR__GET_PERSCHAR_OUTFIT);
+		PERSCHAR.set_function("_SET_PERSCHAR_OUTFIT", LUA_NATIVE_PERSCHAR__SET_PERSCHAR_OUTFIT);
 		PERSCHAR.set_function("_0x535A66AAD2BF68F9", LUA_NATIVE_PERSCHAR__0x535A66AAD2BF68F9);
 		PERSCHAR.set_function("_0xCEB40B678E403759", LUA_NATIVE_PERSCHAR__0xCEB40B678E403759);
 		PERSCHAR.set_function("_SET_PERSCHAR_SCHEDULE", LUA_NATIVE_PERSCHAR__SET_PERSCHAR_SCHEDULE);
-		PERSCHAR.set_function("_0x8B44273A92CD406C", LUA_NATIVE_PERSCHAR__0x8B44273A92CD406C);
+		PERSCHAR.set_function("_RESET_PERSCHAR_SCHEDULE", LUA_NATIVE_PERSCHAR__RESET_PERSCHAR_SCHEDULE);
 		PERSCHAR.set_function("_0xE0E65E0D261F7507", LUA_NATIVE_PERSCHAR__0xE0E65E0D261F7507);
 		PERSCHAR.set_function("_0x112DDF56300BC6E5", LUA_NATIVE_PERSCHAR__0x112DDF56300BC6E5);
 		PERSCHAR.set_function("_CREATE_PERSISTENT_CHARACTER", LUA_NATIVE_PERSCHAR__CREATE_PERSISTENT_CHARACTER);

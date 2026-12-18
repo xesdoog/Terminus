@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - "src/Lua/bindings/**"
+      - "src/Lua/natives/**"
   workflow_dispatch:
 
 concurrency:

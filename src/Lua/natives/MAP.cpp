@@ -3,9 +3,9 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static Blip LUA_NATIVE_MAP_GET_BLIP_FROM_ENTITY(Entity entityIndex)
+	static Blip LUA_NATIVE_MAP_GET_BLIP_FROM_ENTITY(Entity entity)
 	{
-		auto retval = MAP::GET_BLIP_FROM_ENTITY(entityIndex);
+		auto retval = MAP::GET_BLIP_FROM_ENTITY(entity);
 		return retval;
 	}
 
@@ -59,51 +59,51 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MAP__BLIP_SET_STYLE(Blip blip, Hash styleHash)
 	{
-		auto retval = (bool)MAP::_BLIP_SET_STYLE(blip, styleHash);
-		return retval;
+		auto retval = MAP::_BLIP_SET_STYLE(blip, styleHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_MAP__BLIP_ADD_STYLE(Blip blip, Hash styleHash)
 	{
-		auto retval = (bool)MAP::_BLIP_ADD_STYLE(blip, styleHash);
-		return retval;
+		auto retval = MAP::_BLIP_ADD_STYLE(blip, styleHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_MAP_BLIP_ADD_MODIFIER(Blip blip, Hash modifierHash)
 	{
-		auto retval = (bool)MAP::BLIP_ADD_MODIFIER(blip, modifierHash);
-		return retval;
+		auto retval = MAP::BLIP_ADD_MODIFIER(blip, modifierHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_MAP_BLIP_REMOVE_MODIFIER(Blip blip, Hash modifierHash)
 	{
-		auto retval = (bool)MAP::BLIP_REMOVE_MODIFIER(blip, modifierHash);
-		return retval;
+		auto retval = MAP::BLIP_REMOVE_MODIFIER(blip, modifierHash);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_MAP__0x250C75EB1728CC0D(Blip blip)
+	static void LUA_NATIVE_MAP__SET_BLIP_FROZEN(Blip blip)
 	{
-		MAP::_0x250C75EB1728CC0D(blip);
+		MAP::_SET_BLIP_FROZEN(blip);
 	}
 
-	static void LUA_NATIVE_MAP_SET_BLIP_FLASH_TIMER(Blip blip, int blipType, Hash blipHash)
+	static void LUA_NATIVE_MAP_SET_BLIP_FLASH_TIMER(Blip blip, int blipType, Hash mapCardId)
 	{
-		MAP::SET_BLIP_FLASH_TIMER(blip, blipType, blipHash);
+		MAP::SET_BLIP_FLASH_TIMER(blip, blipType, mapCardId);
 	}
 
-	static std::tuple<bool, int, Hash> LUA_NATIVE_MAP_SET_BLIP_FLASHES(Blip blip, int p1, Hash p2)
+	static std::tuple<bool, int, Hash> LUA_NATIVE_MAP_SET_BLIP_FLASHES(Blip blip, int blipType, Hash mapCardId)
 	{
-		std::tuple<bool, int, Hash> return_values;
-		std::get<0>(return_values) = (bool)MAP::SET_BLIP_FLASHES(blip, &p1, &p2);
-		std::get<1>(return_values) = p1;
-		std::get<2>(return_values) = p2;
-
+		auto retval = MAP::SET_BLIP_FLASHES(blip, &blipType, &mapCardId);
+		std::tuple<bool, int, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = blipType;
+		std::get<2>(return_values) = mapCardId;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_MAP_TRIGGER_SONAR_BLIP(Hash typeHash, float VecCoorsX, float VecCoorsY, float VecCoorsZ)
+	static void LUA_NATIVE_MAP_TRIGGER_SONAR_BLIP(Hash typeHash, float x, float y, float z)
 	{
-		MAP::TRIGGER_SONAR_BLIP(typeHash, VecCoorsX, VecCoorsY, VecCoorsZ);
+		MAP::TRIGGER_SONAR_BLIP(typeHash, x, y, z);
 	}
 
 	static void LUA_NATIVE_MAP__TRIGGER_SONAR_BLIP_ON_ENTITY(Hash typeHash, Entity entity)
@@ -111,19 +111,19 @@ namespace Terminus::LuaJIT::Natives
 		MAP::_TRIGGER_SONAR_BLIP_ON_ENTITY(typeHash, entity);
 	}
 
-	static void LUA_NATIVE_MAP_ALLOW_SONAR_BLIPS(bool bSet)
+	static void LUA_NATIVE_MAP_ALLOW_SONAR_BLIPS(bool toggle)
 	{
-		MAP::ALLOW_SONAR_BLIPS(bSet);
+		MAP::ALLOW_SONAR_BLIPS(toggle);
 	}
 
-	static void LUA_NATIVE_MAP_SET_BLIP_COORDS(Blip BlipIndex, float VecCoorsX, float VecCoorsY, float VecCoorsZ)
+	static void LUA_NATIVE_MAP_SET_BLIP_COORDS(Blip blip, float posX, float posY, float posZ)
 	{
-		MAP::SET_BLIP_COORDS(BlipIndex, VecCoorsX, VecCoorsY, VecCoorsZ);
+		MAP::SET_BLIP_COORDS(blip, posX, posY, posZ);
 	}
 
-	static Vector3 LUA_NATIVE_MAP_GET_BLIP_COORDS(Blip BlipIndex)
+	static Vector3 LUA_NATIVE_MAP_GET_BLIP_COORDS(Blip blip)
 	{
-		auto retval = MAP::GET_BLIP_COORDS(BlipIndex);
+		auto retval = MAP::GET_BLIP_COORDS(blip);
 		return retval;
 	}
 
@@ -132,15 +132,15 @@ namespace Terminus::LuaJIT::Natives
 		MAP::SET_BLIP_SPRITE(blip, hash, p2);
 	}
 
-	static Any LUA_NATIVE_MAP__0x01B928CA2E198B01(Any p0)
+	static bool LUA_NATIVE_MAP__CLEAR_BLIP(Blip blip)
 	{
-		auto retval = MAP::_0x01B928CA2E198B01(p0);
-		return retval;
+		auto retval = MAP::_CLEAR_BLIP(blip);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_MAP_SET_BLIP_NAME_FROM_TEXT_FILE(Blip blip, sol::stack_object pTextLabel)
+	static void LUA_NATIVE_MAP_SET_BLIP_NAME_FROM_TEXT_FILE(Blip blip, sol::stack_object textLabel)
 	{
-		MAP::SET_BLIP_NAME_FROM_TEXT_FILE(blip, pTextLabel.is<const char*>() ? pTextLabel.as<const char*>() : nullptr);
+		MAP::SET_BLIP_NAME_FROM_TEXT_FILE(blip, textLabel.is<const char*>() ? textLabel.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_MAP__SET_BLIP_NAME(Blip blip, sol::stack_object name)
@@ -148,14 +148,14 @@ namespace Terminus::LuaJIT::Natives
 		MAP::_SET_BLIP_NAME(blip, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_MAP_SET_BLIP_NAME_TO_PLAYER_NAME(Blip blip, Player PlayerIndex)
+	static void LUA_NATIVE_MAP_SET_BLIP_NAME_TO_PLAYER_NAME(Blip blip, Player player)
 	{
-		MAP::SET_BLIP_NAME_TO_PLAYER_NAME(blip, PlayerIndex);
+		MAP::SET_BLIP_NAME_TO_PLAYER_NAME(blip, player);
 	}
 
-	static void LUA_NATIVE_MAP_SET_BLIP_ROTATION(Blip blipIndex, int iDegrees)
+	static void LUA_NATIVE_MAP_SET_BLIP_ROTATION(Blip blip, int rotation)
 	{
-		MAP::SET_BLIP_ROTATION(blipIndex, iDegrees);
+		MAP::SET_BLIP_ROTATION(blip, rotation);
 	}
 
 	static void LUA_NATIVE_MAP_SET_BLIP_SCALE(Blip blip, float scale)
@@ -163,27 +163,27 @@ namespace Terminus::LuaJIT::Natives
 		MAP::SET_BLIP_SCALE(blip, scale);
 	}
 
-	static Blip LUA_NATIVE_MAP_REMOVE_BLIP(Blip BlipId)
+	static Blip LUA_NATIVE_MAP_REMOVE_BLIP(Blip blip)
 	{
-		MAP::REMOVE_BLIP(&BlipId);
-		return BlipId;
+		MAP::REMOVE_BLIP(&blip);
+		return blip;
 	}
 
-	static bool LUA_NATIVE_MAP_DOES_BLIP_EXIST(Blip blipIndex)
+	static bool LUA_NATIVE_MAP_DOES_BLIP_EXIST(Blip blip)
 	{
-		auto retval = (bool)MAP::DOES_BLIP_EXIST(blipIndex);
-		return retval;
+		auto retval = MAP::DOES_BLIP_EXIST(blip);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_MAP__DOES_ENTITY_HAVE_BLIP(Entity entity)
 	{
-		auto retval = (bool)MAP::_DOES_ENTITY_HAVE_BLIP(entity);
-		return retval;
+		auto retval = MAP::_DOES_ENTITY_HAVE_BLIP(entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_MAP_SET_RADAR_ZOOM(int ZoomValue)
+	static void LUA_NATIVE_MAP_SET_RADAR_ZOOM(int zoomLevel)
 	{
-		MAP::SET_RADAR_ZOOM(ZoomValue);
+		MAP::SET_RADAR_ZOOM(zoomLevel);
 	}
 
 	static void LUA_NATIVE_MAP__ABANDON_BLIP(Blip blip)
@@ -193,14 +193,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MAP__IS_BLIP_ATTACHED_TO_ANY_ENTITY(Blip blip)
 	{
-		auto retval = (bool)MAP::_IS_BLIP_ATTACHED_TO_ANY_ENTITY(blip);
-		return retval;
+		auto retval = MAP::_IS_BLIP_ATTACHED_TO_ANY_ENTITY(blip);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_MAP_IS_BLIP_ON_MINIMAP(Blip BlipIndex)
+	static bool LUA_NATIVE_MAP_IS_BLIP_ON_MINIMAP(Blip blip)
 	{
-		auto retval = (bool)MAP::IS_BLIP_ON_MINIMAP(BlipIndex);
-		return retval;
+		auto retval = MAP::IS_BLIP_ON_MINIMAP(blip);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_MAP_FORCE_SONAR_BLIPS_THIS_FRAME()
@@ -209,9 +209,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_MAP_SET_GPS_FLAGS(int iFlags, float fBlippedRouteDisplayDistance)
+	static void LUA_NATIVE_MAP_SET_GPS_FLAGS(int p0, float p1)
 	{
-		MAP::SET_GPS_FLAGS(iFlags, fBlippedRouteDisplayDistance);
+		MAP::SET_GPS_FLAGS(p0, p1);
 	}
 
 	static void LUA_NATIVE_MAP_CLEAR_GPS_FLAGS()
@@ -219,9 +219,9 @@ namespace Terminus::LuaJIT::Natives
 		MAP::CLEAR_GPS_FLAGS();
 	}
 
-	static void LUA_NATIVE_MAP_SET_GPS_CUSTOM_ROUTE_RENDER(bool bOn, int iRouteWidthMiniMap, int iRouteWidthPauseMap)
+	static void LUA_NATIVE_MAP_SET_GPS_CUSTOM_ROUTE_RENDER(bool p0, int p1, int p2)
 	{
-		MAP::SET_GPS_CUSTOM_ROUTE_RENDER(bOn, iRouteWidthMiniMap, iRouteWidthPauseMap);
+		MAP::SET_GPS_CUSTOM_ROUTE_RENDER(p0, p1, p2);
 	}
 
 	static void LUA_NATIVE_MAP_CLEAR_GPS_CUSTOM_ROUTE()
@@ -229,19 +229,19 @@ namespace Terminus::LuaJIT::Natives
 		MAP::CLEAR_GPS_CUSTOM_ROUTE();
 	}
 
-	static void LUA_NATIVE_MAP_START_GPS_MULTI_ROUTE(Hash colorNameHash, bool bOnFoot, bool inVehicle)
+	static void LUA_NATIVE_MAP_START_GPS_MULTI_ROUTE(Hash colorNameHash, bool onFoot, bool inVehicle)
 	{
-		MAP::START_GPS_MULTI_ROUTE(colorNameHash, bOnFoot, inVehicle);
+		MAP::START_GPS_MULTI_ROUTE(colorNameHash, onFoot, inVehicle);
 	}
 
-	static void LUA_NATIVE_MAP_ADD_POINT_TO_GPS_MULTI_ROUTE(float VecCoorsX, float VecCoorsY, float VecCoorsZ, bool p3)
+	static void LUA_NATIVE_MAP_ADD_POINT_TO_GPS_MULTI_ROUTE(float x, float y, float z, bool p3)
 	{
-		MAP::ADD_POINT_TO_GPS_MULTI_ROUTE(VecCoorsX, VecCoorsY, VecCoorsZ, p3);
+		MAP::ADD_POINT_TO_GPS_MULTI_ROUTE(x, y, z, p3);
 	}
 
-	static void LUA_NATIVE_MAP_SET_GPS_MULTI_ROUTE_RENDER(bool bOn)
+	static void LUA_NATIVE_MAP_SET_GPS_MULTI_ROUTE_RENDER(bool toggle)
 	{
-		MAP::SET_GPS_MULTI_ROUTE_RENDER(bOn);
+		MAP::SET_GPS_MULTI_ROUTE_RENDER(toggle);
 	}
 
 	static void LUA_NATIVE_MAP_CLEAR_GPS_MULTI_ROUTE()
@@ -271,8 +271,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MAP_IS_WAYPOINT_ACTIVE()
 	{
-		auto retval = (bool)MAP::IS_WAYPOINT_ACTIVE();
-		return retval;
+		auto retval = MAP::IS_WAYPOINT_ACTIVE();
+		return (bool)retval;
 	}
 
 	static Vector3 LUA_NATIVE_MAP__GET_WAYPOINT_COORDS()
@@ -281,10 +281,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_MAP__0xF08E42BFA46BDFF8(Any p0, Any p1)
+	static std::tuple<bool, float, float> LUA_NATIVE_MAP__GET_WAYPOINT_POSITION(float x, float y)
 	{
-		auto retval = (bool)MAP::_0xF08E42BFA46BDFF8(p0, p1);
-		return retval;
+		auto retval = MAP::_GET_WAYPOINT_POSITION(&x, &y);
+		std::tuple<bool, float, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = x;
+		std::get<2>(return_values) = y;
+		return return_values;
 	}
 
 	static void LUA_NATIVE_MAP__HIDE_ACTIVE_POINTS_OF_INTEREST()
@@ -297,24 +301,24 @@ namespace Terminus::LuaJIT::Natives
 		MAP::_SHOW_ACTIVE_POINTS_OF_INTEREST();
 	}
 
-	static Any LUA_NATIVE_MAP__0xF47A1EB2A538A3A3()
+	static bool LUA_NATIVE_MAP__IS_PATH_FOR_GPS_ON_ROAD()
 	{
-		auto retval = MAP::_0xF47A1EB2A538A3A3();
-		return retval;
+		auto retval = MAP::_IS_PATH_FOR_GPS_ON_ROAD();
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, Vector3> LUA_NATIVE_MAP__FIND_CLOSEST_GPS_POSITION(float x, float y, float z, Vector3 outPosition)
 	{
-		std::tuple<bool, Vector3> return_values;
-		std::get<0>(return_values) = (bool)MAP::_FIND_CLOSEST_GPS_POSITION(x, y, z, &outPosition);
+		auto retval = MAP::_FIND_CLOSEST_GPS_POSITION(x, y, z, &outPosition);
+		std::tuple<bool, Vector3> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = outPosition;
-
 		return return_values;
 	}
 
-	static void LUA_NATIVE_MAP_DISPLAY_RADAR(bool bDisplayRadarFlag)
+	static void LUA_NATIVE_MAP_DISPLAY_RADAR(bool toggle)
 	{
-		MAP::DISPLAY_RADAR(bDisplayRadarFlag);
+		MAP::DISPLAY_RADAR(toggle);
 	}
 
 	static void LUA_NATIVE_MAP__SET_RADAR_CONFIG_TYPE(Hash configHash, Hash p1)
@@ -337,9 +341,9 @@ namespace Terminus::LuaJIT::Natives
 		MAP::SET_RADAR_AS_EXTERIOR_THIS_FRAME();
 	}
 
-	static void LUA_NATIVE_MAP_SET_MINIMAP_HIDE_FOW(bool bHideFow)
+	static void LUA_NATIVE_MAP_SET_MINIMAP_HIDE_FOW(bool toggle)
 	{
-		MAP::SET_MINIMAP_HIDE_FOW(bHideFow);
+		MAP::SET_MINIMAP_HIDE_FOW(toggle);
 	}
 
 	static void LUA_NATIVE_MAP__SET_FOW_UPDATE_PLAYER_OVERRIDE(bool toggle, Hash p1)
@@ -357,9 +361,9 @@ namespace Terminus::LuaJIT::Natives
 		MAP::_SET_MINIMAP_FOW_SHOULD_UPDATE(toggle, p1);
 	}
 
-	static void LUA_NATIVE_MAP_SET_MINIMAP_FOW_REVEAL_COORDINATE(float worldPOSX, float worldPOSY, float worldPOSZ, Hash p3)
+	static void LUA_NATIVE_MAP_SET_MINIMAP_FOW_REVEAL_COORDINATE(float x, float y, float z, Hash p3)
 	{
-		MAP::SET_MINIMAP_FOW_REVEAL_COORDINATE(worldPOSX, worldPOSY, worldPOSZ, p3);
+		MAP::SET_MINIMAP_FOW_REVEAL_COORDINATE(x, y, z, p3);
 	}
 
 	static void LUA_NATIVE_MAP_SET_MINIMAP_FOW_REVEAL_VOLUME(Volume volume, Hash p1)
@@ -382,9 +386,9 @@ namespace Terminus::LuaJIT::Natives
 		MAP::_SET_MINIMAP_ZONE(zone);
 	}
 
-	static void LUA_NATIVE_MAP_LOCK_MINIMAP_ANGLE(int iAngle)
+	static void LUA_NATIVE_MAP_LOCK_MINIMAP_ANGLE(int angle)
 	{
-		MAP::LOCK_MINIMAP_ANGLE(iAngle);
+		MAP::LOCK_MINIMAP_ANGLE(angle);
 	}
 
 	static void LUA_NATIVE_MAP_UNLOCK_MINIMAP_ANGLE()
@@ -404,8 +408,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MAP__MAP_IS_REGION_HIGHLIGHTED_WITH_STYLE(Hash regionHash, Hash styleHash)
 	{
-		auto retval = (bool)MAP::_MAP_IS_REGION_HIGHLIGHTED_WITH_STYLE(regionHash, styleHash);
-		return retval;
+		auto retval = MAP::_MAP_IS_REGION_HIGHLIGHTED_WITH_STYLE(regionHash, styleHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_MAP__MAP_DISCOVER_REGION(Hash discoveryHash)
@@ -420,8 +424,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_MAP__MAP_IS_DISCOVERY_ACTIVE(Hash discoveryHash)
 	{
-		auto retval = (bool)MAP::_MAP_IS_DISCOVERY_ACTIVE(discoveryHash);
-		return retval;
+		auto retval = MAP::_MAP_IS_DISCOVERY_ACTIVE(discoveryHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_MAP__SET_PAUSEMAP_COORDS_WITH_RADIUS(float x, float y, float z, float radius)
@@ -429,40 +433,40 @@ namespace Terminus::LuaJIT::Natives
 		MAP::_SET_PAUSEMAP_COORDS_WITH_RADIUS(x, y, z, radius);
 	}
 
-	static void LUA_NATIVE_MAP__0x7C9F4CDF402CA82A()
+	static void LUA_NATIVE_MAP__CLEAR_PAUSEMAP_COORDS()
 	{
-		MAP::_0x7C9F4CDF402CA82A();
+		MAP::_CLEAR_PAUSEMAP_COORDS();
 	}
 
-	static void LUA_NATIVE_MAP__0x44813684F72B563C(Entity entity, Any p1)
+	static void LUA_NATIVE_MAP__CLEAR_BLIP_ICON_FROM_LOCKON_ENTITY_PROMPT(Entity entity, Blip blip)
 	{
-		MAP::_0x44813684F72B563C(entity, p1);
+		MAP::_CLEAR_BLIP_ICON_FROM_LOCKON_ENTITY_PROMPT(entity, blip);
 	}
 
-	static void LUA_NATIVE_MAP__0x97F6F158CC5B5CA2(Entity entity, Any p1)
+	static void LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_TO_LOCKON_ENTITY_PROMPT(Entity entity, Blip blip)
 	{
-		MAP::_0x97F6F158CC5B5CA2(entity, p1);
+		MAP::_SET_DISPLAY_BLIP_ICON_TO_LOCKON_ENTITY_PROMPT(entity, blip);
 	}
 
-	static void LUA_NATIVE_MAP__0xBB68D4D3CA3DE402(Any p0, Any p1)
+	static void LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_REMOVED(Entity entity, int p1)
 	{
-		MAP::_0xBB68D4D3CA3DE402(p0, p1);
+		MAP::_SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_REMOVED(entity, p1);
 	}
 
-	static Any LUA_NATIVE_MAP__0x3CB8859F04763C78(Any p0, Any p1)
+	static bool LUA_NATIVE_MAP__IS_DISPLAY_BLIP_ICON_ON_LOCKON_ENTITY_PROMPT(Entity entity, Blip blip)
 	{
-		auto retval = MAP::_0x3CB8859F04763C78(p0, p1);
-		return retval;
+		auto retval = MAP::_IS_DISPLAY_BLIP_ICON_ON_LOCKON_ENTITY_PROMPT(entity, blip);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_MAP__0x7563CBCA99253D1A(Entity entity, Hash blip)
+	static void LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITH_LOCKON(Entity entity, Hash blipIcon)
 	{
-		MAP::_0x7563CBCA99253D1A(entity, blip);
+		MAP::_SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITH_LOCKON(entity, blipIcon);
 	}
 
-	static void LUA_NATIVE_MAP__0x1726963E6049DB53(Any p0)
+	static void LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITHOUT_LOCKON(Entity entity)
 	{
-		MAP::_0x1726963E6049DB53(p0);
+		MAP::_SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITHOUT_LOCKON(entity);
 	}
 
 	void RegisterNatives_MAP(sol::state& L)
@@ -481,7 +485,7 @@ namespace Terminus::LuaJIT::Natives
 		MAP.set_function("_BLIP_ADD_STYLE", LUA_NATIVE_MAP__BLIP_ADD_STYLE);
 		MAP.set_function("BLIP_ADD_MODIFIER", LUA_NATIVE_MAP_BLIP_ADD_MODIFIER);
 		MAP.set_function("BLIP_REMOVE_MODIFIER", LUA_NATIVE_MAP_BLIP_REMOVE_MODIFIER);
-		MAP.set_function("_0x250C75EB1728CC0D", LUA_NATIVE_MAP__0x250C75EB1728CC0D);
+		MAP.set_function("_SET_BLIP_FROZEN", LUA_NATIVE_MAP__SET_BLIP_FROZEN);
 		MAP.set_function("SET_BLIP_FLASH_TIMER", LUA_NATIVE_MAP_SET_BLIP_FLASH_TIMER);
 		MAP.set_function("SET_BLIP_FLASHES", LUA_NATIVE_MAP_SET_BLIP_FLASHES);
 		MAP.set_function("TRIGGER_SONAR_BLIP", LUA_NATIVE_MAP_TRIGGER_SONAR_BLIP);
@@ -490,7 +494,7 @@ namespace Terminus::LuaJIT::Natives
 		MAP.set_function("SET_BLIP_COORDS", LUA_NATIVE_MAP_SET_BLIP_COORDS);
 		MAP.set_function("GET_BLIP_COORDS", LUA_NATIVE_MAP_GET_BLIP_COORDS);
 		MAP.set_function("SET_BLIP_SPRITE", LUA_NATIVE_MAP_SET_BLIP_SPRITE);
-		MAP.set_function("_0x01B928CA2E198B01", LUA_NATIVE_MAP__0x01B928CA2E198B01);
+		MAP.set_function("_CLEAR_BLIP", LUA_NATIVE_MAP__CLEAR_BLIP);
 		MAP.set_function("SET_BLIP_NAME_FROM_TEXT_FILE", LUA_NATIVE_MAP_SET_BLIP_NAME_FROM_TEXT_FILE);
 		MAP.set_function("_SET_BLIP_NAME", LUA_NATIVE_MAP__SET_BLIP_NAME);
 		MAP.set_function("SET_BLIP_NAME_TO_PLAYER_NAME", LUA_NATIVE_MAP_SET_BLIP_NAME_TO_PLAYER_NAME);
@@ -518,10 +522,10 @@ namespace Terminus::LuaJIT::Natives
 		MAP.set_function("SET_WAYPOINT_OFF", LUA_NATIVE_MAP_SET_WAYPOINT_OFF);
 		MAP.set_function("IS_WAYPOINT_ACTIVE", LUA_NATIVE_MAP_IS_WAYPOINT_ACTIVE);
 		MAP.set_function("_GET_WAYPOINT_COORDS", LUA_NATIVE_MAP__GET_WAYPOINT_COORDS);
-		MAP.set_function("_0xF08E42BFA46BDFF8", LUA_NATIVE_MAP__0xF08E42BFA46BDFF8);
+		MAP.set_function("_GET_WAYPOINT_POSITION", LUA_NATIVE_MAP__GET_WAYPOINT_POSITION);
 		MAP.set_function("_HIDE_ACTIVE_POINTS_OF_INTEREST", LUA_NATIVE_MAP__HIDE_ACTIVE_POINTS_OF_INTEREST);
 		MAP.set_function("_SHOW_ACTIVE_POINTS_OF_INTEREST", LUA_NATIVE_MAP__SHOW_ACTIVE_POINTS_OF_INTEREST);
-		MAP.set_function("_0xF47A1EB2A538A3A3", LUA_NATIVE_MAP__0xF47A1EB2A538A3A3);
+		MAP.set_function("_IS_PATH_FOR_GPS_ON_ROAD", LUA_NATIVE_MAP__IS_PATH_FOR_GPS_ON_ROAD);
 		MAP.set_function("_FIND_CLOSEST_GPS_POSITION", LUA_NATIVE_MAP__FIND_CLOSEST_GPS_POSITION);
 		MAP.set_function("DISPLAY_RADAR", LUA_NATIVE_MAP_DISPLAY_RADAR);
 		MAP.set_function("_SET_RADAR_CONFIG_TYPE", LUA_NATIVE_MAP__SET_RADAR_CONFIG_TYPE);
@@ -546,12 +550,12 @@ namespace Terminus::LuaJIT::Natives
 		MAP.set_function("_MAP_DISCOVERY_SET_ENABLED", LUA_NATIVE_MAP__MAP_DISCOVERY_SET_ENABLED);
 		MAP.set_function("_MAP_IS_DISCOVERY_ACTIVE", LUA_NATIVE_MAP__MAP_IS_DISCOVERY_ACTIVE);
 		MAP.set_function("_SET_PAUSEMAP_COORDS_WITH_RADIUS", LUA_NATIVE_MAP__SET_PAUSEMAP_COORDS_WITH_RADIUS);
-		MAP.set_function("_0x7C9F4CDF402CA82A", LUA_NATIVE_MAP__0x7C9F4CDF402CA82A);
-		MAP.set_function("_0x44813684F72B563C", LUA_NATIVE_MAP__0x44813684F72B563C);
-		MAP.set_function("_0x97F6F158CC5B5CA2", LUA_NATIVE_MAP__0x97F6F158CC5B5CA2);
-		MAP.set_function("_0xBB68D4D3CA3DE402", LUA_NATIVE_MAP__0xBB68D4D3CA3DE402);
-		MAP.set_function("_0x3CB8859F04763C78", LUA_NATIVE_MAP__0x3CB8859F04763C78);
-		MAP.set_function("_0x7563CBCA99253D1A", LUA_NATIVE_MAP__0x7563CBCA99253D1A);
-		MAP.set_function("_0x1726963E6049DB53", LUA_NATIVE_MAP__0x1726963E6049DB53);
+		MAP.set_function("_CLEAR_PAUSEMAP_COORDS", LUA_NATIVE_MAP__CLEAR_PAUSEMAP_COORDS);
+		MAP.set_function("_CLEAR_BLIP_ICON_FROM_LOCKON_ENTITY_PROMPT", LUA_NATIVE_MAP__CLEAR_BLIP_ICON_FROM_LOCKON_ENTITY_PROMPT);
+		MAP.set_function("_SET_DISPLAY_BLIP_ICON_TO_LOCKON_ENTITY_PROMPT", LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_TO_LOCKON_ENTITY_PROMPT);
+		MAP.set_function("_SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_REMOVED", LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_REMOVED);
+		MAP.set_function("_IS_DISPLAY_BLIP_ICON_ON_LOCKON_ENTITY_PROMPT", LUA_NATIVE_MAP__IS_DISPLAY_BLIP_ICON_ON_LOCKON_ENTITY_PROMPT);
+		MAP.set_function("_SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITH_LOCKON", LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITH_LOCKON);
+		MAP.set_function("_SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITHOUT_LOCKON", LUA_NATIVE_MAP__SET_DISPLAY_BLIP_ICON_FOR_ENTITY_PROMPT_WITHOUT_LOCKON);
 	}
 }

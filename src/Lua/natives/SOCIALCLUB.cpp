@@ -17,89 +17,89 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_INBOX_GET_MESSAGE_IS_READ_AT_INDEX(int msgIndex)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_INBOX_GET_MESSAGE_IS_READ_AT_INDEX(msgIndex);
-		return retval;
+		auto retval = SOCIALCLUB::SC_INBOX_GET_MESSAGE_IS_READ_AT_INDEX(msgIndex);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_INBOX_SET_MESSAGE_AS_READ_AT_INDEX(int msgIndex)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_INBOX_SET_MESSAGE_AS_READ_AT_INDEX(msgIndex);
-		return retval;
+		auto retval = SOCIALCLUB::SC_INBOX_SET_MESSAGE_AS_READ_AT_INDEX(msgIndex);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_INBOX_MESSAGE_GET_DATA_INT(int msgIndex, sol::stack_object name, int value)
+	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_INBOX_MESSAGE_GET_DATA_INT(int p0, sol::stack_object context, int out)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_INBOX_MESSAGE_GET_DATA_INT(msgIndex, name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_INBOX_MESSAGE_GET_DATA_INT(p0, context.is<const char*>() ? context.as<const char*>() : nullptr, &out);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = out;
 		return return_values;
 	}
 
-	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_INBOX_MESSAGE_GET_DATA_STRING(int msgIndex, sol::stack_object name, char value)
+	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_INBOX_MESSAGE_GET_DATA_STRING(int p0, sol::stack_object context, char out)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_INBOX_MESSAGE_GET_DATA_STRING(msgIndex, name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_INBOX_MESSAGE_GET_DATA_STRING(p0, context.is<const char*>() ? context.as<const char*>() : nullptr, &out);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = out;
 		return return_values;
 	}
 
-	static const char* LUA_NATIVE_SOCIALCLUB_SC_INBOX_MESSAGE_GET_RAW_TYPE_AT_INDEX(int msgIndex)
+	static const char* LUA_NATIVE_SOCIALCLUB_SC_INBOX_MESSAGE_GET_RAW_TYPE_AT_INDEX(int p0)
 	{
-		auto retval = SOCIALCLUB::SC_INBOX_MESSAGE_GET_RAW_TYPE_AT_INDEX(msgIndex);
+		auto retval = SOCIALCLUB::SC_INBOX_MESSAGE_GET_RAW_TYPE_AT_INDEX(p0);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_SOCIALCLUB_SC_PRESENCE_ATTR_SET_FLOAT(Hash valueId, float value)
+	static bool LUA_NATIVE_SOCIALCLUB_SC_PRESENCE_ATTR_SET_FLOAT(Hash attrHash, float value)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_PRESENCE_ATTR_SET_FLOAT(valueId, value);
-		return retval;
+		auto retval = SOCIALCLUB::SC_PRESENCE_ATTR_SET_FLOAT(attrHash, value);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_PRESENCE_ATTR_SET_INT_EX(sol::stack_object attrName, int value, bool p2)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_PRESENCE_ATTR_SET_INT_EX(attrName.is<const char*>() ? attrName.as<const char*>() : nullptr, value, p2);
-		return retval;
+		auto retval = SOCIALCLUB::SC_PRESENCE_ATTR_SET_INT_EX(attrName.is<const char*>() ? attrName.as<const char*>() : nullptr, value, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_PRESENCE_ATTR_SET_FLOAT_EX(sol::stack_object attrName, float value, bool p2)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_PRESENCE_ATTR_SET_FLOAT_EX(attrName.is<const char*>() ? attrName.as<const char*>() : nullptr, value, p2);
-		return retval;
+		auto retval = SOCIALCLUB::SC_PRESENCE_ATTR_SET_FLOAT_EX(attrName.is<const char*>() ? attrName.as<const char*>() : nullptr, value, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_PRESENCE_ATTR_SET_STRING_EX(sol::stack_object attrName, sol::stack_object value, bool p2)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_PRESENCE_ATTR_SET_STRING_EX(attrName.is<const char*>() ? attrName.as<const char*>() : nullptr, value.is<const char*>() ? value.as<const char*>() : nullptr, p2);
-		return retval;
+		auto retval = SOCIALCLUB::SC_PRESENCE_ATTR_SET_STRING_EX(attrName.is<const char*>() ? attrName.as<const char*>() : nullptr, value.is<const char*>() ? value.as<const char*>() : nullptr, p2);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_PROFANITY_CHECK_STRING(sol::stack_object textString, int outToken)
+	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_PROFANITY_CHECK_STRING(sol::stack_object string, int token)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_PROFANITY_CHECK_STRING(textString.is<const char*>() ? textString.as<const char*>() : nullptr, &outToken);
-		std::get<1>(return_values) = outToken;
-
+		auto retval = SOCIALCLUB::SC_PROFANITY_CHECK_STRING(string.is<const char*>() ? string.as<const char*>() : nullptr, &token);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = token;
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_PROFANITY_GET_CHECK_IS_VALID(int token)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_PROFANITY_GET_CHECK_IS_VALID(token);
-		return retval;
+		auto retval = SOCIALCLUB::SC_PROFANITY_GET_CHECK_IS_VALID(token);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_PROFANITY_GET_CHECK_IS_PENDING(int token)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_PROFANITY_GET_CHECK_IS_PENDING(token);
-		return retval;
+		auto retval = SOCIALCLUB::SC_PROFANITY_GET_CHECK_IS_PENDING(token);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_PROFANITY_GET_STRING_PASSED(int token)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_PROFANITY_GET_STRING_PASSED(token);
-		return retval;
+		auto retval = SOCIALCLUB::SC_PROFANITY_GET_STRING_PASSED(token);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_SOCIALCLUB_SC_PROFANITY_GET_STRING_STATUS(int token)
@@ -110,8 +110,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_IS_ACTIVE()
 	{
-		auto retval = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_IS_ACTIVE();
-		return retval;
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_IS_ACTIVE();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EVENT_ID()
@@ -120,129 +120,129 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT(sol::stack_object name, int value)
+	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT(sol::stack_object p0, int p1)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT(name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT(p0.is<const char*>() ? p0.as<const char*>() : nullptr, &p1);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p1;
 		return return_values;
 	}
 
-	static std::tuple<bool, float> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT(sol::stack_object name, float value)
+	static std::tuple<bool, float> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT(sol::stack_object p0, float p1)
 	{
-		std::tuple<bool, float> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT(name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT(p0.is<const char*>() ? p0.as<const char*>() : nullptr, &p1);
+		std::tuple<bool, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p1;
 		return return_values;
 	}
 
-	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING(sol::stack_object name, char value)
+	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING(sol::stack_object p0, char p1)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING(name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING(p0.is<const char*>() ? p0.as<const char*>() : nullptr, &p1);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p1;
 		return return_values;
 	}
 
-	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_DISPLAY_NAME(char value)
+	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_DISPLAY_NAME(char p0)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_DISPLAY_NAME(&value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_DISPLAY_NAME(&p0);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p0;
 		return return_values;
 	}
 
-	static bool LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_IS_ACTIVE_FOR_TYPE(sol::stack_object eventType)
+	static bool LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_IS_ACTIVE_FOR_TYPE(sol::stack_object p0)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_IS_ACTIVE_FOR_TYPE(eventType.is<const char*>() ? eventType.as<const char*>() : nullptr);
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_IS_ACTIVE_FOR_TYPE(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EVENT_ID_FOR_TYPE(sol::stack_object p0)
+	{
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EVENT_ID_FOR_TYPE(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static int LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EVENT_ID_FOR_TYPE(sol::stack_object eventType)
+	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_FOR_TYPE(sol::stack_object p0, int p1, sol::stack_object p2)
 	{
-		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EVENT_ID_FOR_TYPE(eventType.is<const char*>() ? eventType.as<const char*>() : nullptr);
-		return retval;
-	}
-
-	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_FOR_TYPE(sol::stack_object name, int value, sol::stack_object eventType)
-	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_FOR_TYPE(name.is<const char*>() ? name.as<const char*>() : nullptr, &value, eventType.is<const char*>() ? eventType.as<const char*>() : nullptr);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_FOR_TYPE(p0.is<const char*>() ? p0.as<const char*>() : nullptr, &p1, p2.is<const char*>() ? p2.as<const char*>() : nullptr);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p1;
 		return return_values;
 	}
 
-	static std::tuple<bool, float> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_FOR_TYPE(sol::stack_object name, float value, sol::stack_object eventType)
+	static std::tuple<bool, float> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_FOR_TYPE(sol::stack_object p0, float p1, sol::stack_object p2)
 	{
-		std::tuple<bool, float> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_FOR_TYPE(name.is<const char*>() ? name.as<const char*>() : nullptr, &value, eventType.is<const char*>() ? eventType.as<const char*>() : nullptr);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_FOR_TYPE(p0.is<const char*>() ? p0.as<const char*>() : nullptr, &p1, p2.is<const char*>() ? p2.as<const char*>() : nullptr);
+		std::tuple<bool, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p1;
 		return return_values;
 	}
 
-	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_FOR_TYPE(sol::stack_object name, char value, sol::stack_object eventType)
+	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_FOR_TYPE(sol::stack_object p0, char p1, sol::stack_object p2)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_FOR_TYPE(name.is<const char*>() ? name.as<const char*>() : nullptr, &value, eventType.is<const char*>() ? eventType.as<const char*>() : nullptr);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_FOR_TYPE(p0.is<const char*>() ? p0.as<const char*>() : nullptr, &p1, p2.is<const char*>() ? p2.as<const char*>() : nullptr);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p1;
 		return return_values;
 	}
 
-	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_FOR_TYPE(char value, sol::stack_object p1)
+	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_FOR_TYPE(char p0, sol::stack_object p1)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_FOR_TYPE(&value, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_FOR_TYPE(&p0, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p0;
 		return return_values;
 	}
 
-	static bool LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_IS_ACTIVE_BY_ID(int eventId)
+	static bool LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_IS_ACTIVE_BY_ID(int p0)
 	{
-		auto retval = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_IS_ACTIVE_BY_ID(eventId);
-		return retval;
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_IS_ACTIVE_BY_ID(p0);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_BY_ID(int eventId, sol::stack_object name, int value)
+	static std::tuple<bool, int> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_BY_ID(int p0, sol::stack_object p1, int p2)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_BY_ID(eventId, name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_INT_BY_ID(p0, p1.is<const char*>() ? p1.as<const char*>() : nullptr, &p2);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p2;
 		return return_values;
 	}
 
-	static std::tuple<bool, float> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_BY_ID(int eventId, sol::stack_object name, float value)
+	static std::tuple<bool, float> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_BY_ID(int p0, sol::stack_object p1, float p2)
 	{
-		std::tuple<bool, float> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_BY_ID(eventId, name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_FLOAT_BY_ID(p0, p1.is<const char*>() ? p1.as<const char*>() : nullptr, &p2);
+		std::tuple<bool, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p2;
 		return return_values;
 	}
 
-	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_BY_ID(int eventId, sol::stack_object name, char value)
+	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_BY_ID(int p0, sol::stack_object p1, char p2)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_BY_ID(eventId, name.is<const char*>() ? name.as<const char*>() : nullptr, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_EXTRA_DATA_STRING_BY_ID(p0, p1.is<const char*>() ? p1.as<const char*>() : nullptr, &p2);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p2;
 		return return_values;
 	}
 
-	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_BY_ID(int eventID, char value)
+	static std::tuple<bool, char> LUA_NATIVE_SOCIALCLUB_SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_BY_ID(int p0, char p1)
 	{
-		std::tuple<bool, char> return_values;
-		std::get<0>(return_values) = (bool)SOCIALCLUB::SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_BY_ID(eventID, &value);
-		std::get<1>(return_values) = value;
-
+		auto retval = SOCIALCLUB::SC_COMMUNITY_EVENT_GET_DISPLAY_NAME_BY_ID(p0, &p1);
+		std::tuple<bool, char> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = p1;
 		return return_values;
 	}
 

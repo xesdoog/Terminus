@@ -5,106 +5,106 @@ namespace Terminus::LuaJIT::Natives
 {
 	static bool LUA_NATIVE_STATS_STAT_ID_IS_VALID(uintptr_t statId)
 	{
-		auto retval = (bool)STATS::STAT_ID_IS_VALID((Any*)statId);
-		return retval;
+		auto retval = STATS::STAT_ID_IS_VALID(reinterpret_cast<void*>(statId));
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STATS_STAT_ID_SET_INT(uintptr_t statId, int value, bool p2)
 	{
-		auto retval = (bool)STATS::STAT_ID_SET_INT((Any*)statId, value, p2);
-		return retval;
+		auto retval = STATS::STAT_ID_SET_INT(reinterpret_cast<void*>(statId), value, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STATS_STAT_ID_SET_FLOAT(uintptr_t statId, float value, bool p2)
 	{
-		auto retval = (bool)STATS::STAT_ID_SET_FLOAT((Any*)statId, value, p2);
-		return retval;
+		auto retval = STATS::STAT_ID_SET_FLOAT(reinterpret_cast<void*>(statId), value, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STATS_STAT_ID_SET_BOOL(uintptr_t statId, bool value, bool p2)
 	{
-		auto retval = (bool)STATS::STAT_ID_SET_BOOL((Any*)statId, value, p2);
-		return retval;
+		auto retval = STATS::STAT_ID_SET_BOOL(reinterpret_cast<void*>(statId), value, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STATS_STAT_ID_SET_GXT_LABEL(uintptr_t statId, sol::stack_object label, bool p2)
 	{
-		auto retval = (bool)STATS::STAT_ID_SET_GXT_LABEL((Any*)statId, label.is<const char*>() ? label.as<const char*>() : nullptr, p2);
-		return retval;
+		auto retval = STATS::STAT_ID_SET_GXT_LABEL(reinterpret_cast<void*>(statId), label.is<const char*>() ? label.as<const char*>() : nullptr, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STATS_STAT_ID_SET_DATE(uintptr_t statId, uintptr_t date, bool p2)
 	{
-		auto retval = (bool)STATS::STAT_ID_SET_DATE((Any*)statId, (Any*)date, p2);
-		return retval;
+		auto retval = STATS::STAT_ID_SET_DATE(reinterpret_cast<void*>(statId), reinterpret_cast<void*>(date), p2);
+		return (bool)retval;
 	}
 
 	static std::tuple<bool, int> LUA_NATIVE_STATS_STAT_ID_GET_INT(uintptr_t statId, int p1)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)STATS::STAT_ID_GET_INT((Any*)statId, &p1);
+		auto retval = STATS::STAT_ID_GET_INT(reinterpret_cast<void*>(statId), &p1);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p1;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, float> LUA_NATIVE_STATS_STAT_ID_GET_FLOAT(uintptr_t statId, float value)
 	{
-		std::tuple<bool, float> return_values;
-		std::get<0>(return_values) = (bool)STATS::STAT_ID_GET_FLOAT((Any*)statId, &value);
+		auto retval = STATS::STAT_ID_GET_FLOAT(reinterpret_cast<void*>(statId), &value);
+		std::tuple<bool, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = value;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, bool> LUA_NATIVE_STATS_STAT_ID_GET_BOOL(uintptr_t statId, bool value)
 	{
-		std::tuple<bool, bool> return_values;
-		std::get<0>(return_values) = (bool)STATS::STAT_ID_GET_BOOL((Any*)statId, (BOOL*)&value);
+		auto retval = STATS::STAT_ID_GET_BOOL(reinterpret_cast<void*>(statId), (BOOL*)&value);
+		std::tuple<bool, bool> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = value;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_STATS_STAT_ID_GET_DATE(uintptr_t statId, uintptr_t date)
 	{
-		auto retval = (bool)STATS::STAT_ID_GET_DATE((Any*)statId, (Any*)date);
-		return retval;
+		auto retval = STATS::STAT_ID_GET_DATE(reinterpret_cast<void*>(statId), reinterpret_cast<void*>(date));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STATS__0x0FEE2561120F3333(uintptr_t statId)
 	{
-		STATS::_0x0FEE2561120F3333((Any*)statId);
+		STATS::_0x0FEE2561120F3333(reinterpret_cast<void*>(statId));
 	}
 
 	static void LUA_NATIVE_STATS__STAT_ID_INCREMENT_INT(uintptr_t statId, int value)
 	{
-		STATS::_STAT_ID_INCREMENT_INT((Any*)statId, value);
+		STATS::_STAT_ID_INCREMENT_INT(reinterpret_cast<void*>(statId), value);
 	}
 
 	static void LUA_NATIVE_STATS__STAT_ID_INCREMENT_FLOAT(uintptr_t statId, float value)
 	{
-		STATS::_STAT_ID_INCREMENT_FLOAT((Any*)statId, value);
+		STATS::_STAT_ID_INCREMENT_FLOAT(reinterpret_cast<void*>(statId), value);
 	}
 
 	static void LUA_NATIVE_STATS__STAT_ID_DECREMENT_INT(uintptr_t statId, int value)
 	{
-		STATS::_STAT_ID_DECREMENT_INT((Any*)statId, value);
+		STATS::_STAT_ID_DECREMENT_INT(reinterpret_cast<void*>(statId), value);
 	}
 
 	static void LUA_NATIVE_STATS__0x91A4F58E01ED5E4C(uintptr_t statId, int value)
 	{
-		STATS::_0x91A4F58E01ED5E4C((Any*)statId, value);
+		STATS::_0x91A4F58E01ED5E4C(reinterpret_cast<void*>(statId), value);
 	}
 
 	static void LUA_NATIVE_STATS__0xE141F6B40B1E3683(uintptr_t statId, float value)
 	{
-		STATS::_0xE141F6B40B1E3683((Any*)statId, value);
+		STATS::_0xE141F6B40B1E3683(reinterpret_cast<void*>(statId), value);
 	}
 
 	static void LUA_NATIVE_STATS_STAT_ID_SET_TO_POSSE_ID(uintptr_t statId)
 	{
-		STATS::STAT_ID_SET_TO_POSSE_ID((Any*)statId);
+		STATS::STAT_ID_SET_TO_POSSE_ID(reinterpret_cast<void*>(statId));
 	}
 
 	static int LUA_NATIVE_STATS__STAT_CALCULATE_COOLDOWN(int value)
@@ -115,8 +115,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STATS__STAT_PHEROMONE_COOLDOWN_LEGENDARY_ANIMAL(Entity entity, uintptr_t statId)
 	{
-		auto retval = (bool)STATS::_STAT_PHEROMONE_COOLDOWN_LEGENDARY_ANIMAL(entity, (Any*)statId);
-		return retval;
+		auto retval = STATS::_STAT_PHEROMONE_COOLDOWN_LEGENDARY_ANIMAL(entity, reinterpret_cast<void*>(statId));
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STATS__STAT_ITEM_FISH_CAUGHT(Ped fish, float weight, Hash category, Hash subcategory)
@@ -231,17 +231,17 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, int> LUA_NATIVE_STATS__0x302E71C1D9EE75B9(uintptr_t statId, Hash p1, int p2)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)STATS::_0x302E71C1D9EE75B9((Any*)statId, p1, &p2);
+		auto retval = STATS::_0x302E71C1D9EE75B9(reinterpret_cast<void*>(statId), p1, &p2);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p2;
-
 		return return_values;
 	}
 
 	static bool LUA_NATIVE_STATS_STATSTRACKER_IS_INITIALIZED(Hash p0)
 	{
-		auto retval = (bool)STATS::STATSTRACKER_IS_INITIALIZED(p0);
-		return retval;
+		auto retval = STATS::STATSTRACKER_IS_INITIALIZED(p0);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STATS__0x6123E2832C34243D(Any p0, Any p1, Any p2, Any p3, Any p4)
@@ -261,7 +261,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_STATS__STATSTRACKER_DEED_STATUS(int deedType, Hash deedHash, int missionStatus, uintptr_t data)
 	{
-		STATS::_STATSTRACKER_DEED_STATUS(deedType, deedHash, missionStatus, (Any*)data);
+		STATS::_STATSTRACKER_DEED_STATUS(deedType, deedHash, missionStatus, reinterpret_cast<void*>(data));
 	}
 
 	static void LUA_NATIVE_STATS__0x99230691875FC218(Any p0, Hash p1, float x, float y, float z)
@@ -281,14 +281,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STATS__0x4DAC398297981B87(int p0)
 	{
-		auto retval = (bool)STATS::_0x4DAC398297981B87(p0);
-		return retval;
+		auto retval = STATS::_0x4DAC398297981B87(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_STATS_CHAL_IS_GOAL_ACTIVE(Hash chalHash, Hash goalHash)
 	{
-		auto retval = (bool)STATS::CHAL_IS_GOAL_ACTIVE(chalHash, goalHash);
-		return retval;
+		auto retval = STATS::CHAL_IS_GOAL_ACTIVE(chalHash, goalHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STATS_CHAL_SET_GOAL_DISABLED(Hash chalHash, Hash goalHash, bool disabled)
@@ -335,8 +335,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STATS_CHAL_ACHIEVEMENT_IS_COMPLETE(Hash p0, Hash p1)
 	{
-		auto retval = (bool)STATS::CHAL_ACHIEVEMENT_IS_COMPLETE(p0, p1);
-		return retval;
+		auto retval = STATS::CHAL_ACHIEVEMENT_IS_COMPLETE(p0, p1);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_STATS_CHAL_ACHIEVEMENT_GET_PROGRESS_INT(Hash p0, Hash p1)
@@ -384,8 +384,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STATS__0xCA1F0B5103936891(Hash p0)
 	{
-		auto retval = (bool)STATS::_0xCA1F0B5103936891(p0);
-		return retval;
+		auto retval = STATS::_0xCA1F0B5103936891(p0);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_STATS__0x8BA3D7B1E83EF803(Hash p0)
@@ -408,8 +408,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STATS_CHAL_MISSION_IS_GOAL_COMPLETE(Hash missionHash, Hash goalHash)
 	{
-		auto retval = (bool)STATS::CHAL_MISSION_IS_GOAL_COMPLETE(missionHash, goalHash);
-		return retval;
+		auto retval = STATS::CHAL_MISSION_IS_GOAL_COMPLETE(missionHash, goalHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_STATS_CHAL_MISSION_ADD_GOAL_PROGRESS_INT(Hash missionHash, Hash goalHash, int value)
@@ -430,8 +430,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_STATS__0x3AEABAE3F3C7600C()
 	{
-		auto retval = (bool)STATS::_0x3AEABAE3F3C7600C();
-		return retval;
+		auto retval = STATS::_0x3AEABAE3F3C7600C();
+		return (bool)retval;
 	}
 
 	static const char* LUA_NATIVE_STATS__0x3F6FD87D2030ADC6()
@@ -448,10 +448,10 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, Hash> LUA_NATIVE_STATS__0xB5E2EDA2135E0FA1(Hash p0, int p1, Hash scheduleLocation)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)STATS::_0xB5E2EDA2135E0FA1(p0, p1, &scheduleLocation);
+		auto retval = STATS::_0xB5E2EDA2135E0FA1(p0, p1, &scheduleLocation);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = scheduleLocation;
-
 		return return_values;
 	}
 
@@ -481,11 +481,11 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, Hash, int> LUA_NATIVE_STATS_WEEKLY_COLLECTIBLE_GET_ITEM_IN_SET(Hash chalHash, int setIndex, int itemIndex, Hash p3, int p4)
 	{
-		std::tuple<bool, Hash, int> return_values;
-		std::get<0>(return_values) = (bool)STATS::WEEKLY_COLLECTIBLE_GET_ITEM_IN_SET(chalHash, setIndex, itemIndex, &p3, &p4);
+		auto retval = STATS::WEEKLY_COLLECTIBLE_GET_ITEM_IN_SET(chalHash, setIndex, itemIndex, &p3, &p4);
+		std::tuple<bool, Hash, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = p3;
 		std::get<2>(return_values) = p4;
-
 		return return_values;
 	}
 

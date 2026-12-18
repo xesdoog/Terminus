@@ -3,28 +3,28 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static bool LUA_NATIVE_DLC_IS_DLC_PRESENT(Hash NameHash)
+	static bool LUA_NATIVE_DLC_IS_DLC_PRESENT(Hash dlcHash)
 	{
-		auto retval = (bool)DLC::IS_DLC_PRESENT(NameHash);
-		return retval;
+		auto retval = DLC::IS_DLC_PRESENT(dlcHash);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_DLC_GET_IS_LOADING_SCREEN_ACTIVE()
 	{
-		auto retval = (bool)DLC::GET_IS_LOADING_SCREEN_ACTIVE();
-		return retval;
+		auto retval = DLC::GET_IS_LOADING_SCREEN_ACTIVE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_DLC__GET_SPECIAL_EDITION_CORE_STATS_BONUS_ENABLED()
 	{
-		auto retval = (bool)DLC::_GET_SPECIAL_EDITION_CORE_STATS_BONUS_ENABLED();
-		return retval;
+		auto retval = DLC::_GET_SPECIAL_EDITION_CORE_STATS_BONUS_ENABLED();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_DLC__GET_SPECIAL_EDITION_CASH_CAMP_BONUS_ENABLED()
 	{
-		auto retval = (bool)DLC::_GET_SPECIAL_EDITION_CASH_CAMP_BONUS_ENABLED();
-		return retval;
+		auto retval = DLC::_GET_SPECIAL_EDITION_CASH_CAMP_BONUS_ENABLED();
+		return (bool)retval;
 	}
 
 	void RegisterNatives_DLC(sol::state& L)

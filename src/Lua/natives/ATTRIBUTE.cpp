@@ -37,15 +37,15 @@ namespace Terminus::LuaJIT::Natives
 		ATTRIBUTE::SET_ATTRIBUTE_BONUS_RANK(ped, attributeIndex, newValue);
 	}
 
-	static int LUA_NATIVE_ATTRIBUTE_GET_DEFAULT_ATTRIBUTE_RANK(Ped ped, int attributeIndex)
+	static int LUA_NATIVE_ATTRIBUTE_GET_DEFAULT_ATTRIBUTE_RANK(Hash modelHash, int attributeIndex)
 	{
-		auto retval = ATTRIBUTE::GET_DEFAULT_ATTRIBUTE_RANK(ped, attributeIndex);
+		auto retval = ATTRIBUTE::GET_DEFAULT_ATTRIBUTE_RANK(modelHash, attributeIndex);
 		return retval;
 	}
 
-	static int LUA_NATIVE_ATTRIBUTE_GET_DEFAULT_MAX_ATTRIBUTE_RANK(Ped ped, int attributeIndex)
+	static int LUA_NATIVE_ATTRIBUTE_GET_DEFAULT_MAX_ATTRIBUTE_RANK(Hash modelHash, int attributeIndex)
 	{
-		auto retval = ATTRIBUTE::GET_DEFAULT_MAX_ATTRIBUTE_RANK(ped, attributeIndex);
+		auto retval = ATTRIBUTE::GET_DEFAULT_MAX_ATTRIBUTE_RANK(modelHash, attributeIndex);
 		return retval;
 	}
 
@@ -105,14 +105,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_ATTRIBUTE__IS_ATTRIBUTE_OVERPOWERED(Ped ped, int attributeIndex)
 	{
-		auto retval = (bool)ATTRIBUTE::_IS_ATTRIBUTE_OVERPOWERED(ped, attributeIndex);
-		return retval;
+		auto retval = ATTRIBUTE::_IS_ATTRIBUTE_OVERPOWERED(ped, attributeIndex);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_ATTRIBUTE__IS_ATTRIBUTE_CORE_OVERPOWERED(Ped ped, int coreIndex)
 	{
-		auto retval = (bool)ATTRIBUTE::_IS_ATTRIBUTE_CORE_OVERPOWERED(ped, coreIndex);
-		return retval;
+		auto retval = ATTRIBUTE::_IS_ATTRIBUTE_CORE_OVERPOWERED(ped, coreIndex);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_ATTRIBUTE__GET_ATTRIBUTE_OVERPOWER_SECONDS_LEFT(Ped ped, int attributeIndex)

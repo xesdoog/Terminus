@@ -3,16 +3,16 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static Ped LUA_NATIVE_PED_CREATE_PED(Hash PedModelHashKey, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, float fPedHeading, bool RegisterAsNetworkObject, bool ScriptHostObject, bool p7, bool p8)
+	static Ped LUA_NATIVE_PED_CREATE_PED(Hash modelHash, float x, float y, float z, float heading, bool isNetwork, bool bScriptHostPed, bool p7, bool p8)
 	{
-		auto retval = PED::CREATE_PED(PedModelHashKey, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, fPedHeading, RegisterAsNetworkObject, ScriptHostObject, p7, p8);
+		auto retval = PED::CREATE_PED(modelHash, x, y, z, heading, isNetwork, bScriptHostPed, p7, p8);
 		return retval;
 	}
 
-	static Ped LUA_NATIVE_PED_DELETE_PED(Ped PedIndex)
+	static Ped LUA_NATIVE_PED_DELETE_PED(Ped ped)
 	{
-		PED::DELETE_PED(&PedIndex);
-		return PedIndex;
+		PED::DELETE_PED(&ped);
+		return ped;
 	}
 
 	static void LUA_NATIVE_PED__SET_REMOVE_PED_NETWORKED(Ped ped, int p1)
@@ -30,33 +30,33 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_TO_BE_REMOVED(ped, p1, p2, p3, p4);
 	}
 
-	static Ped LUA_NATIVE_PED_CLONE_PED(Ped PedIndex, bool bRegisterAsNetworkObject, bool bScriptHostObject, bool bLinkBlends)
+	static Ped LUA_NATIVE_PED_CLONE_PED(Ped ped, bool isNetwork, bool bScriptHostPed, bool copyHeadBlendFlag)
 	{
-		auto retval = PED::CLONE_PED(PedIndex, bRegisterAsNetworkObject, bScriptHostObject, bLinkBlends);
+		auto retval = PED::CLONE_PED(ped, isNetwork, bScriptHostPed, copyHeadBlendFlag);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_CLONE_PED_TO_TARGET(Ped PedIndexSource, Ped PedIndexTarget)
+	static void LUA_NATIVE_PED_CLONE_PED_TO_TARGET(Ped ped, Ped targetPed)
 	{
-		PED::CLONE_PED_TO_TARGET(PedIndexSource, PedIndexTarget);
+		PED::CLONE_PED_TO_TARGET(ped, targetPed);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_VEHICLE(Ped PedIndex, Vehicle VehicleIndex, bool ConsiderEnteringAsInVehicle)
+	static bool LUA_NATIVE_PED_IS_PED_IN_VEHICLE(Ped ped, Vehicle vehicle, bool atGetIn)
 	{
-		auto retval = (bool)PED::IS_PED_IN_VEHICLE(PedIndex, VehicleIndex, ConsiderEnteringAsInVehicle);
-		return retval;
+		auto retval = PED::IS_PED_IN_VEHICLE(ped, vehicle, atGetIn);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_MODEL(Ped PedIndex, Hash VehicleModelHashKey)
+	static bool LUA_NATIVE_PED_IS_PED_IN_MODEL(Ped ped, Hash modelHash)
 	{
-		auto retval = (bool)PED::IS_PED_IN_MODEL(PedIndex, VehicleModelHashKey);
-		return retval;
+		auto retval = PED::IS_PED_IN_MODEL(ped, modelHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_VEHICLE(Ped PedIndex, bool ConsiderEnteringAsInVehicle)
+	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_VEHICLE(Ped ped, bool atGetIn)
 	{
-		auto retval = (bool)PED::IS_PED_IN_ANY_VEHICLE(PedIndex, ConsiderEnteringAsInVehicle);
-		return retval;
+		auto retval = PED::IS_PED_IN_ANY_VEHICLE(ped, atGetIn);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x9851DE7AEC10B4E1(float x, float y, float z, float p3, int p4, Any p5)
@@ -64,22 +64,22 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x9851DE7AEC10B4E1(x, y, z, p3, p4, p5);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_INJURED(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_INJURED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_INJURED(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_INJURED(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_FATALLY_INJURED(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_FATALLY_INJURED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_FATALLY_INJURED(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_FATALLY_INJURED(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_DEAD_OR_DYING(Ped PedIndex, bool CheckMeleeDeathFlags)
+	static bool LUA_NATIVE_PED_IS_PED_DEAD_OR_DYING(Ped ped, bool p1)
 	{
-		auto retval = (bool)PED::IS_PED_DEAD_OR_DYING(PedIndex, CheckMeleeDeathFlags);
-		return retval;
+		auto retval = PED::IS_PED_DEAD_OR_DYING(ped, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_BLEEDOUT_PROFILE(Ped ped, Hash bleedoutProfile)
@@ -87,110 +87,110 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_BLEEDOUT_PROFILE(ped, bleedoutProfile);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_AIMING_FROM_COVER(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_AIMING_FROM_COVER(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_AIMING_FROM_COVER(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_AIMING_FROM_COVER(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_RELOADING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_RELOADING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_RELOADING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_RELOADING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_A_PLAYER(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_A_PLAYER(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_A_PLAYER(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_A_PLAYER(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_ANIMAL_CONTROLLED_BY_A_PLAYER(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_ANIMAL_CONTROLLED_BY_A_PLAYER(ped);
+		auto retval = PED::_IS_ANIMAL_CONTROLLED_BY_A_PLAYER(ped);
+		return (bool)retval;
+	}
+
+	static Ped LUA_NATIVE_PED_CREATE_PED_INSIDE_VEHICLE(Vehicle vehicle, Hash modelHash, int seatIndex, bool p3, bool p4, bool p5)
+	{
+		auto retval = PED::CREATE_PED_INSIDE_VEHICLE(vehicle, modelHash, seatIndex, p3, p4, p5);
 		return retval;
 	}
 
-	static Ped LUA_NATIVE_PED_CREATE_PED_INSIDE_VEHICLE(Vehicle VehicleIndex, Hash PedModelHashKey, int Seat, bool RegisterAsNetworkObject, bool ScriptHostObject, bool p5)
+	static void LUA_NATIVE_PED_SET_PED_DESIRED_HEADING(Ped ped, float heading)
 	{
-		auto retval = PED::CREATE_PED_INSIDE_VEHICLE(VehicleIndex, PedModelHashKey, Seat, RegisterAsNetworkObject, ScriptHostObject, p5);
-		return retval;
+		PED::SET_PED_DESIRED_HEADING(ped, heading);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_DESIRED_HEADING(Ped PedIndex, float DesiredHeading)
+	static void LUA_NATIVE_PED_FORCE_ALL_HEADING_VALUES_TO_ALIGN(Ped ped)
 	{
-		PED::SET_PED_DESIRED_HEADING(PedIndex, DesiredHeading);
+		PED::FORCE_ALL_HEADING_VALUES_TO_ALIGN(ped);
 	}
 
-	static void LUA_NATIVE_PED_FORCE_ALL_HEADING_VALUES_TO_ALIGN(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_FACING_PED(Ped ped, Ped otherPed, float angle)
 	{
-		PED::FORCE_ALL_HEADING_VALUES_TO_ALIGN(PedIndex);
+		auto retval = PED::IS_PED_FACING_PED(ped, otherPed, angle);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_FACING_PED(Ped PedIndex1, Ped PedIndex2, float Degrees)
+	static bool LUA_NATIVE_PED_IS_PED_IN_MELEE_COMBAT(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_FACING_PED(PedIndex1, PedIndex2, Degrees);
-		return retval;
+		auto retval = PED::IS_PED_IN_MELEE_COMBAT(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_MELEE_COMBAT(Ped PedIndex)
+	static bool LUA_NATIVE_PED__SET_PED_MELEE_FORCED_DURATION(Ped ped, int durationMs)
 	{
-		auto retval = (bool)PED::IS_PED_IN_MELEE_COMBAT(PedIndex);
-		return retval;
+		auto retval = PED::_SET_PED_MELEE_FORCED_DURATION(ped, durationMs);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_PED__0x6DB875AFC584FA32(Ped ped, int p1)
+	static bool LUA_NATIVE_PED_IS_PED_STOPPED(Ped ped)
 	{
-		auto retval = PED::_0x6DB875AFC584FA32(ped, p1);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_STOPPED(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_STOPPED(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_STOPPED(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_SITTING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_SITTING(ped);
-		return retval;
+		auto retval = PED::IS_PED_SITTING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x09D7AFD3716DA8E1(Ped ped, int p1)
 	{
-		auto retval = (bool)PED::_0x09D7AFD3716DA8E1(ped, p1);
-		return retval;
+		auto retval = PED::_0x09D7AFD3716DA8E1(ped, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED__0x9C81338B2E62CE0A(Player player, Ped ped, int shotNearRecentlyTime)
+	static bool LUA_NATIVE_PED__DETECT_PLAYER_SHOT_NEAR_PED(Player player, Ped ped, int shotNearTimeMs)
 	{
-		auto retval = (bool)PED::_0x9C81338B2E62CE0A(player, ped, shotNearRecentlyTime);
-		return retval;
+		auto retval = PED::_DETECT_PLAYER_SHOT_NEAR_PED(player, ped, shotNearTimeMs);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED__0xB7DBB2986B87E230(Ped ped, float p1)
+	static bool LUA_NATIVE_PED__HAS_PED_SHOT_RECENTLY(Ped ped, float seconds)
 	{
-		auto retval = (bool)PED::_0xB7DBB2986B87E230(ped, p1);
-		return retval;
+		auto retval = PED::_HAS_PED_SHOT_RECENTLY(ped, seconds);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xD355E2F1BB41087E(Ped ped, float p1)
 	{
-		auto retval = (bool)PED::_0xD355E2F1BB41087E(ped, p1);
-		return retval;
+		auto retval = PED::_0xD355E2F1BB41087E(ped, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_ANY_PED_SHOOTING_IN_AREA(float vMinX, float vMinY, float vMinZ, float vMaxX, float vMaxY, float vMaxZ, bool HighlightArea, bool bDo3DCheck)
+	static bool LUA_NATIVE_PED_IS_ANY_PED_SHOOTING_IN_AREA(float x1, float y1, float z1, float x2, float y2, float z2, bool p6, bool p7)
 	{
-		auto retval = (bool)PED::IS_ANY_PED_SHOOTING_IN_AREA(vMinX, vMinY, vMinZ, vMaxX, vMaxY, vMaxZ, HighlightArea, bDo3DCheck);
-		return retval;
+		auto retval = PED::IS_ANY_PED_SHOOTING_IN_AREA(x1, y1, z1, x2, y2, z2, p6, p7);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_SHOOTING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_SHOOTING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_SHOOTING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_SHOOTING(ped);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED_TIME_SINCE_PED_LAST_SHOT(Ped ped)
@@ -199,31 +199,31 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_ACCURACY(Ped PedIndex, int NewAccuracy)
+	static void LUA_NATIVE_PED_SET_PED_ACCURACY(Ped ped, int accuracy)
 	{
-		PED::SET_PED_ACCURACY(PedIndex, NewAccuracy);
+		PED::SET_PED_ACCURACY(ped, accuracy);
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_ACCURACY(Ped PedIndex)
+	static int LUA_NATIVE_PED_GET_PED_ACCURACY(Ped ped)
 	{
-		auto retval = PED::GET_PED_ACCURACY(PedIndex);
+		auto retval = PED::GET_PED_ACCURACY(ped);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_MODEL(Ped PedIndex, Hash PedModelHashKey)
+	static bool LUA_NATIVE_PED_IS_PED_MODEL(Ped ped, Hash modelHash)
 	{
-		auto retval = (bool)PED::IS_PED_MODEL(PedIndex, PedModelHashKey);
-		return retval;
+		auto retval = PED::IS_PED_MODEL(ped, modelHash);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_EXPLODE_PED_HEAD(Ped PedIndex, Hash wtWeapon)
+	static void LUA_NATIVE_PED_EXPLODE_PED_HEAD(Ped ped, Hash weaponHash)
 	{
-		PED::EXPLODE_PED_HEAD(PedIndex, wtWeapon);
+		PED::EXPLODE_PED_HEAD(ped, weaponHash);
 	}
 
-	static void LUA_NATIVE_PED_ADD_ARMOUR_TO_PED(Ped PedIndex, int ArmourToAdd)
+	static void LUA_NATIVE_PED_ADD_ARMOUR_TO_PED(Ped ped, int amount)
 	{
-		PED::ADD_ARMOUR_TO_PED(PedIndex, ArmourToAdd);
+		PED::ADD_ARMOUR_TO_PED(ped, amount);
 	}
 
 	static void LUA_NATIVE_PED__0x5CA20FBE49891BBD(Ped ped, int p1)
@@ -231,14 +231,14 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x5CA20FBE49891BBD(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_INTO_VEHICLE(Ped PedIndex, Vehicle VehicleIndex, int seat)
+	static void LUA_NATIVE_PED_SET_PED_INTO_VEHICLE(Ped ped, Vehicle vehicle, int seatIndex)
 	{
-		PED::SET_PED_INTO_VEHICLE(PedIndex, VehicleIndex, seat);
+		PED::SET_PED_INTO_VEHICLE(ped, vehicle, seatIndex);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MOVE_ANIMS_BLEND_OUT(Ped PedIndex)
+	static void LUA_NATIVE_PED_SET_PED_MOVE_ANIMS_BLEND_OUT(Ped ped)
 	{
-		PED::SET_PED_MOVE_ANIMS_BLEND_OUT(PedIndex);
+		PED::SET_PED_MOVE_ANIMS_BLEND_OUT(ped);
 	}
 
 	static void LUA_NATIVE_PED__0x606D529DADA3C940(Ped ped, Any p1)
@@ -246,27 +246,27 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x606D529DADA3C940(ped, p1);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_MALE(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_MALE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_MALE(PedIndex);
+		auto retval = PED::IS_PED_MALE(ped);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_HUMAN(Ped ped)
+	{
+		auto retval = PED::IS_PED_HUMAN(ped);
+		return (bool)retval;
+	}
+
+	static Vehicle LUA_NATIVE_PED_GET_VEHICLE_PED_IS_IN(Ped ped, bool lastVehicle)
+	{
+		auto retval = PED::GET_VEHICLE_PED_IS_IN(ped, lastVehicle);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_HUMAN(Ped PedIndex)
+	static void LUA_NATIVE_PED_RESET_PED_LAST_VEHICLE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_HUMAN(PedIndex);
-		return retval;
-	}
-
-	static Vehicle LUA_NATIVE_PED_GET_VEHICLE_PED_IS_IN(Ped PedIndex, bool ConsiderEnteringAsInVehicle)
-	{
-		auto retval = PED::GET_VEHICLE_PED_IS_IN(PedIndex, ConsiderEnteringAsInVehicle);
-		return retval;
-	}
-
-	static void LUA_NATIVE_PED_RESET_PED_LAST_VEHICLE(Ped PedIndex)
-	{
-		PED::RESET_PED_LAST_VEHICLE(PedIndex);
+		PED::RESET_PED_LAST_VEHICLE(ped);
 	}
 
 	static void LUA_NATIVE_PED__0xC6136B40FFFB778B(bool p0)
@@ -314,8 +314,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__ARE_ALL_AMBIENT_PED_RESERVATIONS_READY()
 	{
-		auto retval = (bool)PED::_ARE_ALL_AMBIENT_PED_RESERVATIONS_READY();
-		return retval;
+		auto retval = PED::_ARE_ALL_AMBIENT_PED_RESERVATIONS_READY();
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_SCENARIO_PED_RANGE_MULTIPLIER_THIS_FRAME(float multiplier)
@@ -323,9 +323,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_SCENARIO_PED_RANGE_MULTIPLIER_THIS_FRAME(multiplier);
 	}
 
-	static void LUA_NATIVE_PED__0x9E3842E5DAD69F80(Volume volume)
+	static void LUA_NATIVE_PED__SET_SCENARIO_PED_VOLUME_REFERENCE(Volume volume)
 	{
-		PED::_0x9E3842E5DAD69F80(volume);
+		PED::_SET_SCENARIO_PED_VOLUME_REFERENCE(volume);
 	}
 
 	static void LUA_NATIVE_PED__SET_AMBIENT_PED_DENSITY_MULTIPLIER_THIS_FRAME(float multiplier)
@@ -375,13 +375,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_IS_INSTANTLY_FILL_PED_POPULATION_FINISHED()
 	{
-		auto retval = (bool)PED::IS_INSTANTLY_FILL_PED_POPULATION_FINISHED();
-		return retval;
+		auto retval = PED::IS_INSTANTLY_FILL_PED_POPULATION_FINISHED();
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_NON_CREATION_AREA(float MinX, float MinY, float MinZ, float MaxX, float MaxY, float MaxZ)
+	static void LUA_NATIVE_PED_SET_PED_NON_CREATION_AREA(float x1, float y1, float z1, float x2, float y2, float z2)
 	{
-		PED::SET_PED_NON_CREATION_AREA(MinX, MinY, MinZ, MaxX, MaxY, MaxZ);
+		PED::SET_PED_NON_CREATION_AREA(x1, y1, z1, x2, y2, z2);
 	}
 
 	static void LUA_NATIVE_PED_CLEAR_PED_NON_CREATION_AREA()
@@ -417,25 +417,25 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_MOUNT_SEAT_FREE(Ped mount, int seat)
 	{
-		auto retval = (bool)PED::_IS_MOUNT_SEAT_FREE(mount, seat);
-		return retval;
+		auto retval = PED::_IS_MOUNT_SEAT_FREE(mount, seat);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_ON_MOUNT(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_ON_MOUNT(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_ON_MOUNT(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_ON_MOUNT(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_FULLY_ON_MOUNT(Ped ped, bool p1)
 	{
-		auto retval = (bool)PED::IS_PED_FULLY_ON_MOUNT(ped, p1);
-		return retval;
+		auto retval = PED::IS_PED_FULLY_ON_MOUNT(ped, p1);
+		return (bool)retval;
 	}
 
-	static Ped LUA_NATIVE_PED_GET_MOUNT(Ped PedIndex)
+	static Ped LUA_NATIVE_PED_GET_MOUNT(Ped ped)
 	{
-		auto retval = PED::GET_MOUNT(PedIndex);
+		auto retval = PED::GET_MOUNT(ped);
 		return retval;
 	}
 
@@ -456,20 +456,20 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xED1C764997A86D5A(ped1, ped2);
 	}
 
-	static void LUA_NATIVE_PED__0xB8AB265426CFE6DD(Ped ped, bool p1)
+	static void LUA_NATIVE_PED__SET_HORSE_SCRIPTED_FLAG(Ped ped, bool toggle)
 	{
-		PED::_0xB8AB265426CFE6DD(ped, p1);
+		PED::_SET_HORSE_SCRIPTED_FLAG(ped, toggle);
 	}
 
-	static int LUA_NATIVE_PED__0xE8D1CCB9375C101B(Ped mount, Player player)
+	static int LUA_NATIVE_PED__GET_PLAYER_DISMOUNT_TIMESTAMP(Ped mount, Player player)
 	{
-		auto retval = PED::_0xE8D1CCB9375C101B(mount, player);
+		auto retval = PED::_GET_PLAYER_DISMOUNT_TIMESTAMP(mount, player);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED__0xA691C10054275290(Ped mount, Player player, int dismountedTimestamp)
+	static void LUA_NATIVE_PED__SET_PLAYER_DISMOUNT_TIMESTAMP(Ped mount, Player player, int dismountedTimestamp)
 	{
-		PED::_0xA691C10054275290(mount, player, dismountedTimestamp);
+		PED::_SET_PLAYER_DISMOUNT_TIMESTAMP(mount, player, dismountedTimestamp);
 	}
 
 	static void LUA_NATIVE_PED__0x6734F0A6A52C371C(Player player, int horseSlot)
@@ -536,14 +536,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_IS_ANIMAL_INTERACTION_POSSIBLE(Ped ped, Ped animal)
 	{
-		auto retval = (bool)PED::IS_ANIMAL_INTERACTION_POSSIBLE(ped, animal);
-		return retval;
+		auto retval = PED::IS_ANIMAL_INTERACTION_POSSIBLE(ped, animal);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_ANIMAL_INTERACTION_RUNNING(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_ANIMAL_INTERACTION_RUNNING(ped);
-		return retval;
+		auto retval = PED::_IS_ANIMAL_INTERACTION_RUNNING(ped);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_PED__0x8BE24D74D74C6E9B(Ped ped)
@@ -554,20 +554,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0x77243ED4F7CAAA55(Ped ped)
 	{
-		auto retval = (bool)PED::_0x77243ED4F7CAAA55(ped);
-		return retval;
+		auto retval = PED::_0x77243ED4F7CAAA55(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_ON_VEHICLE(Ped PedIndex, bool p1)
+	static bool LUA_NATIVE_PED_IS_PED_ON_VEHICLE(Ped ped, bool p1)
 	{
-		auto retval = (bool)PED::IS_PED_ON_VEHICLE(PedIndex, p1);
-		return retval;
+		auto retval = PED::IS_PED_ON_VEHICLE(ped, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_ON_SPECIFIC_VEHICLE(Ped PedIndex, Vehicle VehicleIndex)
+	static bool LUA_NATIVE_PED_IS_PED_ON_SPECIFIC_VEHICLE(Ped ped, Vehicle vehicle)
 	{
-		auto retval = (bool)PED::IS_PED_ON_SPECIFIC_VEHICLE(PedIndex, VehicleIndex);
-		return retval;
+		auto retval = PED::IS_PED_ON_SPECIFIC_VEHICLE(ped, vehicle);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__WARP_PED_OUT_OF_VEHICLE(Ped ped)
@@ -575,25 +575,25 @@ namespace Terminus::LuaJIT::Natives
 		PED::_WARP_PED_OUT_OF_VEHICLE(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MONEY(Ped PedIndex, int MoneyToSet)
+	static void LUA_NATIVE_PED_SET_PED_MONEY(Ped ped, int amount)
 	{
-		PED::SET_PED_MONEY(PedIndex, MoneyToSet);
+		PED::SET_PED_MONEY(ped, amount);
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_MONEY(Ped PedIndex)
+	static int LUA_NATIVE_PED_GET_PED_MONEY(Ped ped)
 	{
-		auto retval = PED::GET_PED_MONEY(PedIndex);
+		auto retval = PED::GET_PED_MONEY(ped);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_BLOCKING_OF_NON_TEMPORARY_EVENTS_FOR_AMBIENT_PEDS_THIS_FRAME(bool Block)
+	static void LUA_NATIVE_PED_SET_BLOCKING_OF_NON_TEMPORARY_EVENTS_FOR_AMBIENT_PEDS_THIS_FRAME(bool p0)
 	{
-		PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS_FOR_AMBIENT_PEDS_THIS_FRAME(Block);
+		PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS_FOR_AMBIENT_PEDS_THIS_FRAME(p0);
 	}
 
 	static void LUA_NATIVE_PED__0x34EDDD59364AD74A(Ped ped, uintptr_t p1)
 	{
-		PED::_0x34EDDD59364AD74A(ped, (Any*)p1);
+		PED::_0x34EDDD59364AD74A(ped, reinterpret_cast<void*>(p1));
 	}
 
 	static void LUA_NATIVE_PED__0x2D976DBDC731DF80(Ped ped)
@@ -601,78 +601,78 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x2D976DBDC731DF80(ped);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_SITTING_IN_VEHICLE(Ped PedIndex, Vehicle VehicleIndex)
+	static bool LUA_NATIVE_PED_IS_PED_SITTING_IN_VEHICLE(Ped ped, Vehicle vehicle)
 	{
-		auto retval = (bool)PED::IS_PED_SITTING_IN_VEHICLE(PedIndex, VehicleIndex);
+		auto retval = PED::IS_PED_SITTING_IN_VEHICLE(ped, vehicle);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_SITTING_IN_ANY_VEHICLE(Ped ped)
+	{
+		auto retval = PED::IS_PED_SITTING_IN_ANY_VEHICLE(ped);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_ON_FOOT(Ped ped)
+	{
+		auto retval = PED::IS_PED_ON_FOOT(ped);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_PLANTING_BOMB(Ped ped)
+	{
+		auto retval = PED::IS_PED_PLANTING_BOMB(ped);
+		return (bool)retval;
+	}
+
+	static Vector3 LUA_NATIVE_PED_GET_DEAD_PED_PICKUP_COORDS(Ped ped, float p1, float p2)
+	{
+		auto retval = PED::GET_DEAD_PED_PICKUP_COORDS(ped, p1, p2);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_SITTING_IN_ANY_VEHICLE(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_BOAT(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_SITTING_IN_ANY_VEHICLE(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_IN_ANY_BOAT(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_ON_FOOT(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_HELI(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_ON_FOOT(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_IN_ANY_HELI(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_PLANTING_BOMB(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_PLANE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_PLANTING_BOMB(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_IN_ANY_PLANE(ped);
+		return (bool)retval;
 	}
 
-	static Vector3 LUA_NATIVE_PED_GET_DEAD_PED_PICKUP_COORDS(Ped PedIndex, float minDist, float maxDist)
+	static bool LUA_NATIVE_PED_IS_PED_IN_FLYING_VEHICLE(Ped ped)
 	{
-		auto retval = PED::GET_DEAD_PED_PICKUP_COORDS(PedIndex, minDist, maxDist);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_BOAT(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_IN_ANY_BOAT(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_HELI(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_IN_ANY_HELI(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_PLANE(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_IN_ANY_PLANE(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_IN_FLYING_VEHICLE(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_IN_FLYING_VEHICLE(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_IN_FLYING_VEHICLE(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x256EDD55C6BE1482(Ped ped)
 	{
-		auto retval = (bool)PED::_0x256EDD55C6BE1482(ped);
-		return retval;
+		auto retval = PED::_0x256EDD55C6BE1482(ped);
+		return (bool)retval;
 	}
 
-	static std::tuple<bool, int> LUA_NATIVE_PED_GET_PED_LAST_DAMAGE_BONE(Ped PedIndex, int ReturnBoneTag)
+	static std::tuple<bool, int> LUA_NATIVE_PED_GET_PED_LAST_DAMAGE_BONE(Ped ped, int outBone)
 	{
-		std::tuple<bool, int> return_values;
-		std::get<0>(return_values) = (bool)PED::GET_PED_LAST_DAMAGE_BONE(PedIndex, &ReturnBoneTag);
-		std::get<1>(return_values) = ReturnBoneTag;
-
+		auto retval = PED::GET_PED_LAST_DAMAGE_BONE(ped, &outBone);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = outBone;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_PED_LAST_DAMAGE_BONE(Ped PedIndex)
+	static void LUA_NATIVE_PED_CLEAR_PED_LAST_DAMAGE_BONE(Ped ped)
 	{
-		PED::CLEAR_PED_LAST_DAMAGE_BONE(PedIndex);
+		PED::CLEAR_PED_LAST_DAMAGE_BONE(ped);
 	}
 
 	static int LUA_NATIVE_PED__GET_PED_DAMAGE_CLEANLINESS(Ped ped)
@@ -688,8 +688,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_PED_DAMAGED(Ped ped)
 	{
-		auto retval = (bool)PED::_GET_PED_DAMAGED(ped);
-		return retval;
+		auto retval = PED::_GET_PED_DAMAGED(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_DAMAGED(Ped ped, bool damaged)
@@ -714,33 +714,33 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_PED__0xB29C553BA582D09E(uintptr_t p0, Hash model, int damageCleanliness, int p3)
+	static int LUA_NATIVE_PED__COMPUTE_LOOT_FOR_PED_CARCASS(uintptr_t outLoot, Hash model, int damageCleanliness, int skinningQuality)
 	{
-		auto retval = PED::_0xB29C553BA582D09E((Any*)p0, model, damageCleanliness, p3);
+		auto retval = PED::_COMPUTE_LOOT_FOR_PED_CARCASS(reinterpret_cast<void*>(outLoot), model, damageCleanliness, skinningQuality);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x101B45C5F56D970F(uintptr_t p0, Ped ped, int damageCleanliness, int p3)
 	{
-		auto retval = (bool)PED::_0x101B45C5F56D970F((Any*)p0, ped, damageCleanliness, p3);
-		return retval;
+		auto retval = PED::_0x101B45C5F56D970F(reinterpret_cast<void*>(p0), ped, damageCleanliness, p3);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_PED__COMPUTE_SATCHEL_ITEM_FOR_PED_CARCASS(uintptr_t outInventoryItemArray, Ped ped, int damageCleanliness, int skinningQuality)
 	{
-		auto retval = PED::_COMPUTE_SATCHEL_ITEM_FOR_PED_CARCASS((Any*)outInventoryItemArray, ped, damageCleanliness, skinningQuality);
+		auto retval = PED::_COMPUTE_SATCHEL_ITEM_FOR_PED_CARCASS(reinterpret_cast<void*>(outInventoryItemArray), ped, damageCleanliness, skinningQuality);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_PED_COMPUTE_SATCHEL_ITEM_FOR_PED_DAMAGE(Any p0, Ped pedAttached, int damageCleanliness)
 	{
-		auto retval = (bool)PED::COMPUTE_SATCHEL_ITEM_FOR_PED_DAMAGE(p0, pedAttached, damageCleanliness);
-		return retval;
+		auto retval = PED::COMPUTE_SATCHEL_ITEM_FOR_PED_DAMAGE(p0, pedAttached, damageCleanliness);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_AI_WEAPON_DAMAGE_MODIFIER(float Modifier)
+	static void LUA_NATIVE_PED_SET_AI_WEAPON_DAMAGE_MODIFIER(float value)
 	{
-		PED::SET_AI_WEAPON_DAMAGE_MODIFIER(Modifier);
+		PED::SET_AI_WEAPON_DAMAGE_MODIFIER(value);
 	}
 
 	static void LUA_NATIVE_PED_RESET_AI_WEAPON_DAMAGE_MODIFIER()
@@ -786,9 +786,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_AI_MELEE_WEAPON_DAMAGE_MODIFIER(float Modifier)
+	static void LUA_NATIVE_PED_SET_AI_MELEE_WEAPON_DAMAGE_MODIFIER(float modifier)
 	{
-		PED::SET_AI_MELEE_WEAPON_DAMAGE_MODIFIER(Modifier);
+		PED::SET_AI_MELEE_WEAPON_DAMAGE_MODIFIER(modifier);
 	}
 
 	static void LUA_NATIVE_PED__SET_ACCURACY_AGAINST_LOCAL_PLAYER_MODIFIER(Ped ped, float modifier)
@@ -862,19 +862,19 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xC5B78E41DCF8227C(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_BE_TARGETTED(Ped PedIndex, bool bAllowTargetted)
+	static void LUA_NATIVE_PED_SET_PED_CAN_BE_TARGETTED(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_BE_TARGETTED(PedIndex, bAllowTargetted);
+		PED::SET_PED_CAN_BE_TARGETTED(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_BE_TARGETTED_BY_TEAM(Ped PedIndex, int team, bool bAllowTargetted)
+	static void LUA_NATIVE_PED_SET_PED_CAN_BE_TARGETTED_BY_TEAM(Ped ped, int team, bool toggle)
 	{
-		PED::SET_PED_CAN_BE_TARGETTED_BY_TEAM(PedIndex, team, bAllowTargetted);
+		PED::SET_PED_CAN_BE_TARGETTED_BY_TEAM(ped, team, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_BE_TARGETTED_BY_PLAYER(Ped PedIndex, Player PlayerIndex, bool bAllowTargetted)
+	static void LUA_NATIVE_PED_SET_PED_CAN_BE_TARGETTED_BY_PLAYER(Ped ped, Player player, bool toggle)
 	{
-		PED::SET_PED_CAN_BE_TARGETTED_BY_PLAYER(PedIndex, PlayerIndex, bAllowTargetted);
+		PED::SET_PED_CAN_BE_TARGETTED_BY_PLAYER(ped, player, toggle);
 	}
 
 	static void LUA_NATIVE_PED__SET_INTERACTION_LOCKON_FLAG(Ped ped, Player player, int flag, bool enable)
@@ -882,81 +882,81 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_INTERACTION_LOCKON_FLAG(ped, player, flag, enable);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_FALLING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_FALLING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_FALLING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_FALLING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_SLIDING(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_SLIDING(ped);
-		return retval;
+		auto retval = PED::_IS_PED_SLIDING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_JUMPING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_JUMPING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_JUMPING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_JUMPING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_CLIMBING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_CLIMBING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_CLIMBING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_CLIMBING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_CLIMBING_LADDER(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_CLIMBING_LADDER(ped);
-		return retval;
+		auto retval = PED::_IS_PED_CLIMBING_LADDER(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x577C60BA06D0EA64(Ped ped)
 	{
-		auto retval = (bool)PED::_0x577C60BA06D0EA64(ped);
-		return retval;
+		auto retval = PED::_0x577C60BA06D0EA64(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_VAULTING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_VAULTING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_VAULTING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_VAULTING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_DIVING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_DIVING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_DIVING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_DIVING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_OPENING_DOOR(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_OPENING_DOOR(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_OPENING_DOOR(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_OPENING_DOOR(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x5C6C7C70CA302801(Ped ped)
 	{
-		auto retval = (bool)PED::_0x5C6C7C70CA302801(ped);
-		return retval;
+		auto retval = PED::_0x5C6C7C70CA302801(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xB91AB3BE7F655D49(Ped ped)
 	{
-		auto retval = (bool)PED::_0xB91AB3BE7F655D49(ped);
-		return retval;
+		auto retval = PED::_0xB91AB3BE7F655D49(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_TAXI(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_TAXI(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_IN_ANY_TAXI(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_IN_ANY_TAXI(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_ID_RANGE(Ped PedIndex, float IdRange)
+	static void LUA_NATIVE_PED_SET_PED_ID_RANGE(Ped ped, float value)
 	{
-		PED::SET_PED_ID_RANGE(PedIndex, IdRange);
+		PED::SET_PED_ID_RANGE(ped, value);
 	}
 
 	static float LUA_NATIVE_PED__GET_PED_ID_RANGE(Ped ped)
@@ -965,30 +965,30 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_HIGHLY_PERCEPTIVE(Ped PedIndex, bool bHighlyPerceptive)
+	static void LUA_NATIVE_PED_SET_PED_HIGHLY_PERCEPTIVE(Ped ped, bool toggle)
 	{
-		PED::SET_PED_HIGHLY_PERCEPTIVE(PedIndex, bHighlyPerceptive);
+		PED::SET_PED_HIGHLY_PERCEPTIVE(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_INJURED_ON_GROUND_BEHAVIOUR(Ped PedIndex, float duration)
+	static void LUA_NATIVE_PED_SET_PED_INJURED_ON_GROUND_BEHAVIOUR(Ped ped, float unk)
 	{
-		PED::SET_PED_INJURED_ON_GROUND_BEHAVIOUR(PedIndex, duration);
+		PED::SET_PED_INJURED_ON_GROUND_BEHAVIOUR(ped, unk);
 	}
 
-	static void LUA_NATIVE_PED_DISABLE_PED_INJURED_ON_GROUND_BEHAVIOUR(Ped PedIndex)
+	static void LUA_NATIVE_PED_DISABLE_PED_INJURED_ON_GROUND_BEHAVIOUR(Ped ped)
 	{
-		PED::DISABLE_PED_INJURED_ON_GROUND_BEHAVIOUR(PedIndex);
+		PED::DISABLE_PED_INJURED_ON_GROUND_BEHAVIOUR(ped);
 	}
 
-	static void LUA_NATIVE_PED__0x028E7B3BBA0BD2FC(Ped ped)
+	static void LUA_NATIVE_PED__SET_STAGED_PED_FLAG(Ped ped)
 	{
-		PED::_0x028E7B3BBA0BD2FC(ped);
+		PED::_SET_STAGED_PED_FLAG(ped);
 	}
 
-	static bool LUA_NATIVE_PED__0xFA8C10DCE0706D43(Ped ped)
+	static bool LUA_NATIVE_PED__HAS_PED_KNOCKED_ON_DOOR(Ped ped)
 	{
-		auto retval = (bool)PED::_0xFA8C10DCE0706D43(ped);
-		return retval;
+		auto retval = PED::_HAS_PED_KNOCKED_ON_DOOR(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_ANIMAL_DETECTION_MODIFIER(Ped ped, float modifier)
@@ -996,46 +996,46 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_ANIMAL_DETECTION_MODIFIER(ped, modifier);
 	}
 
-	static float LUA_NATIVE_PED__0x2BA9D7BF629F920C(Ped ped)
+	static float LUA_NATIVE_PED__GET_PED_SEEING_RANGE(Ped ped)
 	{
-		auto retval = PED::_0x2BA9D7BF629F920C(ped);
+		auto retval = PED::_GET_PED_SEEING_RANGE(ped);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_SEEING_RANGE(Ped PedIndex, float SeeingRange)
+	static void LUA_NATIVE_PED_SET_PED_SEEING_RANGE(Ped ped, float value)
 	{
-		PED::SET_PED_SEEING_RANGE(PedIndex, SeeingRange);
+		PED::SET_PED_SEEING_RANGE(ped, value);
 	}
 
-	static float LUA_NATIVE_PED__0x900CA00CE703E1E2(Ped ped)
+	static float LUA_NATIVE_PED__GET_PED_HEARING_RANGE(Ped ped)
 	{
-		auto retval = PED::_0x900CA00CE703E1E2(ped);
+		auto retval = PED::_GET_PED_HEARING_RANGE(ped);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_HEARING_RANGE(Ped PedIndex, float HearingRange)
+	static void LUA_NATIVE_PED_SET_PED_HEARING_RANGE(Ped ped, float value)
 	{
-		PED::SET_PED_HEARING_RANGE(PedIndex, HearingRange);
+		PED::SET_PED_HEARING_RANGE(ped, value);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_MIN_ANGLE(Ped PedIndex, float fAngle)
+	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_MIN_ANGLE(Ped ped, float value)
 	{
-		PED::SET_PED_VISUAL_FIELD_MIN_ANGLE(PedIndex, fAngle);
+		PED::SET_PED_VISUAL_FIELD_MIN_ANGLE(ped, value);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_MAX_ANGLE(Ped PedIndex, float fAngle)
+	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_MAX_ANGLE(Ped ped, float value)
 	{
-		PED::SET_PED_VISUAL_FIELD_MAX_ANGLE(PedIndex, fAngle);
+		PED::SET_PED_VISUAL_FIELD_MAX_ANGLE(ped, value);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_PERIPHERAL_RANGE(Ped PedIndex, float fDistance)
+	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_PERIPHERAL_RANGE(Ped ped, float range)
 	{
-		PED::SET_PED_VISUAL_FIELD_PERIPHERAL_RANGE(PedIndex, fDistance);
+		PED::SET_PED_VISUAL_FIELD_PERIPHERAL_RANGE(ped, range);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_CENTER_ANGLE(Ped PedIndex, float fAngle)
+	static void LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_CENTER_ANGLE(Ped ped, float angle)
 	{
-		PED::SET_PED_VISUAL_FIELD_CENTER_ANGLE(PedIndex, fAngle);
+		PED::SET_PED_VISUAL_FIELD_CENTER_ANGLE(ped, angle);
 	}
 
 	static void LUA_NATIVE_PED__0x9AB33CB5834885B3(Ped ped, float p1, float p2, float p3, float p4)
@@ -1053,15 +1053,15 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x3A5697B80FED5EBE(ped, p1, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_STEALTH_MOVEMENT(Ped PedIndex, bool bStealth, Any p2, Any p3)
+	static void LUA_NATIVE_PED_SET_PED_STEALTH_MOVEMENT(Ped ped, bool toggle, Any p2, Any p3)
 	{
-		PED::SET_PED_STEALTH_MOVEMENT(PedIndex, bStealth, p2, p3);
+		PED::SET_PED_STEALTH_MOVEMENT(ped, toggle, p2, p3);
 	}
 
-	static bool LUA_NATIVE_PED_GET_PED_STEALTH_MOVEMENT(Ped PedIndex)
+	static bool LUA_NATIVE_PED_GET_PED_STEALTH_MOVEMENT(Ped ped)
 	{
-		auto retval = (bool)PED::GET_PED_STEALTH_MOVEMENT(PedIndex);
-		return retval;
+		auto retval = PED::GET_PED_STEALTH_MOVEMENT(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_CROUCH_MOVEMENT(Ped ped, bool state, int p2, bool immediately)
@@ -1071,68 +1071,68 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_GET_PED_CROUCH_MOVEMENT(Ped ped)
 	{
-		auto retval = (bool)PED::GET_PED_CROUCH_MOVEMENT(ped);
-		return retval;
+		auto retval = PED::GET_PED_CROUCH_MOVEMENT(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_GET_PED_IS_DOING_COMBAT_ROLL(Ped ped)
 	{
-		auto retval = (bool)PED::GET_PED_IS_DOING_COMBAT_ROLL(ped);
+		auto retval = PED::GET_PED_IS_DOING_COMBAT_ROLL(ped);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_PED_CREATE_GROUP(int taskAllocator)
+	{
+		auto retval = PED::CREATE_GROUP(taskAllocator);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_CREATE_GROUP(int DefaultTaskType)
+	static void LUA_NATIVE_PED_SET_PED_AS_GROUP_LEADER(Ped ped, int groupId, bool p2)
 	{
-		auto retval = PED::CREATE_GROUP(DefaultTaskType);
-		return retval;
+		PED::SET_PED_AS_GROUP_LEADER(ped, groupId, p2);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_AS_GROUP_LEADER(Ped PedIndex, int GroupUniqueID, bool p2)
+	static void LUA_NATIVE_PED_SET_PED_AS_GROUP_MEMBER(Ped ped, int groupId)
 	{
-		PED::SET_PED_AS_GROUP_LEADER(PedIndex, GroupUniqueID, p2);
+		PED::SET_PED_AS_GROUP_MEMBER(ped, groupId);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_AS_GROUP_MEMBER(Ped PedIndex, int GroupUniqueID)
+	static void LUA_NATIVE_PED_SET_PED_CAN_TELEPORT_TO_GROUP_LEADER(Ped pedHandle, int groupId, bool toggle)
 	{
-		PED::SET_PED_AS_GROUP_MEMBER(PedIndex, GroupUniqueID);
+		PED::SET_PED_CAN_TELEPORT_TO_GROUP_LEADER(pedHandle, groupId, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_TELEPORT_TO_GROUP_LEADER(Ped PedIndex, int GroupUniqueID, bool bEnabled)
+	static void LUA_NATIVE_PED_REMOVE_GROUP(int groupId)
 	{
-		PED::SET_PED_CAN_TELEPORT_TO_GROUP_LEADER(PedIndex, GroupUniqueID, bEnabled);
+		PED::REMOVE_GROUP(groupId);
 	}
 
-	static void LUA_NATIVE_PED_REMOVE_GROUP(int UniqueGroupID)
+	static void LUA_NATIVE_PED_REMOVE_PED_FROM_GROUP(Ped ped)
 	{
-		PED::REMOVE_GROUP(UniqueGroupID);
+		PED::REMOVE_PED_FROM_GROUP(ped);
 	}
 
-	static void LUA_NATIVE_PED_REMOVE_PED_FROM_GROUP(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_GROUP_MEMBER(Ped ped, int groupId, bool p2)
 	{
-		PED::REMOVE_PED_FROM_GROUP(PedIndex);
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_GROUP_MEMBER(Ped PedIndex, int UniqueGroupID, bool p2)
-	{
-		auto retval = (bool)PED::IS_PED_GROUP_MEMBER(PedIndex, UniqueGroupID, p2);
-		return retval;
+		auto retval = PED::IS_PED_GROUP_MEMBER(ped, groupId, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_GROUP_LEADER(Ped ped, int groupId)
 	{
-		auto retval = (bool)PED::_IS_PED_GROUP_LEADER(ped, groupId);
-		return retval;
+		auto retval = PED::_IS_PED_GROUP_LEADER(ped, groupId);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_HANGING_ON_TO_VEHICLE(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_HANGING_ON_TO_VEHICLE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_HANGING_ON_TO_VEHICLE(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_HANGING_ON_TO_VEHICLE(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_GROUP_SEPARATION_RANGE(int UniqueGroupID, float SeparationRange)
+	static void LUA_NATIVE_PED_SET_GROUP_SEPARATION_RANGE(int groupId, float separationRange)
 	{
-		PED::SET_GROUP_SEPARATION_RANGE(UniqueGroupID, SeparationRange);
+		PED::SET_GROUP_SEPARATION_RANGE(groupId, separationRange);
 	}
 
 	static void LUA_NATIVE_PED__0x89E59DBD15E21177(int groupId, int p1)
@@ -1140,106 +1140,106 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x89E59DBD15E21177(groupId, p1);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_PRONE(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_PRONE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_PRONE(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_PRONE(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_INVESTIGATING(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_INVESTIGATING(ped);
+		auto retval = PED::_IS_PED_INVESTIGATING(ped);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_IN_COMBAT(Ped ped, Ped target)
+	{
+		auto retval = PED::IS_PED_IN_COMBAT(ped, target);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_CAN_PED_IN_COMBAT_SEE_TARGET(Ped ped, Ped target)
+	{
+		auto retval = PED::CAN_PED_IN_COMBAT_SEE_TARGET(ped, target);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_JACKING(Ped ped)
+	{
+		auto retval = PED::IS_PED_JACKING(ped);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_BEING_JACKED(Ped ped)
+	{
+		auto retval = PED::IS_PED_BEING_JACKED(ped);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_PED_IS_PED_BEING_STUNNED(Ped ped, Hash weaponType)
+	{
+		auto retval = PED::IS_PED_BEING_STUNNED(ped, weaponType);
+		return (bool)retval;
+	}
+
+	static Ped LUA_NATIVE_PED_GET_PEDS_JACKER(Ped ped)
+	{
+		auto retval = PED::GET_PEDS_JACKER(ped);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_COMBAT(Ped PedIndex, Ped TargetPedIndex)
+	static Ped LUA_NATIVE_PED_GET_JACK_TARGET(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_IN_COMBAT(PedIndex, TargetPedIndex);
+		auto retval = PED::GET_JACK_TARGET(ped);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED_CAN_PED_IN_COMBAT_SEE_TARGET(Ped PedIndex, Ped TargetPedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_FLEEING(Ped ped)
 	{
-		auto retval = (bool)PED::CAN_PED_IN_COMBAT_SEE_TARGET(PedIndex, TargetPedIndex);
-		return retval;
+		auto retval = PED::IS_PED_FLEEING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_JACKING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_IN_COVER(Ped ped, bool p1, bool p2)
 	{
-		auto retval = (bool)PED::IS_PED_JACKING(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_BEING_JACKED(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_BEING_JACKED(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_BEING_STUNNED(Ped PedIndex, Hash WeaponType)
-	{
-		auto retval = (bool)PED::IS_PED_BEING_STUNNED(PedIndex, WeaponType);
-		return retval;
-	}
-
-	static Ped LUA_NATIVE_PED_GET_PEDS_JACKER(Ped PedIndex)
-	{
-		auto retval = PED::GET_PEDS_JACKER(PedIndex);
-		return retval;
-	}
-
-	static Ped LUA_NATIVE_PED_GET_JACK_TARGET(Ped PedIndex)
-	{
-		auto retval = PED::GET_JACK_TARGET(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_FLEEING(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_FLEEING(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_IN_COVER(Ped PedIndex, bool p1, bool p2)
-	{
-		auto retval = (bool)PED::IS_PED_IN_COVER(PedIndex, p1, p2);
-		return retval;
+		auto retval = PED::IS_PED_IN_COVER(ped, p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x2DD4E0E26DFAD97D(Ped ped1, Ped ped2, float p2)
 	{
-		auto retval = (bool)PED::_0x2DD4E0E26DFAD97D(ped1, ped2, p2);
-		return retval;
+		auto retval = PED::_0x2DD4E0E26DFAD97D(ped1, ped2, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__PED_WAS_KILLED_BY_HEADSHOT(Ped ped)
 	{
-		auto retval = (bool)PED::_PED_WAS_KILLED_BY_HEADSHOT(ped);
-		return retval;
+		auto retval = PED::_PED_WAS_KILLED_BY_HEADSHOT(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__PED_DUELING_DID_PLAYER_HEADSHOT_OPPONENT(Ped ped)
 	{
-		auto retval = (bool)PED::_PED_DUELING_DID_PLAYER_HEADSHOT_OPPONENT(ped);
-		return retval;
+		auto retval = PED::_PED_DUELING_DID_PLAYER_HEADSHOT_OPPONENT(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_COVER_FACING_LEFT(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_IN_COVER_FACING_LEFT(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_IN_COVER_FACING_LEFT(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_IN_COVER_FACING_LEFT(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_GOING_INTO_COVER(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_GOING_INTO_COVER(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_GOING_INTO_COVER(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_GOING_INTO_COVER(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_RESPONDING_TO_THREAT(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_RESPONDING_TO_THREAT(ped);
-		return retval;
+		auto retval = PED::IS_PED_RESPONDING_TO_THREAT(ped);
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_PED__GET_ACTIVE_DYNAMIC_SCENARIO_2(Ped ped)
@@ -1256,20 +1256,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GIVE_PED_SCENARIO_PROP(Ped ped, Object object, sol::stack_object conditionalAnim, sol::stack_object p3, sol::stack_object p4, bool p5)
 	{
-		auto retval = (bool)PED::_GIVE_PED_SCENARIO_PROP(ped, object, conditionalAnim.is<const char*>() ? conditionalAnim.as<const char*>() : nullptr, p3.is<const char*>() ? p3.as<const char*>() : nullptr, p4.is<const char*>() ? p4.as<const char*>() : nullptr, p5);
-		return retval;
+		auto retval = PED::_GIVE_PED_SCENARIO_PROP(ped, object, conditionalAnim.is<const char*>() ? conditionalAnim.as<const char*>() : nullptr, p3.is<const char*>() ? p3.as<const char*>() : nullptr, p4.is<const char*>() ? p4.as<const char*>() : nullptr, p5);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_GIVE_PED_HASH_SCENARIO_PROP(Ped ped, Object object, sol::stack_object conditionalAnim, Hash scenarioType, Hash p4, bool p5)
 	{
-		auto retval = (bool)PED::GIVE_PED_HASH_SCENARIO_PROP(ped, object, conditionalAnim.is<const char*>() ? conditionalAnim.as<const char*>() : nullptr, scenarioType, p4, p5);
-		return retval;
+		auto retval = PED::GIVE_PED_HASH_SCENARIO_PROP(ped, object, conditionalAnim.is<const char*>() ? conditionalAnim.as<const char*>() : nullptr, scenarioType, p4, p5);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__GIVE_PED_SCENARIO_PROP_DYNAMIC(Ped ped, Object object, sol::stack_object p2, sol::stack_object p3, bool p4)
 	{
-		auto retval = (bool)PED::_GIVE_PED_SCENARIO_PROP_DYNAMIC(ped, object, p2.is<const char*>() ? p2.as<const char*>() : nullptr, p3.is<const char*>() ? p3.as<const char*>() : nullptr, p4);
-		return retval;
+		auto retval = PED::_GIVE_PED_SCENARIO_PROP_DYNAMIC(ped, object, p2.is<const char*>() ? p2.as<const char*>() : nullptr, p3.is<const char*>() ? p3.as<const char*>() : nullptr, p4);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PED__REQUEST_PROP_SCENARIO_PED(Ped ped, Object object, sol::stack_object p2, sol::stack_object p3, sol::stack_object p4, bool p5)
@@ -1290,33 +1290,33 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_GET_SEAT_PED_IS_TRYING_TO_ENTER(Ped PedIndex)
+	static int LUA_NATIVE_PED_GET_SEAT_PED_IS_TRYING_TO_ENTER(Ped ped)
 	{
-		auto retval = PED::GET_SEAT_PED_IS_TRYING_TO_ENTER(PedIndex);
+		auto retval = PED::GET_SEAT_PED_IS_TRYING_TO_ENTER(ped);
 		return retval;
 	}
 
-	static Entity LUA_NATIVE_PED_GET_PED_SOURCE_OF_DEATH(Ped PedIndex)
+	static Entity LUA_NATIVE_PED_GET_PED_SOURCE_OF_DEATH(Ped ped)
 	{
-		auto retval = PED::GET_PED_SOURCE_OF_DEATH(PedIndex);
+		auto retval = PED::GET_PED_SOURCE_OF_DEATH(ped);
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_PED_GET_PED_CAUSE_OF_DEATH(Ped PedIndex)
+	static Hash LUA_NATIVE_PED_GET_PED_CAUSE_OF_DEATH(Ped ped)
 	{
-		auto retval = PED::GET_PED_CAUSE_OF_DEATH(PedIndex);
+		auto retval = PED::GET_PED_CAUSE_OF_DEATH(ped);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_TIME_OF_DEATH(Ped PedIndex)
+	static int LUA_NATIVE_PED_GET_PED_TIME_OF_DEATH(Ped ped)
 	{
-		auto retval = PED::GET_PED_TIME_OF_DEATH(PedIndex);
+		auto retval = PED::GET_PED_TIME_OF_DEATH(ped);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_COUNT_PEDS_IN_COMBAT_WITH_TARGET(Ped TargetIndex, int flag)
+	static int LUA_NATIVE_PED_COUNT_PEDS_IN_COMBAT_WITH_TARGET(Ped ped, int flag)
 	{
-		auto retval = PED::COUNT_PEDS_IN_COMBAT_WITH_TARGET(TargetIndex, flag);
+		auto retval = PED::COUNT_PEDS_IN_COMBAT_WITH_TARGET(ped, flag);
 		return retval;
 	}
 
@@ -1326,9 +1326,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_COUNT_PEDS_IN_COMBAT_WITH_TARGET_WITHIN_RADIUS(Ped TargetIndex, float vecSearchCenterX, float vecSearchCenterY, float vecSearchCenterZ, float fSearchRadius, int flag)
+	static int LUA_NATIVE_PED_COUNT_PEDS_IN_COMBAT_WITH_TARGET_WITHIN_RADIUS(Ped ped, float x, float y, float z, float radius, int flag)
 	{
-		auto retval = PED::COUNT_PEDS_IN_COMBAT_WITH_TARGET_WITHIN_RADIUS(TargetIndex, vecSearchCenterX, vecSearchCenterY, vecSearchCenterZ, fSearchRadius, flag);
+		auto retval = PED::COUNT_PEDS_IN_COMBAT_WITH_TARGET_WITHIN_RADIUS(ped, x, y, z, radius, flag);
 		return retval;
 	}
 
@@ -1338,9 +1338,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(Ped PedIndex, Hash relGroup)
+	static void LUA_NATIVE_PED_SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(Ped ped, Hash hash)
 	{
-		PED::SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(PedIndex, relGroup);
+		PED::SET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(ped, hash);
 	}
 
 	static Hash LUA_NATIVE_PED__GET_DEFAULT_RELATIONSHIP_GROUP_HASH(Hash modelHash)
@@ -1349,62 +1349,62 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_RELATIONSHIP_GROUP_HASH(Ped PedIndex, Hash relGroup)
+	static void LUA_NATIVE_PED_SET_PED_RELATIONSHIP_GROUP_HASH(Ped ped, Hash relationshipGroup)
 	{
-		PED::SET_PED_RELATIONSHIP_GROUP_HASH(PedIndex, relGroup);
+		PED::SET_PED_RELATIONSHIP_GROUP_HASH(ped, relationshipGroup);
 	}
 
-	static void LUA_NATIVE_PED_SET_RELATIONSHIP_BETWEEN_GROUPS(int RelationshipType, Hash relGroup, Hash otherRelGroup)
+	static void LUA_NATIVE_PED_SET_RELATIONSHIP_BETWEEN_GROUPS(int relationship, Hash group1, Hash group2)
 	{
-		PED::SET_RELATIONSHIP_BETWEEN_GROUPS(RelationshipType, relGroup, otherRelGroup);
+		PED::SET_RELATIONSHIP_BETWEEN_GROUPS(relationship, group1, group2);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_RELATIONSHIP_BETWEEN_GROUPS(int RelationshipType, Hash relGroup, Hash otherRelGroup)
+	static void LUA_NATIVE_PED_CLEAR_RELATIONSHIP_BETWEEN_GROUPS(int relationship, Hash group1, Hash group2)
 	{
-		PED::CLEAR_RELATIONSHIP_BETWEEN_GROUPS(RelationshipType, relGroup, otherRelGroup);
+		PED::CLEAR_RELATIONSHIP_BETWEEN_GROUPS(relationship, group1, group2);
 	}
 
-	static std::tuple<bool, Hash> LUA_NATIVE_PED_ADD_RELATIONSHIP_GROUP(sol::stack_object sName, Hash group)
+	static std::tuple<bool, Hash> LUA_NATIVE_PED_ADD_RELATIONSHIP_GROUP(sol::stack_object name, Hash groupHash)
 	{
-		std::tuple<bool, Hash> return_values;
-		std::get<0>(return_values) = (bool)PED::ADD_RELATIONSHIP_GROUP(sName.is<const char*>() ? sName.as<const char*>() : nullptr, &group);
-		std::get<1>(return_values) = group;
-
+		auto retval = PED::ADD_RELATIONSHIP_GROUP(name.is<const char*>() ? name.as<const char*>() : nullptr, &groupHash);
+		std::tuple<bool, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = groupHash;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_PED_REMOVE_RELATIONSHIP_GROUP(Hash group)
+	static void LUA_NATIVE_PED_REMOVE_RELATIONSHIP_GROUP(Hash groupHash)
 	{
-		PED::REMOVE_RELATIONSHIP_GROUP(group);
+		PED::REMOVE_RELATIONSHIP_GROUP(groupHash);
 	}
 
-	static int LUA_NATIVE_PED_GET_RELATIONSHIP_BETWEEN_PEDS(Ped PedIndex, Ped SecondPedIndex)
+	static int LUA_NATIVE_PED_GET_RELATIONSHIP_BETWEEN_PEDS(Ped ped1, Ped ped2)
 	{
-		auto retval = PED::GET_RELATIONSHIP_BETWEEN_PEDS(PedIndex, SecondPedIndex);
+		auto retval = PED::GET_RELATIONSHIP_BETWEEN_PEDS(ped1, ped2);
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_PED_GET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(Ped PedIndex)
+	static Hash LUA_NATIVE_PED_GET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(Ped ped)
 	{
-		auto retval = PED::GET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(PedIndex);
+		auto retval = PED::GET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(ped);
 		return retval;
 	}
 
-	static Hash LUA_NATIVE_PED_GET_PED_RELATIONSHIP_GROUP_HASH(Ped PedIndex)
+	static Hash LUA_NATIVE_PED_GET_PED_RELATIONSHIP_GROUP_HASH(Ped ped)
 	{
-		auto retval = PED::GET_PED_RELATIONSHIP_GROUP_HASH(PedIndex);
+		auto retval = PED::GET_PED_RELATIONSHIP_GROUP_HASH(ped);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_GET_RELATIONSHIP_BETWEEN_GROUPS(Hash relGroupA, Hash relGroupB)
+	static int LUA_NATIVE_PED_GET_RELATIONSHIP_BETWEEN_GROUPS(Hash group1, Hash group2)
 	{
-		auto retval = PED::GET_RELATIONSHIP_BETWEEN_GROUPS(relGroupA, relGroupB);
+		auto retval = PED::GET_RELATIONSHIP_BETWEEN_GROUPS(group1, group2);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED__0xDC91F22F09BC6C2F(Hash group, bool p1)
+	static void LUA_NATIVE_PED__SET_RELATIONSHIP_GROUP_SCRIPT_REGISTERED(Hash group, bool unregister)
 	{
-		PED::_0xDC91F22F09BC6C2F(group, p1);
+		PED::_SET_RELATIONSHIP_GROUP_SCRIPT_REGISTERED(group, unregister);
 	}
 
 	static void LUA_NATIVE_PED__0x9629FAF6460D35CB(Hash group, bool p1)
@@ -1423,30 +1423,27 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_TO_INFORM_RESPECTED_FRIENDS(Ped PedIndex, float Distance, int MaximumNumber)
+	static void LUA_NATIVE_PED_SET_PED_TO_INFORM_RESPECTED_FRIENDS(Ped ped, float radius, int maxFriends)
 	{
-		PED::SET_PED_TO_INFORM_RESPECTED_FRIENDS(PedIndex, Distance, MaximumNumber);
+		PED::SET_PED_TO_INFORM_RESPECTED_FRIENDS(ped, radius, maxFriends);
 	}
 
 	static bool LUA_NATIVE_PED__0x40C9155AF8BC13F3(Ped ped)
 	{
-		auto retval = (bool)PED::_0x40C9155AF8BC13F3(ped);
+		auto retval = PED::_0x40C9155AF8BC13F3(ped);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_PED__COUNT_PEDS_AWARE_OF_EVENT(ScrHandle shockingEvent, float x, float y, float z, float radius, uintptr_t entities)
+	{
+		auto retval = PED::_COUNT_PEDS_AWARE_OF_EVENT(shockingEvent, x, y, z, radius, reinterpret_cast<void*>(entities));
 		return retval;
 	}
 
-	static std::tuple<int, int> LUA_NATIVE_PED__0xF4860514AD354226(ScrHandle shockingEvent, float x, float y, float z, float p4, int p5)
+	static bool LUA_NATIVE_PED_IS_PED_RESPONDING_TO_EVENT(Ped ped, Hash eventType)
 	{
-		std::tuple<int, int> return_values;
-		std::get<0>(return_values) = PED::_0xF4860514AD354226(shockingEvent, x, y, z, p4, &p5);
-		std::get<1>(return_values) = p5;
-
-		return return_values;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_RESPONDING_TO_EVENT(Ped PedIndex, Hash EventType)
-	{
-		auto retval = (bool)PED::IS_PED_RESPONDING_TO_EVENT(PedIndex, EventType);
-		return retval;
+		auto retval = PED::IS_PED_RESPONDING_TO_EVENT(ped, eventType);
+		return (bool)retval;
 	}
 
 	static Entity LUA_NATIVE_PED__0x5E9FAF6C513347B4(Ped ped, Hash eventType)
@@ -1461,24 +1458,24 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Entity LUA_NATIVE_PED__0xE76687023D8C8505(Hash perscharModel, int p1)
+	static Ped LUA_NATIVE_PED__GET_PED_INDEX_FROM_PERSCHAR_HASH(Hash persCharHash, int p1)
 	{
-		auto retval = PED::_0xE76687023D8C8505(perscharModel, p1);
+		auto retval = PED::_GET_PED_INDEX_FROM_PERSCHAR_HASH(persCharHash, p1);
 		return retval;
 	}
 
 	static std::tuple<bool, Vector3> LUA_NATIVE_PED__0xCB8F4C9343EBE240(Ped ped, Hash eventType, Vector3 coords)
 	{
-		std::tuple<bool, Vector3> return_values;
-		std::get<0>(return_values) = (bool)PED::_0xCB8F4C9343EBE240(ped, eventType, &coords);
+		auto retval = PED::_0xCB8F4C9343EBE240(ped, eventType, &coords);
+		std::tuple<bool, Vector3> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = coords;
-
 		return return_values;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_FIRING_PATTERN(Ped PedIndex, Hash FiringPatternHash)
+	static void LUA_NATIVE_PED_SET_PED_FIRING_PATTERN(Ped ped, Hash patternHash)
 	{
-		PED::SET_PED_FIRING_PATTERN(PedIndex, FiringPatternHash);
+		PED::SET_PED_FIRING_PATTERN(ped, patternHash);
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_FIRING_PATTERN_2(Ped ped, Hash patternHash)
@@ -1491,9 +1488,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_FIRING_PATTERN_3(ped, patternHash);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_SHOOT_RATE(Ped PedIndex, int ShootRate)
+	static void LUA_NATIVE_PED_SET_PED_SHOOT_RATE(Ped ped, int shootRate)
 	{
-		PED::SET_PED_SHOOT_RATE(PedIndex, ShootRate);
+		PED::SET_PED_SHOOT_RATE(ped, shootRate);
 	}
 
 	static void LUA_NATIVE_PED__0x3C529A827998F9B3(Ped ped, int p1, int p2)
@@ -1506,72 +1503,71 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x1F44B7E283C09EDE(ped, p1, p2);
 	}
 
-	static void LUA_NATIVE_PED_SET_COMBAT_FLOAT(Ped PedIndex, int combatAttribute, float fNewValue)
+	static void LUA_NATIVE_PED_SET_COMBAT_FLOAT(Ped ped, int combatType, float newValue)
 	{
-		PED::SET_COMBAT_FLOAT(PedIndex, combatAttribute, fNewValue);
+		PED::SET_COMBAT_FLOAT(ped, combatType, newValue);
 	}
 
-	static float LUA_NATIVE_PED_GET_COMBAT_FLOAT(Ped PedIndex, int combatAttribute)
+	static float LUA_NATIVE_PED_GET_COMBAT_FLOAT(Ped ped, int combatType)
 	{
-		auto retval = PED::GET_COMBAT_FLOAT(PedIndex, combatAttribute);
+		auto retval = PED::GET_COMBAT_FLOAT(ped, combatType);
 		return retval;
 	}
 
-	static std::tuple<int, int> LUA_NATIVE_PED_GET_GROUP_SIZE(int UniqueGroupID, int ReturnHasLeader, int ReturnNumberOfFollowers)
+	static std::tuple<bool, int> LUA_NATIVE_PED_GET_GROUP_SIZE(int groupId, bool hasLeader, int numberOfFollowers)
 	{
-		std::tuple<int, int> return_values;
-		PED::GET_GROUP_SIZE(UniqueGroupID, &ReturnHasLeader, &ReturnNumberOfFollowers);
-		std::get<0>(return_values) = ReturnHasLeader;
-		std::get<1>(return_values) = ReturnNumberOfFollowers;
-
+		PED::GET_GROUP_SIZE(groupId, (BOOL*)&hasLeader, &numberOfFollowers);
+		std::tuple<bool, int> return_values{};
+		std::get<0>(return_values) = hasLeader;
+		std::get<1>(return_values) = numberOfFollowers;
 		return return_values;
 	}
 
-	static bool LUA_NATIVE_PED_DOES_GROUP_EXIST(int UniqueGroupID)
+	static bool LUA_NATIVE_PED_DOES_GROUP_EXIST(int groupId)
 	{
-		auto retval = (bool)PED::DOES_GROUP_EXIST(UniqueGroupID);
-		return retval;
+		auto retval = PED::DOES_GROUP_EXIST(groupId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x0455546F23FF08E4(int groupId)
 	{
-		auto retval = (bool)PED::_0x0455546F23FF08E4(groupId);
-		return retval;
+		auto retval = PED::_0x0455546F23FF08E4(groupId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_GROUP_LOCALLY_CONTROLLED(int groupId)
 	{
-		auto retval = (bool)PED::IS_GROUP_LOCALLY_CONTROLLED(groupId);
+		auto retval = PED::IS_GROUP_LOCALLY_CONTROLLED(groupId);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_PED_GET_PED_GROUP_INDEX(Ped ped)
+	{
+		auto retval = PED::GET_PED_GROUP_INDEX(ped);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_GROUP_INDEX(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_IN_GROUP(Ped ped)
 	{
-		auto retval = PED::GET_PED_GROUP_INDEX(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_IN_GROUP(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_IN_GROUP(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_IN_GROUP(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_LEADING_ANY_GROUP(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_LEADING_ANY_GROUP(ped);
+		auto retval = PED::_IS_PED_LEADING_ANY_GROUP(ped);
+		return (bool)retval;
+	}
+
+	static Player LUA_NATIVE_PED_GET_PLAYER_PED_IS_FOLLOWING(Ped ped)
+	{
+		auto retval = PED::GET_PLAYER_PED_IS_FOLLOWING(ped);
 		return retval;
 	}
 
-	static Player LUA_NATIVE_PED_GET_PLAYER_PED_IS_FOLLOWING(Ped PedIndex)
+	static void LUA_NATIVE_PED_SET_GROUP_FORMATION(int groupId, int formationType)
 	{
-		auto retval = PED::GET_PLAYER_PED_IS_FOLLOWING(PedIndex);
-		return retval;
-	}
-
-	static void LUA_NATIVE_PED_SET_GROUP_FORMATION(int UniqueGroupID, int GroupFormation)
-	{
-		PED::SET_GROUP_FORMATION(UniqueGroupID, GroupFormation);
+		PED::SET_GROUP_FORMATION(groupId, formationType);
 	}
 
 	static int LUA_NATIVE_PED__GET_GROUP_FORMATION(int groupId)
@@ -1580,20 +1576,20 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_GROUP_FORMATION_SPACING(int UniqueGroupID, float Spacing, float AdjustSpeedMinDist, float AdjustSpeedMaxDist)
+	static void LUA_NATIVE_PED_SET_GROUP_FORMATION_SPACING(int groupId, float p1, float p2, float p3)
 	{
-		PED::SET_GROUP_FORMATION_SPACING(UniqueGroupID, Spacing, AdjustSpeedMinDist, AdjustSpeedMaxDist);
+		PED::SET_GROUP_FORMATION_SPACING(groupId, p1, p2, p3);
 	}
 
-	static void LUA_NATIVE_PED_RESET_GROUP_FORMATION_DEFAULT_SPACING(int UniqueGroupID)
+	static void LUA_NATIVE_PED_RESET_GROUP_FORMATION_DEFAULT_SPACING(int groupId)
 	{
-		PED::RESET_GROUP_FORMATION_DEFAULT_SPACING(UniqueGroupID);
+		PED::RESET_GROUP_FORMATION_DEFAULT_SPACING(groupId);
 	}
 
 	static bool LUA_NATIVE_PED__0xB05CC690CDE8A4A9(int groupId, float p1)
 	{
-		auto retval = (bool)PED::_0xB05CC690CDE8A4A9(groupId, p1);
-		return retval;
+		auto retval = PED::_0xB05CC690CDE8A4A9(groupId, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED_ADD_CUSTOM_FORMATION_LOCATION(int groupId, float x, float y, float z, int position)
@@ -1603,14 +1599,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_ADD_FORMATION_LOCATION(int groupId, float p1, float p2, float p3)
 	{
-		auto retval = (bool)PED::ADD_FORMATION_LOCATION(groupId, p1, p2, p3);
-		return retval;
+		auto retval = PED::ADD_FORMATION_LOCATION(groupId, p1, p2, p3);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_SET_FORMATION_POSITIONS_TARGET_RADIUS(int groupId, float radius)
 	{
-		auto retval = (bool)PED::SET_FORMATION_POSITIONS_TARGET_RADIUS(groupId, radius);
-		return retval;
+		auto retval = PED::SET_FORMATION_POSITIONS_TARGET_RADIUS(groupId, radius);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_FORMATION_AUTO_ASSIGN_POSITION(int groupId, bool toggle)
@@ -1714,15 +1710,15 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xF9CBD46433E36713(ped, targetEntity, p2, p3, p4, p5, p6, p7, p8, p9.is<const char*>() ? p9.as<const char*>() : nullptr);
 	}
 
-	static Vehicle LUA_NATIVE_PED_GET_VEHICLE_PED_IS_USING(Ped PedIndex)
+	static Vehicle LUA_NATIVE_PED_GET_VEHICLE_PED_IS_USING(Ped ped)
 	{
-		auto retval = PED::GET_VEHICLE_PED_IS_USING(PedIndex);
+		auto retval = PED::GET_VEHICLE_PED_IS_USING(ped);
 		return retval;
 	}
 
-	static Vehicle LUA_NATIVE_PED_GET_VEHICLE_PED_IS_ENTERING(Ped PedIndex)
+	static Vehicle LUA_NATIVE_PED_GET_VEHICLE_PED_IS_ENTERING(Ped ped)
 	{
-		auto retval = PED::GET_VEHICLE_PED_IS_ENTERING(PedIndex);
+		auto retval = PED::GET_VEHICLE_PED_IS_ENTERING(ped);
 		return retval;
 	}
 
@@ -1752,13 +1748,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_IS_PED_ENTERING_ANY_TRANSPORT(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_ENTERING_ANY_TRANSPORT(ped);
-		return retval;
+		auto retval = PED::IS_PED_ENTERING_ANY_TRANSPORT(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_GRAVITY(Ped PedIndex, bool isAffectedByGravity)
+	static void LUA_NATIVE_PED_SET_PED_GRAVITY(Ped ped, bool toggle)
 	{
-		PED::SET_PED_GRAVITY(PedIndex, isAffectedByGravity);
+		PED::SET_PED_GRAVITY(ped, toggle);
 	}
 
 	static void LUA_NATIVE_PED__0x96595B36D6A2279B(Ped animal, bool toggle)
@@ -1786,25 +1782,25 @@ namespace Terminus::LuaJIT::Natives
 		PED::_FORCE_PED_DEATH(ped, pedKiller, weapon);
 	}
 
-	static void LUA_NATIVE_PED_APPLY_DAMAGE_TO_PED(Ped PedIndex, int Damage, bool DamageArmourFlag, int boneId, Entity InstigatorIndex)
+	static void LUA_NATIVE_PED_APPLY_DAMAGE_TO_PED(Ped ped, int damageAmount, bool damageArmour, int boneId, Ped pedKiller)
 	{
-		PED::APPLY_DAMAGE_TO_PED(PedIndex, Damage, DamageArmourFlag, boneId, InstigatorIndex);
+		PED::APPLY_DAMAGE_TO_PED(ped, damageAmount, damageArmour, boneId, pedKiller);
 	}
 
-	static void LUA_NATIVE_PED__0xBAD2A311667A50D7(Ped ped, bool p1)
+	static void LUA_NATIVE_PED__SET_PED_DESIRES_GROUP(Ped ped, bool toggle)
 	{
-		PED::_0xBAD2A311667A50D7(ped, p1);
+		PED::_SET_PED_DESIRES_GROUP(ped, toggle);
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_TYPE(Ped PedIndex)
+	static int LUA_NATIVE_PED_GET_PED_TYPE(Ped ped)
 	{
-		auto retval = PED::GET_PED_TYPE(PedIndex);
+		auto retval = PED::GET_PED_TYPE(ped);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_AS_COP(Ped PedIndex, bool bSetRelationshipGroup)
+	static void LUA_NATIVE_PED_SET_PED_AS_COP(Ped ped, bool toggle)
 	{
-		PED::SET_PED_AS_COP(PedIndex, bSetRelationshipGroup);
+		PED::SET_PED_AS_COP(ped, toggle);
 	}
 
 	static void LUA_NATIVE_PED__0x405180B14DA5A935(Ped ped, bool p1)
@@ -1835,14 +1831,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_IS_PED_IN_DISPUTE_WITH_PED(Ped ped, Ped pedInDisputeWith)
 	{
-		auto retval = (bool)PED::_GET_IS_PED_IN_DISPUTE_WITH_PED(ped, pedInDisputeWith);
-		return retval;
+		auto retval = PED::_GET_IS_PED_IN_DISPUTE_WITH_PED(ped, pedInDisputeWith);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x94132D7C8D3575C4(Ped ped)
 	{
-		auto retval = (bool)PED::_0x94132D7C8D3575C4(ped);
-		return retval;
+		auto retval = PED::_0x94132D7C8D3575C4(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x8AF46E5159A5B620(Ped ped, Hash speechParams)
@@ -1877,14 +1873,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_GET_IS_PED_RESPONDING_TO_POSITIVE_INTERACTION(Ped ped, Player player)
 	{
-		auto retval = (bool)PED::GET_IS_PED_RESPONDING_TO_POSITIVE_INTERACTION(ped, player);
-		return retval;
+		auto retval = PED::GET_IS_PED_RESPONDING_TO_POSITIVE_INTERACTION(ped, player);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_GET_IS_PED_RESPONDING_TO_NEGATIVE_INTERACTION(Ped ped, Player player)
 	{
-		auto retval = (bool)PED::GET_IS_PED_RESPONDING_TO_NEGATIVE_INTERACTION(ped, player);
-		return retval;
+		auto retval = PED::GET_IS_PED_RESPONDING_TO_NEGATIVE_INTERACTION(ped, player);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0xA7DC9266ED6A4E51(Ped ped)
@@ -1930,24 +1926,24 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_IS_PED_BEING_ROBBED(Ped ped, Player player, bool trueUntilPlayerPocketsItem)
 	{
-		auto retval = (bool)PED::_GET_IS_PED_BEING_ROBBED(ped, player, trueUntilPlayerPocketsItem);
-		return retval;
+		auto retval = PED::_GET_IS_PED_BEING_ROBBED(ped, player, trueUntilPlayerPocketsItem);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xD55DB4466D00A258(Ped legendaryAnimal)
 	{
-		auto retval = (bool)PED::_0xD55DB4466D00A258(legendaryAnimal);
-		return retval;
+		auto retval = PED::_0xD55DB4466D00A258(legendaryAnimal);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MAX_HEALTH(Ped PedIndex, int MaxHealth)
+	static void LUA_NATIVE_PED_SET_PED_MAX_HEALTH(Ped ped, int value)
 	{
-		PED::SET_PED_MAX_HEALTH(PedIndex, MaxHealth);
+		PED::SET_PED_MAX_HEALTH(ped, value);
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_MAX_HEALTH(Ped PedIndex)
+	static int LUA_NATIVE_PED_GET_PED_MAX_HEALTH(Ped ped)
 	{
-		auto retval = PED::GET_PED_MAX_HEALTH(PedIndex);
+		auto retval = PED::GET_PED_MAX_HEALTH(ped);
 		return retval;
 	}
 
@@ -1961,14 +1957,14 @@ namespace Terminus::LuaJIT::Natives
 		PED::INIT_PED_DEFAULT_HEALTH(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MAX_TIME_IN_WATER(Ped PedIndex, float fMaxTime)
+	static void LUA_NATIVE_PED_SET_PED_MAX_TIME_IN_WATER(Ped ped, float value)
 	{
-		PED::SET_PED_MAX_TIME_IN_WATER(PedIndex, fMaxTime);
+		PED::SET_PED_MAX_TIME_IN_WATER(ped, value);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MAX_TIME_UNDERWATER(Ped PedIndex, float fMaxTime)
+	static void LUA_NATIVE_PED_SET_PED_MAX_TIME_UNDERWATER(Ped ped, float value)
 	{
-		PED::SET_PED_MAX_TIME_UNDERWATER(PedIndex, fMaxTime);
+		PED::SET_PED_MAX_TIME_UNDERWATER(ped, value);
 	}
 
 	static void LUA_NATIVE_PED__0xAF041C10756C30FB(Ped ped, bool p1, bool p2, bool p3)
@@ -1981,94 +1977,94 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x5AF24CA9C974E51A(ped1, ped2);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(Ped PedIndex, int CanBeKnockedOffFlag)
+	static void LUA_NATIVE_PED_SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(Ped ped, int state)
 	{
-		PED::SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(PedIndex, CanBeKnockedOffFlag);
+		PED::SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(ped, state);
 	}
 
-	static bool LUA_NATIVE_PED_CAN_KNOCK_PED_OFF_VEHICLE(Ped PedIndex)
+	static bool LUA_NATIVE_PED_CAN_KNOCK_PED_OFF_VEHICLE(Ped ped)
 	{
-		auto retval = (bool)PED::CAN_KNOCK_PED_OFF_VEHICLE(PedIndex);
+		auto retval = PED::CAN_KNOCK_PED_OFF_VEHICLE(ped);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_PED_KNOCK_PED_OFF_VEHICLE(Ped ped)
+	{
+		PED::KNOCK_PED_OFF_VEHICLE(ped);
+	}
+
+	static Ped LUA_NATIVE_PED_GET_PED_AS_GROUP_MEMBER(int groupID, int memberNumber)
+	{
+		auto retval = PED::GET_PED_AS_GROUP_MEMBER(groupID, memberNumber);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_KNOCK_PED_OFF_VEHICLE(Ped PedIndex)
+	static Ped LUA_NATIVE_PED_GET_PED_AS_GROUP_LEADER(int groupID)
 	{
-		PED::KNOCK_PED_OFF_VEHICLE(PedIndex);
-	}
-
-	static Ped LUA_NATIVE_PED_GET_PED_AS_GROUP_MEMBER(int UniqueGroupID, int MemberNumber)
-	{
-		auto retval = PED::GET_PED_AS_GROUP_MEMBER(UniqueGroupID, MemberNumber);
+		auto retval = PED::GET_PED_AS_GROUP_LEADER(groupID);
 		return retval;
 	}
 
-	static Ped LUA_NATIVE_PED_GET_PED_AS_GROUP_LEADER(int UniqueGroupID)
+	static void LUA_NATIVE_PED_SET_PED_KEEP_TASK(Ped ped, bool toggle)
 	{
-		auto retval = PED::GET_PED_AS_GROUP_LEADER(UniqueGroupID);
-		return retval;
+		PED::SET_PED_KEEP_TASK(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_KEEP_TASK(Ped PedIndex, bool KeepTasksFlag)
+	static bool LUA_NATIVE_PED_IS_PED_SWIMMING(Ped ped)
 	{
-		PED::SET_PED_KEEP_TASK(PedIndex, KeepTasksFlag);
+		auto retval = PED::IS_PED_SWIMMING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_SWIMMING(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_SWIMMING_UNDER_WATER(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_SWIMMING(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_SWIMMING_UNDER_WATER(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_SWIMMING_UNDER_WATER(Ped PedIndex)
+	static bool LUA_NATIVE_PED__IS_PED_IN_NAVIGABLE_WATER(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_SWIMMING_UNDER_WATER(PedIndex);
-		return retval;
+		auto retval = PED::_IS_PED_IN_NAVIGABLE_WATER(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED__0xDC88D06719070C39(Ped ped)
+	static void LUA_NATIVE_PED_SET_CREATE_RANDOM_COPS(bool toggle)
 	{
-		auto retval = (bool)PED::_0xDC88D06719070C39(ped);
-		return retval;
+		PED::SET_CREATE_RANDOM_COPS(toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_CREATE_RANDOM_COPS(bool CreateRandomCopsFlag)
+	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_TRAIN(Ped ped)
 	{
-		PED::SET_CREATE_RANDOM_COPS(CreateRandomCopsFlag);
+		auto retval = PED::IS_PED_IN_ANY_TRAIN(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_IN_ANY_TRAIN(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_GETTING_INTO_A_VEHICLE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_IN_ANY_TRAIN(PedIndex);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_PED_IS_PED_GETTING_INTO_A_VEHICLE(Ped PedIndex)
-	{
-		auto retval = (bool)PED::IS_PED_GETTING_INTO_A_VEHICLE(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_GETTING_INTO_A_VEHICLE(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x550CB89DD7F4FA3D(Ped ped1, Ped ped2)
 	{
-		auto retval = (bool)PED::_0x550CB89DD7F4FA3D(ped1, ped2);
-		return retval;
+		auto retval = PED::_0x550CB89DD7F4FA3D(ped1, ped2);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_ENABLE_HANDCUFFS(Ped PedIndex, bool bEnable, bool p2)
+	static void LUA_NATIVE_PED_SET_ENABLE_HANDCUFFS(Ped ped, bool p1, bool p2)
 	{
-		PED::SET_ENABLE_HANDCUFFS(PedIndex, bEnable, p2);
+		PED::SET_ENABLE_HANDCUFFS(ped, p1, p2);
 	}
 
-	static void LUA_NATIVE_PED_SET_ENABLE_BOUND_ANKLES(Ped PedIndex, bool bEnable)
+	static void LUA_NATIVE_PED_SET_ENABLE_BOUND_ANKLES(Ped ped, bool toggle)
 	{
-		PED::SET_ENABLE_BOUND_ANKLES(PedIndex, bEnable);
+		PED::SET_ENABLE_BOUND_ANKLES(ped, toggle);
 	}
 
 	static bool LUA_NATIVE_PED__0x8822F139408B8D0A(Ped ped)
 	{
-		auto retval = (bool)PED::_0x8822F139408B8D0A(ped);
-		return retval;
+		auto retval = PED::_0x8822F139408B8D0A(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x8822F124788B8D0A(Ped ped, bool p1)
@@ -2076,9 +2072,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x8822F124788B8D0A(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_RESET_PED_WEAPON_MOVEMENT_CLIPSET(Ped PedIndex)
+	static void LUA_NATIVE_PED_RESET_PED_WEAPON_MOVEMENT_CLIPSET(Ped ped)
 	{
-		PED::RESET_PED_WEAPON_MOVEMENT_CLIPSET(PedIndex);
+		PED::RESET_PED_WEAPON_MOVEMENT_CLIPSET(ped);
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_GETUP_ANIMATION(Ped ped, sol::stack_object animName, bool p2)
@@ -2091,9 +2087,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x88A95BB640FC186F(ped);
 	}
 
-	static void LUA_NATIVE_PED_RESET_PED_IN_VEHICLE_CONTEXT(Ped PedIndex)
+	static void LUA_NATIVE_PED_RESET_PED_IN_VEHICLE_CONTEXT(Ped ped)
 	{
-		PED::RESET_PED_IN_VEHICLE_CONTEXT(PedIndex);
+		PED::RESET_PED_IN_VEHICLE_CONTEXT(ped);
 	}
 
 	static void LUA_NATIVE_PED__0x878E8104FA27CDAE(Vehicle vehicle, Hash p1)
@@ -2101,9 +2097,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x878E8104FA27CDAE(vehicle, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_GESTURE_GROUP(Ped PedIndex, sol::stack_object GestureGroup, int p2)
+	static void LUA_NATIVE_PED_SET_PED_GESTURE_GROUP(Ped ped, sol::stack_object gesture, int p2)
 	{
-		PED::SET_PED_GESTURE_GROUP(PedIndex, GestureGroup.is<const char*>() ? GestureGroup.as<const char*>() : nullptr, p2);
+		PED::SET_PED_GESTURE_GROUP(ped, gesture.is<const char*>() ? gesture.as<const char*>() : nullptr, p2);
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_DESIRED_LOCO_FOR_MODEL(Ped ped, sol::stack_object locomotionArchetype)
@@ -2173,8 +2169,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_PED_DRUNK(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_DRUNK(ped);
-		return retval;
+		auto retval = PED::_IS_PED_DRUNK(ped);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED__GET_PED_DRUNKNESS(Ped ped)
@@ -2183,42 +2179,42 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_PED_GET_ANIM_INITIAL_OFFSET_POSITION(sol::stack_object pAnimDictName, sol::stack_object pAnimName, float scenePositionX, float scenePositionY, float scenePositionZ, float sceneOrientationX, float sceneOrientationY, float sceneOrientationZ, float phase, int RotOrder)
+	static Vector3 LUA_NATIVE_PED_GET_ANIM_INITIAL_OFFSET_POSITION(sol::stack_object animDict, sol::stack_object animName, float x, float y, float z, float xRot, float yRot, float zRot, float p8, int p9)
 	{
-		auto retval = PED::GET_ANIM_INITIAL_OFFSET_POSITION(pAnimDictName.is<const char*>() ? pAnimDictName.as<const char*>() : nullptr, pAnimName.is<const char*>() ? pAnimName.as<const char*>() : nullptr, scenePositionX, scenePositionY, scenePositionZ, sceneOrientationX, sceneOrientationY, sceneOrientationZ, phase, RotOrder);
+		auto retval = PED::GET_ANIM_INITIAL_OFFSET_POSITION(animDict.is<const char*>() ? animDict.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr, x, y, z, xRot, yRot, zRot, p8, p9);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_PED_GET_ANIM_INITIAL_OFFSET_ROTATION(sol::stack_object pAnimDictName, sol::stack_object pAnimName, float scenePositionX, float scenePositionY, float scenePositionZ, float sceneOrientationX, float sceneOrientationY, float sceneOrientationZ, float phase, int RotOrder)
+	static Vector3 LUA_NATIVE_PED_GET_ANIM_INITIAL_OFFSET_ROTATION(sol::stack_object animDict, sol::stack_object animName, float x, float y, float z, float xRot, float yRot, float zRot, float p8, int p9)
 	{
-		auto retval = PED::GET_ANIM_INITIAL_OFFSET_ROTATION(pAnimDictName.is<const char*>() ? pAnimDictName.as<const char*>() : nullptr, pAnimName.is<const char*>() ? pAnimName.as<const char*>() : nullptr, scenePositionX, scenePositionY, scenePositionZ, sceneOrientationX, sceneOrientationY, sceneOrientationZ, phase, RotOrder);
+		auto retval = PED::GET_ANIM_INITIAL_OFFSET_ROTATION(animDict.is<const char*>() ? animDict.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr, x, y, z, xRot, yRot, zRot, p8, p9);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_RANDOM_COMPONENT_VARIATION(Ped PedIndex, int race)
+	static void LUA_NATIVE_PED_SET_PED_RANDOM_COMPONENT_VARIATION(Ped ped, int p1)
 	{
-		PED::SET_PED_RANDOM_COMPONENT_VARIATION(PedIndex, race);
+		PED::SET_PED_RANDOM_COMPONENT_VARIATION(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_KNOCK_OFF_PED_PROP(Ped PedIndex, bool bDamaged, bool bHats, bool bGlasses, bool bHelmets)
+	static void LUA_NATIVE_PED_KNOCK_OFF_PED_PROP(Ped ped, bool p1, bool p2, bool p3, bool p4)
 	{
-		PED::KNOCK_OFF_PED_PROP(PedIndex, bDamaged, bHats, bGlasses, bHelmets);
+		PED::KNOCK_OFF_PED_PROP(ped, p1, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_PED_SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(Ped PedIndex, bool bBlockEvents)
+	static void LUA_NATIVE_PED_SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(Ped ped, bool toggle)
 	{
-		PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(PedIndex, bBlockEvents);
+		PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(ped, toggle);
 	}
 
 	static bool LUA_NATIVE_PED__GET_BLOCKING_OF_NON_TEMPORARY_EVENTS(Ped ped)
 	{
-		auto retval = (bool)PED::_GET_BLOCKING_OF_NON_TEMPORARY_EVENTS(ped);
-		return retval;
+		auto retval = PED::_GET_BLOCKING_OF_NON_TEMPORARY_EVENTS(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED__0xC17A94CC8FC3C61A(Entity entity, int boneId, float p2, float p3, float p4)
+	static void LUA_NATIVE_PED__SET_PED_RAGDOLL_BONE_SCALE(Ped ped, int boneId, float scaleX, float scaleY, float scaleZ)
 	{
-		PED::_0xC17A94CC8FC3C61A(entity, boneId, p2, p3, p4);
+		PED::_SET_PED_RAGDOLL_BONE_SCALE(ped, boneId, scaleX, scaleY, scaleZ);
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_SCALE(Ped ped, float scale)
@@ -2244,9 +2240,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_REGISTER_TARGET(Ped PedIndex, Ped TargetPedIndex, bool p2)
+	static void LUA_NATIVE_PED_REGISTER_TARGET(Ped ped, Ped targetPed, bool p2)
 	{
-		PED::REGISTER_TARGET(PedIndex, TargetPedIndex, p2);
+		PED::REGISTER_TARGET(ped, targetPed, p2);
 	}
 
 	static void LUA_NATIVE_PED__REGISTER_HATED_TARGETS_IN_AREA(Ped ped, float x, float y, float z, float radius)
@@ -2254,15 +2250,15 @@ namespace Terminus::LuaJIT::Natives
 		PED::_REGISTER_HATED_TARGETS_IN_AREA(ped, x, y, z, radius);
 	}
 
-	static void LUA_NATIVE_PED_REGISTER_HATED_TARGETS_AROUND_PED(Ped PedIndex, float Radius)
+	static void LUA_NATIVE_PED_REGISTER_HATED_TARGETS_AROUND_PED(Ped ped, float radius)
 	{
-		PED::REGISTER_HATED_TARGETS_AROUND_PED(PedIndex, Radius);
+		PED::REGISTER_HATED_TARGETS_AROUND_PED(ped, radius);
 	}
 
 	static bool LUA_NATIVE_PED__IS_TARGET(Ped ped, Ped targetPed)
 	{
-		auto retval = (bool)PED::_IS_TARGET(ped, targetPed);
-		return retval;
+		auto retval = PED::_IS_TARGET(ped, targetPed);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__REMOVE_TARGET(Ped ped, Ped targetPed)
@@ -2270,36 +2266,36 @@ namespace Terminus::LuaJIT::Natives
 		PED::_REMOVE_TARGET(ped, targetPed);
 	}
 
-	static std::tuple<bool, Ped> LUA_NATIVE_PED_GET_CLOSEST_PED(float VecCentreCoorsX, float VecCentreCoorsY, float VecCentreCoorsZ, float Range, bool bScanRandomPeds, bool bScanMissionPeds, Ped ClosestPedIndex, bool p7, bool p8, bool p9, int ExclusionPedType)
+	static std::tuple<bool, Ped> LUA_NATIVE_PED_GET_CLOSEST_PED(float x, float y, float z, float radius, bool p4, bool p5, Ped outPed, bool p7, bool p8, bool p9, int pedType)
 	{
-		std::tuple<bool, Ped> return_values;
-		std::get<0>(return_values) = (bool)PED::GET_CLOSEST_PED(VecCentreCoorsX, VecCentreCoorsY, VecCentreCoorsZ, Range, bScanRandomPeds, bScanMissionPeds, &ClosestPedIndex, p7, p8, p9, ExclusionPedType);
-		std::get<1>(return_values) = ClosestPedIndex;
-
+		auto retval = PED::GET_CLOSEST_PED(x, y, z, radius, p4, p5, &outPed, p7, p8, p9, pedType);
+		std::tuple<bool, Ped> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = outPed;
 		return return_values;
 	}
 
-	static bool LUA_NATIVE_PED_CAN_PED_RAGDOLL(Ped PedIndex)
+	static bool LUA_NATIVE_PED_CAN_PED_RAGDOLL(Ped ped)
 	{
-		auto retval = (bool)PED::CAN_PED_RAGDOLL(PedIndex);
-		return retval;
+		auto retval = PED::CAN_PED_RAGDOLL(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_SET_PED_TO_RAGDOLL(Ped PedIndex, int MinTime, int MaxTime, int StartTask, bool bAbortIfInjured, bool bAbortIfDead, sol::stack_object nmTaskMessageParameterName)
+	static bool LUA_NATIVE_PED_SET_PED_TO_RAGDOLL(Ped ped, int timeMin, int timeMax, int ragdollType, bool abortIfInjured, bool abortIfDead, sol::stack_object nmTaskMessageParameterName)
 	{
-		auto retval = (bool)PED::SET_PED_TO_RAGDOLL(PedIndex, MinTime, MaxTime, StartTask, bAbortIfInjured, bAbortIfDead, nmTaskMessageParameterName.is<const char*>() ? nmTaskMessageParameterName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = PED::SET_PED_TO_RAGDOLL(ped, timeMin, timeMax, ragdollType, abortIfInjured, abortIfDead, nmTaskMessageParameterName.is<const char*>() ? nmTaskMessageParameterName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_SET_PED_TO_RAGDOLL_WITH_FALL(Ped PedIndex, int MinTime, int MaxTime, int nFallType, float vecDirectionX, float vecDirectionY, float vecDirectionZ, float fGroundHeight, float vecGrab1X, float vecGrab1Y, float vecGrab1Z, float vecGrab2X, float vecGrab2Y, float vecGrab2Z)
+	static bool LUA_NATIVE_PED_SET_PED_TO_RAGDOLL_WITH_FALL(Ped ped, int timeMin, int timeMax, int ragdollType, float falldirX, float falldirY, float falldirZ, float p7, float p8, float p9, float p10, float p11, float p12, float p13)
 	{
-		auto retval = (bool)PED::SET_PED_TO_RAGDOLL_WITH_FALL(PedIndex, MinTime, MaxTime, nFallType, vecDirectionX, vecDirectionY, vecDirectionZ, fGroundHeight, vecGrab1X, vecGrab1Y, vecGrab1Z, vecGrab2X, vecGrab2Y, vecGrab2Z);
-		return retval;
+		auto retval = PED::SET_PED_TO_RAGDOLL_WITH_FALL(ped, timeMin, timeMax, ragdollType, falldirX, falldirY, falldirZ, p7, p8, p9, p10, p11, p12, p13);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_RAGDOLL_ON_COLLISION(Ped PedIndex, bool RagdollOnCollision, bool p2)
+	static void LUA_NATIVE_PED_SET_PED_RAGDOLL_ON_COLLISION(Ped ped, bool toggle, bool p2)
 	{
-		PED::SET_PED_RAGDOLL_ON_COLLISION(PedIndex, RagdollOnCollision, p2);
+		PED::SET_PED_RAGDOLL_ON_COLLISION(ped, toggle, p2);
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_TO_DISABLE_RAGDOLL(Ped ped, bool toggle)
@@ -2307,21 +2303,21 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_TO_DISABLE_RAGDOLL(ped, toggle);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_RAGDOLL(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_RAGDOLL(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_RAGDOLL(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_RAGDOLL(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_RUNNING_RAGDOLL_TASK(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_RUNNING_RAGDOLL_TASK(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_RUNNING_RAGDOLL_TASK(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_RUNNING_RAGDOLL_TASK(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_RAGDOLL_FORCE_FALL(Ped PedIndex)
+	static void LUA_NATIVE_PED_SET_PED_RAGDOLL_FORCE_FALL(Ped ped)
 	{
-		PED::SET_PED_RAGDOLL_FORCE_FALL(PedIndex);
+		PED::SET_PED_RAGDOLL_FORCE_FALL(ped);
 	}
 
 	static void LUA_NATIVE_PED__0x8CB2553C559102C1(Ped ped, int p1, bool p2)
@@ -2334,36 +2330,36 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xFD3C31A2E45671E7(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_RESET_PED_RAGDOLL_TIMER(Ped PedIndex)
+	static void LUA_NATIVE_PED_RESET_PED_RAGDOLL_TIMER(Ped ped)
 	{
-		PED::RESET_PED_RAGDOLL_TIMER(PedIndex);
+		PED::RESET_PED_RAGDOLL_TIMER(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_RAGDOLL(Ped PedIndex, bool bUnlock)
+	static void LUA_NATIVE_PED_SET_PED_CAN_RAGDOLL(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_RAGDOLL(PedIndex, bUnlock);
+		PED::SET_PED_CAN_RAGDOLL(ped, toggle);
 	}
 
 	static bool LUA_NATIVE_PED__0x3AEC4A410ECAF30D(Ped ped)
 	{
-		auto retval = (bool)PED::_0x3AEC4A410ECAF30D(ped);
-		return retval;
+		auto retval = PED::_0x3AEC4A410ECAF30D(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_RUNNING_MOBILE_PHONE_TASK(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_RUNNING_MOBILE_PHONE_TASK(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_RUNNING_MOBILE_PHONE_TASK(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_RUNNING_MOBILE_PHONE_TASK(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_RAGDOLL_BLOCKING_FLAGS(Ped PedIndex, int flags)
+	static void LUA_NATIVE_PED_SET_RAGDOLL_BLOCKING_FLAGS(Ped ped, int flags)
 	{
-		PED::SET_RAGDOLL_BLOCKING_FLAGS(PedIndex, flags);
+		PED::SET_RAGDOLL_BLOCKING_FLAGS(ped, flags);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_RAGDOLL_BLOCKING_FLAGS(Ped PedIndex, int flags)
+	static void LUA_NATIVE_PED_CLEAR_RAGDOLL_BLOCKING_FLAGS(Ped ped, int flags)
 	{
-		PED::CLEAR_RAGDOLL_BLOCKING_FLAGS(PedIndex, flags);
+		PED::CLEAR_RAGDOLL_BLOCKING_FLAGS(ped, flags);
 	}
 
 	static void LUA_NATIVE_PED__0x9F933E0985E12C51(Ped ped, float p1, float p2, float p3)
@@ -2381,9 +2377,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::SET_PED_DEFENSIVE_AREA_VOLUME(ped, volume, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_SPHERE_DEFENSIVE_AREA(Ped PedIndex, float vCentreX, float vCentreY, float vCentreZ, float fRadius, bool p5, bool p6, bool p7)
+	static void LUA_NATIVE_PED_SET_PED_SPHERE_DEFENSIVE_AREA(Ped ped, float x, float y, float z, float radius, bool p5, bool p6, bool p7)
 	{
-		PED::SET_PED_SPHERE_DEFENSIVE_AREA(PedIndex, vCentreX, vCentreY, vCentreZ, fRadius, p5, p6, p7);
+		PED::SET_PED_SPHERE_DEFENSIVE_AREA(ped, x, y, z, radius, p5, p6, p7);
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_DEFENSIVE_SPHERE_ATTACHED_TO_ENTITY(Ped ped, Entity entity, float x, float y, float z, float radius, int p6, bool p7)
@@ -2396,26 +2392,26 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_DEFENSIVE_AREA_TO_ANGLED_AREA(ped, x1, y1, z1, x2, y2, z2, p7, p8, p9, entity, p11);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_DEFENSIVE_AREA_DIRECTION(Ped PedIndex, float vDefendFromPosX, float vDefendFromPosY, float vDefendFromPosZ, bool bApplyToSecondaryDefensiveArea)
+	static void LUA_NATIVE_PED_SET_PED_DEFENSIVE_AREA_DIRECTION(Ped ped, float p1, float p2, float p3, bool p4)
 	{
-		PED::SET_PED_DEFENSIVE_AREA_DIRECTION(PedIndex, vDefendFromPosX, vDefendFromPosY, vDefendFromPosZ, bApplyToSecondaryDefensiveArea);
+		PED::SET_PED_DEFENSIVE_AREA_DIRECTION(ped, p1, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_PED_REMOVE_PED_DEFENSIVE_AREA(Ped PedIndex, bool bRemoveSecondaryDefensiveArea)
+	static void LUA_NATIVE_PED_REMOVE_PED_DEFENSIVE_AREA(Ped ped, bool toggle)
 	{
-		PED::REMOVE_PED_DEFENSIVE_AREA(PedIndex, bRemoveSecondaryDefensiveArea);
+		PED::REMOVE_PED_DEFENSIVE_AREA(ped, toggle);
 	}
 
-	static Vector3 LUA_NATIVE_PED_GET_PED_DEFENSIVE_AREA_POSITION(Ped PedIndex, bool bApplyToSecondaryDefensiveArea)
+	static Vector3 LUA_NATIVE_PED_GET_PED_DEFENSIVE_AREA_POSITION(Ped ped, bool p1)
 	{
-		auto retval = PED::GET_PED_DEFENSIVE_AREA_POSITION(PedIndex, bApplyToSecondaryDefensiveArea);
+		auto retval = PED::GET_PED_DEFENSIVE_AREA_POSITION(ped, p1);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_DEFENSIVE_AREA_ACTIVE(Ped PedIndex, bool bCheckSecondaryDefensiveArea)
+	static bool LUA_NATIVE_PED_IS_PED_DEFENSIVE_AREA_ACTIVE(Ped ped, bool p1)
 	{
-		auto retval = (bool)PED::IS_PED_DEFENSIVE_AREA_ACTIVE(PedIndex, bCheckSecondaryDefensiveArea);
-		return retval;
+		auto retval = PED::IS_PED_DEFENSIVE_AREA_ACTIVE(ped, p1);
+		return (bool)retval;
 	}
 
 	static Volume LUA_NATIVE_PED__GET_PED_DEFENSIVE_VOLUME(Ped ped, Any p1)
@@ -2439,30 +2435,30 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xB4B7C92FCE7347B7(ped);
 	}
 
-	static void LUA_NATIVE_PED_REVIVE_INJURED_PED(Ped PedIndex)
+	static void LUA_NATIVE_PED_REVIVE_INJURED_PED(Ped ped)
 	{
-		PED::REVIVE_INJURED_PED(PedIndex);
+		PED::REVIVE_INJURED_PED(ped);
 	}
 
-	static void LUA_NATIVE_PED_RESURRECT_PED(Ped PedIndex)
+	static void LUA_NATIVE_PED_RESURRECT_PED(Ped ped)
 	{
-		PED::RESURRECT_PED(PedIndex);
+		PED::RESURRECT_PED(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_NAME_DEBUG(Ped PedIndex, sol::stack_object debugName)
+	static void LUA_NATIVE_PED_SET_PED_NAME_DEBUG(Ped ped, sol::stack_object name)
 	{
-		PED::SET_PED_NAME_DEBUG(PedIndex, debugName.is<const char*>() ? debugName.as<const char*>() : nullptr);
+		PED::SET_PED_NAME_DEBUG(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PED_SPECIAL_FUNCTION_DO_NOT_USE(Ped PedIndex, bool bNoCollisionUntilClear)
+	static void LUA_NATIVE_PED_SPECIAL_FUNCTION_DO_NOT_USE(Ped ped, bool p1)
 	{
-		PED::SPECIAL_FUNCTION_DO_NOT_USE(PedIndex, bNoCollisionUntilClear);
+		PED::SPECIAL_FUNCTION_DO_NOT_USE(ped, p1);
 	}
 
 	static bool LUA_NATIVE_PED__0x7020839C7302D8AC(Ped ped)
 	{
-		auto retval = (bool)PED::_0x7020839C7302D8AC(ped);
-		return retval;
+		auto retval = PED::_0x7020839C7302D8AC(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0xE1AADD0055D76603(Ped ped, Entity entity, int boneIndex1, int boneIndex2, float x, float y, float z, float p7, bool p8, bool p9, int p10)
@@ -2482,14 +2478,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0x06A10B4D7F50B0C3(Ped ped)
 	{
-		auto retval = (bool)PED::_0x06A10B4D7F50B0C3(ped);
-		return retval;
+		auto retval = PED::_0x06A10B4D7F50B0C3(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED__0x88A5564B19C15391(Ped ped)
+	static bool LUA_NATIVE_PED__IS_ANIMAL_SKINNED(Ped ped)
 	{
-		auto retval = (bool)PED::_0x88A5564B19C15391(ped);
-		return retval;
+		auto retval = PED::_IS_ANIMAL_SKINNED(ped);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_PED__0x354CA4DDDEEC397A(Ped ped)
@@ -2508,14 +2504,14 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xA967D6A8ED2D713B(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_APPLY_PED_BLOOD_SPECIFIC(Ped pedIndex, int component, float u, float v, float rotation, float scale, int forcedFrame, float preAge, sol::stack_object bloodName)
+	static void LUA_NATIVE_PED_APPLY_PED_BLOOD_SPECIFIC(Ped ped, Any p1, float p2, float p3, float p4, float p5, Any p6, float p7, uintptr_t p8)
 	{
-		PED::APPLY_PED_BLOOD_SPECIFIC(pedIndex, component, u, v, rotation, scale, forcedFrame, preAge, bloodName.is<const char*>() ? bloodName.as<const char*>() : nullptr);
+		PED::APPLY_PED_BLOOD_SPECIFIC(ped, p1, p2, p3, p4, p5, p6, p7, reinterpret_cast<void*>(p8));
 	}
 
-	static void LUA_NATIVE_PED__0x58D32261AE0F0843(Ped ped, int boneId, float p2, float p3, float p4, float p5, float p6, float p7, sol::stack_object p8)
+	static void LUA_NATIVE_PED__APPLY_PED_DAMAGE_PACK_TO_BONE(Ped ped, int boneId, float xOffset, float yOffset, float zOffset, float xRot, float yRot, float zRot, sol::stack_object damagePack)
 	{
-		PED::_0x58D32261AE0F0843(ped, boneId, p2, p3, p4, p5, p6, p7, p8.is<const char*>() ? p8.as<const char*>() : nullptr);
+		PED::_APPLY_PED_DAMAGE_PACK_TO_BONE(ped, boneId, xOffset, yOffset, zOffset, xRot, yRot, zRot, damagePack.is<const char*>() ? damagePack.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_PED__0x735662994E60A710(Ped ped, bool p1)
@@ -2543,24 +2539,24 @@ namespace Terminus::LuaJIT::Natives
 		PED::_UPDATE_PED_WOUND_EFFECT(ped, value);
 	}
 
-	static void LUA_NATIVE_PED_APPLY_PED_DAMAGE_PACK(Ped PedIndex, sol::stack_object packName, float preAge, float alpha_param)
+	static void LUA_NATIVE_PED_APPLY_PED_DAMAGE_PACK(Ped ped, sol::stack_object damagePack, float damage, float mult)
 	{
-		PED::APPLY_PED_DAMAGE_PACK(PedIndex, packName.is<const char*>() ? packName.as<const char*>() : nullptr, preAge, alpha_param);
+		PED::APPLY_PED_DAMAGE_PACK(ped, damagePack.is<const char*>() ? damagePack.as<const char*>() : nullptr, damage, mult);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_PED_BLOOD_DAMAGE(Ped pedIndex)
+	static void LUA_NATIVE_PED_CLEAR_PED_BLOOD_DAMAGE(Ped ped)
 	{
-		PED::CLEAR_PED_BLOOD_DAMAGE(pedIndex);
+		PED::CLEAR_PED_BLOOD_DAMAGE(ped);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_PED_BLOOD_DAMAGE_BY_ZONE(Ped PedIndex, int zone)
+	static void LUA_NATIVE_PED_CLEAR_PED_BLOOD_DAMAGE_BY_ZONE(Ped ped, int p1)
 	{
-		PED::CLEAR_PED_BLOOD_DAMAGE_BY_ZONE(PedIndex, zone);
+		PED::CLEAR_PED_BLOOD_DAMAGE_BY_ZONE(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_PED_DAMAGE_DECAL_BY_ZONE(Ped PedIndex, int zone, sol::stack_object damageDecalName)
+	static void LUA_NATIVE_PED_CLEAR_PED_DAMAGE_DECAL_BY_ZONE(Ped ped, int p1, sol::stack_object p2)
 	{
-		PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE(PedIndex, zone, damageDecalName.is<const char*>() ? damageDecalName.as<const char*>() : nullptr);
+		PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE(ped, p1, p2.is<const char*>() ? p2.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_PED__CLEAR_PED_BLOOD_DAMAGE_FACIAL(Ped ped, int p1)
@@ -2591,28 +2587,28 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_PED_QUEUED_FOR_DELETION(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_QUEUED_FOR_DELETION(ped);
-		return retval;
+		auto retval = PED::_IS_PED_QUEUED_FOR_DELETION(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_PED_WETNESS(Ped pedIndex)
+	static void LUA_NATIVE_PED_CLEAR_PED_WETNESS(Ped ped)
 	{
-		PED::CLEAR_PED_WETNESS(pedIndex);
+		PED::CLEAR_PED_WETNESS(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_WETNESS_HEIGHT(Ped pedIndex, float height)
+	static void LUA_NATIVE_PED_SET_PED_WETNESS_HEIGHT(Ped ped, float height)
 	{
-		PED::SET_PED_WETNESS_HEIGHT(pedIndex, height);
+		PED::SET_PED_WETNESS_HEIGHT(ped, height);
 	}
 
-	static void LUA_NATIVE_PED__0xF9CFF5BB70E8A2CB(Ped ped, float p1)
+	static void LUA_NATIVE_PED__SET_PED_WETNESS_AMOUNT(Ped ped, float amount)
 	{
-		PED::_0xF9CFF5BB70E8A2CB(ped, p1);
+		PED::_SET_PED_WETNESS_AMOUNT(ped, amount);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_WETNESS_ENABLED_THIS_FRAME(Ped pedIndex)
+	static void LUA_NATIVE_PED_SET_PED_WETNESS_ENABLED_THIS_FRAME(Ped ped)
 	{
-		PED::SET_PED_WETNESS_ENABLED_THIS_FRAME(pedIndex);
+		PED::SET_PED_WETNESS_ENABLED_THIS_FRAME(ped);
 	}
 
 	static void LUA_NATIVE_PED__0xA7A806677F8DE138(Ped ped)
@@ -2625,36 +2621,36 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xA064BBABB064446F(p0);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_PED_ENV_DIRT(Ped pedIndex)
+	static void LUA_NATIVE_PED_CLEAR_PED_ENV_DIRT(Ped ped)
 	{
-		PED::CLEAR_PED_ENV_DIRT(pedIndex);
+		PED::CLEAR_PED_ENV_DIRT(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_SWEAT(Ped pedIndex, float amount)
+	static void LUA_NATIVE_PED_SET_PED_SWEAT(Ped ped, float sweat)
 	{
-		PED::SET_PED_SWEAT(pedIndex, amount);
+		PED::SET_PED_SWEAT(ped, sweat);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_PED_DECORATIONS(Ped PedIndex)
+	static void LUA_NATIVE_PED_CLEAR_PED_DECORATIONS(Ped ped)
 	{
-		PED::CLEAR_PED_DECORATIONS(PedIndex);
+		PED::CLEAR_PED_DECORATIONS(ped);
 	}
 
-	static bool LUA_NATIVE_PED_WAS_PED_SKELETON_UPDATED(Ped PedIndex)
+	static bool LUA_NATIVE_PED_WAS_PED_SKELETON_UPDATED(Ped ped)
 	{
-		auto retval = (bool)PED::WAS_PED_SKELETON_UPDATED(PedIndex);
+		auto retval = PED::WAS_PED_SKELETON_UPDATED(ped);
+		return (bool)retval;
+	}
+
+	static Vector3 LUA_NATIVE_PED_GET_PED_BONE_COORDS(Ped ped, int boneId, float offsetX, float offsetY, float offsetZ)
+	{
+		auto retval = PED::GET_PED_BONE_COORDS(ped, boneId, offsetX, offsetY, offsetZ);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_PED_GET_PED_BONE_COORDS(Ped PedIndex, int bone, float vecOffsetX, float vecOffsetY, float vecOffsetZ)
+	static int LUA_NATIVE_PED_ADD_SCENARIO_BLOCKING_AREA(float x1, float y1, float z1, float x2, float y2, float z2, bool p6, int blockingFlags)
 	{
-		auto retval = PED::GET_PED_BONE_COORDS(PedIndex, bone, vecOffsetX, vecOffsetY, vecOffsetZ);
-		return retval;
-	}
-
-	static int LUA_NATIVE_PED_ADD_SCENARIO_BLOCKING_AREA(float vMinX, float vMinY, float vMinZ, float vMaxX, float vMaxY, float vMaxZ, bool bNetwork, int blockingFlags)
-	{
-		auto retval = PED::ADD_SCENARIO_BLOCKING_AREA(vMinX, vMinY, vMinZ, vMaxX, vMaxY, vMaxZ, bNetwork, blockingFlags);
+		auto retval = PED::ADD_SCENARIO_BLOCKING_AREA(x1, y1, z1, x2, y2, z2, p6, blockingFlags);
 		return retval;
 	}
 
@@ -2663,9 +2659,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::REMOVE_SCENARIO_BLOCKING_AREAS();
 	}
 
-	static void LUA_NATIVE_PED_REMOVE_SCENARIO_BLOCKING_AREA(int ScenarioBlockingIndex, bool bNetwork)
+	static void LUA_NATIVE_PED_REMOVE_SCENARIO_BLOCKING_AREA(Any p0, bool p1)
 	{
-		PED::REMOVE_SCENARIO_BLOCKING_AREA(ScenarioBlockingIndex, bNetwork);
+		PED::REMOVE_SCENARIO_BLOCKING_AREA(p0, p1);
 	}
 
 	static Any LUA_NATIVE_PED__ADD_SCENARIO_BLOCKING_VOLUME(Volume volume, bool p1, int flag)
@@ -2682,49 +2678,49 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_SCENARIO_BLOCKING_AREA_VALID(Any p0)
 	{
-		auto retval = (bool)PED::_IS_SCENARIO_BLOCKING_AREA_VALID(p0);
-		return retval;
+		auto retval = PED::_IS_SCENARIO_BLOCKING_AREA_VALID(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_USING_SCENARIO_HASH(Ped ped, Hash scenarioHash)
 	{
-		auto retval = (bool)PED::IS_PED_USING_SCENARIO_HASH(ped, scenarioHash);
-		return retval;
+		auto retval = PED::IS_PED_USING_SCENARIO_HASH(ped, scenarioHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_USING_ANY_SCENARIO(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_USING_ANY_SCENARIO(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_USING_ANY_SCENARIO(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_USING_ANY_SCENARIO(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_USING_THIS_SCENARIO(Ped ped, int scenario)
 	{
-		auto retval = (bool)PED::IS_PED_USING_THIS_SCENARIO(ped, scenario);
-		return retval;
+		auto retval = PED::IS_PED_USING_THIS_SCENARIO(ped, scenario);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__CAN_PED_USE_SCENARIO_POINT(Ped ped, int scenario, Any p2, Any p3, Any p4)
 	{
-		auto retval = (bool)PED::_CAN_PED_USE_SCENARIO_POINT(ped, scenario, p2, p3, p4);
-		return retval;
+		auto retval = PED::_CAN_PED_USE_SCENARIO_POINT(ped, scenario, p2, p3, p4);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x1148F706CF4EBDDA(Ped ped, Hash p1, int p2)
 	{
-		auto retval = (bool)PED::_0x1148F706CF4EBDDA(ped, p1, p2);
-		return retval;
+		auto retval = PED::_0x1148F706CF4EBDDA(ped, p1, p2);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_SET_PED_PANIC_EXIT_SCENARIO(Ped PedIndex, float vDangerPositionX, float vDangerPositionY, float vDangerPositionZ)
+	static bool LUA_NATIVE_PED_SET_PED_PANIC_EXIT_SCENARIO(Ped ped, float x, float y, float z)
 	{
-		auto retval = (bool)PED::SET_PED_PANIC_EXIT_SCENARIO(PedIndex, vDangerPositionX, vDangerPositionY, vDangerPositionZ);
-		return retval;
+		auto retval = PED::SET_PED_PANIC_EXIT_SCENARIO(ped, x, y, z);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_TOGGLE_SCENARIO_PED_COWER_IN_PLACE(Ped PedIndex, bool bStart)
+	static void LUA_NATIVE_PED_TOGGLE_SCENARIO_PED_COWER_IN_PLACE(Ped ped, bool toggle)
 	{
-		PED::TOGGLE_SCENARIO_PED_COWER_IN_PLACE(PedIndex, bStart);
+		PED::TOGGLE_SCENARIO_PED_COWER_IN_PLACE(ped, toggle);
 	}
 
 	static void LUA_NATIVE_PED__0xD8CEEED54C672B5D(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6)
@@ -2732,50 +2728,50 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xD8CEEED54C672B5D(p0, p1, p2, p3, p4, p5, p6);
 	}
 
-	static bool LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_DIRECTED_NORMAL_SCENARIO_EXIT(Ped PedIndex, float vReactPositionX, float vReactPositionY, float vReactPositionZ)
+	static bool LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_DIRECTED_NORMAL_SCENARIO_EXIT(Ped ped, float x, float y, float z)
 	{
-		auto retval = (bool)PED::SET_PED_SHOULD_PLAY_DIRECTED_NORMAL_SCENARIO_EXIT(PedIndex, vReactPositionX, vReactPositionY, vReactPositionZ);
-		return retval;
+		auto retval = PED::SET_PED_SHOULD_PLAY_DIRECTED_NORMAL_SCENARIO_EXIT(ped, x, y, z);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_NORMAL_SCENARIO_EXIT(Ped PedIndex)
+	static void LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_NORMAL_SCENARIO_EXIT(Ped ped)
 	{
-		PED::SET_PED_SHOULD_PLAY_NORMAL_SCENARIO_EXIT(PedIndex);
+		PED::SET_PED_SHOULD_PLAY_NORMAL_SCENARIO_EXIT(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_IMMEDIATE_SCENARIO_EXIT(Ped PedIndex)
+	static void LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_IMMEDIATE_SCENARIO_EXIT(Ped ped)
 	{
-		PED::SET_PED_SHOULD_PLAY_IMMEDIATE_SCENARIO_EXIT(PedIndex);
+		PED::SET_PED_SHOULD_PLAY_IMMEDIATE_SCENARIO_EXIT(ped);
 	}
 
-	static bool LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_FLEE_SCENARIO_EXIT(Ped PedIndex, float vDangerPositionX, float vDangerPositionY, float vDangerPositionZ, int lookIntensity)
+	static bool LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_FLEE_SCENARIO_EXIT(Ped ped, float x, float y, float z, int lookIntensity)
 	{
-		auto retval = (bool)PED::SET_PED_SHOULD_PLAY_FLEE_SCENARIO_EXIT(PedIndex, vDangerPositionX, vDangerPositionY, vDangerPositionZ, lookIntensity);
-		return retval;
+		auto retval = PED::SET_PED_SHOULD_PLAY_FLEE_SCENARIO_EXIT(ped, x, y, z, lookIntensity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_COMBAT_SCENARIO_EXIT(Ped ped, float x, float y, float z, int lookIntensity)
 	{
-		auto retval = (bool)PED::SET_PED_SHOULD_PLAY_COMBAT_SCENARIO_EXIT(ped, x, y, z, lookIntensity);
-		return retval;
+		auto retval = PED::SET_PED_SHOULD_PLAY_COMBAT_SCENARIO_EXIT(ped, x, y, z, lookIntensity);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_EMOTIONAL_SCENARIO_EXIT(Ped ped, float x, float y, float z, int lookIntensity, bool p5)
 	{
-		auto retval = (bool)PED::SET_PED_SHOULD_PLAY_EMOTIONAL_SCENARIO_EXIT(ped, x, y, z, lookIntensity, p5);
-		return retval;
+		auto retval = PED::SET_PED_SHOULD_PLAY_EMOTIONAL_SCENARIO_EXIT(ped, x, y, z, lookIntensity, p5);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_SET_PED_SHOULD_PLAY_QUICK_SCENARIO_EXIT(Ped ped, float x, float y, float z, int lookIntensity, bool p5)
 	{
-		auto retval = (bool)PED::SET_PED_SHOULD_PLAY_QUICK_SCENARIO_EXIT(ped, x, y, z, lookIntensity, p5);
-		return retval;
+		auto retval = PED::SET_PED_SHOULD_PLAY_QUICK_SCENARIO_EXIT(ped, x, y, z, lookIntensity, p5);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xF9331B3A314EB49D(Ped ped)
 	{
-		auto retval = (bool)PED::_0xF9331B3A314EB49D(ped);
-		return retval;
+		auto retval = PED::_0xF9331B3A314EB49D(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0xE735A7DA22E88359(Any p0)
@@ -2794,14 +2790,14 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xCA95C156C14B2054(p0, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_FACIAL_IDLE_ANIM_OVERRIDE(Ped PedIndex, sol::stack_object pOverrideIdleClipName, sol::stack_object pOverrideIdleClipDictName)
+	static void LUA_NATIVE_PED_SET_FACIAL_IDLE_ANIM_OVERRIDE(Ped ped, sol::stack_object animName, sol::stack_object animDict)
 	{
-		PED::SET_FACIAL_IDLE_ANIM_OVERRIDE(PedIndex, pOverrideIdleClipName.is<const char*>() ? pOverrideIdleClipName.as<const char*>() : nullptr, pOverrideIdleClipDictName.is<const char*>() ? pOverrideIdleClipDictName.as<const char*>() : nullptr);
+		PED::SET_FACIAL_IDLE_ANIM_OVERRIDE(ped, animName.is<const char*>() ? animName.as<const char*>() : nullptr, animDict.is<const char*>() ? animDict.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PED_CLEAR_FACIAL_IDLE_ANIM_OVERRIDE(Ped PedIndex)
+	static void LUA_NATIVE_PED_CLEAR_FACIAL_IDLE_ANIM_OVERRIDE(Ped ped)
 	{
-		PED::CLEAR_FACIAL_IDLE_ANIM_OVERRIDE(PedIndex);
+		PED::CLEAR_FACIAL_IDLE_ANIM_OVERRIDE(ped);
 	}
 
 	static void LUA_NATIVE_PED__REQUEST_PED_FACIAL_MOOD_THIS_FRAME(Ped ped, Hash mood, int p2)
@@ -2809,14 +2805,14 @@ namespace Terminus::LuaJIT::Natives
 		PED::_REQUEST_PED_FACIAL_MOOD_THIS_FRAME(ped, mood, p2);
 	}
 
-	static void LUA_NATIVE_PED__0xD2F0FE8805D91647(Any p0, Any p1)
+	static void LUA_NATIVE_PED__PLAY_FACIAL_ANIM(Ped ped, Hash facialAnim)
 	{
-		PED::_0xD2F0FE8805D91647(p0, p1);
+		PED::_PLAY_FACIAL_ANIM(ped, facialAnim);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_PLAY_GESTURE_ANIMS(Ped PedIndex, bool p1, Any p2)
+	static void LUA_NATIVE_PED_SET_PED_CAN_PLAY_GESTURE_ANIMS(Ped ped, Any p1, Any p2)
 	{
-		PED::SET_PED_CAN_PLAY_GESTURE_ANIMS(PedIndex, p1, p2);
+		PED::SET_PED_CAN_PLAY_GESTURE_ANIMS(ped, p1, p2);
 	}
 
 	static void LUA_NATIVE_PED__0x7EDB3C766B0D073F(Ped ped)
@@ -2824,14 +2820,14 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x7EDB3C766B0D073F(ped);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_PLAY_AMBIENT_ANIMS(Ped PedIndex, bool bAlllowAmbientAnims)
+	static void LUA_NATIVE_PED_SET_PED_CAN_PLAY_AMBIENT_ANIMS(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(PedIndex, bAlllowAmbientAnims);
+		PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(Ped PedIndex, bool bAlllowAmbientAnims)
+	static void LUA_NATIVE_PED_SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(PedIndex, bAlllowAmbientAnims);
+		PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(ped, toggle);
 	}
 
 	static void LUA_NATIVE_PED__0x4F63433CE3C08230(Ped ped, bool p1)
@@ -2839,9 +2835,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x4F63433CE3C08230(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_ARM_IK(Ped PedIndex, bool bEnableIK)
+	static void LUA_NATIVE_PED_SET_PED_CAN_ARM_IK(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_ARM_IK(PedIndex, bEnableIK);
+		PED::SET_PED_CAN_ARM_IK(ped, toggle);
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_CAN_UNK_BODYPART_IK(Ped ped, bool toggle)
@@ -2849,46 +2845,46 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_CAN_UNK_BODYPART_IK(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_HEAD_IK(Ped PedIndex, bool bEnableIK)
+	static void LUA_NATIVE_PED_SET_PED_CAN_HEAD_IK(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_HEAD_IK(PedIndex, bEnableIK);
+		PED::SET_PED_CAN_HEAD_IK(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_LEG_IK(Ped PedIndex, bool bEnableIK)
+	static void LUA_NATIVE_PED_SET_PED_CAN_LEG_IK(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_LEG_IK(PedIndex, bEnableIK);
+		PED::SET_PED_CAN_LEG_IK(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_TORSO_IK(Ped PedIndex, bool bEnableIK)
+	static void LUA_NATIVE_PED_SET_PED_CAN_TORSO_IK(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_TORSO_IK(PedIndex, bEnableIK);
+		PED::SET_PED_CAN_TORSO_IK(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_TORSO_REACT_IK(Ped PedIndex, bool bEnableIK)
+	static void LUA_NATIVE_PED_SET_PED_CAN_TORSO_REACT_IK(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_TORSO_REACT_IK(PedIndex, bEnableIK);
+		PED::SET_PED_CAN_TORSO_REACT_IK(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_TORSO_VEHICLE_IK(Ped PedIndex, bool bEnableIK)
+	static void LUA_NATIVE_PED_SET_PED_CAN_TORSO_VEHICLE_IK(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_TORSO_VEHICLE_IK(PedIndex, bEnableIK);
+		PED::SET_PED_CAN_TORSO_VEHICLE_IK(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_USE_AUTO_CONVERSATION_LOOKAT(Ped PedIndex, bool bAllowAutoConversationLookAts)
+	static void LUA_NATIVE_PED_SET_PED_CAN_USE_AUTO_CONVERSATION_LOOKAT(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_USE_AUTO_CONVERSATION_LOOKAT(PedIndex, bAllowAutoConversationLookAts);
+		PED::SET_PED_CAN_USE_AUTO_CONVERSATION_LOOKAT(ped, toggle);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_HEADTRACKING_PED(Ped FirstPedIndex, Ped SecondPedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_HEADTRACKING_PED(Ped ped1, Ped ped2)
 	{
-		auto retval = (bool)PED::IS_PED_HEADTRACKING_PED(FirstPedIndex, SecondPedIndex);
-		return retval;
+		auto retval = PED::IS_PED_HEADTRACKING_PED(ped1, ped2);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_HEADTRACKING_ENTITY(Ped PedIndex, Entity EntityIndex)
+	static bool LUA_NATIVE_PED_IS_PED_HEADTRACKING_ENTITY(Ped ped, Entity entity)
 	{
-		auto retval = (bool)PED::IS_PED_HEADTRACKING_ENTITY(PedIndex, EntityIndex);
-		return retval;
+		auto retval = PED::IS_PED_HEADTRACKING_ENTITY(ped, entity);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__DISABLE_AMBIENT_LOOK_AT_REQUESTS(Any p0, Any p1)
@@ -2906,9 +2902,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xCD9E5F94A2F38683(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CLOTH_PIN_FRAMES(Ped PedIndex, int pinFrames)
+	static void LUA_NATIVE_PED_SET_PED_CLOTH_PIN_FRAMES(Ped ped, bool p1)
 	{
-		PED::SET_PED_CLOTH_PIN_FRAMES(PedIndex, pinFrames);
+		PED::SET_PED_CLOTH_PIN_FRAMES(ped, p1);
 	}
 
 	static void LUA_NATIVE_PED__0x1D4636C90BBEFACB(Ped ped, int p1)
@@ -2931,26 +2927,26 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x8101BA1C0B462412(ped, ropeId);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CONFIG_FLAG(Ped PedIndex, int ConfigFlag, bool bTrue)
+	static void LUA_NATIVE_PED_SET_PED_CONFIG_FLAG(Ped ped, int flagId, bool value)
 	{
-		PED::SET_PED_CONFIG_FLAG(PedIndex, ConfigFlag, bTrue);
+		PED::SET_PED_CONFIG_FLAG(ped, flagId, value);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_RESET_FLAG(Ped PedIndex, int ResetFlag, bool bTrue)
+	static void LUA_NATIVE_PED_SET_PED_RESET_FLAG(Ped ped, int flagId, bool doReset)
 	{
-		PED::SET_PED_RESET_FLAG(PedIndex, ResetFlag, bTrue);
+		PED::SET_PED_RESET_FLAG(ped, flagId, doReset);
 	}
 
-	static bool LUA_NATIVE_PED_GET_PED_CONFIG_FLAG(Ped PedIndex, int ConfigFlag, bool DoDeadCheck)
+	static bool LUA_NATIVE_PED_GET_PED_CONFIG_FLAG(Ped ped, int flagId, bool p2)
 	{
-		auto retval = (bool)PED::GET_PED_CONFIG_FLAG(PedIndex, ConfigFlag, DoDeadCheck);
-		return retval;
+		auto retval = PED::GET_PED_CONFIG_FLAG(ped, flagId, p2);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_GET_PED_RESET_FLAG(Ped PedIndex, int ResetFlag)
+	static bool LUA_NATIVE_PED_GET_PED_RESET_FLAG(Ped ped, int flagId)
 	{
-		auto retval = (bool)PED::GET_PED_RESET_FLAG(PedIndex, ResetFlag);
-		return retval;
+		auto retval = PED::GET_PED_RESET_FLAG(ped, flagId);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0xC6981AFF6D2A71C2(Any p0)
@@ -2963,17 +2959,17 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xE0FE107AB174D64A(p0, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_GROUP_MEMBER_PASSENGER_INDEX(Ped PedIndex, int seat)
+	static void LUA_NATIVE_PED_SET_PED_GROUP_MEMBER_PASSENGER_INDEX(Ped ped, int index)
 	{
-		PED::SET_PED_GROUP_MEMBER_PASSENGER_INDEX(PedIndex, seat);
+		PED::SET_PED_GROUP_MEMBER_PASSENGER_INDEX(ped, index);
 	}
 
-	static std::tuple<bool, Entity> LUA_NATIVE_PED_IS_PED_EVASIVE_DIVING(Ped PedIndex, Entity EntityDivingFromIndex)
+	static std::tuple<bool, Entity> LUA_NATIVE_PED_IS_PED_EVASIVE_DIVING(Ped ped, Entity evadingEntity)
 	{
-		std::tuple<bool, Entity> return_values;
-		std::get<0>(return_values) = (bool)PED::IS_PED_EVASIVE_DIVING(PedIndex, &EntityDivingFromIndex);
-		std::get<1>(return_values) = EntityDivingFromIndex;
-
+		auto retval = PED::IS_PED_EVASIVE_DIVING(ped, &evadingEntity);
+		std::tuple<bool, Entity> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = evadingEntity;
 		return return_values;
 	}
 
@@ -2985,19 +2981,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_THIS_MODEL_A_HORSE(Hash model)
 	{
-		auto retval = (bool)PED::_IS_THIS_MODEL_A_HORSE(model);
-		return retval;
+		auto retval = PED::_IS_THIS_MODEL_A_HORSE(model);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MODEL_IS_SUPPRESSED(Hash PedModelHashKey, bool bSurpressModel)
+	static void LUA_NATIVE_PED_SET_PED_MODEL_IS_SUPPRESSED(Hash model, bool toggle)
 	{
-		PED::SET_PED_MODEL_IS_SUPPRESSED(PedModelHashKey, bSurpressModel);
+		PED::SET_PED_MODEL_IS_SUPPRESSED(model, toggle);
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_MODEL_SUPPRESSED(Hash model)
 	{
-		auto retval = (bool)PED::_IS_PED_MODEL_SUPPRESSED(model);
-		return retval;
+		auto retval = PED::_IS_PED_MODEL_SUPPRESSED(model);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x7ABBD9E449E0DB00(Ped ped, bool p1)
@@ -3010,9 +3006,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_DISABLE_KICK_MOVE(ped, disable);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(Ped PedIndex, bool bAllow)
+	static void LUA_NATIVE_PED_SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(Ped ped, bool toggle)
 	{
-		PED::SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(PedIndex, bAllow);
+		PED::SET_PED_CAN_RAGDOLL_FROM_PLAYER_IMPACT(ped, toggle);
 	}
 
 	static void LUA_NATIVE_PED__0xE6CB36F43A95D75F(Any p0)
@@ -3020,15 +3016,15 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xE6CB36F43A95D75F(p0);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_LEG_IK_MODE(Ped PedIndex, int nLegIkMode)
+	static void LUA_NATIVE_PED_SET_PED_LEG_IK_MODE(Ped ped, int mode)
 	{
-		PED::SET_PED_LEG_IK_MODE(PedIndex, nLegIkMode);
+		PED::SET_PED_LEG_IK_MODE(ped, mode);
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_IN_POINT(Ped ped, float x, float y, float z, float radius, bool p5)
 	{
-		auto retval = (bool)PED::_IS_PED_IN_POINT(ped, x, y, z, radius, p5);
-		return retval;
+		auto retval = PED::_IS_PED_IN_POINT(ped, x, y, z, radius, p5);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_CAN_BE_LASSOED(Ped ped, bool toggle)
@@ -3036,47 +3032,47 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_CAN_BE_LASSOED(ped, toggle);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_COMBAT_MOVEMENT(Ped PedIndex, int PedCombatMoveType)
+	static void LUA_NATIVE_PED_SET_PED_COMBAT_MOVEMENT(Ped ped, int combatMovement)
 	{
-		PED::SET_PED_COMBAT_MOVEMENT(PedIndex, PedCombatMoveType);
+		PED::SET_PED_COMBAT_MOVEMENT(ped, combatMovement);
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_COMBAT_MOVEMENT(Ped PedIndex)
+	static int LUA_NATIVE_PED_GET_PED_COMBAT_MOVEMENT(Ped ped)
 	{
-		auto retval = PED::GET_PED_COMBAT_MOVEMENT(PedIndex);
+		auto retval = PED::GET_PED_COMBAT_MOVEMENT(ped);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED__0x815C0074A1BC0D93(Ped ped, int p1)
+	static void LUA_NATIVE_PED__SET_PED_COMBAT_SPEED(Ped ped, int speed)
 	{
-		PED::_0x815C0074A1BC0D93(ped, p1);
+		PED::_SET_PED_COMBAT_SPEED(ped, speed);
 	}
 
-	static int LUA_NATIVE_PED__0xFFDE295662405B25(Ped ped)
+	static int LUA_NATIVE_PED__GET_PED_COMBAT_SPEED(Ped ped)
 	{
-		auto retval = PED::_0xFFDE295662405B25(ped);
+		auto retval = PED::_GET_PED_COMBAT_SPEED(ped);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_COMBAT_ABILITY(Ped PedIndex, int PedCombatAbilityType)
+	static void LUA_NATIVE_PED_SET_PED_COMBAT_ABILITY(Ped ped, int abilityLevel)
 	{
-		PED::SET_PED_COMBAT_ABILITY(PedIndex, PedCombatAbilityType);
+		PED::SET_PED_COMBAT_ABILITY(ped, abilityLevel);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_COMBAT_RANGE(Ped PedIndex, int CombatRange)
+	static void LUA_NATIVE_PED_SET_PED_COMBAT_RANGE(Ped ped, int range)
 	{
-		PED::SET_PED_COMBAT_RANGE(PedIndex, CombatRange);
+		PED::SET_PED_COMBAT_RANGE(ped, range);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_COMBAT_ATTRIBUTES(Ped PedIndex, int CombatAttribute, bool bActiveSkill)
+	static void LUA_NATIVE_PED_SET_PED_COMBAT_ATTRIBUTES(Ped ped, int attributeIndex, bool enabled)
 	{
-		PED::SET_PED_COMBAT_ATTRIBUTES(PedIndex, CombatAttribute, bActiveSkill);
+		PED::SET_PED_COMBAT_ATTRIBUTES(ped, attributeIndex, enabled);
 	}
 
 	static bool LUA_NATIVE_PED__GET_PED_COMBAT_ATTRIBUTE(Ped ped, int attributeIndex)
 	{
-		auto retval = (bool)PED::_GET_PED_COMBAT_ATTRIBUTE(ped, attributeIndex);
-		return retval;
+		auto retval = PED::_GET_PED_COMBAT_ATTRIBUTE(ped, attributeIndex);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_COMBAT_ATTRIBUTE_HASH(Ped ped, Hash p1)
@@ -3084,9 +3080,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_COMBAT_ATTRIBUTE_HASH(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_TARGET_LOSS_RESPONSE(Ped PedIndex, int TargetLossResponse)
+	static void LUA_NATIVE_PED_SET_PED_TARGET_LOSS_RESPONSE(Ped ped, int responseType)
 	{
-		PED::SET_PED_TARGET_LOSS_RESPONSE(PedIndex, TargetLossResponse);
+		PED::SET_PED_TARGET_LOSS_RESPONSE(ped, responseType);
 	}
 
 	static void LUA_NATIVE_PED__0x0A4618FFD517E24D(Any p0, Any p1)
@@ -3126,8 +3122,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0x5BF0B9D9A8E227A0(Ped ped)
 	{
-		auto retval = (bool)PED::_0x5BF0B9D9A8E227A0(ped);
-		return retval;
+		auto retval = PED::_0x5BF0B9D9A8E227A0(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x642720D8D69328B6(Ped ped, Hash p1)
@@ -3135,16 +3131,16 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x642720D8D69328B6(ped, p1);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_PERFORMING_MELEE_ACTION(Ped PedIndex, int p1, Hash p2)
+	static bool LUA_NATIVE_PED_IS_PED_PERFORMING_MELEE_ACTION(Ped ped, int p1, Hash p2)
 	{
-		auto retval = (bool)PED::IS_PED_PERFORMING_MELEE_ACTION(PedIndex, p1, p2);
-		return retval;
+		auto retval = PED::IS_PED_PERFORMING_MELEE_ACTION(ped, p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x99DF2639DA76C1DC(Ped ped1, Ped ped2, int p2)
 	{
-		auto retval = (bool)PED::_0x99DF2639DA76C1DC(ped1, ped2, p2);
-		return retval;
+		auto retval = PED::_0x99DF2639DA76C1DC(ped1, ped2, p2);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED__GET_PED_MELEE_ACTION_PHASE(Ped ped)
@@ -3153,15 +3149,15 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_BEING_STEALTH_KILLED(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_BEING_STEALTH_KILLED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_BEING_STEALTH_KILLED(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_BEING_STEALTH_KILLED(ped);
+		return (bool)retval;
 	}
 
-	static Ped LUA_NATIVE_PED_GET_MELEE_TARGET_FOR_PED(Ped PedIndex)
+	static Ped LUA_NATIVE_PED_GET_MELEE_TARGET_FOR_PED(Ped ped)
 	{
-		auto retval = PED::GET_MELEE_TARGET_FOR_PED(PedIndex);
+		auto retval = PED::GET_MELEE_TARGET_FOR_PED(ped);
 		return retval;
 	}
 
@@ -3191,10 +3187,10 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x9D8DFE2DE9CB4DFC(ped);
 	}
 
-	static Any LUA_NATIVE_PED__0xC48AF420371C7407(Ped ped, Hash grapple)
+	static bool LUA_NATIVE_PED__SET_PED_MELEE_ACTION(Ped ped, Hash actionHash)
 	{
-		auto retval = PED::_0xC48AF420371C7407(ped, grapple);
-		return retval;
+		auto retval = PED::_SET_PED_MELEE_ACTION(ped, actionHash);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PED__0x5EFA8A3D8A60D662(Any p0, Any p1)
@@ -3241,8 +3237,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_PED_ACTION_DISABLE_FLAG_ENABLED(Ped ped, int actionDisableFlag)
 	{
-		auto retval = (bool)PED::_IS_PED_ACTION_DISABLE_FLAG_ENABLED(ped, actionDisableFlag);
-		return retval;
+		auto retval = PED::_IS_PED_ACTION_DISABLE_FLAG_ENABLED(ped, actionDisableFlag);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_TARGET_ACTION_DISABLE_FLAG(Ped ped, int actionDisableFlag)
@@ -3257,8 +3253,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_PED_TARGET_ACTION_DISABLE_FLAG_ENABLED(Ped ped, int actionDisableFlag)
 	{
-		auto retval = (bool)PED::_IS_PED_TARGET_ACTION_DISABLE_FLAG_ENABLED(ped, actionDisableFlag);
-		return retval;
+		auto retval = PED::_IS_PED_TARGET_ACTION_DISABLE_FLAG_ENABLED(ped, actionDisableFlag);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x57F35552E771BE9D(Ped ped, int p1)
@@ -3273,8 +3269,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0x0D3B1568917EBDA0(Ped ped, int p1)
 	{
-		auto retval = (bool)PED::_0x0D3B1568917EBDA0(ped, p1);
-		return retval;
+		auto retval = PED::_0x0D3B1568917EBDA0(ped, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x29F3539189D3E277(Any p0, Any p1)
@@ -3305,20 +3301,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0x12EB4E31F092C9B3(Ped ped)
 	{
-		auto retval = (bool)PED::_0x12EB4E31F092C9B3(ped);
-		return retval;
+		auto retval = PED::_0x12EB4E31F092C9B3(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_GET_PED_IS_GRAPPLING(Ped ped)
 	{
-		auto retval = (bool)PED::GET_PED_IS_GRAPPLING(ped);
-		return retval;
+		auto retval = PED::GET_PED_IS_GRAPPLING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_GET_PED_IS_BEING_GRAPPLED(Ped ped)
 	{
-		auto retval = (bool)PED::GET_PED_IS_BEING_GRAPPLED(ped);
-		return retval;
+		auto retval = PED::GET_PED_IS_BEING_GRAPPLED(ped);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_PED__GET_PED_GRAPPLER(Ped ped)
@@ -3382,26 +3378,26 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_GRAPPLE_ANIMATION(ped, grappleAnim);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_FLEE_ATTRIBUTES(Ped PedIndex, int FleeAttribute, bool bActiveSkill)
+	static void LUA_NATIVE_PED_SET_PED_FLEE_ATTRIBUTES(Ped ped, int attributeFlags, bool enable)
 	{
-		PED::SET_PED_FLEE_ATTRIBUTES(PedIndex, FleeAttribute, bActiveSkill);
+		PED::SET_PED_FLEE_ATTRIBUTES(ped, attributeFlags, enable);
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_COWERING(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_COWERING(ped);
-		return retval;
+		auto retval = PED::_IS_PED_COWERING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_ANY_PED_NEAR_POINT(float pointX, float pointY, float pointZ, float radius)
+	static bool LUA_NATIVE_PED_IS_ANY_PED_NEAR_POINT(float x, float y, float z, float radius)
 	{
-		auto retval = (bool)PED::IS_ANY_PED_NEAR_POINT(pointX, pointY, pointZ, radius);
-		return retval;
+		auto retval = PED::IS_ANY_PED_NEAR_POINT(x, y, z, radius);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_FORCE_PED_AI_AND_ANIMATION_UPDATE(Ped PedIndex, bool ForceAIPreCameraUpdate, bool ForceZeroTimestep)
+	static void LUA_NATIVE_PED_FORCE_PED_AI_AND_ANIMATION_UPDATE(Ped ped, bool p1, bool p2)
 	{
-		PED::FORCE_PED_AI_AND_ANIMATION_UPDATE(PedIndex, ForceAIPreCameraUpdate, ForceZeroTimestep);
+		PED::FORCE_PED_AI_AND_ANIMATION_UPDATE(ped, p1, p2);
 	}
 
 	static void LUA_NATIVE_PED__0xC2722B252C79E641(Ped ped, Any p1, Any p2, bool p3)
@@ -3411,14 +3407,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_PED_DOING_SCENARIO_TRANSITION(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_DOING_SCENARIO_TRANSITION(ped);
-		return retval;
+		auto retval = PED::_IS_PED_DOING_SCENARIO_TRANSITION(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x2DC0E8DCBD3546E9(Ped ped)
 	{
-		auto retval = (bool)PED::_0x2DC0E8DCBD3546E9(ped);
-		return retval;
+		auto retval = PED::_0x2DC0E8DCBD3546E9(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__ADD_SCENARIO_TRANSITION(Ped ped)
@@ -3433,14 +3429,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_IS_PED_COMMAND_HASH_PRESENT(Ped ped, Hash commandHash)
 	{
-		auto retval = (bool)PED::_GET_IS_PED_COMMAND_HASH_PRESENT(ped, commandHash);
-		return retval;
+		auto retval = PED::_GET_IS_PED_COMMAND_HASH_PRESENT(ped, commandHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_HEADING_TOWARDS_POSITION(Ped iPedIndex, float vPointX, float vPointY, float vPointZ, float fDegreesDelta)
+	static bool LUA_NATIVE_PED_IS_PED_HEADING_TOWARDS_POSITION(Ped ped, float x, float y, float z, float p4)
 	{
-		auto retval = (bool)PED::IS_PED_HEADING_TOWARDS_POSITION(iPedIndex, vPointX, vPointY, vPointZ, fDegreesDelta);
-		return retval;
+		auto retval = PED::IS_PED_HEADING_TOWARDS_POSITION(ped, x, y, z, p4);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x600BBDD29820370C(Ped ped)
@@ -3458,14 +3454,14 @@ namespace Terminus::LuaJIT::Natives
 		PED::RELEASE_PED_VISIBILITY_TRACKING(ped);
 	}
 
-	static void LUA_NATIVE_PED_REQUEST_PED_VEHICLE_VISIBILITY_TRACKING(Ped ped, bool trackvehicle)
+	static void LUA_NATIVE_PED_REQUEST_PED_VEHICLE_VISIBILITY_TRACKING(Ped ped, bool p1)
 	{
-		PED::REQUEST_PED_VEHICLE_VISIBILITY_TRACKING(ped, trackvehicle);
+		PED::REQUEST_PED_VEHICLE_VISIBILITY_TRACKING(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED_REQUEST_PED_USE_SMALL_BBOX_VISIBILITY_TRACKING(Ped ped, bool useSmallBox)
+	static void LUA_NATIVE_PED_REQUEST_PED_USE_SMALL_BBOX_VISIBILITY_TRACKING(Ped ped, bool p1)
 	{
-		PED::REQUEST_PED_USE_SMALL_BBOX_VISIBILITY_TRACKING(ped, useSmallBox);
+		PED::REQUEST_PED_USE_SMALL_BBOX_VISIBILITY_TRACKING(ped, p1);
 	}
 
 	static int LUA_NATIVE_PED_GET_TRACKED_PED_PIXELCOUNT(Ped ped)
@@ -3476,43 +3472,43 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_IS_TRACKED_PED_VISIBLE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_TRACKED_PED_VISIBLE(ped);
-		return retval;
+		auto retval = PED::IS_TRACKED_PED_VISIBLE(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_TRACKED_PED_VISIBILITY_PERCENTAGE_NOT_LESS_THAN(Ped ped, float percent)
 	{
-		auto retval = (bool)PED::_IS_TRACKED_PED_VISIBILITY_PERCENTAGE_NOT_LESS_THAN(ped, percent);
-		return retval;
+		auto retval = PED::_IS_TRACKED_PED_VISIBILITY_PERCENTAGE_NOT_LESS_THAN(ped, percent);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_VISIBILITY_TRACKED(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_VISIBILITY_TRACKED(ped);
-		return retval;
+		auto retval = PED::_IS_PED_VISIBILITY_TRACKED(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_CAN_PED_BE_MOUNTED(Ped ped)
 	{
-		auto retval = (bool)PED::CAN_PED_BE_MOUNTED(ped);
-		return retval;
+		auto retval = PED::CAN_PED_BE_MOUNTED(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_META_PED_FISH(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_META_PED_FISH(ped);
-		return retval;
+		auto retval = PED::_IS_META_PED_FISH(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_EVENT_IN_QUEUE(Ped ped, Hash eventType)
 	{
-		auto retval = (bool)PED::IS_EVENT_IN_QUEUE(ped, eventType);
-		return retval;
+		auto retval = PED::IS_EVENT_IN_QUEUE(ped, eventType);
+		return (bool)retval;
 	}
 
-	static int LUA_NATIVE_PED_CAN_PED_SEE_ENTITY(Ped ped, Entity targetEntity, bool p2, bool p3)
+	static int LUA_NATIVE_PED_CAN_PED_SEE_ENTITY(Ped ped, Entity targetEntity, bool p2, bool doFoliageCheck)
 	{
-		auto retval = PED::CAN_PED_SEE_ENTITY(ped, targetEntity, p2, p3);
+		auto retval = PED::CAN_PED_SEE_ENTITY(ped, targetEntity, p2, doFoliageCheck);
 		return retval;
 	}
 
@@ -3522,21 +3518,21 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static float LUA_NATIVE_PED__0x0EA9EACBA3B01601(Ped ped1, Ped ped2, bool p2)
+	static bool LUA_NATIVE_PED__CAN_PED_HEAR_TARGET_PED(Ped source, Ped listener, bool includeNoiseBoost)
 	{
-		auto retval = PED::_0x0EA9EACBA3B01601(ped1, ped2, p2);
+		auto retval = PED::_CAN_PED_HEAR_TARGET_PED(source, listener, includeNoiseBoost);
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_PED_GET_PED_BONE_INDEX(Ped ped, int boneId)
+	{
+		auto retval = PED::GET_PED_BONE_INDEX(ped, boneId);
 		return retval;
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_BONE_INDEX(Ped iPedIndex, int boneTag)
+	static int LUA_NATIVE_PED__GET_PED_RAGDOLL_BONE_INDEX(Ped ped, int boneId)
 	{
-		auto retval = PED::GET_PED_BONE_INDEX(iPedIndex, boneTag);
-		return retval;
-	}
-
-	static int LUA_NATIVE_PED__0xC5303F460A40D21D(Ped ped, int p1)
-	{
-		auto retval = PED::_0xC5303F460A40D21D(ped, p1);
+		auto retval = PED::_GET_PED_RAGDOLL_BONE_INDEX(ped, boneId);
 		return retval;
 	}
 
@@ -3565,9 +3561,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PED_DIRT_CLEANED(ped, p1, p2, p3, p4);
 	}
 
-	static Any LUA_NATIVE_PED__0x0105FEE8F9091255(Any p0, Any p1)
+	static float LUA_NATIVE_PED__GET_PED_DIRT_LEVEL(Ped ped, bool useCompositeLayer)
 	{
-		auto retval = PED::_0x0105FEE8F9091255(p0, p1);
+		auto retval = PED::_GET_PED_DIRT_LEVEL(ped, useCompositeLayer);
 		return retval;
 	}
 
@@ -3623,10 +3619,10 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xA2116C1E4ED85C24(ped, inverted);
 	}
 
-	static bool LUA_NATIVE_PED_FORCE_PED_MOTION_STATE(Ped PedIndex, Hash state, bool shouldRestart, int exitstate, bool ForceAIPreCameraUpdate)
+	static bool LUA_NATIVE_PED_FORCE_PED_MOTION_STATE(Ped ped, Hash motionStateHash, bool p2, int p3, bool p4)
 	{
-		auto retval = (bool)PED::FORCE_PED_MOTION_STATE(PedIndex, state, shouldRestart, exitstate, ForceAIPreCameraUpdate);
-		return retval;
+		auto retval = PED::FORCE_PED_MOTION_STATE(ped, motionStateHash, p2, p3, p4);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x75D3333409CD33CE(Any p0, Any p1, Any p2)
@@ -3634,24 +3630,24 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x75D3333409CD33CE(p0, p1, p2);
 	}
 
-	static std::tuple<bool, float, float> LUA_NATIVE_PED_GET_PED_CURRENT_MOVE_BLEND_RATIO(Ped PedIndex, float MbrXOut, float MbrYOut)
+	static std::tuple<bool, float, float> LUA_NATIVE_PED_GET_PED_CURRENT_MOVE_BLEND_RATIO(Ped ped, float speedX, float speedY)
 	{
-		std::tuple<bool, float, float> return_values;
-		std::get<0>(return_values) = (bool)PED::GET_PED_CURRENT_MOVE_BLEND_RATIO(PedIndex, &MbrXOut, &MbrYOut);
-		std::get<1>(return_values) = MbrXOut;
-		std::get<2>(return_values) = MbrYOut;
-
+		auto retval = PED::GET_PED_CURRENT_MOVE_BLEND_RATIO(ped, &speedX, &speedY);
+		std::tuple<bool, float, float> return_values{};
+		std::get<0>(return_values) = (bool)retval;
+		std::get<1>(return_values) = speedX;
+		std::get<2>(return_values) = speedY;
 		return return_values;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MAX_MOVE_BLEND_RATIO(Ped PedIndex, float MoveBlendRatio)
+	static void LUA_NATIVE_PED_SET_PED_MAX_MOVE_BLEND_RATIO(Ped ped, float value)
 	{
-		PED::SET_PED_MAX_MOVE_BLEND_RATIO(PedIndex, MoveBlendRatio);
+		PED::SET_PED_MAX_MOVE_BLEND_RATIO(ped, value);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MIN_MOVE_BLEND_RATIO(Ped PedIndex, float MoveBlendRatio)
+	static void LUA_NATIVE_PED_SET_PED_MIN_MOVE_BLEND_RATIO(Ped ped, float value)
 	{
-		PED::SET_PED_MIN_MOVE_BLEND_RATIO(PedIndex, MoveBlendRatio);
+		PED::SET_PED_MIN_MOVE_BLEND_RATIO(ped, value);
 	}
 
 	static void LUA_NATIVE_PED__0xBC1DC48270468444(Any p0)
@@ -3659,15 +3655,15 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xBC1DC48270468444(p0);
 	}
 
-	static float LUA_NATIVE_PED__0x46BF2A810679D6E6(Ped ped, float maxMoveBlendRatio)
+	static float LUA_NATIVE_PED__COMPUTE_PED_MOVE_BLEND_RATIO_FOR_MAX_SPEED(Ped ped, float maxMoveBlendRatio)
 	{
-		auto retval = PED::_0x46BF2A810679D6E6(ped, maxMoveBlendRatio);
+		auto retval = PED::_COMPUTE_PED_MOVE_BLEND_RATIO_FOR_MAX_SPEED(ped, maxMoveBlendRatio);
 		return retval;
 	}
 
-	static float LUA_NATIVE_PED__0xCA95924C893A0C91(Ped ped, float p1)
+	static float LUA_NATIVE_PED__COMPUTE_SPEED_FOR_PED_MOVE_BLEND_RATIO(Ped ped, float speed)
 	{
-		auto retval = PED::_0xCA95924C893A0C91(ped, p1);
+		auto retval = PED::_COMPUTE_SPEED_FOR_PED_MOVE_BLEND_RATIO(ped, speed);
 		return retval;
 	}
 
@@ -3681,9 +3677,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x413697EC260AABBF(p0, p1, p2);
 	}
 
-	static void LUA_NATIVE_PED__0xCAC43D060099EA72(Ped ped)
+	static void LUA_NATIVE_PED__HIDE_PED_REINS(Ped ped)
 	{
-		PED::_0xCAC43D060099EA72(ped);
+		PED::_HIDE_PED_REINS(ped);
 	}
 
 	static void LUA_NATIVE_PED__0xC9151483CC06A414(Ped ped)
@@ -3708,30 +3704,27 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_MOVE_RATE_OVERRIDE(Ped PedIndex, float DesiredRate)
+	static void LUA_NATIVE_PED_SET_PED_MOVE_RATE_OVERRIDE(Ped ped, float value)
 	{
-		PED::SET_PED_MOVE_RATE_OVERRIDE(PedIndex, DesiredRate);
+		PED::SET_PED_MOVE_RATE_OVERRIDE(ped, value);
 	}
 
-	static std::tuple<int, Vehicle> LUA_NATIVE_PED_GET_PED_NEARBY_VEHICLES(Ped PedIndex, Vehicle array)
+	static int LUA_NATIVE_PED_GET_PED_NEARBY_VEHICLES(Ped ped, uintptr_t sizeAndVehs)
 	{
-		std::tuple<int, Vehicle> return_values;
-		std::get<0>(return_values) = PED::GET_PED_NEARBY_VEHICLES(PedIndex, &array);
-		std::get<1>(return_values) = array;
-
-		return return_values;
+		auto retval = PED::GET_PED_NEARBY_VEHICLES(ped, reinterpret_cast<void*>(sizeAndVehs));
+		return retval;
 	}
 
-	static int LUA_NATIVE_PED_GET_PED_NEARBY_PEDS(Ped PedIndex, uintptr_t array, int ExclusionPedType, int p3)
+	static int LUA_NATIVE_PED_GET_PED_NEARBY_PEDS(Ped ped, uintptr_t sizeAndPeds, int ignoredPedType, int p3)
 	{
-		auto retval = PED::GET_PED_NEARBY_PEDS(PedIndex, (Any*)array, ExclusionPedType, p3);
+		auto retval = PED::GET_PED_NEARBY_PEDS(ped, reinterpret_cast<void*>(sizeAndPeds), ignoredPedType, p3);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_READY_TO_RENDER(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_READY_TO_RENDER(ped);
-		return retval;
+		auto retval = PED::IS_PED_READY_TO_RENDER(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x6A489892E813951A(Any p0)
@@ -3739,26 +3732,26 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x6A489892E813951A(p0);
 	}
 
-	static bool LUA_NATIVE_PED_IS_PED_USING_ACTION_MODE(Ped PedIndex)
+	static bool LUA_NATIVE_PED_IS_PED_USING_ACTION_MODE(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_USING_ACTION_MODE(PedIndex);
-		return retval;
+		auto retval = PED::IS_PED_USING_ACTION_MODE(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_USING_ACTION_MODE_2(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_USING_ACTION_MODE_2(ped);
-		return retval;
+		auto retval = PED::_IS_PED_USING_ACTION_MODE_2(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_USING_ACTION_MODE(Ped PedIndex, bool UsingActionMode, int ActionModeTime, sol::stack_object ActionModeName)
+	static void LUA_NATIVE_PED_SET_PED_USING_ACTION_MODE(Ped ped, bool bActionModeEnabled, int p2, sol::stack_object action)
 	{
-		PED::SET_PED_USING_ACTION_MODE(PedIndex, UsingActionMode, ActionModeTime, ActionModeName.is<const char*>() ? ActionModeName.as<const char*>() : nullptr);
+		PED::SET_PED_USING_ACTION_MODE(ped, bActionModeEnabled, p2, action.is<const char*>() ? action.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_CAPSULE(Ped PedIndex, float Radius)
+	static void LUA_NATIVE_PED_SET_PED_CAPSULE(Ped ped, float value)
 	{
-		PED::SET_PED_CAPSULE(PedIndex, Radius);
+		PED::SET_PED_CAPSULE(ped, value);
 	}
 
 	static Ped LUA_NATIVE_PED__GET_RIDER_OF_MOUNT(Ped mount, bool p1)
@@ -3767,14 +3760,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED_SPAWNPOINTS_START_SEARCH(float vSearchOriginX, float vSearchOriginY, float vSearchOriginZ, float fSearchRadius, float fMaxDistZ, int iFlags, float fMinimumSpacing, int iMaxSearchDurationMS, float p8)
+	static void LUA_NATIVE_PED_SPAWNPOINTS_START_SEARCH(float x, float y, float z, float width, float p4, int spawnpointsFlag, float p6, int duration, float p8)
 	{
-		PED::SPAWNPOINTS_START_SEARCH(vSearchOriginX, vSearchOriginY, vSearchOriginZ, fSearchRadius, fMaxDistZ, iFlags, fMinimumSpacing, iMaxSearchDurationMS, p8);
+		PED::SPAWNPOINTS_START_SEARCH(x, y, z, width, p4, spawnpointsFlag, p6, duration, p8);
 	}
 
-	static void LUA_NATIVE_PED_SPAWNPOINTS_START_SEARCH_IN_ANGLED_AREA(float vPoint1X, float vPoint1Y, float vPoint1Z, float vPoint2X, float vPoint2Y, float vPoint2Z, float fWidth, int iFlags, float fMinimumSpacing, int iMaxSearchDurationMS, float p10)
+	static void LUA_NATIVE_PED_SPAWNPOINTS_START_SEARCH_IN_ANGLED_AREA(float x1, float y1, float z1, float x2, float y2, float z2, float width, int spawnpointsFlag, float p8, int duration, float p10)
 	{
-		PED::SPAWNPOINTS_START_SEARCH_IN_ANGLED_AREA(vPoint1X, vPoint1Y, vPoint1Z, vPoint2X, vPoint2Y, vPoint2Z, fWidth, iFlags, fMinimumSpacing, iMaxSearchDurationMS, p10);
+		PED::SPAWNPOINTS_START_SEARCH_IN_ANGLED_AREA(x1, y1, z1, x2, y2, z2, width, spawnpointsFlag, p8, duration, p10);
 	}
 
 	static void LUA_NATIVE_PED__SPAWNPOINTS_START_SEARCH_WITH_VOLUME(Volume volume, int spawnpointsFlag, float p2, int duration, float p4)
@@ -3789,20 +3782,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_SPAWNPOINTS_IS_SEARCH_ACTIVE()
 	{
-		auto retval = (bool)PED::SPAWNPOINTS_IS_SEARCH_ACTIVE();
-		return retval;
+		auto retval = PED::SPAWNPOINTS_IS_SEARCH_ACTIVE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_SPAWNPOINTS_IS_SEARCH_COMPLETE()
 	{
-		auto retval = (bool)PED::SPAWNPOINTS_IS_SEARCH_COMPLETE();
-		return retval;
+		auto retval = PED::SPAWNPOINTS_IS_SEARCH_COMPLETE();
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_SPAWNPOINTS_IS_SEARCH_FAILED()
 	{
-		auto retval = (bool)PED::SPAWNPOINTS_IS_SEARCH_FAILED();
-		return retval;
+		auto retval = PED::SPAWNPOINTS_IS_SEARCH_FAILED();
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_PED_SPAWNPOINTS_GET_NUM_SEARCH_RESULTS()
@@ -3811,26 +3804,23 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static std::tuple<float, float, float> LUA_NATIVE_PED_SPAWNPOINTS_GET_SEARCH_RESULT(int iResultIndex, float fOut_X, float fOut_Y, float fOut_Z)
+	static std::tuple<float, float> LUA_NATIVE_PED_SPAWNPOINTS_GET_SEARCH_RESULT(int randomInt, float x, uintptr_t y, float z)
 	{
-		std::tuple<float, float, float> return_values;
-		PED::SPAWNPOINTS_GET_SEARCH_RESULT(iResultIndex, &fOut_X, &fOut_Y, &fOut_Z);
-		std::get<0>(return_values) = fOut_X;
-		std::get<1>(return_values) = fOut_Y;
-		std::get<2>(return_values) = fOut_Z;
-
+		PED::SPAWNPOINTS_GET_SEARCH_RESULT(randomInt, &x, reinterpret_cast<void*>(y), &z);
+		std::tuple<float, float> return_values{};
+		std::get<0>(return_values) = x;
+		std::get<1>(return_values) = z;
 		return return_values;
 	}
 
-	static int LUA_NATIVE_PED_SPAWNPOINTS_GET_SEARCH_RESULT_FLAGS(int iResultIndex, int iOut_Flags)
+	static void LUA_NATIVE_PED_SPAWNPOINTS_GET_SEARCH_RESULT_FLAGS(Any p0, uintptr_t p1)
 	{
-		PED::SPAWNPOINTS_GET_SEARCH_RESULT_FLAGS(iResultIndex, &iOut_Flags);
-		return iOut_Flags;
+		PED::SPAWNPOINTS_GET_SEARCH_RESULT_FLAGS(p0, reinterpret_cast<void*>(p1));
 	}
 
-	static void LUA_NATIVE_PED_SET_IK_TARGET(Ped PedIndex, int IKPart, Entity TargetEntityIndex, int TargetBone, float TargetOffsetX, float TargetOffsetY, float TargetOffsetZ, int Flags, int BlendInTimeMS, int BlendOutTimeMS)
+	static void LUA_NATIVE_PED_SET_IK_TARGET(Ped ped, int ikIndex, Entity entityLookAt, int boneLookAt, float offsetX, float offsetY, float offsetZ, Any p7, int blendInDuration, int blendOutDuration)
 	{
-		PED::SET_IK_TARGET(PedIndex, IKPart, TargetEntityIndex, TargetBone, TargetOffsetX, TargetOffsetY, TargetOffsetZ, Flags, BlendInTimeMS, BlendOutTimeMS);
+		PED::SET_IK_TARGET(ped, ikIndex, entityLookAt, boneLookAt, offsetX, offsetY, offsetZ, p7, blendInDuration, blendOutDuration);
 	}
 
 	static void LUA_NATIVE_PED__REQUEST_PED_EMOTIONAL_PRESET(Ped ped, sol::stack_object name)
@@ -3840,8 +3830,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__HAS_PED_EMOTIONAL_PRESET_LOADED(Ped ped, sol::stack_object name)
 	{
-		auto retval = (bool)PED::_HAS_PED_EMOTIONAL_PRESET_LOADED(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
-		return retval;
+		auto retval = PED::_HAS_PED_EMOTIONAL_PRESET_LOADED(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__REMOVE_PED_EMOTIONAL_PRESET(Ped ped, sol::stack_object name)
@@ -3856,8 +3846,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_HAS_MOTION_TYPE_ASSET_LOADED(Hash nameHash, Ped ped)
 	{
-		auto retval = (bool)PED::HAS_MOTION_TYPE_ASSET_LOADED(nameHash, ped);
-		return retval;
+		auto retval = PED::HAS_MOTION_TYPE_ASSET_LOADED(nameHash, ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__REMOVE_MOTION_TYPE_ASSET(Hash nameHash, Ped ped)
@@ -3867,19 +3857,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0x290B2E6CCDE532E1(Ped ped)
 	{
-		auto retval = (bool)PED::_0x290B2E6CCDE532E1(ped);
-		return retval;
+		auto retval = PED::_0x290B2E6CCDE532E1(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x0EEF7A81C17679DB(Ped ped)
 	{
-		auto retval = (bool)PED::_0x0EEF7A81C17679DB(ped);
-		return retval;
+		auto retval = PED::_0x0EEF7A81C17679DB(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_PED_LOD_MULTIPLIER(Ped PedIndex, float multiplier)
+	static void LUA_NATIVE_PED_SET_PED_LOD_MULTIPLIER(Ped ped, float multiplier)
 	{
-		PED::SET_PED_LOD_MULTIPLIER(PedIndex, multiplier);
+		PED::SET_PED_LOD_MULTIPLIER(ped, multiplier);
 	}
 
 	static float LUA_NATIVE_PED__GET_PED_LOD_MULTIPLIER(Ped ped)
@@ -3888,16 +3878,16 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_PED__0xA218D2BBCAA7388C(Any p0, Any p1)
+	static bool LUA_NATIVE_PED__0xA218D2BBCAA7388C(Ped ped, int p1)
 	{
-		auto retval = PED::_0xA218D2BBCAA7388C(p0, p1);
-		return retval;
+		auto retval = PED::_0xA218D2BBCAA7388C(ped, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_PED_IS_ANY_HOSTILE_PED_NEAR_POINT(Ped iPedIndex, float pointX, float pointY, float pointZ, float radius)
+	static bool LUA_NATIVE_PED_IS_ANY_HOSTILE_PED_NEAR_POINT(Ped ped, float x, float y, float z, float radius)
 	{
-		auto retval = (bool)PED::IS_ANY_HOSTILE_PED_NEAR_POINT(iPedIndex, pointX, pointY, pointZ, radius);
-		return retval;
+		auto retval = PED::IS_ANY_HOSTILE_PED_NEAR_POINT(ped, x, y, z, radius);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0xCBDE59C48F2B06F5(Any p0, Any p1, Any p2)
@@ -3910,51 +3900,51 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x6A190B94C2541A99(p0);
 	}
 
-	static bool LUA_NATIVE_PED_IS_TARGET_PED_IN_PERCEPTION_AREA(Ped PedIndex, Ped TargetPedIndex, float fFocusAngle, float fFocusDistance, float fPeripheralAngle, float fPeripheralDistance)
+	static bool LUA_NATIVE_PED_IS_TARGET_PED_IN_PERCEPTION_AREA(Ped ped, Ped targetPed, float p2, float customDistance, float p4, float p5)
 	{
-		auto retval = (bool)PED::IS_TARGET_PED_IN_PERCEPTION_AREA(PedIndex, TargetPedIndex, fFocusAngle, fFocusDistance, fPeripheralAngle, fPeripheralDistance);
-		return retval;
+		auto retval = PED::IS_TARGET_PED_IN_PERCEPTION_AREA(ped, targetPed, p2, customDistance, p4, p5);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED_SET_POP_CONTROL_SPHERE_THIS_FRAME(float centerX, float centerY, float centerZ, float pedRadius, float vehRadius)
+	static void LUA_NATIVE_PED_SET_POP_CONTROL_SPHERE_THIS_FRAME(Any p0, Any p1, Any p2, Any p3, Any p4)
 	{
-		PED::SET_POP_CONTROL_SPHERE_THIS_FRAME(centerX, centerY, centerZ, pedRadius, vehRadius);
+		PED::SET_POP_CONTROL_SPHERE_THIS_FRAME(p0, p1, p2, p3, p4);
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_HOGTIED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_HOGTIED(ped);
-		return retval;
+		auto retval = PED::IS_PED_HOGTIED(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_BEING_HOGTIED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_BEING_HOGTIED(ped);
-		return retval;
+		auto retval = PED::IS_PED_BEING_HOGTIED(ped);
+		return (bool)retval;
 	}
 
-	static Ped LUA_NATIVE_PED__0x3D9F958834AB9C30(Ped ped)
+	static Ped LUA_NATIVE_PED__GET_PED_WHO_HOGITIED_THIS_PED(Ped ped)
 	{
-		auto retval = PED::_0x3D9F958834AB9C30(ped);
+		auto retval = PED::_GET_PED_WHO_HOGITIED_THIS_PED(ped);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x913D04A5176F84C9(Ped ped)
 	{
-		auto retval = (bool)PED::_0x913D04A5176F84C9(ped);
-		return retval;
+		auto retval = PED::_0x913D04A5176F84C9(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_HOGTYING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_HOGTYING(ped);
-		return retval;
+		auto retval = PED::IS_PED_HOGTYING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__GET_PED_LASSO_HOGTIE_FLAG(Ped ped, int flagId)
 	{
-		auto retval = (bool)PED::_GET_PED_LASSO_HOGTIE_FLAG(ped, flagId);
-		return retval;
+		auto retval = PED::_GET_PED_LASSO_HOGTIE_FLAG(ped, flagId);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED_SET_PED_LASSO_HOGTIE_FLAG(Ped ped, int flagId, bool value)
@@ -3962,15 +3952,16 @@ namespace Terminus::LuaJIT::Natives
 		PED::SET_PED_LASSO_HOGTIE_FLAG(ped, flagId, value);
 	}
 
-	static int LUA_NATIVE_PED__0x4642182A298187D0(Ped ped, int p1, uintptr_t p2, int p3, int p4)
+	static int LUA_NATIVE_PED__REFRESH_CARRY_STATE_FOR_PED(Ped ped, int carryType, uintptr_t outEnts, int outEntsCount, int filterFlags)
 	{
-		auto retval = PED::_0x4642182A298187D0(ped, p1, (Any*)p2, p3, p4);
+		auto retval = PED::_REFRESH_CARRY_STATE_FOR_PED(ped, carryType, reinterpret_cast<void*>(outEnts), outEntsCount, filterFlags);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED__0x6B67320E0D57856A(Ped ped, uintptr_t p1, int p2, bool p3)
+	static Ped LUA_NATIVE_PED__REFRESH_CARRIED_PED_FOR_PED(Ped ped, Ped carriedPed, int p2, bool p3)
 	{
-		PED::_0x6B67320E0D57856A(ped, (Any*)p1, p2, p3);
+		PED::_REFRESH_CARRIED_PED_FOR_PED(ped, &carriedPed, p2, p3);
+		return carriedPed;
 	}
 
 	static Entity LUA_NATIVE_PED__GET_FIRST_ENTITY_PED_IS_CARRYING(Ped ped)
@@ -4002,10 +3993,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_PED_GET_CARRIED_ATTACHED_INFO_FOR_SLOT(Any p0, Any p1, Any p2, Any p3)
+	static bool LUA_NATIVE_PED_GET_CARRIED_ATTACHED_INFO_FOR_SLOT(uintptr_t outData, Ped ped, int carriableSlot, int p3)
 	{
-		auto retval = PED::GET_CARRIED_ATTACHED_INFO_FOR_SLOT(p0, p1, p2, p3);
-		return retval;
+		auto retval = PED::GET_CARRIED_ATTACHED_INFO_FOR_SLOT(reinterpret_cast<void*>(outData), ped, carriableSlot, p3);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED_DETACH_CARRIABLE_ENTITY(Entity entity, bool p1, bool p2)
@@ -4020,32 +4011,32 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_IS_PED_CARRYING_SOMETHING(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_CARRYING_SOMETHING(ped);
-		return retval;
+		auto retval = PED::IS_PED_CARRYING_SOMETHING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xB65927F861E7AE39(Ped ped, int p1)
 	{
-		auto retval = (bool)PED::_0xB65927F861E7AE39(ped, p1);
-		return retval;
+		auto retval = PED::_0xB65927F861E7AE39(ped, p1);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xA1FBAC56D38563E2(Volume volume)
 	{
-		auto retval = (bool)PED::_0xA1FBAC56D38563E2(volume);
-		return retval;
+		auto retval = PED::_0xA1FBAC56D38563E2(volume);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_PED__0x6F43C351A5D51E2F(Ped ped, uintptr_t p1)
+	static int LUA_NATIVE_PED__GET_CARRIED_PELT_SKINS(Ped mount, uintptr_t outData)
 	{
-		auto retval = PED::_0x6F43C351A5D51E2F(ped, (Any*)p1);
+		auto retval = PED::_GET_CARRIED_PELT_SKINS(mount, reinterpret_cast<void*>(outData));
 		return retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_LASSOED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_LASSOED(ped);
-		return retval;
+		auto retval = PED::IS_PED_LASSOED(ped);
+		return (bool)retval;
 	}
 
 	static Entity LUA_NATIVE_PED__GET_LASSOER_OF_PED(Ped ped)
@@ -4073,16 +4064,16 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_LOOTING_FLAG(Ped ped, int lootFlag)
 	{
-		auto retval = (bool)PED::_GET_LOOTING_FLAG(ped, lootFlag);
-		return retval;
+		auto retval = PED::_GET_LOOTING_FLAG(ped, lootFlag);
+		return (bool)retval;
 	}
 
 	static std::tuple<int, Ped> LUA_NATIVE_PED__REFRESH_LOOT_STATE_FOR_PED(Ped ped, int p1, Ped lootTarget, int p3, int p4)
 	{
-		std::tuple<int, Ped> return_values;
-		std::get<0>(return_values) = PED::_REFRESH_LOOT_STATE_FOR_PED(ped, p1, &lootTarget, p3, p4);
+		auto retval = PED::_REFRESH_LOOT_STATE_FOR_PED(ped, p1, &lootTarget, p3, p4);
+		std::tuple<int, Ped> return_values{};
+		std::get<0>(return_values) = retval;
 		std::get<1>(return_values) = lootTarget;
-
 		return return_values;
 	}
 
@@ -4100,8 +4091,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0x758F081DB204DDDE(Ped ped)
 	{
-		auto retval = (bool)PED::_0x758F081DB204DDDE(ped);
-		return retval;
+		auto retval = PED::_0x758F081DB204DDDE(ped);
+		return (bool)retval;
 	}
 
 	static Entity LUA_NATIVE_PED_GET_LOOTING_PICKUP_TARGET_ENTITY(Ped ped)
@@ -4123,26 +4114,26 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0xA4B6432E3880F2F9(Ped ped)
 	{
-		auto retval = (bool)PED::_0xA4B6432E3880F2F9(ped);
-		return retval;
+		auto retval = PED::_0xA4B6432E3880F2F9(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__ADD_PED_SUBSCRIBE_TO_LEGENDARY_BLIPS(Ped ped)
 	{
-		auto retval = (bool)PED::_ADD_PED_SUBSCRIBE_TO_LEGENDARY_BLIPS(ped);
-		return retval;
+		auto retval = PED::_ADD_PED_SUBSCRIBE_TO_LEGENDARY_BLIPS(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__REMOVE_PED_SUBSCRIBE_TO_LEGENDARY_BLIPS(Ped ped)
 	{
-		auto retval = (bool)PED::_REMOVE_PED_SUBSCRIBE_TO_LEGENDARY_BLIPS(ped);
-		return retval;
+		auto retval = PED::_REMOVE_PED_SUBSCRIBE_TO_LEGENDARY_BLIPS(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_INCAPACITATED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_INCAPACITATED(ped);
-		return retval;
+		auto retval = PED::IS_PED_INCAPACITATED(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_INCAPACITATION_MODIFIERS(Ped ped, bool canBeIncapacitated, int threshold, int bleedoutTime, int p4)
@@ -4152,8 +4143,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_PED_CAN_BE_INCAPACITATED_THIS_FRAME(Ped ped)
 	{
-		auto retval = (bool)PED::_GET_PED_CAN_BE_INCAPACITATED_THIS_FRAME(ped);
-		return retval;
+		auto retval = PED::_GET_PED_CAN_BE_INCAPACITATED_THIS_FRAME(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED_SET_PED_CAN_BE_INCAPACITATED(Ped ped, bool toggle)
@@ -4224,32 +4215,32 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED__0x633F83B301C87994(Any p0, Any p1)
+	static void LUA_NATIVE_PED__0x633F83B301C87994(Ped ped, int p1)
 	{
-		PED::_0x633F83B301C87994(p0, p1);
+		PED::_0x633F83B301C87994(ped, p1);
 	}
 
 	static bool LUA_NATIVE_PED__0x5203038FF8BAE577(Ped ped, int p1, int p2)
 	{
-		auto retval = (bool)PED::_0x5203038FF8BAE577(ped, p1, p2);
-		return retval;
+		auto retval = PED::_0x5203038FF8BAE577(ped, p1, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x7F090958AE95B61B(Ped ped, int p1)
 	{
-		auto retval = (bool)PED::_0x7F090958AE95B61B(ped, p1);
-		return retval;
+		auto retval = PED::_0x7F090958AE95B61B(ped, p1);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED__0xC494C76A34266E82(Ped ped, int p1)
+	static void LUA_NATIVE_PED__PED_SET_SIMPLE_PLAYER_MEMORY(Ped ped, int memoryType)
 	{
-		PED::_0xC494C76A34266E82(ped, p1);
+		PED::_PED_SET_SIMPLE_PLAYER_MEMORY(ped, memoryType);
 	}
 
-	static bool LUA_NATIVE_PED__0xC3995D396F1D97B6(Ped ped, int p1, int p2)
+	static bool LUA_NATIVE_PED__GET_PED_HAS_SIMPLE_PLAYER_MEMORY_CHANGED(Ped ped, int memoryType, int ms)
 	{
-		auto retval = (bool)PED::_0xC3995D396F1D97B6(ped, p1, p2);
-		return retval;
+		auto retval = PED::_GET_PED_HAS_SIMPLE_PLAYER_MEMORY_CHANGED(ped, memoryType, ms);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x15F4732C357B1D6D(Any p0, Any p1, Any p2)
@@ -4257,10 +4248,10 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x15F4732C357B1D6D(p0, p1, p2);
 	}
 
-	static bool LUA_NATIVE_PED__0x947E43F544B6AB34(Ped ped, Player player, int flag, int ms)
+	static bool LUA_NATIVE_PED__GET_PED_HAS_INTERACTED_WITH_PLAYER(Ped targetPed, Player player, int flag, int durationMs)
 	{
-		auto retval = (bool)PED::_0x947E43F544B6AB34(ped, player, flag, ms);
-		return retval;
+		auto retval = PED::_GET_PED_HAS_INTERACTED_WITH_PLAYER(targetPed, player, flag, durationMs);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PED__0x32417CB860A3BDC4(Any p0, Any p1)
@@ -4306,21 +4297,21 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static bool LUA_NATIVE_PED__0x1E017404784AA6A3(Ped ped, Hash p1)
+	static bool LUA_NATIVE_PED__PED_APPLY_SPEECH_RELATIONSHIP(Ped ped, Hash p1)
 	{
-		auto retval = (bool)PED::_0x1E017404784AA6A3(ped, p1);
-		return retval;
+		auto retval = PED::_PED_APPLY_SPEECH_RELATIONSHIP(ped, p1);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED__0x2B4CE170DE09F346(Ped ped, Hash p1)
+	static void LUA_NATIVE_PED__PED_REMOVE_SPEECH_RELATIONSHIP(Ped ped, Hash p1)
 	{
-		PED::_0x2B4CE170DE09F346(ped, p1);
+		PED::_PED_REMOVE_SPEECH_RELATIONSHIP(ped, p1);
 	}
 
-	static Any LUA_NATIVE_PED__0x7C8AA850617651D9(Any p0, Any p1)
+	static bool LUA_NATIVE_PED__GET_PED_SPEECH_RELATIONSHIP(Ped ped, Hash p1)
 	{
-		auto retval = PED::_0x7C8AA850617651D9(p0, p1);
-		return retval;
+		auto retval = PED::_GET_PED_SPEECH_RELATIONSHIP(ped, p1);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED__GET_PED_MOTIVATION(Ped ped, int motivationState, Ped targetPed)
@@ -4346,8 +4337,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_IS_PED_MOTIVATION_STATE_ENABLED(Ped ped, int motivationState)
 	{
-		auto retval = (bool)PED::_GET_IS_PED_MOTIVATION_STATE_ENABLED(ped, motivationState);
-		return retval;
+		auto retval = PED::_GET_IS_PED_MOTIVATION_STATE_ENABLED(ped, motivationState);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_PED_MOTIVATION_STATE_OVERRIDE(Ped ped, int motivationState, bool enabled)
@@ -4397,14 +4388,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_PED_DRAGGING(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_DRAGGING(ped);
-		return retval;
+		auto retval = PED::_IS_PED_DRAGGING(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED_IS_PED_BEING_DRAGGED(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_BEING_DRAGGED(ped);
-		return retval;
+		auto retval = PED::IS_PED_BEING_DRAGGED(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x070A3841406C43D5(Any p0, Any p1)
@@ -4414,14 +4405,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__ADD_PED_STAY_OUT_VOLUME(Ped ped, Volume volume)
 	{
-		auto retval = (bool)PED::_ADD_PED_STAY_OUT_VOLUME(ped, volume);
-		return retval;
+		auto retval = PED::_ADD_PED_STAY_OUT_VOLUME(ped, volume);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__REMOVE_PED_STAY_OUT_VOLUME(Ped ped, Volume volume)
 	{
-		auto retval = (bool)PED::_REMOVE_PED_STAY_OUT_VOLUME(ped, volume);
-		return retval;
+		auto retval = PED::_REMOVE_PED_STAY_OUT_VOLUME(ped, volume);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x9E66708B2B41F14A(Any p0, Any p1)
@@ -4468,14 +4459,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_IS_PED_FALLING_OVER(Ped ped)
 	{
-		auto retval = (bool)PED::IS_PED_FALLING_OVER(ped);
-		return retval;
+		auto retval = PED::IS_PED_FALLING_OVER(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__HAS_PED_BEEN_SHOVED_RECENTLY(Ped ped, int ms)
 	{
-		auto retval = (bool)PED::_HAS_PED_BEEN_SHOVED_RECENTLY(ped, ms);
-		return retval;
+		auto retval = PED::_HAS_PED_BEEN_SHOVED_RECENTLY(ped, ms);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_PED__GET_PED_TRANQUILIZER(Ped ped)
@@ -4512,25 +4503,25 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_META_PED_USING_COMPONENT(Ped ped, Hash component)
 	{
-		auto retval = (bool)PED::_IS_META_PED_USING_COMPONENT(ped, component);
-		return retval;
+		auto retval = PED::_IS_META_PED_USING_COMPONENT(ped, component);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xBD0E4F52F6D95242(Ped ped)
 	{
-		auto retval = (bool)PED::_0xBD0E4F52F6D95242(ped);
-		return retval;
+		auto retval = PED::_0xBD0E4F52F6D95242(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_PED_CHILD(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_CHILD(ped);
-		return retval;
+		auto retval = PED::_IS_PED_CHILD(ped);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PED__0xFFA1594703ED27CA(Ped ped, int p1)
+	static void LUA_NATIVE_PED__SET_PED_VARIATION_PRESET(Ped ped, int variationIndex)
 	{
-		PED::_0xFFA1594703ED27CA(ped, p1);
+		PED::_SET_PED_VARIATION_PRESET(ped, variationIndex);
 	}
 
 	static void LUA_NATIVE_PED__SET_META_PED_TAG(Ped ped, Hash drawable, Hash albedo, Hash normal, Hash material, Hash palette, int tint0, int tint1, int tint2)
@@ -4566,9 +4557,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_PED__0x9B90842304C938A7(Any p0, Any p1, Any p2)
+	static Hash LUA_NATIVE_PED__GET_CATEGORY_OF_COMPONENT_AT_INDEX(Ped ped, int componentIndex, Any p2)
 	{
-		auto retval = PED::_0x9B90842304C938A7(p0, p1, p2);
+		auto retval = PED::_GET_CATEGORY_OF_COMPONENT_AT_INDEX(ped, componentIndex, p2);
 		return retval;
 	}
 
@@ -4638,14 +4629,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__DOES_META_PED_OUTFIT_EXIST_FOR_PED_MODEL(Hash outfit, Hash model)
 	{
-		auto retval = (bool)PED::_DOES_META_PED_OUTFIT_EXIST_FOR_PED_MODEL(outfit, model);
-		return retval;
+		auto retval = PED::_DOES_META_PED_OUTFIT_EXIST_FOR_PED_MODEL(outfit, model);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__DOES_META_PED_SUBOUTFIT_EXIST_FOR_PED_MODEL(Hash outfit, Hash suboutfit, Hash model)
 	{
-		auto retval = (bool)PED::_DOES_META_PED_SUBOUTFIT_EXIST_FOR_PED_MODEL(outfit, suboutfit, model);
-		return retval;
+		auto retval = PED::_DOES_META_PED_SUBOUTFIT_EXIST_FOR_PED_MODEL(outfit, suboutfit, model);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PED__0x62FDF4E678E40CC6(Entity entity, Any p1)
@@ -4687,8 +4678,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_META_PED_OUTFIT_EQUIPPED(Ped ped, Hash outfit)
 	{
-		auto retval = (bool)PED::_IS_META_PED_OUTFIT_EQUIPPED(ped, outfit);
-		return retval;
+		auto retval = PED::_IS_META_PED_OUTFIT_EQUIPPED(ped, outfit);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x851966E1E35AF491(Any p0, Any p1)
@@ -4709,14 +4700,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__HAS_META_PED_REQUEST_LOADED(int requestId)
 	{
-		auto retval = (bool)PED::_HAS_META_PED_REQUEST_LOADED(requestId);
-		return retval;
+		auto retval = PED::_HAS_META_PED_REQUEST_LOADED(requestId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_META_PED_REQUEST_VALID(int requestId)
 	{
-		auto retval = (bool)PED::_IS_META_PED_REQUEST_VALID(requestId);
-		return retval;
+		auto retval = PED::_IS_META_PED_REQUEST_VALID(requestId);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_PED__CREATE_META_PED(int requestId, float x, float y, float z, float heading, bool p5, bool p6, bool p7, bool p8, bool p9)
@@ -4778,14 +4769,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__HAS_META_PED_ASSET_LOADED(int requestId)
 	{
-		auto retval = (bool)PED::_HAS_META_PED_ASSET_LOADED(requestId);
-		return retval;
+		auto retval = PED::_HAS_META_PED_ASSET_LOADED(requestId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_META_PED_ASSET_VALID(int requestId)
 	{
-		auto retval = (bool)PED::_IS_META_PED_ASSET_VALID(requestId);
-		return retval;
+		auto retval = PED::_IS_META_PED_ASSET_VALID(requestId);
+		return (bool)retval;
 	}
 
 	static Entity LUA_NATIVE_PED__CREATE_META_PED_ASSET(Hash asset, float posX, float posY, float posZ, float rotX, float rotY, float rotZ, bool p7, bool p8, bool p9)
@@ -4796,14 +4787,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__HAS_META_PED_OUTFIT_LOADED(int requestId)
 	{
-		auto retval = (bool)PED::_HAS_META_PED_OUTFIT_LOADED(requestId);
-		return retval;
+		auto retval = PED::_HAS_META_PED_OUTFIT_LOADED(requestId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__IS_META_PED_OUTFIT_REQUEST_VALID(int requestId)
 	{
-		auto retval = (bool)PED::_IS_META_PED_OUTFIT_REQUEST_VALID(requestId);
-		return retval;
+		auto retval = PED::_IS_META_PED_OUTFIT_REQUEST_VALID(requestId);
+		return (bool)retval;
 	}
 
 	static Ped LUA_NATIVE_PED__CREATE_META_PED_OUTFIT_PED(int requestId, float x, float y, float z, float heading, bool p5, bool p6, bool p7, bool p8)
@@ -4814,8 +4805,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__APPLY_PED_META_PED_OUTFIT(int requestId, Ped ped, bool p2, bool p3)
 	{
-		auto retval = (bool)PED::_APPLY_PED_META_PED_OUTFIT(requestId, ped, p2, p3);
-		return retval;
+		auto retval = PED::_APPLY_PED_META_PED_OUTFIT(requestId, ped, p2, p3);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__SET_META_PED_WEARINESS(Ped ped, float weariness)
@@ -4838,16 +4829,16 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x0FB1BA7FF73B41E1(p0, p1, p2);
 	}
 
-	static Any LUA_NATIVE_PED__0xB292203008EBBAAC(Any p0)
+	static Hash LUA_NATIVE_PED__GET_META_PED_RACE(Ped ped)
 	{
-		auto retval = PED::_0xB292203008EBBAAC(p0);
+		auto retval = PED::_GET_META_PED_RACE(ped);
 		return retval;
 	}
 
 	static bool LUA_NATIVE_PED__0xD4D403EA031F351C(Ped ped)
 	{
-		auto retval = (bool)PED::_0xD4D403EA031F351C(ped);
-		return retval;
+		auto retval = PED::_0xD4D403EA031F351C(ped);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_PED__GET_PELT_FROM_HORSE(Ped horse, int index)
@@ -4861,9 +4852,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_SET_PELT_FOR_HORSE(horse, peltId);
 	}
 
-	static void LUA_NATIVE_PED__0xC412AA1C73111FE0(Any p0, Any p1, Any p2, Any p3, Any p4)
+	static void LUA_NATIVE_PED__SET_PELT_FOR_HORSE_BY_INVENTORY_ITEM(Ped horse, Hash inventoryItem, Hash albedoHash, Hash normalHash, bool p4)
 	{
-		PED::_0xC412AA1C73111FE0(p0, p1, p2, p3, p4);
+		PED::_SET_PELT_FOR_HORSE_BY_INVENTORY_ITEM(horse, inventoryItem, albedoHash, normalHash, p4);
 	}
 
 	static void LUA_NATIVE_PED__CLEAR_PELT_FROM_HORSE(Ped horse, int peltId)
@@ -4881,9 +4872,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xD049FDAF089FDDB0(ped, p1, p2);
 	}
 
-	static void LUA_NATIVE_PED__0xDD9540E7B1C9714F(Ped ped, Hash p1, float r, float g, float b)
+	static void LUA_NATIVE_PED__SET_PED_LOCAL_VFX_COLOR(Ped ped, Hash vfxNodeHash, float r, float g, float b)
 	{
-		PED::_0xDD9540E7B1C9714F(ped, p1, r, g, b);
+		PED::_SET_PED_LOCAL_VFX_COLOR(ped, vfxNodeHash, r, g, b);
 	}
 
 	static void LUA_NATIVE_PED__0x55546004A244302A(Any p0, Any p1)
@@ -4926,8 +4917,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__CHANGE_PED_STAMINA(Ped ped, float amount)
 	{
-		auto retval = (bool)PED::_CHANGE_PED_STAMINA(ped, amount);
-		return retval;
+		auto retval = PED::_CHANGE_PED_STAMINA(ped, amount);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED__GET_PED_STAMINA(Ped ped)
@@ -4948,9 +4939,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED__0x36513AFFC703C60D(Any p0)
+	static void LUA_NATIVE_PED__RESET_PED_STAMINA(Ped ped)
 	{
-		PED::_0x36513AFFC703C60D(p0);
+		PED::_RESET_PED_STAMINA(ped);
 	}
 
 	static void LUA_NATIVE_PED__RESTORE_PED_STAMINA(Ped ped, float stamina)
@@ -4958,9 +4949,9 @@ namespace Terminus::LuaJIT::Natives
 		PED::_RESTORE_PED_STAMINA(ped, stamina);
 	}
 
-	static int LUA_NATIVE_PED__0xFC3B580C4380B5B7(Ped ped)
+	static int LUA_NATIVE_PED__GET_NUM_RESERVED_STAMINA(Ped ped)
 	{
-		auto retval = PED::_0xFC3B580C4380B5B7(ped);
+		auto retval = PED::_GET_NUM_RESERVED_STAMINA(ped);
 		return retval;
 	}
 
@@ -5036,14 +5027,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_PED_INTIMIDATED(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_PED_INTIMIDATED(ped);
-		return retval;
+		auto retval = PED::_IS_PED_INTIMIDATED(ped);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PED__0x7EE3A8660F38797E(Ped ped)
 	{
-		auto retval = (bool)PED::_0x7EE3A8660F38797E(ped);
-		return retval;
+		auto retval = PED::_0x7EE3A8660F38797E(ped);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_PED__0xA180FBD502A03125(Any p0, Any p1, Any p2)
@@ -5080,8 +5071,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_TEXTURE_VALID(int textureId)
 	{
-		auto retval = (bool)PED::_IS_TEXTURE_VALID(textureId);
-		return retval;
+		auto retval = PED::_IS_TEXTURE_VALID(textureId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_PED__ADD_TEXTURE_LAYER(int textureId, Hash albedoHash, Hash normalHash, Hash materialHash, int blendType, float texAlpha, int sheetGridIndex)
@@ -5147,8 +5138,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_IS_LOCATION_SPAWN_SAFE(Ped ped, float p1)
 	{
-		auto retval = (bool)PED::IS_LOCATION_SPAWN_SAFE(ped, p1);
-		return retval;
+		auto retval = PED::IS_LOCATION_SPAWN_SAFE(ped, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x53BA7D96B9A421D9(Any p0, Any p1)
@@ -5184,25 +5175,25 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, Hash, Hash, Hash, Hash> LUA_NATIVE_PED_GET_META_PED_ASSET_GUIDS(Ped ped, int index, Hash drawable, Hash albedo, Hash normal, Hash material)
 	{
-		std::tuple<bool, Hash, Hash, Hash, Hash> return_values;
-		std::get<0>(return_values) = (bool)PED::GET_META_PED_ASSET_GUIDS(ped, index, &drawable, &albedo, &normal, &material);
+		auto retval = PED::GET_META_PED_ASSET_GUIDS(ped, index, &drawable, &albedo, &normal, &material);
+		std::tuple<bool, Hash, Hash, Hash, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = drawable;
 		std::get<2>(return_values) = albedo;
 		std::get<3>(return_values) = normal;
 		std::get<4>(return_values) = material;
-
 		return return_values;
 	}
 
 	static std::tuple<bool, Hash, int, int, int> LUA_NATIVE_PED_GET_META_PED_ASSET_TINT(Ped ped, int index, Hash pallete, int tint0, int tint1, int tint2)
 	{
-		std::tuple<bool, Hash, int, int, int> return_values;
-		std::get<0>(return_values) = (bool)PED::GET_META_PED_ASSET_TINT(ped, index, &pallete, &tint0, &tint1, &tint2);
+		auto retval = PED::GET_META_PED_ASSET_TINT(ped, index, &pallete, &tint0, &tint1, &tint2);
+		std::tuple<bool, Hash, int, int, int> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = pallete;
 		std::get<2>(return_values) = tint0;
 		std::get<3>(return_values) = tint1;
 		std::get<4>(return_values) = tint2;
-
 		return return_values;
 	}
 
@@ -5248,8 +5239,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__GET_PED_BLACKBOARD_BOOL(Ped ped, sol::stack_object variableName)
 	{
-		auto retval = (bool)PED::_GET_PED_BLACKBOARD_BOOL(ped, variableName.is<const char*>() ? variableName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = PED::_GET_PED_BLACKBOARD_BOOL(ped, variableName.is<const char*>() ? variableName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED__GET_PED_BLACKBOARD_FLOAT(Ped ped, sol::stack_object variableName)
@@ -5272,8 +5263,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED_GET_PED_BLACKBOARD_SCRIPT_BOOL(Ped ped, sol::stack_object variableName)
 	{
-		auto retval = (bool)PED::GET_PED_BLACKBOARD_SCRIPT_BOOL(ped, variableName.is<const char*>() ? variableName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = PED::GET_PED_BLACKBOARD_SCRIPT_BOOL(ped, variableName.is<const char*>() ? variableName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED_GET_PED_BLACKBOARD_SCRIPT_FLOAT(Ped ped, sol::stack_object variableName)
@@ -5295,8 +5286,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__IS_USING_SLIPSTREAM(Ped ped)
 	{
-		auto retval = (bool)PED::_IS_USING_SLIPSTREAM(ped);
-		return retval;
+		auto retval = PED::_IS_USING_SLIPSTREAM(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0xEEDC9B29314B2733(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6, Any p7, Any p8, Any p9)
@@ -5350,15 +5341,19 @@ namespace Terminus::LuaJIT::Natives
 		PED::REMOVE_SHOP_ITEM_FROM_PED_BY_CATEGORY(ped, componentCategory, p2, p3);
 	}
 
-	static void LUA_NATIVE_PED__UPDATE_SHOP_ITEM_WEARABLE_STATE(Ped ped, Hash componentHash, Hash wearableState, int p3, bool p4, int p5)
+	static void LUA_NATIVE_PED__UPDATE_SHOP_ITEM_WEARABLE_STATE(Ped ped, Hash componentHash, Hash wearableState, int p3, bool isMp, int p5)
 	{
-		PED::_UPDATE_SHOP_ITEM_WEARABLE_STATE(ped, componentHash, wearableState, p3, p4, p5);
+		PED::_UPDATE_SHOP_ITEM_WEARABLE_STATE(ped, componentHash, wearableState, p3, isMp, p5);
 	}
 
-	static Hash LUA_NATIVE_PED__GET_SHOP_ITEM_COMPONENT_AT_INDEX(Ped ped, int index, bool p2, uintptr_t argStruct, uintptr_t argStruct2)
+	static std::tuple<Hash, bool, Hash> LUA_NATIVE_PED__GET_SHOP_ITEM_COMPONENT_AT_INDEX(Ped ped, int index, bool resolveSelection, bool outStatusFlag, Hash outWearableState)
 	{
-		auto retval = PED::_GET_SHOP_ITEM_COMPONENT_AT_INDEX(ped, index, p2, (Any*)argStruct, (Any*)argStruct2);
-		return retval;
+		auto retval = PED::_GET_SHOP_ITEM_COMPONENT_AT_INDEX(ped, index, resolveSelection, (BOOL*)&outStatusFlag, &outWearableState);
+		std::tuple<Hash, bool, Hash> return_values{};
+		std::get<0>(return_values) = retval;
+		std::get<1>(return_values) = outStatusFlag;
+		std::get<2>(return_values) = outWearableState;
+		return return_values;
 	}
 
 	static int LUA_NATIVE_PED__GET_SHOP_ITEM_NUM_WEARABLE_STATES(Hash componentHash, bool isMpFemale, bool p2)
@@ -5387,8 +5382,9 @@ namespace Terminus::LuaJIT::Natives
 
 	static std::tuple<bool, Hash, Hash, Hash, Hash, Hash, Hash, Hash, Hash> LUA_NATIVE_PED__GET_SHOP_ITEM_BASE_LAYERS(Hash shopItem, Any p1, Ped ped, int metapedType, bool p4, Hash drawable, Hash albedo, Hash normal, Hash material, Hash p9, Hash p10, Hash p11, Hash p12)
 	{
-		std::tuple<bool, Hash, Hash, Hash, Hash, Hash, Hash, Hash, Hash> return_values;
-		std::get<0>(return_values) = (bool)PED::_GET_SHOP_ITEM_BASE_LAYERS(shopItem, p1, ped, metapedType, p4, &drawable, &albedo, &normal, &material, &p9, &p10, &p11, &p12);
+		auto retval = PED::_GET_SHOP_ITEM_BASE_LAYERS(shopItem, p1, ped, metapedType, p4, &drawable, &albedo, &normal, &material, &p9, &p10, &p11, &p12);
+		std::tuple<bool, Hash, Hash, Hash, Hash, Hash, Hash, Hash, Hash> return_values{};
+		std::get<0>(return_values) = (bool)retval;
 		std::get<1>(return_values) = drawable;
 		std::get<2>(return_values) = albedo;
 		std::get<3>(return_values) = normal;
@@ -5397,13 +5393,12 @@ namespace Terminus::LuaJIT::Natives
 		std::get<6>(return_values) = p10;
 		std::get<7>(return_values) = p11;
 		std::get<8>(return_values) = p12;
-
 		return return_values;
 	}
 
-	static Any LUA_NATIVE_PED__0xAAB86462966168CE(Ped ped, bool isMP)
+	static Any LUA_NATIVE_PED__SET_ACTIVE_META_PED_COMPONENTS_UPDATED(Ped ped, bool isMP)
 	{
-		auto retval = PED::_0xAAB86462966168CE(ped, isMP);
+		auto retval = PED::_SET_ACTIVE_META_PED_COMPONENTS_UPDATED(ped, isMP);
 		return retval;
 	}
 
@@ -5423,24 +5418,24 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0xD103F6DBB5442BE8(ped, p1);
 	}
 
-	static void LUA_NATIVE_PED__SET_PED_PROMPT_NAME_FROM_GXT_ENTRY(Ped ped, Hash gxtEntryHash)
+	static void LUA_NATIVE_PED__SET_INFO_NAME_FROM_GXT_LABEL(Ped ped, Hash gxtEntryHash)
 	{
-		PED::_SET_PED_PROMPT_NAME_FROM_GXT_ENTRY(ped, gxtEntryHash);
+		PED::_SET_INFO_NAME_FROM_GXT_LABEL(ped, gxtEntryHash);
 	}
 
-	static void LUA_NATIVE_PED__SET_PED_PROMPT_NAME(Ped ped, sol::stack_object name)
+	static void LUA_NATIVE_PED__SET_INFO_NAME_FROM_STRING(Ped ped, sol::stack_object name)
 	{
-		PED::_SET_PED_PROMPT_NAME(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		PED::_SET_INFO_NAME_FROM_STRING(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PED__SET_PED_PROMPT_NAME_FROM_GXT_ENTRY_2(Ped ped, Hash gxtEntryHash)
+	static void LUA_NATIVE_PED__SET_INFO_NAME_FROM_GXT_LABEL_2(Ped ped, Hash gxtEntryHash)
 	{
-		PED::_SET_PED_PROMPT_NAME_FROM_GXT_ENTRY_2(ped, gxtEntryHash);
+		PED::_SET_INFO_NAME_FROM_GXT_LABEL_2(ped, gxtEntryHash);
 	}
 
-	static void LUA_NATIVE_PED__SET_PED_PROMPT_NAME_2(Ped ped, sol::stack_object name)
+	static void LUA_NATIVE_PED__SET_INFO_NAME_FROM_STRING_2(Ped ped, sol::stack_object name)
 	{
-		PED::_SET_PED_PROMPT_NAME_2(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
+		PED::_SET_INFO_NAME_FROM_STRING_2(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_PED__0xF917F92BF22ECBAB(Any p0)
@@ -5455,8 +5450,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__HAS_PED_TAKEN_GORE_DAMAGE(Ped ped, int limb)
 	{
-		auto retval = (bool)PED::_HAS_PED_TAKEN_GORE_DAMAGE(ped, limb);
-		return retval;
+		auto retval = PED::_HAS_PED_TAKEN_GORE_DAMAGE(ped, limb);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x704C908E9C405136(Ped ped)
@@ -5491,24 +5486,24 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PED__0xCE7A6C1D5CDE1F9D(Ped ped, Object object, sol::stack_object propName, sol::stack_object animName)
+	static void LUA_NATIVE_PED__PROPITEM_PLAY_CONDITIONAL_ANIM_WITH_OBJECT(Ped ped, Entity targetEntity, sol::stack_object propItemId, sol::stack_object conditionalAnimName)
 	{
-		PED::_0xCE7A6C1D5CDE1F9D(ped, object, propName.is<const char*>() ? propName.as<const char*>() : nullptr, animName.is<const char*>() ? animName.as<const char*>() : nullptr);
+		PED::_PROPITEM_PLAY_CONDITIONAL_ANIM_WITH_OBJECT(ped, targetEntity, propItemId.is<const char*>() ? propItemId.as<const char*>() : nullptr, conditionalAnimName.is<const char*>() ? conditionalAnimName.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PED__0x604E1010E3162E86(Any p0, Any p1, Any p2)
+	static void LUA_NATIVE_PED__0x604E1010E3162E86(Ped ped, sol::stack_object propItemId, sol::stack_object p2)
 	{
-		PED::_0x604E1010E3162E86(p0, p1, p2);
+		PED::_0x604E1010E3162E86(ped, propItemId.is<const char*>() ? propItemId.as<const char*>() : nullptr, p2.is<const char*>() ? p2.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PED__0xE8ABE3B73FC7FE17(Any p0, Any p1, Any p2, Any p3)
+	static void LUA_NATIVE_PED__0xE8ABE3B73FC7FE17(Ped ped, Entity targetEntity, sol::stack_object propItemId, sol::stack_object conditionalAnimName)
 	{
-		PED::_0xE8ABE3B73FC7FE17(p0, p1, p2, p3);
+		PED::_0xE8ABE3B73FC7FE17(ped, targetEntity, propItemId.is<const char*>() ? propItemId.as<const char*>() : nullptr, conditionalAnimName.is<const char*>() ? conditionalAnimName.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_PED__REMOVE_PED_PROP(Ped ped, sol::stack_object propName)
+	static void LUA_NATIVE_PED__REMOVE_CONDITIONAL_ANIM_PROPITEM(Ped ped, sol::stack_object propItemId)
 	{
-		PED::_REMOVE_PED_PROP(ped, propName.is<const char*>() ? propName.as<const char*>() : nullptr);
+		PED::_REMOVE_CONDITIONAL_ANIM_PROPITEM(ped, propItemId.is<const char*>() ? propItemId.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_PED__SET_TOTAL_PED_DAMAGE_FALLOFF_BONUS(Ped ped, float bonus)
@@ -5527,15 +5522,15 @@ namespace Terminus::LuaJIT::Natives
 		PED::_0x09171A6F8FDE5DC1(p0, p1, p2, p3, p4);
 	}
 
-	static void LUA_NATIVE_PED__0x09E378C52B1433B5(Any p0, Any p1, Any p2, Any p3, Any p4)
+	static void LUA_NATIVE_PED__TOGGLE_PLAYER_PED_FLINCH(Ped ped, float x, float y, float z, float scale)
 	{
-		PED::_0x09E378C52B1433B5(p0, p1, p2, p3, p4);
+		PED::_TOGGLE_PLAYER_PED_FLINCH(ped, x, y, z, scale);
 	}
 
 	static bool LUA_NATIVE_PED__0x6507AC3BD7C99009(float x, float y, float z, float p3)
 	{
-		auto retval = (bool)PED::_0x6507AC3BD7C99009(x, y, z, p3);
-		return retval;
+		auto retval = PED::_0x6507AC3BD7C99009(x, y, z, p3);
+		return (bool)retval;
 	}
 
 	static float LUA_NATIVE_PED__GET_PLAYER_PED_WATER_DEPTH(Ped ped)
@@ -5551,8 +5546,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PED__0xEBAAC9A750E7563B(Ped ped)
 	{
-		auto retval = (bool)PED::_0xEBAAC9A750E7563B(ped);
-		return retval;
+		auto retval = PED::_0xEBAAC9A750E7563B(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_PED__0x992187D975635DF5(Any p0, Any p1)
@@ -5592,12 +5587,12 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("FORCE_ALL_HEADING_VALUES_TO_ALIGN", LUA_NATIVE_PED_FORCE_ALL_HEADING_VALUES_TO_ALIGN);
 		PED.set_function("IS_PED_FACING_PED", LUA_NATIVE_PED_IS_PED_FACING_PED);
 		PED.set_function("IS_PED_IN_MELEE_COMBAT", LUA_NATIVE_PED_IS_PED_IN_MELEE_COMBAT);
-		PED.set_function("_0x6DB875AFC584FA32", LUA_NATIVE_PED__0x6DB875AFC584FA32);
+		PED.set_function("_SET_PED_MELEE_FORCED_DURATION", LUA_NATIVE_PED__SET_PED_MELEE_FORCED_DURATION);
 		PED.set_function("IS_PED_STOPPED", LUA_NATIVE_PED_IS_PED_STOPPED);
 		PED.set_function("IS_PED_SITTING", LUA_NATIVE_PED_IS_PED_SITTING);
 		PED.set_function("_0x09D7AFD3716DA8E1", LUA_NATIVE_PED__0x09D7AFD3716DA8E1);
-		PED.set_function("_0x9C81338B2E62CE0A", LUA_NATIVE_PED__0x9C81338B2E62CE0A);
-		PED.set_function("_0xB7DBB2986B87E230", LUA_NATIVE_PED__0xB7DBB2986B87E230);
+		PED.set_function("_DETECT_PLAYER_SHOT_NEAR_PED", LUA_NATIVE_PED__DETECT_PLAYER_SHOT_NEAR_PED);
+		PED.set_function("_HAS_PED_SHOT_RECENTLY", LUA_NATIVE_PED__HAS_PED_SHOT_RECENTLY);
 		PED.set_function("_0xD355E2F1BB41087E", LUA_NATIVE_PED__0xD355E2F1BB41087E);
 		PED.set_function("IS_ANY_PED_SHOOTING_IN_AREA", LUA_NATIVE_PED_IS_ANY_PED_SHOOTING_IN_AREA);
 		PED.set_function("IS_PED_SHOOTING", LUA_NATIVE_PED_IS_PED_SHOOTING);
@@ -5625,7 +5620,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_GET_NUM_RESERVED_AMBIENT_PEDS_READY", LUA_NATIVE_PED__GET_NUM_RESERVED_AMBIENT_PEDS_READY);
 		PED.set_function("_ARE_ALL_AMBIENT_PED_RESERVATIONS_READY", LUA_NATIVE_PED__ARE_ALL_AMBIENT_PED_RESERVATIONS_READY);
 		PED.set_function("_SET_SCENARIO_PED_RANGE_MULTIPLIER_THIS_FRAME", LUA_NATIVE_PED__SET_SCENARIO_PED_RANGE_MULTIPLIER_THIS_FRAME);
-		PED.set_function("_0x9E3842E5DAD69F80", LUA_NATIVE_PED__0x9E3842E5DAD69F80);
+		PED.set_function("_SET_SCENARIO_PED_VOLUME_REFERENCE", LUA_NATIVE_PED__SET_SCENARIO_PED_VOLUME_REFERENCE);
 		PED.set_function("_SET_AMBIENT_PED_DENSITY_MULTIPLIER_THIS_FRAME", LUA_NATIVE_PED__SET_AMBIENT_PED_DENSITY_MULTIPLIER_THIS_FRAME);
 		PED.set_function("SET_SCENARIO_PED_DENSITY_MULTIPLIER_THIS_FRAME", LUA_NATIVE_PED_SET_SCENARIO_PED_DENSITY_MULTIPLIER_THIS_FRAME);
 		PED.set_function("_SET_AMBIENT_ANIMAL_DENSITY_MULTIPLIER_THIS_FRAME", LUA_NATIVE_PED__SET_AMBIENT_ANIMAL_DENSITY_MULTIPLIER_THIS_FRAME);
@@ -5650,9 +5645,9 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_GET_LAST_LED_MOUNT", LUA_NATIVE_PED__GET_LAST_LED_MOUNT);
 		PED.set_function("_GET_LAST_MOUNT", LUA_NATIVE_PED__GET_LAST_MOUNT);
 		PED.set_function("_0xED1C764997A86D5A", LUA_NATIVE_PED__0xED1C764997A86D5A);
-		PED.set_function("_0xB8AB265426CFE6DD", LUA_NATIVE_PED__0xB8AB265426CFE6DD);
-		PED.set_function("_0xE8D1CCB9375C101B", LUA_NATIVE_PED__0xE8D1CCB9375C101B);
-		PED.set_function("_0xA691C10054275290", LUA_NATIVE_PED__0xA691C10054275290);
+		PED.set_function("_SET_HORSE_SCRIPTED_FLAG", LUA_NATIVE_PED__SET_HORSE_SCRIPTED_FLAG);
+		PED.set_function("_GET_PLAYER_DISMOUNT_TIMESTAMP", LUA_NATIVE_PED__GET_PLAYER_DISMOUNT_TIMESTAMP);
+		PED.set_function("_SET_PLAYER_DISMOUNT_TIMESTAMP", LUA_NATIVE_PED__SET_PLAYER_DISMOUNT_TIMESTAMP);
 		PED.set_function("_0x6734F0A6A52C371C", LUA_NATIVE_PED__0x6734F0A6A52C371C);
 		PED.set_function("_0x024EC9B649111915", LUA_NATIVE_PED__0x024EC9B649111915);
 		PED.set_function("SET_PED_OWNS_ANIMAL", LUA_NATIVE_PED_SET_PED_OWNS_ANIMAL);
@@ -5696,7 +5691,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_SET_PLAYER_CURRENT_ANIMAL_DAMAGE_MODIFIER", LUA_NATIVE_PED__SET_PLAYER_CURRENT_ANIMAL_DAMAGE_MODIFIER);
 		PED.set_function("_UPDATE_ANIMAL_DAMAGE_MODIFIER", LUA_NATIVE_PED__UPDATE_ANIMAL_DAMAGE_MODIFIER);
 		PED.set_function("_GET_PLAYER_CURRENT_ANIMAL_DAMAGE_MODIFIER", LUA_NATIVE_PED__GET_PLAYER_CURRENT_ANIMAL_DAMAGE_MODIFIER);
-		PED.set_function("_0xB29C553BA582D09E", LUA_NATIVE_PED__0xB29C553BA582D09E);
+		PED.set_function("_COMPUTE_LOOT_FOR_PED_CARCASS", LUA_NATIVE_PED__COMPUTE_LOOT_FOR_PED_CARCASS);
 		PED.set_function("_0x101B45C5F56D970F", LUA_NATIVE_PED__0x101B45C5F56D970F);
 		PED.set_function("_COMPUTE_SATCHEL_ITEM_FOR_PED_CARCASS", LUA_NATIVE_PED__COMPUTE_SATCHEL_ITEM_FOR_PED_CARCASS);
 		PED.set_function("COMPUTE_SATCHEL_ITEM_FOR_PED_DAMAGE", LUA_NATIVE_PED_COMPUTE_SATCHEL_ITEM_FOR_PED_DAMAGE);
@@ -5745,12 +5740,12 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("SET_PED_HIGHLY_PERCEPTIVE", LUA_NATIVE_PED_SET_PED_HIGHLY_PERCEPTIVE);
 		PED.set_function("SET_PED_INJURED_ON_GROUND_BEHAVIOUR", LUA_NATIVE_PED_SET_PED_INJURED_ON_GROUND_BEHAVIOUR);
 		PED.set_function("DISABLE_PED_INJURED_ON_GROUND_BEHAVIOUR", LUA_NATIVE_PED_DISABLE_PED_INJURED_ON_GROUND_BEHAVIOUR);
-		PED.set_function("_0x028E7B3BBA0BD2FC", LUA_NATIVE_PED__0x028E7B3BBA0BD2FC);
-		PED.set_function("_0xFA8C10DCE0706D43", LUA_NATIVE_PED__0xFA8C10DCE0706D43);
+		PED.set_function("_SET_STAGED_PED_FLAG", LUA_NATIVE_PED__SET_STAGED_PED_FLAG);
+		PED.set_function("_HAS_PED_KNOCKED_ON_DOOR", LUA_NATIVE_PED__HAS_PED_KNOCKED_ON_DOOR);
 		PED.set_function("_SET_PED_ANIMAL_DETECTION_MODIFIER", LUA_NATIVE_PED__SET_PED_ANIMAL_DETECTION_MODIFIER);
-		PED.set_function("_0x2BA9D7BF629F920C", LUA_NATIVE_PED__0x2BA9D7BF629F920C);
+		PED.set_function("_GET_PED_SEEING_RANGE", LUA_NATIVE_PED__GET_PED_SEEING_RANGE);
 		PED.set_function("SET_PED_SEEING_RANGE", LUA_NATIVE_PED_SET_PED_SEEING_RANGE);
-		PED.set_function("_0x900CA00CE703E1E2", LUA_NATIVE_PED__0x900CA00CE703E1E2);
+		PED.set_function("_GET_PED_HEARING_RANGE", LUA_NATIVE_PED__GET_PED_HEARING_RANGE);
 		PED.set_function("SET_PED_HEARING_RANGE", LUA_NATIVE_PED_SET_PED_HEARING_RANGE);
 		PED.set_function("SET_PED_VISUAL_FIELD_MIN_ANGLE", LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_MIN_ANGLE);
 		PED.set_function("SET_PED_VISUAL_FIELD_MAX_ANGLE", LUA_NATIVE_PED_SET_PED_VISUAL_FIELD_MAX_ANGLE);
@@ -5819,17 +5814,17 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("GET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH", LUA_NATIVE_PED_GET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH);
 		PED.set_function("GET_PED_RELATIONSHIP_GROUP_HASH", LUA_NATIVE_PED_GET_PED_RELATIONSHIP_GROUP_HASH);
 		PED.set_function("GET_RELATIONSHIP_BETWEEN_GROUPS", LUA_NATIVE_PED_GET_RELATIONSHIP_BETWEEN_GROUPS);
-		PED.set_function("_0xDC91F22F09BC6C2F", LUA_NATIVE_PED__0xDC91F22F09BC6C2F);
+		PED.set_function("_SET_RELATIONSHIP_GROUP_SCRIPT_REGISTERED", LUA_NATIVE_PED__SET_RELATIONSHIP_GROUP_SCRIPT_REGISTERED);
 		PED.set_function("_0x9629FAF6460D35CB", LUA_NATIVE_PED__0x9629FAF6460D35CB);
 		PED.set_function("_0x4E68C7EF706DF35D", LUA_NATIVE_PED__0x4E68C7EF706DF35D);
 		PED.set_function("_0x3ACCE14DFA6BA8C2", LUA_NATIVE_PED__0x3ACCE14DFA6BA8C2);
 		PED.set_function("SET_PED_TO_INFORM_RESPECTED_FRIENDS", LUA_NATIVE_PED_SET_PED_TO_INFORM_RESPECTED_FRIENDS);
 		PED.set_function("_0x40C9155AF8BC13F3", LUA_NATIVE_PED__0x40C9155AF8BC13F3);
-		PED.set_function("_0xF4860514AD354226", LUA_NATIVE_PED__0xF4860514AD354226);
+		PED.set_function("_COUNT_PEDS_AWARE_OF_EVENT", LUA_NATIVE_PED__COUNT_PEDS_AWARE_OF_EVENT);
 		PED.set_function("IS_PED_RESPONDING_TO_EVENT", LUA_NATIVE_PED_IS_PED_RESPONDING_TO_EVENT);
 		PED.set_function("_0x5E9FAF6C513347B4", LUA_NATIVE_PED__0x5E9FAF6C513347B4);
 		PED.set_function("_0x326F7951EF0D7F75", LUA_NATIVE_PED__0x326F7951EF0D7F75);
-		PED.set_function("_0xE76687023D8C8505", LUA_NATIVE_PED__0xE76687023D8C8505);
+		PED.set_function("_GET_PED_INDEX_FROM_PERSCHAR_HASH", LUA_NATIVE_PED__GET_PED_INDEX_FROM_PERSCHAR_HASH);
 		PED.set_function("_0xCB8F4C9343EBE240", LUA_NATIVE_PED__0xCB8F4C9343EBE240);
 		PED.set_function("SET_PED_FIRING_PATTERN", LUA_NATIVE_PED_SET_PED_FIRING_PATTERN);
 		PED.set_function("_SET_PED_FIRING_PATTERN_2", LUA_NATIVE_PED__SET_PED_FIRING_PATTERN_2);
@@ -5889,7 +5884,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_FAKE_SET_PED_LOCO_INJURED", LUA_NATIVE_PED__FAKE_SET_PED_LOCO_INJURED);
 		PED.set_function("_FORCE_PED_DEATH", LUA_NATIVE_PED__FORCE_PED_DEATH);
 		PED.set_function("APPLY_DAMAGE_TO_PED", LUA_NATIVE_PED_APPLY_DAMAGE_TO_PED);
-		PED.set_function("_0xBAD2A311667A50D7", LUA_NATIVE_PED__0xBAD2A311667A50D7);
+		PED.set_function("_SET_PED_DESIRES_GROUP", LUA_NATIVE_PED__SET_PED_DESIRES_GROUP);
 		PED.set_function("GET_PED_TYPE", LUA_NATIVE_PED_GET_PED_TYPE);
 		PED.set_function("SET_PED_AS_COP", LUA_NATIVE_PED_SET_PED_AS_COP);
 		PED.set_function("_0x405180B14DA5A935", LUA_NATIVE_PED__0x405180B14DA5A935);
@@ -5933,7 +5928,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("SET_PED_KEEP_TASK", LUA_NATIVE_PED_SET_PED_KEEP_TASK);
 		PED.set_function("IS_PED_SWIMMING", LUA_NATIVE_PED_IS_PED_SWIMMING);
 		PED.set_function("IS_PED_SWIMMING_UNDER_WATER", LUA_NATIVE_PED_IS_PED_SWIMMING_UNDER_WATER);
-		PED.set_function("_0xDC88D06719070C39", LUA_NATIVE_PED__0xDC88D06719070C39);
+		PED.set_function("_IS_PED_IN_NAVIGABLE_WATER", LUA_NATIVE_PED__IS_PED_IN_NAVIGABLE_WATER);
 		PED.set_function("SET_CREATE_RANDOM_COPS", LUA_NATIVE_PED_SET_CREATE_RANDOM_COPS);
 		PED.set_function("IS_PED_IN_ANY_TRAIN", LUA_NATIVE_PED_IS_PED_IN_ANY_TRAIN);
 		PED.set_function("IS_PED_GETTING_INTO_A_VEHICLE", LUA_NATIVE_PED_IS_PED_GETTING_INTO_A_VEHICLE);
@@ -5969,7 +5964,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("KNOCK_OFF_PED_PROP", LUA_NATIVE_PED_KNOCK_OFF_PED_PROP);
 		PED.set_function("SET_BLOCKING_OF_NON_TEMPORARY_EVENTS", LUA_NATIVE_PED_SET_BLOCKING_OF_NON_TEMPORARY_EVENTS);
 		PED.set_function("_GET_BLOCKING_OF_NON_TEMPORARY_EVENTS", LUA_NATIVE_PED__GET_BLOCKING_OF_NON_TEMPORARY_EVENTS);
-		PED.set_function("_0xC17A94CC8FC3C61A", LUA_NATIVE_PED__0xC17A94CC8FC3C61A);
+		PED.set_function("_SET_PED_RAGDOLL_BONE_SCALE", LUA_NATIVE_PED__SET_PED_RAGDOLL_BONE_SCALE);
 		PED.set_function("_SET_PED_SCALE", LUA_NATIVE_PED__SET_PED_SCALE);
 		PED.set_function("_0x134775B093AD5C38", LUA_NATIVE_PED__0x134775B093AD5C38);
 		PED.set_function("_GET_PED_HEIGHT", LUA_NATIVE_PED__GET_PED_HEIGHT);
@@ -6019,12 +6014,12 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_0x5A1A929C8B729B4A", LUA_NATIVE_PED__0x5A1A929C8B729B4A);
 		PED.set_function("_0x97A38B65EBDA3D50", LUA_NATIVE_PED__0x97A38B65EBDA3D50);
 		PED.set_function("_0x06A10B4D7F50B0C3", LUA_NATIVE_PED__0x06A10B4D7F50B0C3);
-		PED.set_function("_0x88A5564B19C15391", LUA_NATIVE_PED__0x88A5564B19C15391);
+		PED.set_function("_IS_ANIMAL_SKINNED", LUA_NATIVE_PED__IS_ANIMAL_SKINNED);
 		PED.set_function("_0x354CA4DDDEEC397A", LUA_NATIVE_PED__0x354CA4DDDEEC397A);
 		PED.set_function("_0xFEA6126C34DF2532", LUA_NATIVE_PED__0xFEA6126C34DF2532);
 		PED.set_function("_0xA967D6A8ED2D713B", LUA_NATIVE_PED__0xA967D6A8ED2D713B);
 		PED.set_function("APPLY_PED_BLOOD_SPECIFIC", LUA_NATIVE_PED_APPLY_PED_BLOOD_SPECIFIC);
-		PED.set_function("_0x58D32261AE0F0843", LUA_NATIVE_PED__0x58D32261AE0F0843);
+		PED.set_function("_APPLY_PED_DAMAGE_PACK_TO_BONE", LUA_NATIVE_PED__APPLY_PED_DAMAGE_PACK_TO_BONE);
 		PED.set_function("_0x735662994E60A710", LUA_NATIVE_PED__0x735662994E60A710);
 		PED.set_function("_0x91BAB9E064F036CD", LUA_NATIVE_PED__0x91BAB9E064F036CD);
 		PED.set_function("_0x897934E868EDDD6C", LUA_NATIVE_PED__0x897934E868EDDD6C);
@@ -6042,7 +6037,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_IS_PED_QUEUED_FOR_DELETION", LUA_NATIVE_PED__IS_PED_QUEUED_FOR_DELETION);
 		PED.set_function("CLEAR_PED_WETNESS", LUA_NATIVE_PED_CLEAR_PED_WETNESS);
 		PED.set_function("SET_PED_WETNESS_HEIGHT", LUA_NATIVE_PED_SET_PED_WETNESS_HEIGHT);
-		PED.set_function("_0xF9CFF5BB70E8A2CB", LUA_NATIVE_PED__0xF9CFF5BB70E8A2CB);
+		PED.set_function("_SET_PED_WETNESS_AMOUNT", LUA_NATIVE_PED__SET_PED_WETNESS_AMOUNT);
 		PED.set_function("SET_PED_WETNESS_ENABLED_THIS_FRAME", LUA_NATIVE_PED_SET_PED_WETNESS_ENABLED_THIS_FRAME);
 		PED.set_function("_0xA7A806677F8DE138", LUA_NATIVE_PED__0xA7A806677F8DE138);
 		PED.set_function("_0xA064BBABB064446F", LUA_NATIVE_PED__0xA064BBABB064446F);
@@ -6079,7 +6074,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("SET_FACIAL_IDLE_ANIM_OVERRIDE", LUA_NATIVE_PED_SET_FACIAL_IDLE_ANIM_OVERRIDE);
 		PED.set_function("CLEAR_FACIAL_IDLE_ANIM_OVERRIDE", LUA_NATIVE_PED_CLEAR_FACIAL_IDLE_ANIM_OVERRIDE);
 		PED.set_function("_REQUEST_PED_FACIAL_MOOD_THIS_FRAME", LUA_NATIVE_PED__REQUEST_PED_FACIAL_MOOD_THIS_FRAME);
-		PED.set_function("_0xD2F0FE8805D91647", LUA_NATIVE_PED__0xD2F0FE8805D91647);
+		PED.set_function("_PLAY_FACIAL_ANIM", LUA_NATIVE_PED__PLAY_FACIAL_ANIM);
 		PED.set_function("SET_PED_CAN_PLAY_GESTURE_ANIMS", LUA_NATIVE_PED_SET_PED_CAN_PLAY_GESTURE_ANIMS);
 		PED.set_function("_0x7EDB3C766B0D073F", LUA_NATIVE_PED__0x7EDB3C766B0D073F);
 		PED.set_function("SET_PED_CAN_PLAY_AMBIENT_ANIMS", LUA_NATIVE_PED_SET_PED_CAN_PLAY_AMBIENT_ANIMS);
@@ -6124,8 +6119,8 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_SET_PED_CAN_BE_LASSOED", LUA_NATIVE_PED__SET_PED_CAN_BE_LASSOED);
 		PED.set_function("SET_PED_COMBAT_MOVEMENT", LUA_NATIVE_PED_SET_PED_COMBAT_MOVEMENT);
 		PED.set_function("GET_PED_COMBAT_MOVEMENT", LUA_NATIVE_PED_GET_PED_COMBAT_MOVEMENT);
-		PED.set_function("_0x815C0074A1BC0D93", LUA_NATIVE_PED__0x815C0074A1BC0D93);
-		PED.set_function("_0xFFDE295662405B25", LUA_NATIVE_PED__0xFFDE295662405B25);
+		PED.set_function("_SET_PED_COMBAT_SPEED", LUA_NATIVE_PED__SET_PED_COMBAT_SPEED);
+		PED.set_function("_GET_PED_COMBAT_SPEED", LUA_NATIVE_PED__GET_PED_COMBAT_SPEED);
 		PED.set_function("SET_PED_COMBAT_ABILITY", LUA_NATIVE_PED_SET_PED_COMBAT_ABILITY);
 		PED.set_function("SET_PED_COMBAT_RANGE", LUA_NATIVE_PED_SET_PED_COMBAT_RANGE);
 		PED.set_function("SET_PED_COMBAT_ATTRIBUTES", LUA_NATIVE_PED_SET_PED_COMBAT_ATTRIBUTES);
@@ -6151,7 +6146,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_GET_PED_BRAWLING_STYLE", LUA_NATIVE_PED__GET_PED_BRAWLING_STYLE);
 		PED.set_function("_SET_PED_BRAWLING_STYLE", LUA_NATIVE_PED__SET_PED_BRAWLING_STYLE);
 		PED.set_function("_0x9D8DFE2DE9CB4DFC", LUA_NATIVE_PED__0x9D8DFE2DE9CB4DFC);
-		PED.set_function("_0xC48AF420371C7407", LUA_NATIVE_PED__0xC48AF420371C7407);
+		PED.set_function("_SET_PED_MELEE_ACTION", LUA_NATIVE_PED__SET_PED_MELEE_ACTION);
 		PED.set_function("_0x5EFA8A3D8A60D662", LUA_NATIVE_PED__0x5EFA8A3D8A60D662);
 		PED.set_function("_0x242EDF85D4E87B65", LUA_NATIVE_PED__0x242EDF85D4E87B65);
 		PED.set_function("_SET_PED_COMBAT_BEHAVIOUR", LUA_NATIVE_PED__SET_PED_COMBAT_BEHAVIOUR);
@@ -6211,15 +6206,15 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("IS_EVENT_IN_QUEUE", LUA_NATIVE_PED_IS_EVENT_IN_QUEUE);
 		PED.set_function("CAN_PED_SEE_ENTITY", LUA_NATIVE_PED_CAN_PED_SEE_ENTITY);
 		PED.set_function("CAN_PED_SEE_PED_CACHED", LUA_NATIVE_PED_CAN_PED_SEE_PED_CACHED);
-		PED.set_function("_0x0EA9EACBA3B01601", LUA_NATIVE_PED__0x0EA9EACBA3B01601);
+		PED.set_function("_CAN_PED_HEAR_TARGET_PED", LUA_NATIVE_PED__CAN_PED_HEAR_TARGET_PED);
 		PED.set_function("GET_PED_BONE_INDEX", LUA_NATIVE_PED_GET_PED_BONE_INDEX);
-		PED.set_function("_0xC5303F460A40D21D", LUA_NATIVE_PED__0xC5303F460A40D21D);
+		PED.set_function("_GET_PED_RAGDOLL_BONE_INDEX", LUA_NATIVE_PED__GET_PED_RAGDOLL_BONE_INDEX);
 		PED.set_function("_0xE29D8CD66553DBAA", LUA_NATIVE_PED__0xE29D8CD66553DBAA);
 		PED.set_function("_0xB06F5F1DEF417216", LUA_NATIVE_PED__0xB06F5F1DEF417216);
 		PED.set_function("_0xFC23348F0F4E245F", LUA_NATIVE_PED__0xFC23348F0F4E245F);
 		PED.set_function("_0x9184788BFF1EDAD7", LUA_NATIVE_PED__0x9184788BFF1EDAD7);
 		PED.set_function("_SET_PED_DIRT_CLEANED", LUA_NATIVE_PED__SET_PED_DIRT_CLEANED);
-		PED.set_function("_0x0105FEE8F9091255", LUA_NATIVE_PED__0x0105FEE8F9091255);
+		PED.set_function("_GET_PED_DIRT_LEVEL", LUA_NATIVE_PED__GET_PED_DIRT_LEVEL);
 		PED.set_function("_0xD049920CD29F6CC8", LUA_NATIVE_PED__0xD049920CD29F6CC8);
 		PED.set_function("_0xBB3E5370EBB6BE28", LUA_NATIVE_PED__0xBB3E5370EBB6BE28);
 		PED.set_function("_0x2FA568BFA725F8D6", LUA_NATIVE_PED__0x2FA568BFA725F8D6);
@@ -6236,11 +6231,11 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("SET_PED_MAX_MOVE_BLEND_RATIO", LUA_NATIVE_PED_SET_PED_MAX_MOVE_BLEND_RATIO);
 		PED.set_function("SET_PED_MIN_MOVE_BLEND_RATIO", LUA_NATIVE_PED_SET_PED_MIN_MOVE_BLEND_RATIO);
 		PED.set_function("_0xBC1DC48270468444", LUA_NATIVE_PED__0xBC1DC48270468444);
-		PED.set_function("_0x46BF2A810679D6E6", LUA_NATIVE_PED__0x46BF2A810679D6E6);
-		PED.set_function("_0xCA95924C893A0C91", LUA_NATIVE_PED__0xCA95924C893A0C91);
+		PED.set_function("_COMPUTE_PED_MOVE_BLEND_RATIO_FOR_MAX_SPEED", LUA_NATIVE_PED__COMPUTE_PED_MOVE_BLEND_RATIO_FOR_MAX_SPEED);
+		PED.set_function("_COMPUTE_SPEED_FOR_PED_MOVE_BLEND_RATIO", LUA_NATIVE_PED__COMPUTE_SPEED_FOR_PED_MOVE_BLEND_RATIO);
 		PED.set_function("_HORSE_AGITATE", LUA_NATIVE_PED__HORSE_AGITATE);
 		PED.set_function("_0x413697EC260AABBF", LUA_NATIVE_PED__0x413697EC260AABBF);
-		PED.set_function("_0xCAC43D060099EA72", LUA_NATIVE_PED__0xCAC43D060099EA72);
+		PED.set_function("_HIDE_PED_REINS", LUA_NATIVE_PED__HIDE_PED_REINS);
 		PED.set_function("_0xC9151483CC06A414", LUA_NATIVE_PED__0xC9151483CC06A414);
 		PED.set_function("_0xAD3330E3C3E98007", LUA_NATIVE_PED__0xAD3330E3C3E98007);
 		PED.set_function("_0xB8E2D655E1D5BD39", LUA_NATIVE_PED__0xB8E2D655E1D5BD39);
@@ -6284,13 +6279,13 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("SET_POP_CONTROL_SPHERE_THIS_FRAME", LUA_NATIVE_PED_SET_POP_CONTROL_SPHERE_THIS_FRAME);
 		PED.set_function("IS_PED_HOGTIED", LUA_NATIVE_PED_IS_PED_HOGTIED);
 		PED.set_function("IS_PED_BEING_HOGTIED", LUA_NATIVE_PED_IS_PED_BEING_HOGTIED);
-		PED.set_function("_0x3D9F958834AB9C30", LUA_NATIVE_PED__0x3D9F958834AB9C30);
+		PED.set_function("_GET_PED_WHO_HOGITIED_THIS_PED", LUA_NATIVE_PED__GET_PED_WHO_HOGITIED_THIS_PED);
 		PED.set_function("_0x913D04A5176F84C9", LUA_NATIVE_PED__0x913D04A5176F84C9);
 		PED.set_function("IS_PED_HOGTYING", LUA_NATIVE_PED_IS_PED_HOGTYING);
 		PED.set_function("_GET_PED_LASSO_HOGTIE_FLAG", LUA_NATIVE_PED__GET_PED_LASSO_HOGTIE_FLAG);
 		PED.set_function("SET_PED_LASSO_HOGTIE_FLAG", LUA_NATIVE_PED_SET_PED_LASSO_HOGTIE_FLAG);
-		PED.set_function("_0x4642182A298187D0", LUA_NATIVE_PED__0x4642182A298187D0);
-		PED.set_function("_0x6B67320E0D57856A", LUA_NATIVE_PED__0x6B67320E0D57856A);
+		PED.set_function("_REFRESH_CARRY_STATE_FOR_PED", LUA_NATIVE_PED__REFRESH_CARRY_STATE_FOR_PED);
+		PED.set_function("_REFRESH_CARRIED_PED_FOR_PED", LUA_NATIVE_PED__REFRESH_CARRIED_PED_FOR_PED);
 		PED.set_function("_GET_FIRST_ENTITY_PED_IS_CARRYING", LUA_NATIVE_PED__GET_FIRST_ENTITY_PED_IS_CARRYING);
 		PED.set_function("_0xAA6C49AE90A32299", LUA_NATIVE_PED__0xAA6C49AE90A32299);
 		PED.set_function("_GET_CARRIER_AS_PED", LUA_NATIVE_PED__GET_CARRIER_AS_PED);
@@ -6302,7 +6297,7 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("IS_PED_CARRYING_SOMETHING", LUA_NATIVE_PED_IS_PED_CARRYING_SOMETHING);
 		PED.set_function("_0xB65927F861E7AE39", LUA_NATIVE_PED__0xB65927F861E7AE39);
 		PED.set_function("_0xA1FBAC56D38563E2", LUA_NATIVE_PED__0xA1FBAC56D38563E2);
-		PED.set_function("_0x6F43C351A5D51E2F", LUA_NATIVE_PED__0x6F43C351A5D51E2F);
+		PED.set_function("_GET_CARRIED_PELT_SKINS", LUA_NATIVE_PED__GET_CARRIED_PELT_SKINS);
 		PED.set_function("IS_PED_LASSOED", LUA_NATIVE_PED_IS_PED_LASSOED);
 		PED.set_function("_GET_LASSOER_OF_PED", LUA_NATIVE_PED__GET_LASSOER_OF_PED);
 		PED.set_function("_GET_LASSO_TARGET", LUA_NATIVE_PED__GET_LASSO_TARGET);
@@ -6338,10 +6333,10 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_0x633F83B301C87994", LUA_NATIVE_PED__0x633F83B301C87994);
 		PED.set_function("_0x5203038FF8BAE577", LUA_NATIVE_PED__0x5203038FF8BAE577);
 		PED.set_function("_0x7F090958AE95B61B", LUA_NATIVE_PED__0x7F090958AE95B61B);
-		PED.set_function("_0xC494C76A34266E82", LUA_NATIVE_PED__0xC494C76A34266E82);
-		PED.set_function("_0xC3995D396F1D97B6", LUA_NATIVE_PED__0xC3995D396F1D97B6);
+		PED.set_function("_PED_SET_SIMPLE_PLAYER_MEMORY", LUA_NATIVE_PED__PED_SET_SIMPLE_PLAYER_MEMORY);
+		PED.set_function("_GET_PED_HAS_SIMPLE_PLAYER_MEMORY_CHANGED", LUA_NATIVE_PED__GET_PED_HAS_SIMPLE_PLAYER_MEMORY_CHANGED);
 		PED.set_function("_0x15F4732C357B1D6D", LUA_NATIVE_PED__0x15F4732C357B1D6D);
-		PED.set_function("_0x947E43F544B6AB34", LUA_NATIVE_PED__0x947E43F544B6AB34);
+		PED.set_function("_GET_PED_HAS_INTERACTED_WITH_PLAYER", LUA_NATIVE_PED__GET_PED_HAS_INTERACTED_WITH_PLAYER);
 		PED.set_function("_0x32417CB860A3BDC4", LUA_NATIVE_PED__0x32417CB860A3BDC4);
 		PED.set_function("_0xE737D5F14304A2EC", LUA_NATIVE_PED__0xE737D5F14304A2EC);
 		PED.set_function("_0xEBD49472BCCF7642", LUA_NATIVE_PED__0xEBD49472BCCF7642);
@@ -6350,9 +6345,9 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_0xB9BDFAE609DFB7C5", LUA_NATIVE_PED__0xB9BDFAE609DFB7C5);
 		PED.set_function("_0xF7327ACC7A89AEF1", LUA_NATIVE_PED__0xF7327ACC7A89AEF1);
 		PED.set_function("_GET_PED_ATTITUDE", LUA_NATIVE_PED__GET_PED_ATTITUDE);
-		PED.set_function("_0x1E017404784AA6A3", LUA_NATIVE_PED__0x1E017404784AA6A3);
-		PED.set_function("_0x2B4CE170DE09F346", LUA_NATIVE_PED__0x2B4CE170DE09F346);
-		PED.set_function("_0x7C8AA850617651D9", LUA_NATIVE_PED__0x7C8AA850617651D9);
+		PED.set_function("_PED_APPLY_SPEECH_RELATIONSHIP", LUA_NATIVE_PED__PED_APPLY_SPEECH_RELATIONSHIP);
+		PED.set_function("_PED_REMOVE_SPEECH_RELATIONSHIP", LUA_NATIVE_PED__PED_REMOVE_SPEECH_RELATIONSHIP);
+		PED.set_function("_GET_PED_SPEECH_RELATIONSHIP", LUA_NATIVE_PED__GET_PED_SPEECH_RELATIONSHIP);
 		PED.set_function("_GET_PED_MOTIVATION", LUA_NATIVE_PED__GET_PED_MOTIVATION);
 		PED.set_function("_SET_PED_MOTIVATION", LUA_NATIVE_PED__SET_PED_MOTIVATION);
 		PED.set_function("_0x23BDE06596A22CEC", LUA_NATIVE_PED__0x23BDE06596A22CEC);
@@ -6391,14 +6386,14 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_IS_META_PED_USING_COMPONENT", LUA_NATIVE_PED__IS_META_PED_USING_COMPONENT);
 		PED.set_function("_0xBD0E4F52F6D95242", LUA_NATIVE_PED__0xBD0E4F52F6D95242);
 		PED.set_function("_IS_PED_CHILD", LUA_NATIVE_PED__IS_PED_CHILD);
-		PED.set_function("_0xFFA1594703ED27CA", LUA_NATIVE_PED__0xFFA1594703ED27CA);
+		PED.set_function("_SET_PED_VARIATION_PRESET", LUA_NATIVE_PED__SET_PED_VARIATION_PRESET);
 		PED.set_function("_SET_META_PED_TAG", LUA_NATIVE_PED__SET_META_PED_TAG);
 		PED.set_function("REMOVE_TAG_FROM_META_PED", LUA_NATIVE_PED_REMOVE_TAG_FROM_META_PED);
 		PED.set_function("_0xA2B8E47442C76CEC", LUA_NATIVE_PED__0xA2B8E47442C76CEC);
 		PED.set_function("_GET_NUM_COMPONENT_CATEGORIES_IN_PED", LUA_NATIVE_PED__GET_NUM_COMPONENT_CATEGORIES_IN_PED);
 		PED.set_function("_GET_PED_COMPONENT_CATEGORY_BY_INDEX", LUA_NATIVE_PED__GET_PED_COMPONENT_CATEGORY_BY_INDEX);
 		PED.set_function("_GET_NUM_COMPONENTS_IN_PED", LUA_NATIVE_PED__GET_NUM_COMPONENTS_IN_PED);
-		PED.set_function("_0x9B90842304C938A7", LUA_NATIVE_PED__0x9B90842304C938A7);
+		PED.set_function("_GET_CATEGORY_OF_COMPONENT_AT_INDEX", LUA_NATIVE_PED__GET_CATEGORY_OF_COMPONENT_AT_INDEX);
 		PED.set_function("_UPDATE_PED_VARIATION", LUA_NATIVE_PED__UPDATE_PED_VARIATION);
 		PED.set_function("_0xCB1A3864C524F784", LUA_NATIVE_PED__0xCB1A3864C524F784);
 		PED.set_function("_0xFA0D206B489A6846", LUA_NATIVE_PED__0xFA0D206B489A6846);
@@ -6447,15 +6442,15 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_0xF47D54B986F0A346", LUA_NATIVE_PED__0xF47D54B986F0A346);
 		PED.set_function("_0x3EFED081B4834BA1", LUA_NATIVE_PED__0x3EFED081B4834BA1);
 		PED.set_function("_0x0FB1BA7FF73B41E1", LUA_NATIVE_PED__0x0FB1BA7FF73B41E1);
-		PED.set_function("_0xB292203008EBBAAC", LUA_NATIVE_PED__0xB292203008EBBAAC);
+		PED.set_function("_GET_META_PED_RACE", LUA_NATIVE_PED__GET_META_PED_RACE);
 		PED.set_function("_0xD4D403EA031F351C", LUA_NATIVE_PED__0xD4D403EA031F351C);
 		PED.set_function("_GET_PELT_FROM_HORSE", LUA_NATIVE_PED__GET_PELT_FROM_HORSE);
 		PED.set_function("_SET_PELT_FOR_HORSE", LUA_NATIVE_PED__SET_PELT_FOR_HORSE);
-		PED.set_function("_0xC412AA1C73111FE0", LUA_NATIVE_PED__0xC412AA1C73111FE0);
+		PED.set_function("_SET_PELT_FOR_HORSE_BY_INVENTORY_ITEM", LUA_NATIVE_PED__SET_PELT_FOR_HORSE_BY_INVENTORY_ITEM);
 		PED.set_function("_CLEAR_PELT_FROM_HORSE", LUA_NATIVE_PED__CLEAR_PELT_FROM_HORSE);
 		PED.set_function("_SET_PED_LIGHTS", LUA_NATIVE_PED__SET_PED_LIGHTS);
 		PED.set_function("_0xD049FDAF089FDDB0", LUA_NATIVE_PED__0xD049FDAF089FDDB0);
-		PED.set_function("_0xDD9540E7B1C9714F", LUA_NATIVE_PED__0xDD9540E7B1C9714F);
+		PED.set_function("_SET_PED_LOCAL_VFX_COLOR", LUA_NATIVE_PED__SET_PED_LOCAL_VFX_COLOR);
 		PED.set_function("_0x55546004A244302A", LUA_NATIVE_PED__0x55546004A244302A);
 		PED.set_function("_SET_HEALTH_RECHARGE_MULTIPLIER", LUA_NATIVE_PED__SET_HEALTH_RECHARGE_MULTIPLIER);
 		PED.set_function("_GET_HEALTH_RECHARGE_MULTIPLIER", LUA_NATIVE_PED__GET_HEALTH_RECHARGE_MULTIPLIER);
@@ -6467,9 +6462,9 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_GET_PED_STAMINA", LUA_NATIVE_PED__GET_PED_STAMINA);
 		PED.set_function("_GET_PED_STAMINA_NORMALIZED", LUA_NATIVE_PED__GET_PED_STAMINA_NORMALIZED);
 		PED.set_function("_GET_PED_MAX_STAMINA", LUA_NATIVE_PED__GET_PED_MAX_STAMINA);
-		PED.set_function("_0x36513AFFC703C60D", LUA_NATIVE_PED__0x36513AFFC703C60D);
+		PED.set_function("_RESET_PED_STAMINA", LUA_NATIVE_PED__RESET_PED_STAMINA);
 		PED.set_function("_RESTORE_PED_STAMINA", LUA_NATIVE_PED__RESTORE_PED_STAMINA);
-		PED.set_function("_0xFC3B580C4380B5B7", LUA_NATIVE_PED__0xFC3B580C4380B5B7);
+		PED.set_function("_GET_NUM_RESERVED_STAMINA", LUA_NATIVE_PED__GET_NUM_RESERVED_STAMINA);
 		PED.set_function("_0xEA8763E505AFD49A", LUA_NATIVE_PED__0xEA8763E505AFD49A);
 		PED.set_function("_0xE4EF4382E22C780C", LUA_NATIVE_PED__0xE4EF4382E22C780C);
 		PED.set_function("_0xD61FCF9FCFD515B7", LUA_NATIVE_PED__0xD61FCF9FCFD515B7);
@@ -6547,14 +6542,14 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_GET_SHOP_ITEM_COMPONENT_CATEGORY", LUA_NATIVE_PED__GET_SHOP_ITEM_COMPONENT_CATEGORY);
 		PED.set_function("_0x31B2E7F2E3C58B89", LUA_NATIVE_PED__0x31B2E7F2E3C58B89);
 		PED.set_function("_GET_SHOP_ITEM_BASE_LAYERS", LUA_NATIVE_PED__GET_SHOP_ITEM_BASE_LAYERS);
-		PED.set_function("_0xAAB86462966168CE", LUA_NATIVE_PED__0xAAB86462966168CE);
+		PED.set_function("_SET_ACTIVE_META_PED_COMPONENTS_UPDATED", LUA_NATIVE_PED__SET_ACTIVE_META_PED_COMPONENTS_UPDATED);
 		PED.set_function("_GET_SHOP_ITEM_HAT_COMPONENT", LUA_NATIVE_PED__GET_SHOP_ITEM_HAT_COMPONENT);
 		PED.set_function("_REFRESH_META_PED_SHOP_ITEMS", LUA_NATIVE_PED__REFRESH_META_PED_SHOP_ITEMS);
 		PED.set_function("_0xD103F6DBB5442BE8", LUA_NATIVE_PED__0xD103F6DBB5442BE8);
-		PED.set_function("_SET_PED_PROMPT_NAME_FROM_GXT_ENTRY", LUA_NATIVE_PED__SET_PED_PROMPT_NAME_FROM_GXT_ENTRY);
-		PED.set_function("_SET_PED_PROMPT_NAME", LUA_NATIVE_PED__SET_PED_PROMPT_NAME);
-		PED.set_function("_SET_PED_PROMPT_NAME_FROM_GXT_ENTRY_2", LUA_NATIVE_PED__SET_PED_PROMPT_NAME_FROM_GXT_ENTRY_2);
-		PED.set_function("_SET_PED_PROMPT_NAME_2", LUA_NATIVE_PED__SET_PED_PROMPT_NAME_2);
+		PED.set_function("_SET_INFO_NAME_FROM_GXT_LABEL", LUA_NATIVE_PED__SET_INFO_NAME_FROM_GXT_LABEL);
+		PED.set_function("_SET_INFO_NAME_FROM_STRING", LUA_NATIVE_PED__SET_INFO_NAME_FROM_STRING);
+		PED.set_function("_SET_INFO_NAME_FROM_GXT_LABEL_2", LUA_NATIVE_PED__SET_INFO_NAME_FROM_GXT_LABEL_2);
+		PED.set_function("_SET_INFO_NAME_FROM_STRING_2", LUA_NATIVE_PED__SET_INFO_NAME_FROM_STRING_2);
 		PED.set_function("_0xF917F92BF22ECBAB", LUA_NATIVE_PED__0xF917F92BF22ECBAB);
 		PED.set_function("_0x49DADFC4CD808B0A", LUA_NATIVE_PED__0x49DADFC4CD808B0A);
 		PED.set_function("_HAS_PED_TAKEN_GORE_DAMAGE", LUA_NATIVE_PED__HAS_PED_TAKEN_GORE_DAMAGE);
@@ -6564,14 +6559,14 @@ namespace Terminus::LuaJIT::Natives
 		PED.set_function("_0x52250B92EA70BE3D", LUA_NATIVE_PED__0x52250B92EA70BE3D);
 		PED.set_function("_SET_PED_QUALITY", LUA_NATIVE_PED__SET_PED_QUALITY);
 		PED.set_function("_GET_PED_QUALITY", LUA_NATIVE_PED__GET_PED_QUALITY);
-		PED.set_function("_0xCE7A6C1D5CDE1F9D", LUA_NATIVE_PED__0xCE7A6C1D5CDE1F9D);
+		PED.set_function("_PROPITEM_PLAY_CONDITIONAL_ANIM_WITH_OBJECT", LUA_NATIVE_PED__PROPITEM_PLAY_CONDITIONAL_ANIM_WITH_OBJECT);
 		PED.set_function("_0x604E1010E3162E86", LUA_NATIVE_PED__0x604E1010E3162E86);
 		PED.set_function("_0xE8ABE3B73FC7FE17", LUA_NATIVE_PED__0xE8ABE3B73FC7FE17);
-		PED.set_function("_REMOVE_PED_PROP", LUA_NATIVE_PED__REMOVE_PED_PROP);
+		PED.set_function("_REMOVE_CONDITIONAL_ANIM_PROPITEM", LUA_NATIVE_PED__REMOVE_CONDITIONAL_ANIM_PROPITEM);
 		PED.set_function("_SET_TOTAL_PED_DAMAGE_FALLOFF_BONUS", LUA_NATIVE_PED__SET_TOTAL_PED_DAMAGE_FALLOFF_BONUS);
 		PED.set_function("_0x095C2277FED731DB", LUA_NATIVE_PED__0x095C2277FED731DB);
 		PED.set_function("_0x09171A6F8FDE5DC1", LUA_NATIVE_PED__0x09171A6F8FDE5DC1);
-		PED.set_function("_0x09E378C52B1433B5", LUA_NATIVE_PED__0x09E378C52B1433B5);
+		PED.set_function("_TOGGLE_PLAYER_PED_FLINCH", LUA_NATIVE_PED__TOGGLE_PLAYER_PED_FLINCH);
 		PED.set_function("_0x6507AC3BD7C99009", LUA_NATIVE_PED__0x6507AC3BD7C99009);
 		PED.set_function("_GET_PLAYER_PED_WATER_DEPTH", LUA_NATIVE_PED__GET_PLAYER_PED_WATER_DEPTH);
 		PED.set_function("_SET_PED_TRAIL_EFFECT", LUA_NATIVE_PED__SET_PED_TRAIL_EFFECT);

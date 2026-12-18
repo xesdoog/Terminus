@@ -3,39 +3,39 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static Object LUA_NATIVE_OBJECT_CREATE_OBJECT(Hash ModelIndex, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, bool RegisterAsNetworkObject, bool ScriptHostObject, bool ForceToBeObject, bool p7, bool p8)
+	static Object LUA_NATIVE_OBJECT_CREATE_OBJECT(Hash modelHash, float x, float y, float z, bool isNetwork, bool bScriptHostObj, bool dynamic, bool p7, bool p8)
 	{
-		auto retval = OBJECT::CREATE_OBJECT(ModelIndex, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, RegisterAsNetworkObject, ScriptHostObject, ForceToBeObject, p7, p8);
+		auto retval = OBJECT::CREATE_OBJECT(modelHash, x, y, z, isNetwork, bScriptHostObj, dynamic, p7, p8);
 		return retval;
 	}
 
-	static Object LUA_NATIVE_OBJECT_CREATE_OBJECT_NO_OFFSET(Hash ModelIndex, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, bool RegisterAsNetworkObject, bool ScriptHostObject, bool ForceToBeObject, bool p7)
+	static Object LUA_NATIVE_OBJECT_CREATE_OBJECT_NO_OFFSET(Hash modelHash, float x, float y, float z, bool isNetwork, bool bScriptHostObj, bool dynamic, bool p7)
 	{
-		auto retval = OBJECT::CREATE_OBJECT_NO_OFFSET(ModelIndex, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, RegisterAsNetworkObject, ScriptHostObject, ForceToBeObject, p7);
+		auto retval = OBJECT::CREATE_OBJECT_NO_OFFSET(modelHash, x, y, z, isNetwork, bScriptHostObj, dynamic, p7);
 		return retval;
 	}
 
-	static Object LUA_NATIVE_OBJECT_DELETE_OBJECT(Object ObjectIndex)
+	static Object LUA_NATIVE_OBJECT_DELETE_OBJECT(Object object)
 	{
-		OBJECT::DELETE_OBJECT(&ObjectIndex);
-		return ObjectIndex;
+		OBJECT::DELETE_OBJECT(&object);
+		return object;
 	}
 
-	static bool LUA_NATIVE_OBJECT_PLACE_OBJECT_ON_GROUND_PROPERLY(Object ObjectIndex, bool p1)
+	static bool LUA_NATIVE_OBJECT_PLACE_OBJECT_ON_GROUND_PROPERLY(Object object, bool p1)
 	{
-		auto retval = (bool)OBJECT::PLACE_OBJECT_ON_GROUND_PROPERLY(ObjectIndex, p1);
-		return retval;
+		auto retval = OBJECT::PLACE_OBJECT_ON_GROUND_PROPERLY(object, p1);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_SLIDE_OBJECT(Object ObjectID, float VecDestCoorstX, float VecDestCoorstY, float VecDestCoorstZ, float VecIncrementX, float VecIncrementY, float VecIncrementZ, bool StopOnCollision)
+	static bool LUA_NATIVE_OBJECT_SLIDE_OBJECT(Object object, float toX, float toY, float toZ, float speedX, float speedY, float speedZ, bool collision)
 	{
-		auto retval = (bool)OBJECT::SLIDE_OBJECT(ObjectID, VecDestCoorstX, VecDestCoorstY, VecDestCoorstZ, VecIncrementX, VecIncrementY, VecIncrementZ, StopOnCollision);
-		return retval;
+		auto retval = OBJECT::SLIDE_OBJECT(object, toX, toY, toZ, speedX, speedY, speedZ, collision);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_OBJECT_TARGETTABLE(Object ObjectID, bool Targettable)
+	static void LUA_NATIVE_OBJECT_SET_OBJECT_TARGETTABLE(Object object, bool targettable)
 	{
-		OBJECT::SET_OBJECT_TARGETTABLE(ObjectID, Targettable);
+		OBJECT::SET_OBJECT_TARGETTABLE(object, targettable);
 	}
 
 	static void LUA_NATIVE_OBJECT__SET_OBJECT_TARGETTABLE_2(Object object, bool targettable)
@@ -53,9 +53,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0xF6E88489B4E6EBE5(p0, p1);
 	}
 
-	static void LUA_NATIVE_OBJECT__0xE157A8A336C7F04A(Any p0, Any p1)
+	static void LUA_NATIVE_OBJECT__SET_OBJECT_MARKABLE_IN_DEADEYE(Object object, bool toggle)
 	{
-		OBJECT::_0xE157A8A336C7F04A(p0, p1);
+		OBJECT::_SET_OBJECT_MARKABLE_IN_DEADEYE(object, toggle);
 	}
 
 	static void LUA_NATIVE_OBJECT__0x46CBCF0E98A4E156(Any p0, Any p1)
@@ -63,27 +63,27 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0x46CBCF0E98A4E156(p0, p1);
 	}
 
-	static Object LUA_NATIVE_OBJECT_GET_CLOSEST_OBJECT_OF_TYPE(float scrVecCentreCoorsX, float scrVecCentreCoorsY, float scrVecCentreCoorsZ, float Radius, Hash ObjectModelHashKey, bool RegisterAsScriptObject, bool ScriptHostObject, bool RegisterAsNetworkObject)
+	static Object LUA_NATIVE_OBJECT_GET_CLOSEST_OBJECT_OF_TYPE(float x, float y, float z, float radius, Hash modelHash, bool missionScriptObject, bool scriptHostObject, bool networkObject)
 	{
-		auto retval = OBJECT::GET_CLOSEST_OBJECT_OF_TYPE(scrVecCentreCoorsX, scrVecCentreCoorsY, scrVecCentreCoorsZ, Radius, ObjectModelHashKey, RegisterAsScriptObject, ScriptHostObject, RegisterAsNetworkObject);
+		auto retval = OBJECT::GET_CLOSEST_OBJECT_OF_TYPE(x, y, z, radius, modelHash, missionScriptObject, scriptHostObject, networkObject);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_HAS_OBJECT_BEEN_BROKEN(Object ObjectID)
+	static bool LUA_NATIVE_OBJECT_HAS_OBJECT_BEEN_BROKEN(Any p0)
 	{
-		auto retval = (bool)OBJECT::HAS_OBJECT_BEEN_BROKEN(ObjectID);
-		return retval;
+		auto retval = OBJECT::HAS_OBJECT_BEEN_BROKEN(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_HAS_CLOSEST_OBJECT_OF_TYPE_BEEN_BROKEN(float scrVecCoorsX, float scrVecCoorsY, float scrVecCoorsZ, float Radius, Hash model, int SearchFlags)
+	static bool LUA_NATIVE_OBJECT_HAS_CLOSEST_OBJECT_OF_TYPE_BEEN_BROKEN(float p0, float p1, float p2, float p3, Hash modelHash, Any p5)
 	{
-		auto retval = (bool)OBJECT::HAS_CLOSEST_OBJECT_OF_TYPE_BEEN_BROKEN(scrVecCoorsX, scrVecCoorsY, scrVecCoorsZ, Radius, model, SearchFlags);
-		return retval;
+		auto retval = OBJECT::HAS_CLOSEST_OBJECT_OF_TYPE_BEEN_BROKEN(p0, p1, p2, p3, modelHash, p5);
+		return (bool)retval;
 	}
 
-	static Vector3 LUA_NATIVE_OBJECT_GET_OFFSET_FROM_COORD_AND_HEADING_IN_WORLD_COORDS(float vPosX, float vPosY, float vPosZ, float fHeading, float vOffsetX, float vOffsetY, float vOffsetZ)
+	static Vector3 LUA_NATIVE_OBJECT_GET_OFFSET_FROM_COORD_AND_HEADING_IN_WORLD_COORDS(float xPos, float yPos, float zPos, float heading, float xOffset, float yOffset, float zOffset)
 	{
-		auto retval = OBJECT::GET_OFFSET_FROM_COORD_AND_HEADING_IN_WORLD_COORDS(vPosX, vPosY, vPosZ, fHeading, vOffsetX, vOffsetY, vOffsetZ);
+		auto retval = OBJECT::GET_OFFSET_FROM_COORD_AND_HEADING_IN_WORLD_COORDS(xPos, yPos, zPos, heading, xOffset, yOffset, zOffset);
 		return retval;
 	}
 
@@ -94,44 +94,44 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_OBJECT__IS_DOOR_REGISTERED_WITH_NETWORK(Hash doorHash)
 	{
-		auto retval = (bool)OBJECT::_IS_DOOR_REGISTERED_WITH_NETWORK(doorHash);
+		auto retval = OBJECT::_IS_DOOR_REGISTERED_WITH_NETWORK(doorHash);
+		return (bool)retval;
+	}
+
+	static void LUA_NATIVE_OBJECT_REMOVE_DOOR_FROM_SYSTEM(Hash doorHash)
+	{
+		OBJECT::REMOVE_DOOR_FROM_SYSTEM(doorHash);
+	}
+
+	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_DOOR_STATE(Hash doorHash, int state)
+	{
+		OBJECT::DOOR_SYSTEM_SET_DOOR_STATE(doorHash, state);
+	}
+
+	static int LUA_NATIVE_OBJECT_DOOR_SYSTEM_GET_DOOR_STATE(Hash doorHash)
+	{
+		auto retval = OBJECT::DOOR_SYSTEM_GET_DOOR_STATE(doorHash);
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_REMOVE_DOOR_FROM_SYSTEM(Hash doorEnumHash)
+	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_AUTOMATIC_RATE(Hash doorHash, float rate)
 	{
-		OBJECT::REMOVE_DOOR_FROM_SYSTEM(doorEnumHash);
+		OBJECT::DOOR_SYSTEM_SET_AUTOMATIC_RATE(doorHash, rate);
 	}
 
-	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_DOOR_STATE(Hash doorEnumHash, int state)
+	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_AUTOMATIC_DISTANCE(Hash doorHash, float distance)
 	{
-		OBJECT::DOOR_SYSTEM_SET_DOOR_STATE(doorEnumHash, state);
+		OBJECT::DOOR_SYSTEM_SET_AUTOMATIC_DISTANCE(doorHash, distance);
 	}
 
-	static int LUA_NATIVE_OBJECT_DOOR_SYSTEM_GET_DOOR_STATE(Hash doorEnumHash)
+	static void LUA_NATIVE_OBJECT__DOOR_SYSTEM_SWING_OPEN(Hash doorHash, float dirX, float dirY, float dirZ, bool reverseDirection)
 	{
-		auto retval = OBJECT::DOOR_SYSTEM_GET_DOOR_STATE(doorEnumHash);
-		return retval;
+		OBJECT::_DOOR_SYSTEM_SWING_OPEN(doorHash, dirX, dirY, dirZ, reverseDirection);
 	}
 
-	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_AUTOMATIC_RATE(Hash doorEnumHash, float fAutomaticRate)
+	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_OPEN_RATIO(Hash doorHash, float ajar, bool forceUpdate)
 	{
-		OBJECT::DOOR_SYSTEM_SET_AUTOMATIC_RATE(doorEnumHash, fAutomaticRate);
-	}
-
-	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_AUTOMATIC_DISTANCE(Hash doorEnumHash, float fAutomaticDistance)
-	{
-		OBJECT::DOOR_SYSTEM_SET_AUTOMATIC_DISTANCE(doorEnumHash, fAutomaticDistance);
-	}
-
-	static void LUA_NATIVE_OBJECT__0xB3B1546D23DF8DE1(Any p0, Any p1, Any p2, Any p3, Any p4)
-	{
-		OBJECT::_0xB3B1546D23DF8DE1(p0, p1, p2, p3, p4);
-	}
-
-	static void LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_OPEN_RATIO(Hash doorEnumHash, float fOpenRatio, bool forceUpdate)
-	{
-		OBJECT::DOOR_SYSTEM_SET_OPEN_RATIO(doorEnumHash, fOpenRatio, forceUpdate);
+		OBJECT::DOOR_SYSTEM_SET_OPEN_RATIO(doorHash, ajar, forceUpdate);
 	}
 
 	static void LUA_NATIVE_OBJECT__0x3A77DAE8B4FD7586(Any p0, Any p1)
@@ -146,8 +146,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_OBJECT__IS_DOOR_REGISTERED_WITH_OWNER(Hash doorHash)
 	{
-		auto retval = (bool)OBJECT::_IS_DOOR_REGISTERED_WITH_OWNER(doorHash);
-		return retval;
+		auto retval = OBJECT::_IS_DOOR_REGISTERED_WITH_OWNER(doorHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_OBJECT__DOOR_SYSTEM_CHANGE_SCRIPT_OWNER(Hash doorHash)
@@ -161,10 +161,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_OBJECT__0x6E2AA80BB0C03728(Any p0, Any p1)
+	static bool LUA_NATIVE_OBJECT__DOOR_SYSTEM_CHECK_ACTION_FLAG(Hash doorHash, int flag)
 	{
-		auto retval = OBJECT::_0x6E2AA80BB0C03728(p0, p1);
-		return retval;
+		auto retval = OBJECT::_DOOR_SYSTEM_CHECK_ACTION_FLAG(doorHash, flag);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_OBJECT__DOOR_SYSTEM_SET_AUTOMATIC_STATE(Hash doorHash, bool disable)
@@ -172,9 +172,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_DOOR_SYSTEM_SET_AUTOMATIC_STATE(doorHash, disable);
 	}
 
-	static float LUA_NATIVE_OBJECT_DOOR_SYSTEM_GET_OPEN_RATIO(Hash doorEnumHash)
+	static float LUA_NATIVE_OBJECT_DOOR_SYSTEM_GET_OPEN_RATIO(Hash doorHash)
 	{
-		auto retval = OBJECT::DOOR_SYSTEM_GET_OPEN_RATIO(doorEnumHash);
+		auto retval = OBJECT::DOOR_SYSTEM_GET_OPEN_RATIO(doorHash);
 		return retval;
 	}
 
@@ -194,15 +194,15 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0x0C0A373D181BF900(p0);
 	}
 
-	static void LUA_NATIVE_OBJECT__0xA93F925F1942E434(Any p0, Any p1)
+	static void LUA_NATIVE_OBJECT__SET_DOOR_KNOCKING_WHEN_LOCKED(Hash doorHash, bool toggle)
 	{
-		OBJECT::_0xA93F925F1942E434(p0, p1);
+		OBJECT::_SET_DOOR_KNOCKING_WHEN_LOCKED(doorHash, toggle);
 	}
 
-	static Any LUA_NATIVE_OBJECT__0x4D8611DFE1126478(Any p0)
+	static bool LUA_NATIVE_OBJECT__GET_DOOR_KNOCKING_WHEN_LOCKED(Hash doorHash)
 	{
-		auto retval = OBJECT::_0x4D8611DFE1126478(p0);
-		return retval;
+		auto retval = OBJECT::_GET_DOOR_KNOCKING_WHEN_LOCKED(doorHash);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_OBJECT__0x57C242543B7B8FB9(Any p0, Any p1)
@@ -220,27 +220,27 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0x22031584496CFB70(p0, p1);
 	}
 
-	static void LUA_NATIVE_OBJECT__0xC07B91B996C1DE89(Any p0, Any p1)
+	static void LUA_NATIVE_OBJECT__SET_DOOR_KICK_PROMPT_ENABLED(Hash doorHash, bool toggle)
 	{
-		OBJECT::_0xC07B91B996C1DE89(p0, p1);
+		OBJECT::_SET_DOOR_KICK_PROMPT_ENABLED(doorHash, toggle);
 	}
 
-	static bool LUA_NATIVE_OBJECT_IS_DOOR_REGISTERED_WITH_SYSTEM(Hash doorEnumHash)
+	static bool LUA_NATIVE_OBJECT_IS_DOOR_REGISTERED_WITH_SYSTEM(Hash doorHash)
 	{
-		auto retval = (bool)OBJECT::IS_DOOR_REGISTERED_WITH_SYSTEM(doorEnumHash);
-		return retval;
+		auto retval = OBJECT::IS_DOOR_REGISTERED_WITH_SYSTEM(doorHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_IS_DOOR_CLOSED(Hash doorEnumHash)
+	static bool LUA_NATIVE_OBJECT_IS_DOOR_CLOSED(Hash doorHash)
 	{
-		auto retval = (bool)OBJECT::IS_DOOR_CLOSED(doorEnumHash);
-		return retval;
+		auto retval = OBJECT::IS_DOOR_CLOSED(doorHash);
+		return (bool)retval;
 	}
 
-	static Any LUA_NATIVE_OBJECT__0x0943113E02322164(Object object, int p1)
+	static bool LUA_NATIVE_OBJECT__CHECK_DOOR_ACTION_FLAG(Object doorObject, int flag)
 	{
-		auto retval = OBJECT::_0x0943113E02322164(object, p1);
-		return retval;
+		auto retval = OBJECT::_CHECK_DOOR_ACTION_FLAG(doorObject, flag);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_OBJECT__0x614D0B4533F842D3(Any p0)
@@ -254,42 +254,42 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_DOOR_SYSTEM_FORCE_SHUT(doorHash, p1);
 	}
 
-	static Any LUA_NATIVE_OBJECT__0xEBA314768FB35D58(Any p0)
+	static Player LUA_NATIVE_OBJECT__DOOR_SYSTEM_GET_FORCED_OPEN_PLAYER(Hash doorHash)
 	{
-		auto retval = OBJECT::_0xEBA314768FB35D58(p0);
+		auto retval = OBJECT::_DOOR_SYSTEM_GET_FORCED_OPEN_PLAYER(doorHash);
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT__0x5230BF34EB0EC645(Any p0)
+	static void LUA_NATIVE_OBJECT__DOOR_SYSTEM_CLEAR_FORCED_OPEN_PLAYER(Hash doorHash)
 	{
-		OBJECT::_0x5230BF34EB0EC645(p0);
+		OBJECT::_DOOR_SYSTEM_CLEAR_FORCED_OPEN_PLAYER(doorHash);
 	}
 
-	static bool LUA_NATIVE_OBJECT_DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS(float VecCoorsX, float VecCoorsY, float VecCoorsZ, float Radius, Hash ModelIndex, bool checkPhysicsExists)
+	static bool LUA_NATIVE_OBJECT_DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS(float x, float y, float z, float radius, Hash hash, bool p5)
 	{
-		auto retval = (bool)OBJECT::DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS(VecCoorsX, VecCoorsY, VecCoorsZ, Radius, ModelIndex, checkPhysicsExists);
-		return retval;
+		auto retval = OBJECT::DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS(x, y, z, radius, hash, p5);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_IS_POINT_IN_ANGLED_AREA(float VecPointX, float VecPointY, float VecPointZ, float VecCoors1X, float VecCoors1Y, float VecCoors1Z, float VecCoors2X, float VecCoors2Y, float VecCoors2Z, float DistanceP1toP4, bool HighlightArea, bool bCheck3D)
+	static bool LUA_NATIVE_OBJECT_IS_POINT_IN_ANGLED_AREA(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, bool p10, bool p11)
 	{
-		auto retval = (bool)OBJECT::IS_POINT_IN_ANGLED_AREA(VecPointX, VecPointY, VecPointZ, VecCoors1X, VecCoors1Y, VecCoors1Z, VecCoors2X, VecCoors2Y, VecCoors2Z, DistanceP1toP4, HighlightArea, bCheck3D);
-		return retval;
+		auto retval = OBJECT::IS_POINT_IN_ANGLED_AREA(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY(Object ObjectID, bool AllowFlag)
+	static void LUA_NATIVE_OBJECT_SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY(Object object, bool toggle)
 	{
-		OBJECT::SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY(ObjectID, AllowFlag);
+		OBJECT::SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY(object, toggle);
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_OBJECT_PHYSICS_PARAMS(Object ObjectIndex, float fMass, float fGravityFactor, float TranslationalDampingX, float TranslationalDampingY, float TranslationalDampingZ, float RotationalDampingX, float RotationalDampingY, float RotationalDampingZ, float fCollisionMargin, float fMaxAngularSpeed, float fBuoyancyFactor)
+	static void LUA_NATIVE_OBJECT_SET_OBJECT_PHYSICS_PARAMS(Object object, float weight, float p2, float p3, float p4, float p5, float gravity, float p7, float p8, float p9, float p10, float buoyancy)
 	{
-		OBJECT::SET_OBJECT_PHYSICS_PARAMS(ObjectIndex, fMass, fGravityFactor, TranslationalDampingX, TranslationalDampingY, TranslationalDampingZ, RotationalDampingX, RotationalDampingY, RotationalDampingZ, fCollisionMargin, fMaxAngularSpeed, fBuoyancyFactor);
+		OBJECT::SET_OBJECT_PHYSICS_PARAMS(object, weight, p2, p3, p4, p5, gravity, p7, p8, p9, p10, buoyancy);
 	}
 
-	static float LUA_NATIVE_OBJECT_GET_OBJECT_FRAGMENT_DAMAGE_HEALTH(Object ObjectIndex, bool HealthPercentageByMass)
+	static float LUA_NATIVE_OBJECT_GET_OBJECT_FRAGMENT_DAMAGE_HEALTH(Any p0, bool p1)
 	{
-		auto retval = OBJECT::GET_OBJECT_FRAGMENT_DAMAGE_HEALTH(ObjectIndex, HealthPercentageByMass);
+		auto retval = OBJECT::GET_OBJECT_FRAGMENT_DAMAGE_HEALTH(p0, p1);
 		return retval;
 	}
 
@@ -299,14 +299,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN(Object ObjectIndex, bool bActivatePhysicsWhenUnfrozen)
+	static void LUA_NATIVE_OBJECT_SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN(Object object, bool toggle)
 	{
-		OBJECT::SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN(ObjectIndex, bActivatePhysicsWhenUnfrozen);
+		OBJECT::SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN(object, toggle);
 	}
 
-	static void LUA_NATIVE_OBJECT_BREAK_OBJECT_FRAGMENT_CHILD(Object ObjectIndex, int Component, bool Disappear)
+	static void LUA_NATIVE_OBJECT_BREAK_OBJECT_FRAGMENT_CHILD(Object object, Any p1, bool p2)
 	{
-		OBJECT::BREAK_OBJECT_FRAGMENT_CHILD(ObjectIndex, Component, Disappear);
+		OBJECT::BREAK_OBJECT_FRAGMENT_CHILD(object, p1, p2);
 	}
 
 	static void LUA_NATIVE_OBJECT_BREAK_ALL_OBJECT_FRAGMENT_BONES(Object object)
@@ -314,9 +314,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::BREAK_ALL_OBJECT_FRAGMENT_BONES(object);
 	}
 
-	static void LUA_NATIVE_OBJECT__0xAAACF33CBF9B990A(Any p0, Any p1)
+	static void LUA_NATIVE_OBJECT__DAMAGE_OBJECT_FRAGMENT_BY_INDEX(Object object, int index)
 	{
-		OBJECT::_0xAAACF33CBF9B990A(p0, p1);
+		OBJECT::_DAMAGE_OBJECT_FRAGMENT_BY_INDEX(object, index);
 	}
 
 	static void LUA_NATIVE_OBJECT__DAMAGE_BONE_ON_PROP(Object object, int bone)
@@ -324,14 +324,14 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_DAMAGE_BONE_ON_PROP(object, bone);
 	}
 
-	static void LUA_NATIVE_OBJECT_FIX_OBJECT_FRAGMENT(Object ObjectIndex)
+	static void LUA_NATIVE_OBJECT_FIX_OBJECT_FRAGMENT(Object object)
 	{
-		OBJECT::FIX_OBJECT_FRAGMENT(ObjectIndex);
+		OBJECT::FIX_OBJECT_FRAGMENT(object);
 	}
 
-	static Any LUA_NATIVE_OBJECT__0x58DE624FA7FB0E7F(Any p0)
+	static int LUA_NATIVE_OBJECT__GET_OBJECT_FRAGMENT_COUNT(Object object)
 	{
-		auto retval = OBJECT::_0x58DE624FA7FB0E7F(p0);
+		auto retval = OBJECT::_GET_OBJECT_FRAGMENT_COUNT(object);
 		return retval;
 	}
 
@@ -350,20 +350,20 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0xCEAB54F4632C6EF6(p0, p1);
 	}
 
-	static void LUA_NATIVE_OBJECT_TRACK_OBJECT_VISIBILITY(Object ObjectID)
+	static void LUA_NATIVE_OBJECT_TRACK_OBJECT_VISIBILITY(Object object)
 	{
-		OBJECT::TRACK_OBJECT_VISIBILITY(ObjectID);
+		OBJECT::TRACK_OBJECT_VISIBILITY(object);
 	}
 
-	static bool LUA_NATIVE_OBJECT_IS_OBJECT_VISIBLE(Object ObjectID)
+	static bool LUA_NATIVE_OBJECT_IS_OBJECT_VISIBLE(Object object)
 	{
-		auto retval = (bool)OBJECT::IS_OBJECT_VISIBLE(ObjectID);
-		return retval;
+		auto retval = OBJECT::IS_OBJECT_VISIBLE(object);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS(Object ObjectIndex, bool bTakesDamage)
+	static void LUA_NATIVE_OBJECT_SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS(Object object, bool enabled)
 	{
-		OBJECT::SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS(ObjectIndex, bTakesDamage);
+		OBJECT::SET_OBJECT_TAKES_DAMAGE_FROM_COLLIDING_WITH_BUILDINGS(object, enabled);
 	}
 
 	static void LUA_NATIVE_OBJECT_ALLOW_DAMAGE_EVENTS_FOR_NON_NETWORKED_OBJECTS(bool enabled)
@@ -402,9 +402,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_SET_LIGHT_SCATTERING_DISABLED_FOR_OBJECT(object, disable);
 	}
 
-	static void LUA_NATIVE_OBJECT__0x7FCD49388BC9B775(Any p0, Any p1)
+	static void LUA_NATIVE_OBJECT__SET_OBJECT_LANTERN_LIGHT_DISABLED(Object object, bool toggle)
 	{
-		OBJECT::_0x7FCD49388BC9B775(p0, p1);
+		OBJECT::_SET_OBJECT_LANTERN_LIGHT_DISABLED(object, toggle);
 	}
 
 	static Any LUA_NATIVE_OBJECT__0xFA99E8E575F2FEF8(Any p0)
@@ -413,67 +413,67 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Object LUA_NATIVE_OBJECT_GET_RAYFIRE_MAP_OBJECT(float PosX, float PosY, float PosZ, float fRadius, sol::stack_object RayfireName)
+	static Object LUA_NATIVE_OBJECT_GET_RAYFIRE_MAP_OBJECT(float x, float y, float z, float radius, sol::stack_object name)
 	{
-		auto retval = OBJECT::GET_RAYFIRE_MAP_OBJECT(PosX, PosY, PosZ, fRadius, RayfireName.is<const char*>() ? RayfireName.as<const char*>() : nullptr);
+		auto retval = OBJECT::GET_RAYFIRE_MAP_OBJECT(x, y, z, radius, name.is<const char*>() ? name.as<const char*>() : nullptr);
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_STATE_OF_RAYFIRE_MAP_OBJECT(Object RayFireObject, int state)
+	static void LUA_NATIVE_OBJECT_SET_STATE_OF_RAYFIRE_MAP_OBJECT(Object object, int state)
 	{
-		OBJECT::SET_STATE_OF_RAYFIRE_MAP_OBJECT(RayFireObject, state);
+		OBJECT::SET_STATE_OF_RAYFIRE_MAP_OBJECT(object, state);
 	}
 
-	static int LUA_NATIVE_OBJECT_GET_STATE_OF_RAYFIRE_MAP_OBJECT(Object RayFireObject)
+	static int LUA_NATIVE_OBJECT_GET_STATE_OF_RAYFIRE_MAP_OBJECT(Object object)
 	{
-		auto retval = OBJECT::GET_STATE_OF_RAYFIRE_MAP_OBJECT(RayFireObject);
+		auto retval = OBJECT::GET_STATE_OF_RAYFIRE_MAP_OBJECT(object);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_DOES_RAYFIRE_MAP_OBJECT_EXIST(Object RayFireObject)
+	static bool LUA_NATIVE_OBJECT_DOES_RAYFIRE_MAP_OBJECT_EXIST(Object object)
 	{
-		auto retval = (bool)OBJECT::DOES_RAYFIRE_MAP_OBJECT_EXIST(RayFireObject);
+		auto retval = OBJECT::DOES_RAYFIRE_MAP_OBJECT_EXIST(object);
+		return (bool)retval;
+	}
+
+	static float LUA_NATIVE_OBJECT_GET_RAYFIRE_MAP_OBJECT_ANIM_PHASE(Object object)
+	{
+		auto retval = OBJECT::GET_RAYFIRE_MAP_OBJECT_ANIM_PHASE(object);
 		return retval;
 	}
 
-	static float LUA_NATIVE_OBJECT_GET_RAYFIRE_MAP_OBJECT_ANIM_PHASE(Object RayFireObject)
+	static Pickup LUA_NATIVE_OBJECT_CREATE_PICKUP(Hash pickupHash, float x, float y, float z, int flags, int p5, bool p6, Hash modelHash, int p8, float p9, Any p10)
 	{
-		auto retval = OBJECT::GET_RAYFIRE_MAP_OBJECT_ANIM_PHASE(RayFireObject);
+		auto retval = OBJECT::CREATE_PICKUP(pickupHash, x, y, z, flags, p5, p6, modelHash, p8, p9, p10);
 		return retval;
 	}
 
-	static Pickup LUA_NATIVE_OBJECT_CREATE_PICKUP(Hash Type, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, int PlacementFlags, int Amount, bool ScriptHostObject, Hash CustomModel, int p8, float p9, Any p10)
+	static Pickup LUA_NATIVE_OBJECT_CREATE_PICKUP_ROTATE(Hash pickupHash, float posX, float posY, float posZ, float rotX, float rotY, float rotZ, int flags, int p8, int p9, bool p10, Hash modelHash, int p12, float p13, Any p14)
 	{
-		auto retval = OBJECT::CREATE_PICKUP(Type, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, PlacementFlags, Amount, ScriptHostObject, CustomModel, p8, p9, p10);
+		auto retval = OBJECT::CREATE_PICKUP_ROTATE(pickupHash, posX, posY, posZ, rotX, rotY, rotZ, flags, p8, p9, p10, modelHash, p12, p13, p14);
 		return retval;
 	}
 
-	static Pickup LUA_NATIVE_OBJECT_CREATE_PICKUP_ROTATE(Hash Type, float CoorsX, float CoorsY, float CoorsZ, float OrientationX, float OrientationY, float OrientationZ, int PlacementFlags, int Amount, int RotOrder, bool ScriptHostObject, Hash CustomModel, int p12, float p13, Any p14)
+	static Object LUA_NATIVE_OBJECT_CREATE_AMBIENT_PICKUP(Hash pickupHash, float x, float y, float z, int flags, int amount, Hash customModel, bool createAsScriptObject, bool scriptHostObject, int customAmmoType, float p10)
 	{
-		auto retval = OBJECT::CREATE_PICKUP_ROTATE(Type, CoorsX, CoorsY, CoorsZ, OrientationX, OrientationY, OrientationZ, PlacementFlags, Amount, RotOrder, ScriptHostObject, CustomModel, p12, p13, p14);
+		auto retval = OBJECT::CREATE_AMBIENT_PICKUP(pickupHash, x, y, z, flags, amount, customModel, createAsScriptObject, scriptHostObject, customAmmoType, p10);
 		return retval;
 	}
 
-	static Object LUA_NATIVE_OBJECT_CREATE_AMBIENT_PICKUP(Hash Type, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, int PlacementFlags, int Amount, Hash CustomModel, bool bCreateAsScriptObject, bool ScriptHostObject, int p9, float p10)
+	static Object LUA_NATIVE_OBJECT_CREATE_PORTABLE_PICKUP(Hash pickupHash, float x, float y, float z, bool placeOnGround, Hash modelHash)
 	{
-		auto retval = OBJECT::CREATE_AMBIENT_PICKUP(Type, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, PlacementFlags, Amount, CustomModel, bCreateAsScriptObject, ScriptHostObject, p9, p10);
+		auto retval = OBJECT::CREATE_PORTABLE_PICKUP(pickupHash, x, y, z, placeOnGround, modelHash);
 		return retval;
 	}
 
-	static Object LUA_NATIVE_OBJECT_CREATE_PORTABLE_PICKUP(Hash Type, float VecNewCoorsX, float VecNewCoorsY, float VecNewCoorsZ, bool SnapToGround, Hash CustomModel)
+	static void LUA_NATIVE_OBJECT_ATTACH_PORTABLE_PICKUP_TO_PED(Object pickupObject, Ped ped)
 	{
-		auto retval = OBJECT::CREATE_PORTABLE_PICKUP(Type, VecNewCoorsX, VecNewCoorsY, VecNewCoorsZ, SnapToGround, CustomModel);
-		return retval;
+		OBJECT::ATTACH_PORTABLE_PICKUP_TO_PED(pickupObject, ped);
 	}
 
-	static void LUA_NATIVE_OBJECT_ATTACH_PORTABLE_PICKUP_TO_PED(Object PickupID, Ped PedID)
+	static void LUA_NATIVE_OBJECT_DETACH_PORTABLE_PICKUP_FROM_PED(Object pickupObject)
 	{
-		OBJECT::ATTACH_PORTABLE_PICKUP_TO_PED(PickupID, PedID);
-	}
-
-	static void LUA_NATIVE_OBJECT_DETACH_PORTABLE_PICKUP_FROM_PED(Object PickupID)
-	{
-		OBJECT::DETACH_PORTABLE_PICKUP_FROM_PED(PickupID);
+		OBJECT::DETACH_PORTABLE_PICKUP_FROM_PED(pickupObject);
 	}
 
 	static void LUA_NATIVE_OBJECT__HIDE_PICKUP_OBJECT(Object pickupObject, bool toggle)
@@ -481,9 +481,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_HIDE_PICKUP_OBJECT(pickupObject, toggle);
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_MAX_NUM_PORTABLE_PICKUPS_CARRIED_BY_PLAYER(Hash modelName, int MaxPickups)
+	static void LUA_NATIVE_OBJECT_SET_MAX_NUM_PORTABLE_PICKUPS_CARRIED_BY_PLAYER(Hash modelHash, int p1)
 	{
-		OBJECT::SET_MAX_NUM_PORTABLE_PICKUPS_CARRIED_BY_PLAYER(modelName, MaxPickups);
+		OBJECT::SET_MAX_NUM_PORTABLE_PICKUPS_CARRIED_BY_PLAYER(modelHash, p1);
 	}
 
 	static Any LUA_NATIVE_OBJECT__0x3E2616E7EA539480(Any p0)
@@ -492,37 +492,37 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_LOCAL_PLAYER_CAN_COLLECT_PORTABLE_PICKUPS(bool CanCollect)
+	static void LUA_NATIVE_OBJECT_SET_LOCAL_PLAYER_CAN_COLLECT_PORTABLE_PICKUPS(bool toggle)
 	{
-		OBJECT::SET_LOCAL_PLAYER_CAN_COLLECT_PORTABLE_PICKUPS(CanCollect);
+		OBJECT::SET_LOCAL_PLAYER_CAN_COLLECT_PORTABLE_PICKUPS(toggle);
 	}
 
-	static Vector3 LUA_NATIVE_OBJECT_GET_SAFE_PICKUP_COORDS(float VecInCoorsX, float VecInCoorsY, float VecInCoorsZ, float minDist, float maxDist, Any p5)
+	static Vector3 LUA_NATIVE_OBJECT_GET_SAFE_PICKUP_COORDS(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5)
 	{
-		auto retval = OBJECT::GET_SAFE_PICKUP_COORDS(VecInCoorsX, VecInCoorsY, VecInCoorsZ, minDist, maxDist, p5);
+		auto retval = OBJECT::GET_SAFE_PICKUP_COORDS(p0, p1, p2, p3, p4, p5);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_OBJECT_GET_PICKUP_COORDS(Pickup PickupID)
+	static Vector3 LUA_NATIVE_OBJECT_GET_PICKUP_COORDS(Pickup pickup)
 	{
-		auto retval = OBJECT::GET_PICKUP_COORDS(PickupID);
+		auto retval = OBJECT::GET_PICKUP_COORDS(pickup);
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_REMOVE_ALL_PICKUPS_OF_TYPE(Hash Type)
+	static void LUA_NATIVE_OBJECT_REMOVE_ALL_PICKUPS_OF_TYPE(Hash pickupHash)
 	{
-		OBJECT::REMOVE_ALL_PICKUPS_OF_TYPE(Type);
+		OBJECT::REMOVE_ALL_PICKUPS_OF_TYPE(pickupHash);
 	}
 
-	static bool LUA_NATIVE_OBJECT_HAS_PICKUP_BEEN_COLLECTED(Pickup PickupID)
+	static bool LUA_NATIVE_OBJECT_HAS_PICKUP_BEEN_COLLECTED(Pickup pickup)
 	{
-		auto retval = (bool)OBJECT::HAS_PICKUP_BEEN_COLLECTED(PickupID);
-		return retval;
+		auto retval = OBJECT::HAS_PICKUP_BEEN_COLLECTED(pickup);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_REMOVE_PICKUP(Pickup PickupID)
+	static void LUA_NATIVE_OBJECT_REMOVE_PICKUP(Pickup pickup)
 	{
-		OBJECT::REMOVE_PICKUP(PickupID);
+		OBJECT::REMOVE_PICKUP(pickup);
 	}
 
 	static void LUA_NATIVE_OBJECT_SET_PICKUP_DO_NOT_AUTO_PLACE_ON_GROUND(Object pickupObject)
@@ -530,50 +530,50 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::SET_PICKUP_DO_NOT_AUTO_PLACE_ON_GROUND(pickupObject);
 	}
 
-	static bool LUA_NATIVE_OBJECT_DOES_PICKUP_EXIST(Pickup PickupID)
+	static bool LUA_NATIVE_OBJECT_DOES_PICKUP_EXIST(Pickup pickup)
 	{
-		auto retval = (bool)OBJECT::DOES_PICKUP_EXIST(PickupID);
+		auto retval = OBJECT::DOES_PICKUP_EXIST(pickup);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_OBJECT_DOES_PICKUP_OBJECT_EXIST(Object pickupObject)
+	{
+		auto retval = OBJECT::DOES_PICKUP_OBJECT_EXIST(pickupObject);
+		return (bool)retval;
+	}
+
+	static Object LUA_NATIVE_OBJECT_GET_PICKUP_OBJECT(Pickup pickup)
+	{
+		auto retval = OBJECT::GET_PICKUP_OBJECT(pickup);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_DOES_PICKUP_OBJECT_EXIST(Pickup PickupID)
+	static bool LUA_NATIVE_OBJECT_IS_OBJECT_A_PORTABLE_PICKUP(Object object)
 	{
-		auto retval = (bool)OBJECT::DOES_PICKUP_OBJECT_EXIST(PickupID);
-		return retval;
-	}
-
-	static Object LUA_NATIVE_OBJECT_GET_PICKUP_OBJECT(Pickup PickupID)
-	{
-		auto retval = OBJECT::GET_PICKUP_OBJECT(PickupID);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_OBJECT_IS_OBJECT_A_PORTABLE_PICKUP(Object ObjectID)
-	{
-		auto retval = (bool)OBJECT::IS_OBJECT_A_PORTABLE_PICKUP(ObjectID);
-		return retval;
+		auto retval = OBJECT::IS_OBJECT_A_PORTABLE_PICKUP(object);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_OBJECT__IS_PICKUP_TYPE_VALID(Hash pickupHash)
 	{
-		auto retval = (bool)OBJECT::_IS_PICKUP_TYPE_VALID(pickupHash);
-		return retval;
+		auto retval = OBJECT::_IS_PICKUP_TYPE_VALID(pickupHash);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_OBJECT_DOES_PICKUP_OF_TYPE_EXIST_IN_AREA(Hash PickupType, float VecCoordsX, float VecCoordsY, float VecCoordsZ, float Radius)
+	static bool LUA_NATIVE_OBJECT_DOES_PICKUP_OF_TYPE_EXIST_IN_AREA(Hash pickupHash, float x, float y, float z, float radius)
 	{
-		auto retval = (bool)OBJECT::DOES_PICKUP_OF_TYPE_EXIST_IN_AREA(PickupType, VecCoordsX, VecCoordsY, VecCoordsZ, Radius);
-		return retval;
+		auto retval = OBJECT::DOES_PICKUP_OF_TYPE_EXIST_IN_AREA(pickupHash, x, y, z, radius);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_PICKUP_REGENERATION_TIME(Pickup PickupID, int RegenTime)
+	static void LUA_NATIVE_OBJECT_SET_PICKUP_REGENERATION_TIME(Pickup pickup, int duration)
 	{
-		OBJECT::SET_PICKUP_REGENERATION_TIME(PickupID, RegenTime);
+		OBJECT::SET_PICKUP_REGENERATION_TIME(pickup, duration);
 	}
 
-	static void LUA_NATIVE_OBJECT_FORCE_PICKUP_REGENERATE(Pickup PickupID)
+	static void LUA_NATIVE_OBJECT_FORCE_PICKUP_REGENERATE(Any p0)
 	{
-		OBJECT::FORCE_PICKUP_REGENERATE(PickupID);
+		OBJECT::FORCE_PICKUP_REGENERATE(p0);
 	}
 
 	static void LUA_NATIVE_OBJECT__SET_NETWORK_PICKUP_USABLE_FOR_PLAYER(Player player, Hash pickupHash, bool isUsable)
@@ -581,9 +581,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_SET_NETWORK_PICKUP_USABLE_FOR_PLAYER(player, pickupHash, isUsable);
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_LOCAL_PLAYER_PERMITTED_TO_COLLECT_PICKUPS_WITH_MODEL(Hash CustomModel, bool Allow)
+	static void LUA_NATIVE_OBJECT_SET_LOCAL_PLAYER_PERMITTED_TO_COLLECT_PICKUPS_WITH_MODEL(Hash modelHash, bool toggle)
 	{
-		OBJECT::SET_LOCAL_PLAYER_PERMITTED_TO_COLLECT_PICKUPS_WITH_MODEL(CustomModel, Allow);
+		OBJECT::SET_LOCAL_PLAYER_PERMITTED_TO_COLLECT_PICKUPS_WITH_MODEL(modelHash, toggle);
 	}
 
 	static void LUA_NATIVE_OBJECT_BLOCK_PICKUP_FROM_PLAYER_COLLECTION(Any p0, Any p1)
@@ -601,20 +601,20 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0x1F5E07E14A86FAFC(p0);
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_TEAM_PICKUP_OBJECT(Object PickupID, int Team, bool bSet)
+	static void LUA_NATIVE_OBJECT_SET_TEAM_PICKUP_OBJECT(Object object, Any p1, bool p2)
 	{
-		OBJECT::SET_TEAM_PICKUP_OBJECT(PickupID, Team, bSet);
+		OBJECT::SET_TEAM_PICKUP_OBJECT(object, p1, p2);
 	}
 
-	static Any LUA_NATIVE_OBJECT__0x9F52AD67D1A91BAD(Any p0, Any p1)
+	static bool LUA_NATIVE_OBJECT__IS_PICKUP_PICKABLE_FOR_TEAM(Object object, int teamId)
 	{
-		auto retval = OBJECT::_0x9F52AD67D1A91BAD(p0, p1);
-		return retval;
+		auto retval = OBJECT::_IS_PICKUP_PICKABLE_FOR_TEAM(object, teamId);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_PREVENT_COLLECTION_OF_PORTABLE_PICKUP(Object PickupID, bool bPrevent, bool bLocalOnly)
+	static void LUA_NATIVE_OBJECT_PREVENT_COLLECTION_OF_PORTABLE_PICKUP(Object object, bool p1, bool p2)
 	{
-		OBJECT::PREVENT_COLLECTION_OF_PORTABLE_PICKUP(PickupID, bPrevent, bLocalOnly);
+		OBJECT::PREVENT_COLLECTION_OF_PORTABLE_PICKUP(object, p1, p2);
 	}
 
 	static void LUA_NATIVE_OBJECT_SET_PICKUP_GENERATION_RANGE_MULTIPLIER(float multiplier)
@@ -622,14 +622,14 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::SET_PICKUP_GENERATION_RANGE_MULTIPLIER(multiplier);
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_PICKUP_UNCOLLECTABLE(Pickup PickupID, bool bSet)
+	static void LUA_NATIVE_OBJECT_SET_PICKUP_UNCOLLECTABLE(Any p0, Any p1)
 	{
-		OBJECT::SET_PICKUP_UNCOLLECTABLE(PickupID, bSet);
+		OBJECT::SET_PICKUP_UNCOLLECTABLE(p0, p1);
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_PICKUP_HIDDEN_WHEN_UNCOLLECTABLE(Pickup PickupID, bool bSet)
+	static void LUA_NATIVE_OBJECT_SET_PICKUP_HIDDEN_WHEN_UNCOLLECTABLE(Any p0, Any p1)
 	{
-		OBJECT::SET_PICKUP_HIDDEN_WHEN_UNCOLLECTABLE(PickupID, bSet);
+		OBJECT::SET_PICKUP_HIDDEN_WHEN_UNCOLLECTABLE(p0, p1);
 	}
 
 	static void LUA_NATIVE_OBJECT__SET_AMBIENT_PICKUP_LIFETIME(int lifetime)
@@ -647,9 +647,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::SET_PICKUP_PARTICLE_FX_HIGHLIGHT(p0, p1);
 	}
 
-	static void LUA_NATIVE_OBJECT_SUPPRESS_PICKUP_REWARD_TYPE(int pickupFlag, bool bClearPreviousFlags)
+	static void LUA_NATIVE_OBJECT_SUPPRESS_PICKUP_REWARD_TYPE(int rewardType, bool suppress)
 	{
-		OBJECT::SUPPRESS_PICKUP_REWARD_TYPE(pickupFlag, bClearPreviousFlags);
+		OBJECT::SUPPRESS_PICKUP_REWARD_TYPE(rewardType, suppress);
 	}
 
 	static Any LUA_NATIVE_OBJECT__0x20135AF9C10D2A3D(Any p0)
@@ -668,9 +668,9 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0xDE116ECFFDD4B997(p0, p1);
 	}
 
-	static Hash LUA_NATIVE_OBJECT_GET_WEAPON_TYPE_FROM_PICKUP_TYPE(Hash ePickupType)
+	static Hash LUA_NATIVE_OBJECT_GET_WEAPON_TYPE_FROM_PICKUP_TYPE(Hash pickupHash)
 	{
-		auto retval = OBJECT::GET_WEAPON_TYPE_FROM_PICKUP_TYPE(ePickupType);
+		auto retval = OBJECT::GET_WEAPON_TYPE_FROM_PICKUP_TYPE(pickupHash);
 		return retval;
 	}
 
@@ -680,9 +680,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_OBJECT_TINT_INDEX(Object ObjectIndex, int TintIndex)
+	static void LUA_NATIVE_OBJECT_SET_OBJECT_TINT_INDEX(Object object, int textureVariation)
 	{
-		OBJECT::SET_OBJECT_TINT_INDEX(ObjectIndex, TintIndex);
+		OBJECT::SET_OBJECT_TINT_INDEX(object, textureVariation);
 	}
 
 	static float LUA_NATIVE_OBJECT__GET_OBJECT_LIGHT_INTENSITY(Object object)
@@ -726,15 +726,15 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::_0xCBFBD38F2E0A263B(p0, p1);
 	}
 
-	static Hash LUA_NATIVE_OBJECT_CONVERT_OLD_PICKUP_TYPE_TO_NEW(Hash OldPickupType)
+	static Hash LUA_NATIVE_OBJECT_CONVERT_OLD_PICKUP_TYPE_TO_NEW(Hash pickupHash)
 	{
-		auto retval = OBJECT::CONVERT_OLD_PICKUP_TYPE_TO_NEW(OldPickupType);
+		auto retval = OBJECT::CONVERT_OLD_PICKUP_TYPE_TO_NEW(pickupHash);
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_SET_FORCE_OBJECT_THIS_FRAME(float posX, float posY, float posZ, float radius)
+	static void LUA_NATIVE_OBJECT_SET_FORCE_OBJECT_THIS_FRAME(float x, float y, float z, float p3)
 	{
-		OBJECT::SET_FORCE_OBJECT_THIS_FRAME(posX, posY, posZ, radius);
+		OBJECT::SET_FORCE_OBJECT_THIS_FRAME(x, y, z, p3);
 	}
 
 	static Any LUA_NATIVE_OBJECT__0xD91E55B6C005EB09(Any p0, Any p1)
@@ -743,14 +743,14 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_OBJECT_ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE(Object ObjectIndex)
+	static void LUA_NATIVE_OBJECT_ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE(Object object)
 	{
-		OBJECT::ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE(ObjectIndex);
+		OBJECT::ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE(object);
 	}
 
-	static void LUA_NATIVE_OBJECT__0xCAAF2BCCFEF37F77(Object object, Any p1)
+	static void LUA_NATIVE_OBJECT__SET_OBJECT_INTERACTION_PRESET(Object object, int presetFlags)
 	{
-		OBJECT::_0xCAAF2BCCFEF37F77(object, p1);
+		OBJECT::_SET_OBJECT_INTERACTION_PRESET(object, presetFlags);
 	}
 
 	static Any LUA_NATIVE_OBJECT__0x08C5825A2932EA7B(Any p0)
@@ -779,8 +779,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_OBJECT_CREATE_OBJECT_SKELETON(Object object)
 	{
-		auto retval = (bool)OBJECT::CREATE_OBJECT_SKELETON(object);
-		return retval;
+		auto retval = OBJECT::CREATE_OBJECT_SKELETON(object);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_OBJECT__MAKE_ITEM_CARRIABLE(Object object)
@@ -813,17 +813,17 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT::SET_CUSTOM_TEXTURES_ON_OBJECT(object, txdHash, p2, p3);
 	}
 
-	static void LUA_NATIVE_OBJECT__0xD503D6F0986D58BC(Any p0, Any p1)
+	static void LUA_NATIVE_OBJECT__SET_INFO_OBJECT_NAME_FROM_GXT_LABEL(Object object, Hash name)
 	{
-		OBJECT::_0xD503D6F0986D58BC(p0, p1);
+		OBJECT::_SET_INFO_OBJECT_NAME_FROM_GXT_LABEL(object, name);
 	}
 
-	static void LUA_NATIVE_OBJECT__0xAEE6C800E124CFE1(Any p0, Any p1)
+	static void LUA_NATIVE_OBJECT__SET_INFO_OBJECT_NAME_FROM_STRING(Object object, sol::stack_object name)
 	{
-		OBJECT::_0xAEE6C800E124CFE1(p0, p1);
+		OBJECT::_SET_INFO_OBJECT_NAME_FROM_STRING(object, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_OBJECT__0x3DF1A0A58498E209(Object object, Any p1)
+	static void LUA_NATIVE_OBJECT__0x3DF1A0A58498E209(Object object, bool p1)
 	{
 		OBJECT::_0x3DF1A0A58498E209(object, p1);
 	}
@@ -840,7 +840,7 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT.set_function("_SET_OBJECT_TARGETTABLE_2", LUA_NATIVE_OBJECT__SET_OBJECT_TARGETTABLE_2);
 		OBJECT.set_function("_SET_OBJECT_TARGETTABLE_FOCUS", LUA_NATIVE_OBJECT__SET_OBJECT_TARGETTABLE_FOCUS);
 		OBJECT.set_function("_0xF6E88489B4E6EBE5", LUA_NATIVE_OBJECT__0xF6E88489B4E6EBE5);
-		OBJECT.set_function("_0xE157A8A336C7F04A", LUA_NATIVE_OBJECT__0xE157A8A336C7F04A);
+		OBJECT.set_function("_SET_OBJECT_MARKABLE_IN_DEADEYE", LUA_NATIVE_OBJECT__SET_OBJECT_MARKABLE_IN_DEADEYE);
 		OBJECT.set_function("_0x46CBCF0E98A4E156", LUA_NATIVE_OBJECT__0x46CBCF0E98A4E156);
 		OBJECT.set_function("GET_CLOSEST_OBJECT_OF_TYPE", LUA_NATIVE_OBJECT_GET_CLOSEST_OBJECT_OF_TYPE);
 		OBJECT.set_function("HAS_OBJECT_BEEN_BROKEN", LUA_NATIVE_OBJECT_HAS_OBJECT_BEEN_BROKEN);
@@ -853,32 +853,32 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT.set_function("DOOR_SYSTEM_GET_DOOR_STATE", LUA_NATIVE_OBJECT_DOOR_SYSTEM_GET_DOOR_STATE);
 		OBJECT.set_function("DOOR_SYSTEM_SET_AUTOMATIC_RATE", LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_AUTOMATIC_RATE);
 		OBJECT.set_function("DOOR_SYSTEM_SET_AUTOMATIC_DISTANCE", LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_AUTOMATIC_DISTANCE);
-		OBJECT.set_function("_0xB3B1546D23DF8DE1", LUA_NATIVE_OBJECT__0xB3B1546D23DF8DE1);
+		OBJECT.set_function("_DOOR_SYSTEM_SWING_OPEN", LUA_NATIVE_OBJECT__DOOR_SYSTEM_SWING_OPEN);
 		OBJECT.set_function("DOOR_SYSTEM_SET_OPEN_RATIO", LUA_NATIVE_OBJECT_DOOR_SYSTEM_SET_OPEN_RATIO);
 		OBJECT.set_function("_0x3A77DAE8B4FD7586", LUA_NATIVE_OBJECT__0x3A77DAE8B4FD7586);
 		OBJECT.set_function("_DOOR_SYSTEM_SET_ABLE_TO_CHANGE_OPEN_RATIO_WHILE_LOCKED", LUA_NATIVE_OBJECT__DOOR_SYSTEM_SET_ABLE_TO_CHANGE_OPEN_RATIO_WHILE_LOCKED);
 		OBJECT.set_function("_IS_DOOR_REGISTERED_WITH_OWNER", LUA_NATIVE_OBJECT__IS_DOOR_REGISTERED_WITH_OWNER);
 		OBJECT.set_function("_DOOR_SYSTEM_CHANGE_SCRIPT_OWNER", LUA_NATIVE_OBJECT__DOOR_SYSTEM_CHANGE_SCRIPT_OWNER);
 		OBJECT.set_function("_DOOR_SYSTEM_GET_AUTOMATIC_RATE", LUA_NATIVE_OBJECT__DOOR_SYSTEM_GET_AUTOMATIC_RATE);
-		OBJECT.set_function("_0x6E2AA80BB0C03728", LUA_NATIVE_OBJECT__0x6E2AA80BB0C03728);
+		OBJECT.set_function("_DOOR_SYSTEM_CHECK_ACTION_FLAG", LUA_NATIVE_OBJECT__DOOR_SYSTEM_CHECK_ACTION_FLAG);
 		OBJECT.set_function("_DOOR_SYSTEM_SET_AUTOMATIC_STATE", LUA_NATIVE_OBJECT__DOOR_SYSTEM_SET_AUTOMATIC_STATE);
 		OBJECT.set_function("DOOR_SYSTEM_GET_OPEN_RATIO", LUA_NATIVE_OBJECT_DOOR_SYSTEM_GET_OPEN_RATIO);
 		OBJECT.set_function("_0x7F458B543006C8FE", LUA_NATIVE_OBJECT__0x7F458B543006C8FE);
 		OBJECT.set_function("_0xACD4F9831DFAD7F5", LUA_NATIVE_OBJECT__0xACD4F9831DFAD7F5);
 		OBJECT.set_function("_0x0C0A373D181BF900", LUA_NATIVE_OBJECT__0x0C0A373D181BF900);
-		OBJECT.set_function("_0xA93F925F1942E434", LUA_NATIVE_OBJECT__0xA93F925F1942E434);
-		OBJECT.set_function("_0x4D8611DFE1126478", LUA_NATIVE_OBJECT__0x4D8611DFE1126478);
+		OBJECT.set_function("_SET_DOOR_KNOCKING_WHEN_LOCKED", LUA_NATIVE_OBJECT__SET_DOOR_KNOCKING_WHEN_LOCKED);
+		OBJECT.set_function("_GET_DOOR_KNOCKING_WHEN_LOCKED", LUA_NATIVE_OBJECT__GET_DOOR_KNOCKING_WHEN_LOCKED);
 		OBJECT.set_function("_0x57C242543B7B8FB9", LUA_NATIVE_OBJECT__0x57C242543B7B8FB9);
 		OBJECT.set_function("_0x4AE07EBA3462C5D5", LUA_NATIVE_OBJECT__0x4AE07EBA3462C5D5);
 		OBJECT.set_function("_0x22031584496CFB70", LUA_NATIVE_OBJECT__0x22031584496CFB70);
-		OBJECT.set_function("_0xC07B91B996C1DE89", LUA_NATIVE_OBJECT__0xC07B91B996C1DE89);
+		OBJECT.set_function("_SET_DOOR_KICK_PROMPT_ENABLED", LUA_NATIVE_OBJECT__SET_DOOR_KICK_PROMPT_ENABLED);
 		OBJECT.set_function("IS_DOOR_REGISTERED_WITH_SYSTEM", LUA_NATIVE_OBJECT_IS_DOOR_REGISTERED_WITH_SYSTEM);
 		OBJECT.set_function("IS_DOOR_CLOSED", LUA_NATIVE_OBJECT_IS_DOOR_CLOSED);
-		OBJECT.set_function("_0x0943113E02322164", LUA_NATIVE_OBJECT__0x0943113E02322164);
+		OBJECT.set_function("_CHECK_DOOR_ACTION_FLAG", LUA_NATIVE_OBJECT__CHECK_DOOR_ACTION_FLAG);
 		OBJECT.set_function("_0x614D0B4533F842D3", LUA_NATIVE_OBJECT__0x614D0B4533F842D3);
 		OBJECT.set_function("_DOOR_SYSTEM_FORCE_SHUT", LUA_NATIVE_OBJECT__DOOR_SYSTEM_FORCE_SHUT);
-		OBJECT.set_function("_0xEBA314768FB35D58", LUA_NATIVE_OBJECT__0xEBA314768FB35D58);
-		OBJECT.set_function("_0x5230BF34EB0EC645", LUA_NATIVE_OBJECT__0x5230BF34EB0EC645);
+		OBJECT.set_function("_DOOR_SYSTEM_GET_FORCED_OPEN_PLAYER", LUA_NATIVE_OBJECT__DOOR_SYSTEM_GET_FORCED_OPEN_PLAYER);
+		OBJECT.set_function("_DOOR_SYSTEM_CLEAR_FORCED_OPEN_PLAYER", LUA_NATIVE_OBJECT__DOOR_SYSTEM_CLEAR_FORCED_OPEN_PLAYER);
 		OBJECT.set_function("DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS", LUA_NATIVE_OBJECT_DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS);
 		OBJECT.set_function("IS_POINT_IN_ANGLED_AREA", LUA_NATIVE_OBJECT_IS_POINT_IN_ANGLED_AREA);
 		OBJECT.set_function("SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY", LUA_NATIVE_OBJECT_SET_OBJECT_ALLOW_LOW_LOD_BUOYANCY);
@@ -888,10 +888,10 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT.set_function("SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN", LUA_NATIVE_OBJECT_SET_ACTIVATE_OBJECT_PHYSICS_AS_SOON_AS_IT_IS_UNFROZEN);
 		OBJECT.set_function("BREAK_OBJECT_FRAGMENT_CHILD", LUA_NATIVE_OBJECT_BREAK_OBJECT_FRAGMENT_CHILD);
 		OBJECT.set_function("BREAK_ALL_OBJECT_FRAGMENT_BONES", LUA_NATIVE_OBJECT_BREAK_ALL_OBJECT_FRAGMENT_BONES);
-		OBJECT.set_function("_0xAAACF33CBF9B990A", LUA_NATIVE_OBJECT__0xAAACF33CBF9B990A);
+		OBJECT.set_function("_DAMAGE_OBJECT_FRAGMENT_BY_INDEX", LUA_NATIVE_OBJECT__DAMAGE_OBJECT_FRAGMENT_BY_INDEX);
 		OBJECT.set_function("_DAMAGE_BONE_ON_PROP", LUA_NATIVE_OBJECT__DAMAGE_BONE_ON_PROP);
 		OBJECT.set_function("FIX_OBJECT_FRAGMENT", LUA_NATIVE_OBJECT_FIX_OBJECT_FRAGMENT);
-		OBJECT.set_function("_0x58DE624FA7FB0E7F", LUA_NATIVE_OBJECT__0x58DE624FA7FB0E7F);
+		OBJECT.set_function("_GET_OBJECT_FRAGMENT_COUNT", LUA_NATIVE_OBJECT__GET_OBJECT_FRAGMENT_COUNT);
 		OBJECT.set_function("_0x491439AEF410A2FC", LUA_NATIVE_OBJECT__0x491439AEF410A2FC);
 		OBJECT.set_function("_SET_OBJECT_BREAK_SCALE", LUA_NATIVE_OBJECT__SET_OBJECT_BREAK_SCALE);
 		OBJECT.set_function("_0xCEAB54F4632C6EF6", LUA_NATIVE_OBJECT__0xCEAB54F4632C6EF6);
@@ -905,7 +905,7 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT.set_function("_SET_LIGHT_INTENSITY_FOR_OBJECT", LUA_NATIVE_OBJECT__SET_LIGHT_INTENSITY_FOR_OBJECT);
 		OBJECT.set_function("_SET_LIGHT_TRANSLUCENCY_FOR_OBJECT", LUA_NATIVE_OBJECT__SET_LIGHT_TRANSLUCENCY_FOR_OBJECT);
 		OBJECT.set_function("_SET_LIGHT_SCATTERING_DISABLED_FOR_OBJECT", LUA_NATIVE_OBJECT__SET_LIGHT_SCATTERING_DISABLED_FOR_OBJECT);
-		OBJECT.set_function("_0x7FCD49388BC9B775", LUA_NATIVE_OBJECT__0x7FCD49388BC9B775);
+		OBJECT.set_function("_SET_OBJECT_LANTERN_LIGHT_DISABLED", LUA_NATIVE_OBJECT__SET_OBJECT_LANTERN_LIGHT_DISABLED);
 		OBJECT.set_function("_0xFA99E8E575F2FEF8", LUA_NATIVE_OBJECT__0xFA99E8E575F2FEF8);
 		OBJECT.set_function("GET_RAYFIRE_MAP_OBJECT", LUA_NATIVE_OBJECT_GET_RAYFIRE_MAP_OBJECT);
 		OBJECT.set_function("SET_STATE_OF_RAYFIRE_MAP_OBJECT", LUA_NATIVE_OBJECT_SET_STATE_OF_RAYFIRE_MAP_OBJECT);
@@ -942,7 +942,7 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT.set_function("SET_PICKUP_NOT_LOOTABLE", LUA_NATIVE_OBJECT_SET_PICKUP_NOT_LOOTABLE);
 		OBJECT.set_function("_0x1F5E07E14A86FAFC", LUA_NATIVE_OBJECT__0x1F5E07E14A86FAFC);
 		OBJECT.set_function("SET_TEAM_PICKUP_OBJECT", LUA_NATIVE_OBJECT_SET_TEAM_PICKUP_OBJECT);
-		OBJECT.set_function("_0x9F52AD67D1A91BAD", LUA_NATIVE_OBJECT__0x9F52AD67D1A91BAD);
+		OBJECT.set_function("_IS_PICKUP_PICKABLE_FOR_TEAM", LUA_NATIVE_OBJECT__IS_PICKUP_PICKABLE_FOR_TEAM);
 		OBJECT.set_function("PREVENT_COLLECTION_OF_PORTABLE_PICKUP", LUA_NATIVE_OBJECT_PREVENT_COLLECTION_OF_PORTABLE_PICKUP);
 		OBJECT.set_function("SET_PICKUP_GENERATION_RANGE_MULTIPLIER", LUA_NATIVE_OBJECT_SET_PICKUP_GENERATION_RANGE_MULTIPLIER);
 		OBJECT.set_function("SET_PICKUP_UNCOLLECTABLE", LUA_NATIVE_OBJECT_SET_PICKUP_UNCOLLECTABLE);
@@ -969,7 +969,7 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT.set_function("SET_FORCE_OBJECT_THIS_FRAME", LUA_NATIVE_OBJECT_SET_FORCE_OBJECT_THIS_FRAME);
 		OBJECT.set_function("_0xD91E55B6C005EB09", LUA_NATIVE_OBJECT__0xD91E55B6C005EB09);
 		OBJECT.set_function("ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE", LUA_NATIVE_OBJECT_ONLY_CLEAN_UP_OBJECT_WHEN_OUT_OF_RANGE);
-		OBJECT.set_function("_0xCAAF2BCCFEF37F77", LUA_NATIVE_OBJECT__0xCAAF2BCCFEF37F77);
+		OBJECT.set_function("_SET_OBJECT_INTERACTION_PRESET", LUA_NATIVE_OBJECT__SET_OBJECT_INTERACTION_PRESET);
 		OBJECT.set_function("_0x08C5825A2932EA7B", LUA_NATIVE_OBJECT__0x08C5825A2932EA7B);
 		OBJECT.set_function("_0x7D4411D6736CD295", LUA_NATIVE_OBJECT__0x7D4411D6736CD295);
 		OBJECT.set_function("_0x250EBB11E81A10BE", LUA_NATIVE_OBJECT__0x250EBB11E81A10BE);
@@ -981,8 +981,8 @@ namespace Terminus::LuaJIT::Natives
 		OBJECT.set_function("_SET_NOT_JUMPABLE_BY_HORSE", LUA_NATIVE_OBJECT__SET_NOT_JUMPABLE_BY_HORSE);
 		OBJECT.set_function("_SET_OBJECT_KICKABLE", LUA_NATIVE_OBJECT__SET_OBJECT_KICKABLE);
 		OBJECT.set_function("SET_CUSTOM_TEXTURES_ON_OBJECT", LUA_NATIVE_OBJECT_SET_CUSTOM_TEXTURES_ON_OBJECT);
-		OBJECT.set_function("_0xD503D6F0986D58BC", LUA_NATIVE_OBJECT__0xD503D6F0986D58BC);
-		OBJECT.set_function("_0xAEE6C800E124CFE1", LUA_NATIVE_OBJECT__0xAEE6C800E124CFE1);
+		OBJECT.set_function("_SET_INFO_OBJECT_NAME_FROM_GXT_LABEL", LUA_NATIVE_OBJECT__SET_INFO_OBJECT_NAME_FROM_GXT_LABEL);
+		OBJECT.set_function("_SET_INFO_OBJECT_NAME_FROM_STRING", LUA_NATIVE_OBJECT__SET_INFO_OBJECT_NAME_FROM_STRING);
 		OBJECT.set_function("_0x3DF1A0A58498E209", LUA_NATIVE_OBJECT__0x3DF1A0A58498E209);
 	}
 }

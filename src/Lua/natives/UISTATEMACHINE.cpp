@@ -57,8 +57,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_UISTATEMACHINE__UI_STATE_MACHINE_IS_EXITED(Hash p0)
 	{
-		auto retval = (bool)UISTATEMACHINE::_UI_STATE_MACHINE_IS_EXITED(p0);
-		return retval;
+		auto retval = UISTATEMACHINE::_UI_STATE_MACHINE_IS_EXITED(p0);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_UISTATEMACHINE_UI_STATE_MACHINE_DESTROY(Any p0)
@@ -68,7 +68,7 @@ namespace Terminus::LuaJIT::Natives
 
 	static void LUA_NATIVE_UISTATEMACHINE_UI_STATE_MACHINE_DESTROY_AND_CLEAR(uintptr_t p0)
 	{
-		UISTATEMACHINE::UI_STATE_MACHINE_DESTROY_AND_CLEAR((Any*)p0);
+		UISTATEMACHINE::UI_STATE_MACHINE_DESTROY_AND_CLEAR(reinterpret_cast<void*>(p0));
 	}
 
 	void RegisterNatives_UISTATEMACHINE(sol::state& L)

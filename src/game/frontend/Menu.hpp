@@ -4,6 +4,5 @@
 namespace Terminus::Menu
 {
 	extern void Init();
-	extern void SetupStyle();
 	extern void SetupFonts();
 }

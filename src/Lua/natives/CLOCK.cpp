@@ -3,14 +3,14 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static void LUA_NATIVE_CLOCK_SET_CLOCK_TIME(int h, int m, int s)
+	static void LUA_NATIVE_CLOCK_SET_CLOCK_TIME(int hour, int minute, int second)
 	{
-		CLOCK::SET_CLOCK_TIME(h, m, s);
+		CLOCK::SET_CLOCK_TIME(hour, minute, second);
 	}
 
-	static void LUA_NATIVE_CLOCK_PAUSE_CLOCK(bool pause, Any unused)
+	static void LUA_NATIVE_CLOCK_PAUSE_CLOCK(bool toggle, Any unused)
 	{
-		CLOCK::PAUSE_CLOCK(pause, unused);
+		CLOCK::PAUSE_CLOCK(toggle, unused);
 	}
 
 	static void LUA_NATIVE_CLOCK__PAUSE_CLOCK_THIS_FRAME(bool toggle)
@@ -18,14 +18,14 @@ namespace Terminus::LuaJIT::Natives
 		CLOCK::_PAUSE_CLOCK_THIS_FRAME(toggle);
 	}
 
-	static void LUA_NATIVE_CLOCK_ADVANCE_CLOCK_TIME_TO(int h, int m, int s)
+	static void LUA_NATIVE_CLOCK_ADVANCE_CLOCK_TIME_TO(int hour, int minute, int second)
 	{
-		CLOCK::ADVANCE_CLOCK_TIME_TO(h, m, s);
+		CLOCK::ADVANCE_CLOCK_TIME_TO(hour, minute, second);
 	}
 
-	static void LUA_NATIVE_CLOCK_ADD_TO_CLOCK_TIME(int h, int m, int s)
+	static void LUA_NATIVE_CLOCK_ADD_TO_CLOCK_TIME(int hours, int minutes, int seconds)
 	{
-		CLOCK::ADD_TO_CLOCK_TIME(h, m, s);
+		CLOCK::ADD_TO_CLOCK_TIME(hours, minutes, seconds);
 	}
 
 	static int LUA_NATIVE_CLOCK_GET_CLOCK_HOURS()
@@ -57,9 +57,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_CLOCK_SET_CLOCK_DATE(int d, int m, int y)
+	static void LUA_NATIVE_CLOCK_SET_CLOCK_DATE(int day, int month, int year)
 	{
-		CLOCK::SET_CLOCK_DATE(d, m, y);
+		CLOCK::SET_CLOCK_DATE(day, month, year);
 	}
 
 	static int LUA_NATIVE_CLOCK_GET_CLOCK_DAY_OF_WEEK()
@@ -92,28 +92,27 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static std::tuple<int, int, int, int, int, int> LUA_NATIVE_CLOCK_GET_POSIX_TIME(int year, int month, int day, int hour, int min, int sec)
+	static std::tuple<int, int, int, int, int, int> LUA_NATIVE_CLOCK_GET_POSIX_TIME(int year, int month, int day, int hour, int minute, int second)
 	{
-		std::tuple<int, int, int, int, int, int> return_values;
-		CLOCK::GET_POSIX_TIME(&year, &month, &day, &hour, &min, &sec);
+		CLOCK::GET_POSIX_TIME(&year, &month, &day, &hour, &minute, &second);
+		std::tuple<int, int, int, int, int, int> return_values{};
 		std::get<0>(return_values) = year;
 		std::get<1>(return_values) = month;
 		std::get<2>(return_values) = day;
 		std::get<3>(return_values) = hour;
-		std::get<4>(return_values) = min;
-		std::get<5>(return_values) = sec;
-
+		std::get<4>(return_values) = minute;
+		std::get<5>(return_values) = second;
 		return return_values;
 	}
 
 	static void LUA_NATIVE_CLOCK__GET_POSIX_TIME_STRUCT(uintptr_t outTime)
 	{
-		CLOCK::_GET_POSIX_TIME_STRUCT((Any*)outTime);
+		CLOCK::_GET_POSIX_TIME_STRUCT(reinterpret_cast<void*>(outTime));
 	}
 
 	static void LUA_NATIVE_CLOCK__ADD_TIME_TO_DATE_TIME(uintptr_t inDateTime, uintptr_t timeToAdd, uintptr_t outDateTime)
 	{
-		CLOCK::_ADD_TIME_TO_DATE_TIME((Any*)inDateTime, (Any*)timeToAdd, (Any*)outDateTime);
+		CLOCK::_ADD_TIME_TO_DATE_TIME(reinterpret_cast<void*>(inDateTime), reinterpret_cast<void*>(timeToAdd), reinterpret_cast<void*>(outDateTime));
 	}
 
 	void RegisterNatives_CLOCK(sol::state& L)

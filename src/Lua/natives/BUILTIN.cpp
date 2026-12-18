@@ -66,27 +66,27 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static float LUA_NATIVE_BUILTIN_VMAG(float VecDirectionX, float VecDirectionY, float VecDirectionZ)
+	static float LUA_NATIVE_BUILTIN_VMAG(float x, float y, float z)
 	{
-		auto retval = BUILTIN::VMAG(VecDirectionX, VecDirectionY, VecDirectionZ);
+		auto retval = BUILTIN::VMAG(x, y, z);
 		return retval;
 	}
 
-	static float LUA_NATIVE_BUILTIN_VMAG2(float VecDirectionX, float VecDirectionY, float VecDirectionZ)
+	static float LUA_NATIVE_BUILTIN_VMAG2(float x, float y, float z)
 	{
-		auto retval = BUILTIN::VMAG2(VecDirectionX, VecDirectionY, VecDirectionZ);
+		auto retval = BUILTIN::VMAG2(x, y, z);
 		return retval;
 	}
 
-	static float LUA_NATIVE_BUILTIN_VDIST(float VecCoors1X, float VecCoors1Y, float VecCoors1Z, float VecCoors2X, float VecCoors2Y, float VecCoors2Z)
+	static float LUA_NATIVE_BUILTIN_VDIST(float x1, float y1, float z1, float x2, float y2, float z2)
 	{
-		auto retval = BUILTIN::VDIST(VecCoors1X, VecCoors1Y, VecCoors1Z, VecCoors2X, VecCoors2Y, VecCoors2Z);
+		auto retval = BUILTIN::VDIST(x1, y1, z1, x2, y2, z2);
 		return retval;
 	}
 
-	static float LUA_NATIVE_BUILTIN_VDIST2(float VecCoors1X, float VecCoors1Y, float VecCoors1Z, float VecCoors2X, float VecCoors2Y, float VecCoors2Z)
+	static float LUA_NATIVE_BUILTIN_VDIST2(float x1, float y1, float z1, float x2, float y2, float z2)
 	{
-		auto retval = BUILTIN::VDIST2(VecCoors1X, VecCoors1Y, VecCoors1Z, VecCoors2X, VecCoors2Y, VecCoors2Z);
+		auto retval = BUILTIN::VDIST2(x1, y1, z1, x2, y2, z2);
 		return retval;
 	}
 

@@ -3,9 +3,9 @@
 
 namespace Terminus::LuaJIT::Natives
 {
-	static int LUA_NATIVE_PHYSICS_ADD_ROPE(float posX, float posY, float posZ, float rotX, float rotY, float rotZ, float len, int ropeType, float maxLength, float minLength, float p10, bool p11, bool p12, bool rigid, float p14, bool breakWhenShot, uintptr_t unkPtr, bool p17)
+	static int LUA_NATIVE_PHYSICS_ADD_ROPE(float x, float y, float z, float rotX, float rotY, float rotZ, float length, int ropeType, float maxLength, float minLength, float p10, bool p11, bool p12, bool rigid, float p14, bool breakWhenShot, uintptr_t unkPtr, bool p17)
 	{
-		auto retval = PHYSICS::ADD_ROPE(posX, posY, posZ, rotX, rotY, rotZ, len, ropeType, maxLength, minLength, p10, p11, p12, rigid, p14, breakWhenShot, (Any*)unkPtr, p17);
+		auto retval = PHYSICS::ADD_ROPE(x, y, z, rotX, rotY, rotZ, length, ropeType, maxLength, minLength, p10, p11, p12, rigid, p14, breakWhenShot, reinterpret_cast<void*>(unkPtr), p17);
 		return retval;
 	}
 
@@ -15,10 +15,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static int LUA_NATIVE_PHYSICS_DELETE_ROPE(int ropeID)
+	static int LUA_NATIVE_PHYSICS_DELETE_ROPE(int ropeId)
 	{
-		PHYSICS::DELETE_ROPE(&ropeID);
-		return ropeID;
+		PHYSICS::DELETE_ROPE(&ropeId);
+		return ropeId;
 	}
 
 	static void LUA_NATIVE_PHYSICS__RELEASE_ROPE(int ropeId)
@@ -26,32 +26,31 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS::_RELEASE_ROPE(ropeId);
 	}
 
-	static void LUA_NATIVE_PHYSICS_DELETE_CHILD_ROPE(int ropeID)
+	static void LUA_NATIVE_PHYSICS_DELETE_CHILD_ROPE(int ropeId)
 	{
-		PHYSICS::DELETE_CHILD_ROPE(ropeID);
+		PHYSICS::DELETE_CHILD_ROPE(ropeId);
 	}
 
 	static std::tuple<int, int, int> LUA_NATIVE_PHYSICS__BREAK_ROPE(int ropeId, int ropeTop, int ropeBottom, float offsetX, float offsetY, float offsetZ, int p6)
 	{
-		std::tuple<int, int, int> return_values;
 		PHYSICS::_BREAK_ROPE(&ropeId, &ropeTop, &ropeBottom, offsetX, offsetY, offsetZ, p6);
+		std::tuple<int, int, int> return_values{};
 		std::get<0>(return_values) = ropeId;
 		std::get<1>(return_values) = ropeTop;
 		std::get<2>(return_values) = ropeBottom;
-
 		return return_values;
 	}
 
-	static bool LUA_NATIVE_PHYSICS_DOES_ROPE_EXIST(int ropeID)
+	static bool LUA_NATIVE_PHYSICS_DOES_ROPE_EXIST(int ropeId)
 	{
-		auto retval = (bool)PHYSICS::DOES_ROPE_EXIST(ropeID);
-		return retval;
+		auto retval = PHYSICS::DOES_ROPE_EXIST(ropeId);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_PHYSICS__IS_ROPE_BROKEN(int ropeId)
 	{
-		auto retval = (bool)PHYSICS::_IS_ROPE_BROKEN(ropeId);
-		return retval;
+		auto retval = PHYSICS::_IS_ROPE_BROKEN(ropeId);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_PHYSICS__ROPE_CHANGE_VISIBILITY(int ropeId, bool visible)
@@ -60,15 +59,15 @@ namespace Terminus::LuaJIT::Natives
 		return ropeId;
 	}
 
-	static int LUA_NATIVE_PHYSICS_ROPE_DRAW_SHADOW_ENABLED(int ropeID, bool isDrawEnabled)
+	static int LUA_NATIVE_PHYSICS_ROPE_DRAW_SHADOW_ENABLED(int ropeId, bool toggle)
 	{
-		PHYSICS::ROPE_DRAW_SHADOW_ENABLED(&ropeID, isDrawEnabled);
-		return ropeID;
+		PHYSICS::ROPE_DRAW_SHADOW_ENABLED(&ropeId, toggle);
+		return ropeId;
 	}
 
-	static int LUA_NATIVE_PHYSICS_GET_ROPE_VERTEX_COUNT(int ropeID)
+	static int LUA_NATIVE_PHYSICS_GET_ROPE_VERTEX_COUNT(int ropeId)
 	{
-		auto retval = PHYSICS::GET_ROPE_VERTEX_COUNT(ropeID);
+		auto retval = PHYSICS::GET_ROPE_VERTEX_COUNT(ropeId);
 		return retval;
 	}
 
@@ -97,9 +96,9 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS::_0x21D0890D88DFB0B0(ropeId, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
 	}
 
-	static void LUA_NATIVE_PHYSICS_ATTACH_ENTITIES_TO_ROPE(int ropeID, Entity iEntityAID, Entity iEntityBID, float worldPositionAX, float worldPositionAY, float worldPositionAZ, float worldPositionBX, float worldPositionBY, float worldPositionBZ, float ropeLength, int componentPartA, int componentPartB, sol::stack_object boneNamePartA, sol::stack_object boneNamePartB, bool p14, int boneId1, int boneId2, int alwaysZero3, int alwaysZero4, bool p19, bool p20)
+	static void LUA_NATIVE_PHYSICS_ATTACH_ENTITIES_TO_ROPE(int ropeId, Entity entity1, Entity entity2, float ent1X, float ent1Y, float ent1Z, float ent2X, float ent2Y, float ent2Z, float length, int alwaysZero1, int alwaysZero2, sol::stack_object boneName1, sol::stack_object boneName2, bool p14, int boneId1, int boneId2, int alwaysZero3, int alwaysZero4, bool p19, bool p20)
 	{
-		PHYSICS::ATTACH_ENTITIES_TO_ROPE(ropeID, iEntityAID, iEntityBID, worldPositionAX, worldPositionAY, worldPositionAZ, worldPositionBX, worldPositionBY, worldPositionBZ, ropeLength, componentPartA, componentPartB, boneNamePartA.is<const char*>() ? boneNamePartA.as<const char*>() : nullptr, boneNamePartB.is<const char*>() ? boneNamePartB.as<const char*>() : nullptr, p14, boneId1, boneId2, alwaysZero3, alwaysZero4, p19, p20);
+		PHYSICS::ATTACH_ENTITIES_TO_ROPE(ropeId, entity1, entity2, ent1X, ent1Y, ent1Z, ent2X, ent2Y, ent2Z, length, alwaysZero1, alwaysZero2, boneName1.is<const char*>() ? boneName1.as<const char*>() : nullptr, boneName2.is<const char*>() ? boneName2.as<const char*>() : nullptr, p14, boneId1, boneId2, alwaysZero3, alwaysZero4, p19, p20);
 	}
 
 	static void LUA_NATIVE_PHYSICS__ATTACH_ENTITIES_TO_ROPE_2(int ropeId, Entity entity1, Entity entity2, float ent1X, float ent1Y, float ent1Z, float ent2X, float ent2Y, float ent2Z, sol::stack_object boneName1, sol::stack_object boneName2)
@@ -129,13 +128,13 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_PHYSICS__IS_ROPE_ATTACHED_TO_ENTITY(int ropeId, Entity entity)
 	{
-		auto retval = (bool)PHYSICS::_IS_ROPE_ATTACHED_TO_ENTITY(ropeId, entity);
-		return retval;
+		auto retval = PHYSICS::_IS_ROPE_ATTACHED_TO_ENTITY(ropeId, entity);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_PHYSICS_DETACH_ROPE_FROM_ENTITY(int ropeID, Entity iEntityID)
+	static void LUA_NATIVE_PHYSICS_DETACH_ROPE_FROM_ENTITY(int ropeId, Entity entity)
 	{
-		PHYSICS::DETACH_ROPE_FROM_ENTITY(ropeID, iEntityID);
+		PHYSICS::DETACH_ROPE_FROM_ENTITY(ropeId, entity);
 	}
 
 	static void LUA_NATIVE_PHYSICS__HITCH_HORSE(Ped horse, float x, float y, float z)
@@ -183,9 +182,9 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS::_0x5E981C764DF33117(p0, p1);
 	}
 
-	static void LUA_NATIVE_PHYSICS_ROPE_SET_UPDATE_ORDER(int ropeID, int iUpdateOrder)
+	static void LUA_NATIVE_PHYSICS_ROPE_SET_UPDATE_ORDER(int ropeId, Any p1)
 	{
-		PHYSICS::ROPE_SET_UPDATE_ORDER(ropeID, iUpdateOrder);
+		PHYSICS::ROPE_SET_UPDATE_ORDER(ropeId, p1);
 	}
 
 	static void LUA_NATIVE_PHYSICS__0xFB9153A54AC713E8(int ropeId, bool p1)
@@ -228,36 +227,36 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS::_CREATE_ROPE_WINDING_ABILITY(ropeId, p1.is<const char*>() ? p1.as<const char*>() : nullptr, ropeModelType.is<const char*>() ? ropeModelType.as<const char*>() : nullptr, length, p4);
 	}
 
-	static Vector3 LUA_NATIVE_PHYSICS_GET_ROPE_LAST_VERTEX_COORD(int ropeID)
+	static Vector3 LUA_NATIVE_PHYSICS_GET_ROPE_LAST_VERTEX_COORD(int ropeId)
 	{
-		auto retval = PHYSICS::GET_ROPE_LAST_VERTEX_COORD(ropeID);
+		auto retval = PHYSICS::GET_ROPE_LAST_VERTEX_COORD(ropeId);
 		return retval;
 	}
 
-	static Vector3 LUA_NATIVE_PHYSICS_GET_ROPE_VERTEX_COORD(int ropeID, int vtxIndex)
+	static Vector3 LUA_NATIVE_PHYSICS_GET_ROPE_VERTEX_COORD(int ropeId, int vertex)
 	{
-		auto retval = PHYSICS::GET_ROPE_VERTEX_COORD(ropeID, vtxIndex);
+		auto retval = PHYSICS::GET_ROPE_VERTEX_COORD(ropeId, vertex);
 		return retval;
 	}
 
-	static void LUA_NATIVE_PHYSICS_START_ROPE_WINDING(int ropeID)
+	static void LUA_NATIVE_PHYSICS_START_ROPE_WINDING(int ropeId)
 	{
-		PHYSICS::START_ROPE_WINDING(ropeID);
+		PHYSICS::START_ROPE_WINDING(ropeId);
 	}
 
-	static void LUA_NATIVE_PHYSICS_STOP_ROPE_WINDING(int ropeID)
+	static void LUA_NATIVE_PHYSICS_STOP_ROPE_WINDING(int ropeId)
 	{
-		PHYSICS::STOP_ROPE_WINDING(ropeID);
+		PHYSICS::STOP_ROPE_WINDING(ropeId);
 	}
 
-	static void LUA_NATIVE_PHYSICS_START_ROPE_UNWINDING_FRONT(int ropeID)
+	static void LUA_NATIVE_PHYSICS_START_ROPE_UNWINDING_FRONT(int ropeId)
 	{
-		PHYSICS::START_ROPE_UNWINDING_FRONT(ropeID);
+		PHYSICS::START_ROPE_UNWINDING_FRONT(ropeId);
 	}
 
-	static void LUA_NATIVE_PHYSICS_STOP_ROPE_UNWINDING_FRONT(int ropeID)
+	static void LUA_NATIVE_PHYSICS_STOP_ROPE_UNWINDING_FRONT(int ropeId)
 	{
-		PHYSICS::STOP_ROPE_UNWINDING_FRONT(ropeID);
+		PHYSICS::STOP_ROPE_UNWINDING_FRONT(ropeId);
 	}
 
 	static void LUA_NATIVE_PHYSICS__START_ROPE_UNWINDING_BACK(int ropeId)
@@ -301,9 +300,9 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS::_0x751DF00EEFF122E3(p0);
 	}
 
-	static void LUA_NATIVE_PHYSICS_ROPE_FORCE_LENGTH(int ropeID, float len)
+	static void LUA_NATIVE_PHYSICS_ROPE_FORCE_LENGTH(int ropeId, float length)
 	{
-		PHYSICS::ROPE_FORCE_LENGTH(ropeID, len);
+		PHYSICS::ROPE_FORCE_LENGTH(ropeId, length);
 	}
 
 	static void LUA_NATIVE_PHYSICS__0x8D59079C37C21D78(int ropeId, float p1)
@@ -316,9 +315,9 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS::_0x814D453FCFDF119F(p0, p1, p2);
 	}
 
-	static void LUA_NATIVE_PHYSICS__0x1FC92BDBA1106BD2(int ropeId, float p1)
+	static void LUA_NATIVE_PHYSICS__ROPE_SET_LENGTH_CHANGE_RATE(int ropeId, float lengthChangeRate)
 	{
-		PHYSICS::_0x1FC92BDBA1106BD2(ropeId, p1);
+		PHYSICS::_ROPE_SET_LENGTH_CHANGE_RATE(ropeId, lengthChangeRate);
 	}
 
 	static void LUA_NATIVE_PHYSICS__0xDEDE679ED29DD4E7(int ropeId, bool p1)
@@ -347,19 +346,19 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_PHYSICS_SET_DAMPING(Entity entityID, int dampingType, float dampingValue)
+	static void LUA_NATIVE_PHYSICS_SET_DAMPING(Entity entity, int vertex, float value)
 	{
-		PHYSICS::SET_DAMPING(entityID, dampingType, dampingValue);
+		PHYSICS::SET_DAMPING(entity, vertex, value);
 	}
 
-	static void LUA_NATIVE_PHYSICS_ACTIVATE_PHYSICS(Entity entityID)
+	static void LUA_NATIVE_PHYSICS_ACTIVATE_PHYSICS(Entity entity)
 	{
-		PHYSICS::ACTIVATE_PHYSICS(entityID);
+		PHYSICS::ACTIVATE_PHYSICS(entity);
 	}
 
-	static void LUA_NATIVE_PHYSICS_BREAK_ENTITY_GLASS(Entity entityId, float impactPositionX, float impactPositionY, float impactPositionZ, float impactRadius, float impulseX, float impulseY, float impulseZ, float damage, int crackType, bool silent)
+	static void LUA_NATIVE_PHYSICS_BREAK_ENTITY_GLASS(Entity entity, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, Any p9, bool p10)
 	{
-		PHYSICS::BREAK_ENTITY_GLASS(entityId, impactPositionX, impactPositionY, impactPositionZ, impactRadius, impulseX, impulseY, impulseZ, damage, crackType, silent);
+		PHYSICS::BREAK_ENTITY_GLASS(entity, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
 	}
 
 	static void LUA_NATIVE_PHYSICS__0x8EEDFD8921389928(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5, Any p6, Any p7, Any p8, Any p9)
@@ -367,14 +366,14 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS::_0x8EEDFD8921389928(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9);
 	}
 
-	static void LUA_NATIVE_PHYSICS_SET_DISABLE_BREAKING(Entity entityId, bool disableBreaking)
+	static void LUA_NATIVE_PHYSICS_SET_DISABLE_BREAKING(Object object, bool toggle)
 	{
-		PHYSICS::SET_DISABLE_BREAKING(entityId, disableBreaking);
+		PHYSICS::SET_DISABLE_BREAKING(object, toggle);
 	}
 
-	static void LUA_NATIVE_PHYSICS_SET_DISABLE_FRAG_DAMAGE(Entity entityId, bool disableDamage)
+	static void LUA_NATIVE_PHYSICS_SET_DISABLE_FRAG_DAMAGE(Object object, bool toggle)
 	{
-		PHYSICS::SET_DISABLE_FRAG_DAMAGE(entityId, disableDamage);
+		PHYSICS::SET_DISABLE_FRAG_DAMAGE(object, toggle);
 	}
 
 	static void LUA_NATIVE_PHYSICS__0x5BD7457221CC5FF4(Any p0, Any p1)
@@ -444,7 +443,7 @@ namespace Terminus::LuaJIT::Natives
 		PHYSICS.set_function("ROPE_FORCE_LENGTH", LUA_NATIVE_PHYSICS_ROPE_FORCE_LENGTH);
 		PHYSICS.set_function("_0x8D59079C37C21D78", LUA_NATIVE_PHYSICS__0x8D59079C37C21D78);
 		PHYSICS.set_function("_0x814D453FCFDF119F", LUA_NATIVE_PHYSICS__0x814D453FCFDF119F);
-		PHYSICS.set_function("_0x1FC92BDBA1106BD2", LUA_NATIVE_PHYSICS__0x1FC92BDBA1106BD2);
+		PHYSICS.set_function("_ROPE_SET_LENGTH_CHANGE_RATE", LUA_NATIVE_PHYSICS__ROPE_SET_LENGTH_CHANGE_RATE);
 		PHYSICS.set_function("_0xDEDE679ED29DD4E7", LUA_NATIVE_PHYSICS__0xDEDE679ED29DD4E7);
 		PHYSICS.set_function("_0xF1EA2A881EB7F2CD", LUA_NATIVE_PHYSICS__0xF1EA2A881EB7F2CD);
 		PHYSICS.set_function("_0x5A989B7EE3672A56", LUA_NATIVE_PHYSICS__0x5A989B7EE3672A56);

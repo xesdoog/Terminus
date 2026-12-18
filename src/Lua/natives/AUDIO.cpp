@@ -20,19 +20,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO_CREATE_NEW_SCRIPTED_CONVERSATION(sol::stack_object convoRoot)
 	{
-		auto retval = (bool)AUDIO::CREATE_NEW_SCRIPTED_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::CREATE_NEW_SCRIPTED_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__0xDF947FE0D551684E(Ped ped, sol::stack_object p1)
 	{
-		auto retval = (bool)AUDIO::_0xDF947FE0D551684E(ped, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_0xDF947FE0D551684E(ped, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_ADD_PED_TO_CONVERSATION(sol::stack_object convoRoot, Ped SpeakerPedIndex, sol::stack_object characterName)
+	static void LUA_NATIVE_AUDIO_ADD_PED_TO_CONVERSATION(sol::stack_object convoRoot, Ped ped, sol::stack_object characterName)
 	{
-		AUDIO::ADD_PED_TO_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, SpeakerPedIndex, characterName.is<const char*>() ? characterName.as<const char*>() : nullptr);
+		AUDIO::ADD_PED_TO_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, ped, characterName.is<const char*>() ? characterName.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_AUDIO__0xA2323A2EAE32A290(Ped listeningToPed, Ped ped, sol::stack_object listenerName)
@@ -42,18 +42,18 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO__0x79F9C57B8D0DFE90(sol::stack_object convoRoot, AnimScene animScene)
 	{
-		auto retval = (bool)AUDIO::_0x79F9C57B8D0DFE90(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, animScene);
-		return retval;
+		auto retval = AUDIO::_0x79F9C57B8D0DFE90(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, animScene);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_START_SCRIPT_CONVERSATION(sol::stack_object convoRoot, bool p1, bool p2, bool cloneConversation)
+	static void LUA_NATIVE_AUDIO_START_SCRIPT_CONVERSATION(sol::stack_object convoRoot, bool p1, bool p2, bool clone)
 	{
-		AUDIO::START_SCRIPT_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, p1, p2, cloneConversation);
+		AUDIO::START_SCRIPT_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, p1, p2, clone);
 	}
 
-	static void LUA_NATIVE_AUDIO_PRELOAD_SCRIPT_CONVERSATION(sol::stack_object convoRoot, bool p1, bool p2, bool cloneConversation)
+	static void LUA_NATIVE_AUDIO_PRELOAD_SCRIPT_CONVERSATION(sol::stack_object convoRoot, bool p1, bool p2, bool clone)
 	{
-		AUDIO::PRELOAD_SCRIPT_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, p1, p2, cloneConversation);
+		AUDIO::PRELOAD_SCRIPT_CONVERSATION(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr, p1, p2, clone);
 	}
 
 	static void LUA_NATIVE_AUDIO_START_PRELOADED_CONVERSATION(sol::stack_object convoRoot)
@@ -63,62 +63,62 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO__0x0CB3D1919E8D7CBA(sol::stack_object convoRoot)
 	{
-		auto retval = (bool)AUDIO::_0x0CB3D1919E8D7CBA(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_0x0CB3D1919E8D7CBA(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__0xFE5C6177064BD390(bool p0)
 	{
-		auto retval = (bool)AUDIO::_0xFE5C6177064BD390(p0);
-		return retval;
+		auto retval = AUDIO::_0xFE5C6177064BD390(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__IS_SCRIPTED_CONVERSATION_CREATED(sol::stack_object convoRoot)
 	{
-		auto retval = (bool)AUDIO::_IS_SCRIPTED_CONVERSATION_CREATED(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_IS_SCRIPTED_CONVERSATION_CREATED(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__0x5A13586A9447931F(bool p0)
 	{
-		auto retval = (bool)AUDIO::_0x5A13586A9447931F(p0);
-		return retval;
+		auto retval = AUDIO::_0x5A13586A9447931F(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO_IS_SCRIPTED_CONVERSATION_LOADED(sol::stack_object convoRoot)
 	{
-		auto retval = (bool)AUDIO::IS_SCRIPTED_CONVERSATION_LOADED(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::IS_SCRIPTED_CONVERSATION_LOADED(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__IS_ANY_CONVERSATION_PLAYING(bool p0)
 	{
-		auto retval = (bool)AUDIO::_IS_ANY_CONVERSATION_PLAYING(p0);
-		return retval;
+		auto retval = AUDIO::_IS_ANY_CONVERSATION_PLAYING(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO_IS_SCRIPTED_CONVERSATION_PLAYING(sol::stack_object p0)
 	{
-		auto retval = (bool)AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::IS_SCRIPTED_CONVERSATION_PLAYING(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__IS_SCRIPTED_CONVERSION_ONGOING(sol::stack_object p0)
 	{
-		auto retval = (bool)AUDIO::_IS_SCRIPTED_CONVERSION_ONGOING(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_IS_SCRIPTED_CONVERSION_ONGOING(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__0x847748AE5D7B1071(bool p0)
 	{
-		auto retval = (bool)AUDIO::_0x847748AE5D7B1071(p0);
-		return retval;
+		auto retval = AUDIO::_0x847748AE5D7B1071(p0);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__0xD0730C1FA40348D9(sol::stack_object convoRoot)
 	{
-		auto retval = (bool)AUDIO::_0xD0730C1FA40348D9(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_0xD0730C1FA40348D9(convoRoot.is<const char*>() ? convoRoot.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static int LUA_NATIVE_AUDIO_GET_CURRENT_SCRIPTED_CONVERSATION_LINE(sol::stack_object p0)
@@ -198,9 +198,9 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x1E6F9A9FE1A99F36(audSpeechEvent.is<const char*>() ? audSpeechEvent.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_AUDIO_REGISTER_SCRIPT_WITH_AUDIO(bool InChargeOfAudio)
+	static void LUA_NATIVE_AUDIO_REGISTER_SCRIPT_WITH_AUDIO(bool p0)
 	{
-		AUDIO::REGISTER_SCRIPT_WITH_AUDIO(InChargeOfAudio);
+		AUDIO::REGISTER_SCRIPT_WITH_AUDIO(p0);
 	}
 
 	static void LUA_NATIVE_AUDIO_UNREGISTER_SCRIPT_WITH_AUDIO()
@@ -208,15 +208,15 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::UNREGISTER_SCRIPT_WITH_AUDIO();
 	}
 
-	static bool LUA_NATIVE_AUDIO_REQUEST_SCRIPT_AUDIO_BANK(sol::stack_object BankName)
+	static bool LUA_NATIVE_AUDIO_REQUEST_SCRIPT_AUDIO_BANK(sol::stack_object audioBank)
 	{
-		auto retval = (bool)AUDIO::REQUEST_SCRIPT_AUDIO_BANK(BankName.is<const char*>() ? BankName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::REQUEST_SCRIPT_AUDIO_BANK(audioBank.is<const char*>() ? audioBank.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_RELEASE_NAMED_SCRIPT_AUDIO_BANK(sol::stack_object BankName)
+	static void LUA_NATIVE_AUDIO_RELEASE_NAMED_SCRIPT_AUDIO_BANK(sol::stack_object audioBank)
 	{
-		AUDIO::RELEASE_NAMED_SCRIPT_AUDIO_BANK(BankName.is<const char*>() ? BankName.as<const char*>() : nullptr);
+		AUDIO::RELEASE_NAMED_SCRIPT_AUDIO_BANK(audioBank.is<const char*>() ? audioBank.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_AUDIO_RELEASE_SCRIPT_AUDIO_BANK()
@@ -230,19 +230,19 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_RELEASE_SOUND_ID(int SoundId)
+	static void LUA_NATIVE_AUDIO_RELEASE_SOUND_ID(int soundId)
 	{
-		AUDIO::RELEASE_SOUND_ID(SoundId);
+		AUDIO::RELEASE_SOUND_ID(soundId);
 	}
 
-	static void LUA_NATIVE_AUDIO_PLAY_SOUND(sol::stack_object SoundName, sol::stack_object SetName, bool p2, Any p3, bool p4, Any p5)
+	static void LUA_NATIVE_AUDIO_PLAY_SOUND(sol::stack_object audioName, sol::stack_object audioRef, bool p2, Any p3, bool p4, Any p5)
 	{
-		AUDIO::PLAY_SOUND(SoundName.is<const char*>() ? SoundName.as<const char*>() : nullptr, SetName.is<const char*>() ? SetName.as<const char*>() : nullptr, p2, p3, p4, p5);
+		AUDIO::PLAY_SOUND(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, audioRef.is<const char*>() ? audioRef.as<const char*>() : nullptr, p2, p3, p4, p5);
 	}
 
-	static void LUA_NATIVE_AUDIO_PLAY_SOUND_FRONTEND(sol::stack_object SoundName, sol::stack_object SetName, bool p2, Any p3)
+	static void LUA_NATIVE_AUDIO_PLAY_SOUND_FRONTEND(sol::stack_object audioName, sol::stack_object audioRef, bool p2, Any p3)
 	{
-		AUDIO::PLAY_SOUND_FRONTEND(SoundName.is<const char*>() ? SoundName.as<const char*>() : nullptr, SetName.is<const char*>() ? SetName.as<const char*>() : nullptr, p2, p3);
+		AUDIO::PLAY_SOUND_FRONTEND(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, audioRef.is<const char*>() ? audioRef.as<const char*>() : nullptr, p2, p3);
 	}
 
 	static void LUA_NATIVE_AUDIO__PLAY_SOUND_FROM_ITEM(Hash item, Hash soundSet, Any p2)
@@ -267,14 +267,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO__0x580D71DFE0088E34(sol::stack_object audioName, sol::stack_object audioRef)
 	{
-		auto retval = (bool)AUDIO::_0x580D71DFE0088E34(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, audioRef.is<const char*>() ? audioRef.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_0x580D71DFE0088E34(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, audioRef.is<const char*>() ? audioRef.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__IS_SCRIPTED_AUDIO_CUSTOM(Hash item, Hash soundSet)
 	{
-		auto retval = (bool)AUDIO::_IS_SCRIPTED_AUDIO_CUSTOM(item, soundSet);
-		return retval;
+		auto retval = AUDIO::_IS_SCRIPTED_AUDIO_CUSTOM(item, soundSet);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AUDIO__SET_VARIABLE_ON_SOUND_WITH_NAME(sol::stack_object variableName, float variableValue, sol::stack_object audioName, sol::stack_object audioRef)
@@ -324,8 +324,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO_PREPARE_SOUND(sol::stack_object soundName, sol::stack_object soundsetName, int soundId)
 	{
-		auto retval = (bool)AUDIO::PREPARE_SOUND(soundName.is<const char*>() ? soundName.as<const char*>() : nullptr, soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr, soundId);
-		return retval;
+		auto retval = AUDIO::PREPARE_SOUND(soundName.is<const char*>() ? soundName.as<const char*>() : nullptr, soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr, soundId);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AUDIO__RELEASE_SHARD_SOUNDS(sol::stack_object soundName, sol::stack_object soundsetName)
@@ -335,8 +335,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO_PREPARE_SOUNDSET(sol::stack_object soundsetName, bool p1)
 	{
-		auto retval = (bool)AUDIO::PREPARE_SOUNDSET(soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr, p1);
-		return retval;
+		auto retval = AUDIO::PREPARE_SOUNDSET(soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr, p1);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AUDIO__RELEASE_SOUNDSET(sol::stack_object soundsetName)
@@ -346,8 +346,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO_PREPARE_SOUND_WITH_ENTITY(sol::stack_object soundName, Entity entity, sol::stack_object soundsetName, int soundId)
 	{
-		auto retval = (bool)AUDIO::PREPARE_SOUND_WITH_ENTITY(soundName.is<const char*>() ? soundName.as<const char*>() : nullptr, entity, soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr, soundId);
-		return retval;
+		auto retval = AUDIO::PREPARE_SOUND_WITH_ENTITY(soundName.is<const char*>() ? soundName.as<const char*>() : nullptr, entity, soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr, soundId);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AUDIO__0x3E93DDDCBB6111E4(sol::stack_object p0, float p1)
@@ -357,37 +357,37 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO__HAS_SOUND_AUDIO_NAME_FINISHED(sol::stack_object audioName, sol::stack_object soundsetName)
 	{
-		auto retval = (bool)AUDIO::_HAS_SOUND_AUDIO_NAME_FINISHED(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_HAS_SOUND_AUDIO_NAME_FINISHED(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, soundsetName.is<const char*>() ? soundsetName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__HAS_SOUND_ID_FINISHED(int soundId)
 	{
-		auto retval = (bool)AUDIO::_HAS_SOUND_ID_FINISHED(soundId);
+		auto retval = AUDIO::_HAS_SOUND_ID_FINISHED(soundId);
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_AUDIO_PLAY_PED_AMBIENT_SPEECH_NATIVE(Ped speaker, uintptr_t params)
+	{
+		auto retval = AUDIO::PLAY_PED_AMBIENT_SPEECH_NATIVE(speaker, reinterpret_cast<void*>(params));
+		return (bool)retval;
+	}
+
+	static bool LUA_NATIVE_AUDIO_PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE(float x, float y, float z, uintptr_t params)
+	{
+		auto retval = AUDIO::PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE(x, y, z, reinterpret_cast<void*>(params));
+		return (bool)retval;
+	}
+
+	static int LUA_NATIVE_AUDIO__CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH(Ped speaker, uintptr_t params)
+	{
+		auto retval = AUDIO::_CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH(speaker, reinterpret_cast<void*>(params));
 		return retval;
 	}
 
-	static bool LUA_NATIVE_AUDIO_PLAY_PED_AMBIENT_SPEECH_NATIVE(Ped PedIndex, uintptr_t params)
+	static int LUA_NATIVE_AUDIO__PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH(int scriptedSpeech)
 	{
-		auto retval = (bool)AUDIO::PLAY_PED_AMBIENT_SPEECH_NATIVE(PedIndex, (Any*)params);
-		return retval;
-	}
-
-	static bool LUA_NATIVE_AUDIO_PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE(float PositionX, float PositionY, float PositionZ, uintptr_t params)
-	{
-		auto retval = (bool)AUDIO::PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE(PositionX, PositionY, PositionZ, (Any*)params);
-		return retval;
-	}
-
-	static Any LUA_NATIVE_AUDIO__0x72E4D1C4639BC465(Entity p0, Any p1)
-	{
-		auto retval = AUDIO::_0x72E4D1C4639BC465(p0, p1);
-		return retval;
-	}
-
-	static Any LUA_NATIVE_AUDIO__0xB18FEC133C7C6C69(Any p0)
-	{
-		auto retval = AUDIO::_0xB18FEC133C7C6C69(p0);
+		auto retval = AUDIO::_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH(scriptedSpeech);
 		return retval;
 	}
 
@@ -416,9 +416,9 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x0FAF7171BF613B80(p0);
 	}
 
-	static void LUA_NATIVE_AUDIO_PLAY_PAIN(Ped PedIndex, int DamageReason, float RawDamage, bool p3, bool SyncOverNetwork)
+	static void LUA_NATIVE_AUDIO_PLAY_PAIN(Ped ped, int painId, float p2, bool p3, bool isNetwork)
 	{
-		AUDIO::PLAY_PAIN(PedIndex, DamageReason, RawDamage, p3, SyncOverNetwork);
+		AUDIO::PLAY_PAIN(ped, painId, p2, p3, isNetwork);
 	}
 
 	static void LUA_NATIVE_AUDIO__0x6652B0C8F3D414D0(Any p0)
@@ -436,9 +436,9 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x2651DDC0EA269073(ropeId, p1);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AMBIENT_VOICE_NAME(Ped PedIndex, sol::stack_object VoiceName)
+	static void LUA_NATIVE_AUDIO_SET_AMBIENT_VOICE_NAME(Ped ped, sol::stack_object name)
 	{
-		AUDIO::SET_AMBIENT_VOICE_NAME(PedIndex, VoiceName.is<const char*>() ? VoiceName.as<const char*>() : nullptr);
+		AUDIO::SET_AMBIENT_VOICE_NAME(ped, name.is<const char*>() ? name.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_AUDIO__SET_VOFX_PED_VOICE(Ped ped, Hash voice)
@@ -446,32 +446,32 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_SET_VOFX_PED_VOICE(ped, voice);
 	}
 
-	static void LUA_NATIVE_AUDIO_STOP_CURRENT_PLAYING_SPEECH(Ped PedIndex, Any p1)
+	static void LUA_NATIVE_AUDIO_STOP_CURRENT_PLAYING_SPEECH(Ped ped, Any p1)
 	{
-		AUDIO::STOP_CURRENT_PLAYING_SPEECH(PedIndex, p1);
+		AUDIO::STOP_CURRENT_PLAYING_SPEECH(ped, p1);
 	}
 
-	static void LUA_NATIVE_AUDIO_STOP_CURRENT_PLAYING_AMBIENT_SPEECH(Ped PedIndex, Any p1)
+	static void LUA_NATIVE_AUDIO_STOP_CURRENT_PLAYING_AMBIENT_SPEECH(Ped ped, Any p1)
 	{
-		AUDIO::STOP_CURRENT_PLAYING_AMBIENT_SPEECH(PedIndex, p1);
+		AUDIO::STOP_CURRENT_PLAYING_AMBIENT_SPEECH(ped, p1);
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_AMBIENT_SPEECH_PLAYING(Ped PedIndex)
+	static bool LUA_NATIVE_AUDIO_IS_AMBIENT_SPEECH_PLAYING(Ped ped)
 	{
-		auto retval = (bool)AUDIO::IS_AMBIENT_SPEECH_PLAYING(PedIndex);
-		return retval;
+		auto retval = AUDIO::IS_AMBIENT_SPEECH_PLAYING(ped);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_SCRIPTED_SPEECH_PLAYING(Ped PedIndex)
+	static bool LUA_NATIVE_AUDIO_IS_SCRIPTED_SPEECH_PLAYING(Any p0)
 	{
-		auto retval = (bool)AUDIO::IS_SCRIPTED_SPEECH_PLAYING(PedIndex);
-		return retval;
+		auto retval = AUDIO::IS_SCRIPTED_SPEECH_PLAYING(p0);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_ANY_SPEECH_PLAYING(Ped PedIndex)
+	static bool LUA_NATIVE_AUDIO_IS_ANY_SPEECH_PLAYING(Ped ped)
 	{
-		auto retval = (bool)AUDIO::IS_ANY_SPEECH_PLAYING(PedIndex);
-		return retval;
+		auto retval = AUDIO::IS_ANY_SPEECH_PLAYING(ped);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_AUDIO__0x2B101AD9F651243A()
@@ -480,22 +480,22 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_AUDIO__0x4A98E228A936DBCC(Any p0)
+	static Hash LUA_NATIVE_AUDIO__GET_PLAYING_SPEECH_FOR_PED(Ped ped)
 	{
-		auto retval = AUDIO::_0x4A98E228A936DBCC(p0);
+		auto retval = AUDIO::_GET_PLAYING_SPEECH_FOR_PED(ped);
 		return retval;
 	}
 
-	static Any LUA_NATIVE_AUDIO__0x6BFFB7C276866996(Any p0)
+	static Hash LUA_NATIVE_AUDIO__GET_LAST_PLAYED_SPEECH_FOR_PED(Ped ped)
 	{
-		auto retval = AUDIO::_0x6BFFB7C276866996(p0);
+		auto retval = AUDIO::_GET_LAST_PLAYED_SPEECH_FOR_PED(ped);
 		return retval;
 	}
 
-	static bool LUA_NATIVE_AUDIO_DOES_CONTEXT_EXIST_FOR_THIS_PED(Ped PedIndex, sol::stack_object context, bool allowBackupPVG)
+	static bool LUA_NATIVE_AUDIO_DOES_CONTEXT_EXIST_FOR_THIS_PED(Ped ped, sol::stack_object speechName, bool unk)
 	{
-		auto retval = (bool)AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED(PedIndex, context.is<const char*>() ? context.as<const char*>() : nullptr, allowBackupPVG);
-		return retval;
+		auto retval = AUDIO::DOES_CONTEXT_EXIST_FOR_THIS_PED(ped, speechName.is<const char*>() ? speechName.as<const char*>() : nullptr, unk);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_AUDIO__0xF0EE69F500952FA5(Any p0)
@@ -504,10 +504,10 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static Any LUA_NATIVE_AUDIO__0x9D6DEC9791A4E501(Any p0, Any p1, Any p2, Any p3)
+	static bool LUA_NATIVE_AUDIO__0x9D6DEC9791A4E501(Ped ped, sol::stack_object speechName, bool p2, bool p3)
 	{
-		auto retval = AUDIO::_0x9D6DEC9791A4E501(p0, p1, p2, p3);
-		return retval;
+		auto retval = AUDIO::_0x9D6DEC9791A4E501(ped, speechName.is<const char*>() ? speechName.as<const char*>() : nullptr, p2, p3);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AUDIO__0x864A842B86993851(Ped ped)
@@ -515,21 +515,21 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x864A842B86993851(ped);
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_PED_IN_CURRENT_CONVERSATION(sol::stack_object p0, Ped PedIndex, Any p2)
+	static bool LUA_NATIVE_AUDIO_IS_PED_IN_CURRENT_CONVERSATION(sol::stack_object p0, Ped ped, Any p2)
 	{
-		auto retval = (bool)AUDIO::IS_PED_IN_CURRENT_CONVERSATION(p0.is<const char*>() ? p0.as<const char*>() : nullptr, PedIndex, p2);
-		return retval;
+		auto retval = AUDIO::IS_PED_IN_CURRENT_CONVERSATION(p0.is<const char*>() ? p0.as<const char*>() : nullptr, ped, p2);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO__IS_PED_IN_ANY_CONVERSATION(Ped ped, bool p1)
 	{
-		auto retval = (bool)AUDIO::_IS_PED_IN_ANY_CONVERSATION(ped, p1);
-		return retval;
+		auto retval = AUDIO::_IS_PED_IN_ANY_CONVERSATION(ped, p1);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_PED_IS_DRUNK(Ped PedIndex, bool IsDrunk)
+	static void LUA_NATIVE_AUDIO_SET_PED_IS_DRUNK(Ped ped, bool toggle)
 	{
-		AUDIO::SET_PED_IS_DRUNK(PedIndex, IsDrunk);
+		AUDIO::SET_PED_IS_DRUNK(ped, toggle);
 	}
 
 	static void LUA_NATIVE_AUDIO__0x3A00D87B20A2A5E4(Any p0, Any p1)
@@ -542,9 +542,9 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0xD47D47EFBF103FB8(p0, p1);
 	}
 
-	static void LUA_NATIVE_AUDIO_PLAY_ANIMAL_VOCALIZATION(Ped PedIndex, sol::stack_object vocalizationName, bool p2)
+	static void LUA_NATIVE_AUDIO_PLAY_ANIMAL_VOCALIZATION(Ped ped, sol::stack_object vocalizationName, bool p2)
 	{
-		AUDIO::PLAY_ANIMAL_VOCALIZATION(PedIndex, vocalizationName.is<const char*>() ? vocalizationName.as<const char*>() : nullptr, p2);
+		AUDIO::PLAY_ANIMAL_VOCALIZATION(ped, vocalizationName.is<const char*>() ? vocalizationName.as<const char*>() : nullptr, p2);
 	}
 
 	static void LUA_NATIVE_AUDIO__PLAY_ANIMAL_VOCALIZATION_PHEROMONE_VIAL_RESPONSE(Ped ped, Hash p1, bool p2)
@@ -552,15 +552,15 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_PLAY_ANIMAL_VOCALIZATION_PHEROMONE_VIAL_RESPONSE(ped, p1, p2);
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_ANIMAL_VOCALIZATION_PLAYING(Ped PedIndex)
+	static bool LUA_NATIVE_AUDIO_IS_ANIMAL_VOCALIZATION_PLAYING(Ped pedHandle)
 	{
-		auto retval = (bool)AUDIO::IS_ANIMAL_VOCALIZATION_PLAYING(PedIndex);
-		return retval;
+		auto retval = AUDIO::IS_ANIMAL_VOCALIZATION_PLAYING(pedHandle);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_ANIMAL_MOOD(Ped PedIndex, int Mood)
+	static void LUA_NATIVE_AUDIO_SET_ANIMAL_MOOD(Ped animal, int mood)
 	{
-		AUDIO::SET_ANIMAL_MOOD(PedIndex, Mood);
+		AUDIO::SET_ANIMAL_MOOD(animal, mood);
 	}
 
 	static void LUA_NATIVE_AUDIO__0xFCDEC42B1C78B7F8(Any p0, Any p1)
@@ -573,19 +573,19 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0xEB4D592620B8C209(p0);
 	}
 
-	static void LUA_NATIVE_AUDIO__0xA6847BBA4FCDD13F(Any p0, Any p1)
+	static void LUA_NATIVE_AUDIO__PLAY_PAIN_WITH_NAME(Ped ped, sol::stack_object painName)
 	{
-		AUDIO::_0xA6847BBA4FCDD13F(p0, p1);
+		AUDIO::_PLAY_PAIN_WITH_NAME(ped, painName.is<const char*>() ? painName.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_STATIC_EMITTER_ENABLED(sol::stack_object EmitterName, bool enabled)
+	static void LUA_NATIVE_AUDIO_SET_STATIC_EMITTER_ENABLED(sol::stack_object emitterName, bool toggle)
 	{
-		AUDIO::SET_STATIC_EMITTER_ENABLED(EmitterName.is<const char*>() ? EmitterName.as<const char*>() : nullptr, enabled);
+		AUDIO::SET_STATIC_EMITTER_ENABLED(emitterName.is<const char*>() ? emitterName.as<const char*>() : nullptr, toggle);
 	}
 
-	static void LUA_NATIVE_AUDIO_PLAY_END_CREDITS_MUSIC(bool bActive)
+	static void LUA_NATIVE_AUDIO_PLAY_END_CREDITS_MUSIC(bool play)
 	{
-		AUDIO::PLAY_END_CREDITS_MUSIC(bActive);
+		AUDIO::PLAY_END_CREDITS_MUSIC(play);
 	}
 
 	static Any LUA_NATIVE_AUDIO__0x7678FE0455ED1145(Any p0, Any p1, Any p2)
@@ -610,34 +610,34 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x43037ABFE214A851();
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_STATE(sol::stack_object zoneName, bool enabled, bool forceUpdate)
+	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_STATE(sol::stack_object zoneName, bool isEnabled, bool p2)
 	{
-		AUDIO::SET_AMBIENT_ZONE_STATE(zoneName.is<const char*>() ? zoneName.as<const char*>() : nullptr, enabled, forceUpdate);
+		AUDIO::SET_AMBIENT_ZONE_STATE(zoneName.is<const char*>() ? zoneName.as<const char*>() : nullptr, isEnabled, p2);
 	}
 
-	static void LUA_NATIVE_AUDIO_CLEAR_AMBIENT_ZONE_STATE(sol::stack_object zoneName, bool forceUpdate)
+	static void LUA_NATIVE_AUDIO_CLEAR_AMBIENT_ZONE_STATE(sol::stack_object zoneName, bool p1)
 	{
-		AUDIO::CLEAR_AMBIENT_ZONE_STATE(zoneName.is<const char*>() ? zoneName.as<const char*>() : nullptr, forceUpdate);
+		AUDIO::CLEAR_AMBIENT_ZONE_STATE(zoneName.is<const char*>() ? zoneName.as<const char*>() : nullptr, p1);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_LIST_STATE(sol::stack_object zoneListName, bool enabled, bool forceUpdate)
+	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_LIST_STATE(sol::stack_object ambientZone, bool p1, bool p2)
 	{
-		AUDIO::SET_AMBIENT_ZONE_LIST_STATE(zoneListName.is<const char*>() ? zoneListName.as<const char*>() : nullptr, enabled, forceUpdate);
+		AUDIO::SET_AMBIENT_ZONE_LIST_STATE(ambientZone.is<const char*>() ? ambientZone.as<const char*>() : nullptr, p1, p2);
 	}
 
-	static void LUA_NATIVE_AUDIO_CLEAR_AMBIENT_ZONE_LIST_STATE(sol::stack_object zoneListName, bool forceUpdate)
+	static void LUA_NATIVE_AUDIO_CLEAR_AMBIENT_ZONE_LIST_STATE(sol::stack_object ambientZone, bool p1)
 	{
-		AUDIO::CLEAR_AMBIENT_ZONE_LIST_STATE(zoneListName.is<const char*>() ? zoneListName.as<const char*>() : nullptr, forceUpdate);
+		AUDIO::CLEAR_AMBIENT_ZONE_LIST_STATE(ambientZone.is<const char*>() ? ambientZone.as<const char*>() : nullptr, p1);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_STATE_PERSISTENT(sol::stack_object zoneName, bool enabled, bool forceUpdate)
+	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_STATE_PERSISTENT(sol::stack_object ambientZone, bool p1, bool p2)
 	{
-		AUDIO::SET_AMBIENT_ZONE_STATE_PERSISTENT(zoneName.is<const char*>() ? zoneName.as<const char*>() : nullptr, enabled, forceUpdate);
+		AUDIO::SET_AMBIENT_ZONE_STATE_PERSISTENT(ambientZone.is<const char*>() ? ambientZone.as<const char*>() : nullptr, p1, p2);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_LIST_STATE_PERSISTENT(sol::stack_object zoneListName, bool enabled, bool forceUpdate)
+	static void LUA_NATIVE_AUDIO_SET_AMBIENT_ZONE_LIST_STATE_PERSISTENT(sol::stack_object ambientZone, bool p1, bool p2)
 	{
-		AUDIO::SET_AMBIENT_ZONE_LIST_STATE_PERSISTENT(zoneListName.is<const char*>() ? zoneListName.as<const char*>() : nullptr, enabled, forceUpdate);
+		AUDIO::SET_AMBIENT_ZONE_LIST_STATE_PERSISTENT(ambientZone.is<const char*>() ? ambientZone.as<const char*>() : nullptr, p1, p2);
 	}
 
 	static void LUA_NATIVE_AUDIO__SET_AMBIENT_ZONE_POSITION(sol::stack_object ambientZone, float x, float y, float z, float heading)
@@ -645,10 +645,10 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_SET_AMBIENT_ZONE_POSITION(ambientZone.is<const char*>() ? ambientZone.as<const char*>() : nullptr, x, y, z, heading);
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_HORN_ACTIVE(Vehicle VehIndex)
+	static bool LUA_NATIVE_AUDIO_IS_HORN_ACTIVE(Vehicle vehicle)
 	{
-		auto retval = (bool)AUDIO::IS_HORN_ACTIVE(VehIndex);
-		return retval;
+		auto retval = AUDIO::IS_HORN_ACTIVE(vehicle);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AUDIO__0xFD461D0ABA5559B1(Any p0, Any p1)
@@ -658,19 +658,19 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO_IS_STREAM_PLAYING(int streamId)
 	{
-		auto retval = (bool)AUDIO::IS_STREAM_PLAYING(streamId);
-		return retval;
+		auto retval = AUDIO::IS_STREAM_PLAYING(streamId);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_AUDIO_LOAD_STREAM(sol::stack_object streamName, sol::stack_object SetName)
+	static bool LUA_NATIVE_AUDIO_LOAD_STREAM(sol::stack_object streamName, sol::stack_object soundSet)
 	{
-		auto retval = (bool)AUDIO::LOAD_STREAM(streamName.is<const char*>() ? streamName.as<const char*>() : nullptr, SetName.is<const char*>() ? SetName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::LOAD_STREAM(streamName.is<const char*>() ? streamName.as<const char*>() : nullptr, soundSet.is<const char*>() ? soundSet.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_PLAY_STREAM_FROM_PED(Ped PedIndex, int streamId)
+	static void LUA_NATIVE_AUDIO_PLAY_STREAM_FROM_PED(Ped ped, int streamId)
 	{
-		AUDIO::PLAY_STREAM_FROM_PED(PedIndex, streamId);
+		AUDIO::PLAY_STREAM_FROM_PED(ped, streamId);
 	}
 
 	static void LUA_NATIVE_AUDIO_PLAY_STREAM_FRONTEND(int streamId)
@@ -678,9 +678,9 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::PLAY_STREAM_FRONTEND(streamId);
 	}
 
-	static void LUA_NATIVE_AUDIO_PLAY_STREAM_FROM_POSITION(float positionX, float positionY, float positionZ, int streamId)
+	static void LUA_NATIVE_AUDIO_PLAY_STREAM_FROM_POSITION(float x, float y, float z, int streamId)
 	{
-		AUDIO::PLAY_STREAM_FROM_POSITION(positionX, positionY, positionZ, streamId);
+		AUDIO::PLAY_STREAM_FROM_POSITION(x, y, z, streamId);
 	}
 
 	static void LUA_NATIVE_AUDIO__0x3A3BE6B920525237(Any p0, Any p1)
@@ -693,20 +693,20 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::STOP_STREAM(streamId);
 	}
 
-	static void LUA_NATIVE_AUDIO_STOP_PED_SPEAKING(Ped PedIndex, bool ShouldDisable)
+	static void LUA_NATIVE_AUDIO_STOP_PED_SPEAKING(Ped ped, bool shaking)
 	{
-		AUDIO::STOP_PED_SPEAKING(PedIndex, ShouldDisable);
+		AUDIO::STOP_PED_SPEAKING(ped, shaking);
 	}
 
-	static void LUA_NATIVE_AUDIO_DISABLE_PED_PAIN_AUDIO(Ped PedIndex, bool ShouldDisable)
+	static void LUA_NATIVE_AUDIO_DISABLE_PED_PAIN_AUDIO(Ped ped, bool toggle)
 	{
-		AUDIO::DISABLE_PED_PAIN_AUDIO(PedIndex, ShouldDisable);
+		AUDIO::DISABLE_PED_PAIN_AUDIO(ped, toggle);
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_AMBIENT_SPEECH_DISABLED(Ped PedIndex)
+	static bool LUA_NATIVE_AUDIO_IS_AMBIENT_SPEECH_DISABLED(Ped ped)
 	{
-		auto retval = (bool)AUDIO::IS_AMBIENT_SPEECH_DISABLED(PedIndex);
-		return retval;
+		auto retval = AUDIO::IS_AMBIENT_SPEECH_DISABLED(ped);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_AUDIO_SET_IS_SCRIPTED_SPEECH_DISABLED(Ped ped, bool disabled)
@@ -725,14 +725,14 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_UNLOAD_SPEECH_CONTEXT(speechContext.is<const char*>() ? speechContext.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_HORN_ENABLED(Vehicle VehicleIndex, bool Enable)
+	static void LUA_NATIVE_AUDIO_SET_HORN_ENABLED(Vehicle vehicle, bool toggle)
 	{
-		AUDIO::SET_HORN_ENABLED(VehicleIndex, Enable);
+		AUDIO::SET_HORN_ENABLED(vehicle, toggle);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AUDIO_VEHICLE_PRIORITY(Vehicle VehicleIndex, int priority)
+	static void LUA_NATIVE_AUDIO_SET_AUDIO_VEHICLE_PRIORITY(Vehicle vehicle, Any p1)
 	{
-		AUDIO::SET_AUDIO_VEHICLE_PRIORITY(VehicleIndex, priority);
+		AUDIO::SET_AUDIO_VEHICLE_PRIORITY(vehicle, p1);
 	}
 
 	static void LUA_NATIVE_AUDIO__0x259ACC5B52A2B2D9(Any p0, Any p1)
@@ -740,20 +740,20 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x259ACC5B52A2B2D9(p0, p1);
 	}
 
-	static void LUA_NATIVE_AUDIO_FORCE_USE_AUDIO_GAME_OBJECT(Vehicle VehicleIndex, sol::stack_object GameObjectName)
+	static void LUA_NATIVE_AUDIO_FORCE_USE_AUDIO_GAME_OBJECT(Vehicle vehicle, sol::stack_object audioName)
 	{
-		AUDIO::FORCE_USE_AUDIO_GAME_OBJECT(VehicleIndex, GameObjectName.is<const char*>() ? GameObjectName.as<const char*>() : nullptr);
+		AUDIO::FORCE_USE_AUDIO_GAME_OBJECT(vehicle, audioName.is<const char*>() ? audioName.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_GPS_ACTIVE(bool DisableGps)
+	static void LUA_NATIVE_AUDIO_SET_GPS_ACTIVE(bool active)
 	{
-		AUDIO::SET_GPS_ACTIVE(DisableGps);
+		AUDIO::SET_GPS_ACTIVE(active);
 	}
 
 	static bool LUA_NATIVE_AUDIO__START_AUDIO_SCENESET(sol::stack_object audioName, sol::stack_object sceneset)
 	{
-		auto retval = (bool)AUDIO::_START_AUDIO_SCENESET(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, sceneset.is<const char*>() ? sceneset.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_START_AUDIO_SCENESET(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, sceneset.is<const char*>() ? sceneset.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_AUDIO__STOP_AUDIO_SCENESET(sol::stack_object sceneset)
@@ -763,14 +763,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO__SET_AUDIO_SCENESET(sol::stack_object audioName, sol::stack_object sceneset)
 	{
-		auto retval = (bool)AUDIO::_SET_AUDIO_SCENESET(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, sceneset.is<const char*>() ? sceneset.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::_SET_AUDIO_SCENESET(audioName.is<const char*>() ? audioName.as<const char*>() : nullptr, sceneset.is<const char*>() ? sceneset.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static bool LUA_NATIVE_AUDIO_START_AUDIO_SCENE(sol::stack_object SceneName)
+	static bool LUA_NATIVE_AUDIO_START_AUDIO_SCENE(sol::stack_object scene)
 	{
-		auto retval = (bool)AUDIO::START_AUDIO_SCENE(SceneName.is<const char*>() ? SceneName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::START_AUDIO_SCENE(scene.is<const char*>() ? scene.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_AUDIO__0xDC2F83A0612CA34D(Any p0)
@@ -779,9 +779,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_STOP_AUDIO_SCENE(sol::stack_object SceneName)
+	static void LUA_NATIVE_AUDIO_STOP_AUDIO_SCENE(sol::stack_object scene)
 	{
-		AUDIO::STOP_AUDIO_SCENE(SceneName.is<const char*>() ? SceneName.as<const char*>() : nullptr);
+		AUDIO::STOP_AUDIO_SCENE(scene.is<const char*>() ? scene.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_AUDIO__0x6AB944DF68B512D3(Any p0)
@@ -794,15 +794,15 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::STOP_AUDIO_SCENES();
 	}
 
-	static bool LUA_NATIVE_AUDIO_IS_AUDIO_SCENE_ACTIVE(sol::stack_object SceneName)
+	static bool LUA_NATIVE_AUDIO_IS_AUDIO_SCENE_ACTIVE(sol::stack_object scene)
 	{
-		auto retval = (bool)AUDIO::IS_AUDIO_SCENE_ACTIVE(SceneName.is<const char*>() ? SceneName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::IS_AUDIO_SCENE_ACTIVE(scene.is<const char*>() ? scene.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AUDIO_SCENE_VARIABLE(sol::stack_object SceneName, sol::stack_object VariableName, float Value)
+	static void LUA_NATIVE_AUDIO_SET_AUDIO_SCENE_VARIABLE(sol::stack_object scene, sol::stack_object variable, float value)
 	{
-		AUDIO::SET_AUDIO_SCENE_VARIABLE(SceneName.is<const char*>() ? SceneName.as<const char*>() : nullptr, VariableName.is<const char*>() ? VariableName.as<const char*>() : nullptr, Value);
+		AUDIO::SET_AUDIO_SCENE_VARIABLE(scene.is<const char*>() ? scene.as<const char*>() : nullptr, variable.is<const char*>() ? variable.as<const char*>() : nullptr, value);
 	}
 
 	static Hash LUA_NATIVE_AUDIO__GET_ENTITY_AUDIO_MIX_GROUP(Entity entity)
@@ -811,9 +811,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_ADD_ENTITY_TO_AUDIO_MIX_GROUP(Entity EntityIndex, sol::stack_object groupName, float fadeIn)
+	static void LUA_NATIVE_AUDIO_ADD_ENTITY_TO_AUDIO_MIX_GROUP(Entity entity, sol::stack_object groupName, float p2)
 	{
-		AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP(EntityIndex, groupName.is<const char*>() ? groupName.as<const char*>() : nullptr, fadeIn);
+		AUDIO::ADD_ENTITY_TO_AUDIO_MIX_GROUP(entity, groupName.is<const char*>() ? groupName.as<const char*>() : nullptr, p2);
 	}
 
 	static Any LUA_NATIVE_AUDIO__0x131EC9247E7A2903(Any p0)
@@ -822,9 +822,9 @@ namespace Terminus::LuaJIT::Natives
 		return retval;
 	}
 
-	static void LUA_NATIVE_AUDIO_REMOVE_ENTITY_FROM_AUDIO_MIX_GROUP(Entity EntityIndex, float fadeOut)
+	static void LUA_NATIVE_AUDIO_REMOVE_ENTITY_FROM_AUDIO_MIX_GROUP(Entity entity, float p1)
 	{
-		AUDIO::REMOVE_ENTITY_FROM_AUDIO_MIX_GROUP(EntityIndex, fadeOut);
+		AUDIO::REMOVE_ENTITY_FROM_AUDIO_MIX_GROUP(entity, p1);
 	}
 
 	static Any LUA_NATIVE_AUDIO__0xE600F61F54A444A6()
@@ -835,8 +835,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO_AUDIO_IS_MUSIC_PLAYING()
 	{
-		auto retval = (bool)AUDIO::AUDIO_IS_MUSIC_PLAYING();
-		return retval;
+		auto retval = AUDIO::AUDIO_IS_MUSIC_PLAYING();
+		return (bool)retval;
 	}
 
 	static Hash LUA_NATIVE_AUDIO__0xBE28DB99556FF8D9(Entity entity)
@@ -943,20 +943,20 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_AUDIO_PREPARE_MUSIC_EVENT(sol::stack_object eventName)
 	{
-		auto retval = (bool)AUDIO::PREPARE_MUSIC_EVENT(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::PREPARE_MUSIC_EVENT(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO_CANCEL_MUSIC_EVENT(sol::stack_object eventName)
 	{
-		auto retval = (bool)AUDIO::CANCEL_MUSIC_EVENT(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::CANCEL_MUSIC_EVENT(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_AUDIO_TRIGGER_MUSIC_EVENT(sol::stack_object eventName)
 	{
-		auto retval = (bool)AUDIO::TRIGGER_MUSIC_EVENT(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr);
-		return retval;
+		auto retval = AUDIO::TRIGGER_MUSIC_EVENT(eventName.is<const char*>() ? eventName.as<const char*>() : nullptr);
+		return (bool)retval;
 	}
 
 	static Any LUA_NATIVE_AUDIO__TRIGGER_MUSIC_EVENT_WITH_HASH(Hash eventName)
@@ -976,9 +976,9 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0xF64034D533CE8AAC(p0, p1, p2);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_PED_WALLA_DENSITY(float density, float applyValue)
+	static void LUA_NATIVE_AUDIO_SET_PED_WALLA_DENSITY(float p0, float p1)
 	{
-		AUDIO::SET_PED_WALLA_DENSITY(density, applyValue);
+		AUDIO::SET_PED_WALLA_DENSITY(p0, p1);
 	}
 
 	static void LUA_NATIVE_AUDIO__0xDAD6CD07CAA4F382()
@@ -986,9 +986,9 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0xDAD6CD07CAA4F382();
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_PED_INTERIOR_WALLA_DENSITY(float density, float applyValue)
+	static void LUA_NATIVE_AUDIO_SET_PED_INTERIOR_WALLA_DENSITY(float p0, float p1)
 	{
-		AUDIO::SET_PED_INTERIOR_WALLA_DENSITY(density, applyValue);
+		AUDIO::SET_PED_INTERIOR_WALLA_DENSITY(p0, p1);
 	}
 
 	static void LUA_NATIVE_AUDIO_FORCE_PED_PANIC_WALLA()
@@ -1001,14 +1001,14 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x138ADB94F8B90616();
 	}
 
-	static void LUA_NATIVE_AUDIO_USE_FOOTSTEP_SCRIPT_SWEETENERS(Ped PedIndex, bool use, Hash soundSetHash)
+	static void LUA_NATIVE_AUDIO_USE_FOOTSTEP_SCRIPT_SWEETENERS(Ped ped, bool p1, Hash hash)
 	{
-		AUDIO::USE_FOOTSTEP_SCRIPT_SWEETENERS(PedIndex, use, soundSetHash);
+		AUDIO::USE_FOOTSTEP_SCRIPT_SWEETENERS(ped, p1, hash);
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_AUDIO_FLAG(sol::stack_object flagName, bool enabled)
+	static void LUA_NATIVE_AUDIO_SET_AUDIO_FLAG(sol::stack_object flagName, bool toggle)
 	{
-		AUDIO::SET_AUDIO_FLAG(flagName.is<const char*>() ? flagName.as<const char*>() : nullptr, enabled);
+		AUDIO::SET_AUDIO_FLAG(flagName.is<const char*>() ? flagName.as<const char*>() : nullptr, toggle);
 	}
 
 	static void LUA_NATIVE_AUDIO__0x6DA15746D5CC1A92(Any p0, Any p1, Any p2, Any p3, Any p4, Any p5)
@@ -1026,14 +1026,14 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO::_0x3D0BBCCF401B5FDB();
 	}
 
-	static void LUA_NATIVE_AUDIO_SET_PORTAL_SETTINGS_OVERRIDE(sol::stack_object OldPortalSettingsName, sol::stack_object NewPortalSettingsName)
+	static void LUA_NATIVE_AUDIO_SET_PORTAL_SETTINGS_OVERRIDE(sol::stack_object p0, sol::stack_object p1)
 	{
-		AUDIO::SET_PORTAL_SETTINGS_OVERRIDE(OldPortalSettingsName.is<const char*>() ? OldPortalSettingsName.as<const char*>() : nullptr, NewPortalSettingsName.is<const char*>() ? NewPortalSettingsName.as<const char*>() : nullptr);
+		AUDIO::SET_PORTAL_SETTINGS_OVERRIDE(p0.is<const char*>() ? p0.as<const char*>() : nullptr, p1.is<const char*>() ? p1.as<const char*>() : nullptr);
 	}
 
-	static void LUA_NATIVE_AUDIO_REMOVE_PORTAL_SETTINGS_OVERRIDE(sol::stack_object PortalSettingsName)
+	static void LUA_NATIVE_AUDIO_REMOVE_PORTAL_SETTINGS_OVERRIDE(sol::stack_object p0)
 	{
-		AUDIO::REMOVE_PORTAL_SETTINGS_OVERRIDE(PortalSettingsName.is<const char*>() ? PortalSettingsName.as<const char*>() : nullptr);
+		AUDIO::REMOVE_PORTAL_SETTINGS_OVERRIDE(p0.is<const char*>() ? p0.as<const char*>() : nullptr);
 	}
 
 	static void LUA_NATIVE_AUDIO__0xEA546C31FD45F8CD(Any p0)
@@ -1258,8 +1258,8 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO.set_function("_HAS_SOUND_ID_FINISHED", LUA_NATIVE_AUDIO__HAS_SOUND_ID_FINISHED);
 		AUDIO.set_function("PLAY_PED_AMBIENT_SPEECH_NATIVE", LUA_NATIVE_AUDIO_PLAY_PED_AMBIENT_SPEECH_NATIVE);
 		AUDIO.set_function("PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE", LUA_NATIVE_AUDIO_PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE);
-		AUDIO.set_function("_0x72E4D1C4639BC465", LUA_NATIVE_AUDIO__0x72E4D1C4639BC465);
-		AUDIO.set_function("_0xB18FEC133C7C6C69", LUA_NATIVE_AUDIO__0xB18FEC133C7C6C69);
+		AUDIO.set_function("_CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH", LUA_NATIVE_AUDIO__CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH);
+		AUDIO.set_function("_PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH", LUA_NATIVE_AUDIO__PLAY_SOUND_FROM_SCRIPTED_PED_AMBIENT_SPEECH);
 		AUDIO.set_function("_0xDC93F0948F2C28F4", LUA_NATIVE_AUDIO__0xDC93F0948F2C28F4);
 		AUDIO.set_function("_0x0D7FD6A55FD63AEF", LUA_NATIVE_AUDIO__0x0D7FD6A55FD63AEF);
 		AUDIO.set_function("_0x660A8F876DF1D4F8", LUA_NATIVE_AUDIO__0x660A8F876DF1D4F8);
@@ -1277,8 +1277,8 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO.set_function("IS_SCRIPTED_SPEECH_PLAYING", LUA_NATIVE_AUDIO_IS_SCRIPTED_SPEECH_PLAYING);
 		AUDIO.set_function("IS_ANY_SPEECH_PLAYING", LUA_NATIVE_AUDIO_IS_ANY_SPEECH_PLAYING);
 		AUDIO.set_function("_0x2B101AD9F651243A", LUA_NATIVE_AUDIO__0x2B101AD9F651243A);
-		AUDIO.set_function("_0x4A98E228A936DBCC", LUA_NATIVE_AUDIO__0x4A98E228A936DBCC);
-		AUDIO.set_function("_0x6BFFB7C276866996", LUA_NATIVE_AUDIO__0x6BFFB7C276866996);
+		AUDIO.set_function("_GET_PLAYING_SPEECH_FOR_PED", LUA_NATIVE_AUDIO__GET_PLAYING_SPEECH_FOR_PED);
+		AUDIO.set_function("_GET_LAST_PLAYED_SPEECH_FOR_PED", LUA_NATIVE_AUDIO__GET_LAST_PLAYED_SPEECH_FOR_PED);
 		AUDIO.set_function("DOES_CONTEXT_EXIST_FOR_THIS_PED", LUA_NATIVE_AUDIO_DOES_CONTEXT_EXIST_FOR_THIS_PED);
 		AUDIO.set_function("_0xF0EE69F500952FA5", LUA_NATIVE_AUDIO__0xF0EE69F500952FA5);
 		AUDIO.set_function("_0x9D6DEC9791A4E501", LUA_NATIVE_AUDIO__0x9D6DEC9791A4E501);
@@ -1294,7 +1294,7 @@ namespace Terminus::LuaJIT::Natives
 		AUDIO.set_function("SET_ANIMAL_MOOD", LUA_NATIVE_AUDIO_SET_ANIMAL_MOOD);
 		AUDIO.set_function("_0xFCDEC42B1C78B7F8", LUA_NATIVE_AUDIO__0xFCDEC42B1C78B7F8);
 		AUDIO.set_function("_0xEB4D592620B8C209", LUA_NATIVE_AUDIO__0xEB4D592620B8C209);
-		AUDIO.set_function("_0xA6847BBA4FCDD13F", LUA_NATIVE_AUDIO__0xA6847BBA4FCDD13F);
+		AUDIO.set_function("_PLAY_PAIN_WITH_NAME", LUA_NATIVE_AUDIO__PLAY_PAIN_WITH_NAME);
 		AUDIO.set_function("SET_STATIC_EMITTER_ENABLED", LUA_NATIVE_AUDIO_SET_STATIC_EMITTER_ENABLED);
 		AUDIO.set_function("PLAY_END_CREDITS_MUSIC", LUA_NATIVE_AUDIO_PLAY_END_CREDITS_MUSIC);
 		AUDIO.set_function("_0x7678FE0455ED1145", LUA_NATIVE_AUDIO__0x7678FE0455ED1145);

@@ -7,7 +7,6 @@
 #include <rage/datBitBuffer.hpp>
 
 
-// TODO: remove this file
 namespace Terminus::Helpers
 {
 	inline bool WriteArray(void* array, int size, rage::datBitBuffer* buffer)
@@ -32,5 +31,21 @@ namespace Terminus::Helpers
 	inline bool ReadString(char* str, int bits, rage::datBitBuffer* buffer)
 	{
 		return Pointers.ReadBitBufferString(buffer, str, bits);
+	}
+
+	inline void CharToLower(char* c)
+	{
+		if (c[0] == '\0')
+			return;
+
+		for (int i = 0; i <= sizeof(c); i++)
+			c[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(c[i])));
+	}
+
+	inline std::string StringToLower(const std::string& input)
+	{
+		std::string lower = input;
+		std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
+		return lower;
 	}
 }

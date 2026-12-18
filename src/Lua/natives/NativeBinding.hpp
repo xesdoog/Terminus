@@ -1,6 +1,8 @@
 #pragma once
 
 #include <sol/sol.hpp>
+#include <tuple>
+#include <cstdint>
 
 namespace Terminus::LuaJIT::Natives
 {
@@ -10,14 +12,14 @@ namespace Terminus::LuaJIT::Natives
 	void RegisterNatives_AICOVERPOINT(sol::state& L);
 	void RegisterNatives_AITRANSPORT(sol::state& L);
 	void RegisterNatives_ANIMSCENE(sol::state& L);
-	void RegisterNatives__NAMESPACE4(sol::state& L);
+	void RegisterNatives_ANTICHEAT(sol::state& L);
 	void RegisterNatives_ATTRIBUTE(sol::state& L);
 	void RegisterNatives_AUDIO(sol::state& L);
 	void RegisterNatives_BOUNTY(sol::state& L);
 	void RegisterNatives_BRAIN(sol::state& L);
-	void RegisterNatives_CAM(sol::state& L);
+	void RegisterNatives_CAMERA(sol::state& L);
 	void RegisterNatives_CLOCK(sol::state& L);
-	void RegisterNatives_COLLECTION(sol::state& L);
+	void RegisterNatives_COLLECTABLE(sol::state& L);
 	void RegisterNatives_COMPANION(sol::state& L);
 	void RegisterNatives_COMPENDIUM(sol::state& L);
 	void RegisterNatives_CRASHLOG(sol::state& L);
@@ -40,7 +42,7 @@ namespace Terminus::LuaJIT::Natives
 	void RegisterNatives_INTERIOR(sol::state& L);
 	void RegisterNatives_INVENTORY(sol::state& L);
 	void RegisterNatives_ITEMDATABASE(sol::state& L);
-	void RegisterNatives_ITEMSET(sol::state& L);
+	void RegisterNatives_ITEMSETS(sol::state& L);
 	void RegisterNatives_LAW(sol::state& L);
 	void RegisterNatives_LOCALIZATION(sol::state& L);
 	void RegisterNatives_MAP(sol::state& L);
@@ -52,7 +54,7 @@ namespace Terminus::LuaJIT::Natives
 	void RegisterNatives_NETWORK(sol::state& L);
 	void RegisterNatives_OBJECT(sol::state& L);
 	void RegisterNatives_PAD(sol::state& L);
-	void RegisterNatives_PATHFIND(sol::state& L);
+	void RegisterNatives_PATH(sol::state& L);
 	void RegisterNatives_PED(sol::state& L);
 	void RegisterNatives_PERSCHAR(sol::state& L);
 	void RegisterNatives_PERSISTENCE(sol::state& L);
@@ -64,7 +66,7 @@ namespace Terminus::LuaJIT::Natives
 	void RegisterNatives_QUEUE(sol::state& L);
 	void RegisterNatives_RECORDING(sol::state& L);
 	void RegisterNatives_REPLAY(sol::state& L);
-	void RegisterNatives_SCRIPTS(sol::state& L);
+	void RegisterNatives_SCRIPT(sol::state& L);
 	void RegisterNatives_SAVE(sol::state& L);
 	void RegisterNatives_SHAPETEST(sol::state& L);
 	void RegisterNatives_SOCIALCLUB(sol::state& L);

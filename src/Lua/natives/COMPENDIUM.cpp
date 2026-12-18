@@ -82,8 +82,8 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_COMPENDIUM_COMPENDIUM_WAS_ANIMAL_OBSERVED(Ped ped)
 	{
-		auto retval = (bool)COMPENDIUM::COMPENDIUM_WAS_ANIMAL_OBSERVED(ped);
-		return retval;
+		auto retval = COMPENDIUM::COMPENDIUM_WAS_ANIMAL_OBSERVED(ped);
+		return (bool)retval;
 	}
 
 	static void LUA_NATIVE_COMPENDIUM_COMPENDIUM_ANIMAL_SET_DISCOVERED(int compendiumEntry)
@@ -105,14 +105,14 @@ namespace Terminus::LuaJIT::Natives
 
 	static bool LUA_NATIVE_COMPENDIUM_COMPENDIUM_ANIMAL_HAS_SAMPLE(int compendiumEntry)
 	{
-		auto retval = (bool)COMPENDIUM::COMPENDIUM_ANIMAL_HAS_SAMPLE(compendiumEntry);
-		return retval;
+		auto retval = COMPENDIUM::COMPENDIUM_ANIMAL_HAS_SAMPLE(compendiumEntry);
+		return (bool)retval;
 	}
 
 	static bool LUA_NATIVE_COMPENDIUM_COMPENDIUM_ANIMAL_HAS_STAMP(int compendiumEntry)
 	{
-		auto retval = (bool)COMPENDIUM::COMPENDIUM_ANIMAL_HAS_STAMP(compendiumEntry);
-		return retval;
+		auto retval = COMPENDIUM::COMPENDIUM_ANIMAL_HAS_STAMP(compendiumEntry);
+		return (bool)retval;
 	}
 
 	static const char* LUA_NATIVE_COMPENDIUM_COMPENDIUM_GET_SUBCATEGORY_SAMPLE_TOAST_TITLE(Hash category, Hash subcategory)
