@@ -47,7 +47,7 @@ function Script.IsUsingMPScripts() end
 ---@param pattern string IDA-style byte signature.
 ---@param offset integer offset from function address.
 ---@param patchBytes { [integer]: integer } An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw.
----@return ScriptPatch 
+---@return ScriptPatch scrPatch A ScriptPatch instance. You can call `ScriptPatch:IsValid()` to check if your patch was successfully created.
 function Script.AddScriptPatch(scriptName, isMp, pattern, offset, patchBytes) end
 
 -- Creates a script patch.
@@ -56,5 +56,5 @@ function Script.AddScriptPatch(scriptName, isMp, pattern, offset, patchBytes) en
 ---@param pattern string IDA-style byte signature.
 ---@param offset integer offset from function address.
 ---@param patchBytes { [integer]: integer } An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw.
----@return ScriptPatch 
+---@return ScriptPatch scrPatch A ScriptPatch instance. You can call `ScriptPatch:IsValid()` to check if your patch was successfully created.
 function Script.AddScriptPatch(scrHash, isMp, pattern, offset, patchBytes) end

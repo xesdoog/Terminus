@@ -176,7 +176,7 @@ Creates a script patch.
 
 | Type | Description |
 | --- | --- |
-| `ScriptPatch` |  |
+| `ScriptPatch` | scrPatch A ScriptPatch instance. You can call `ScriptPatch:IsValid()` to check if your patch was successfully created. |
 
 ## `AddScriptPatch`
 
@@ -200,4 +200,4 @@ Creates a script patch.
 
 | Type | Description |
 | --- | --- |
-| `ScriptPatch` |  |
+| `ScriptPatch` | scrPatch A ScriptPatch instance. You can call `ScriptPatch:IsValid()` to check if your patch was successfully created. |
