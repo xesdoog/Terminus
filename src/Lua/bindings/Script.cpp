@@ -18,7 +18,8 @@ namespace Terminus::LuaJIT
 		class ScrPatchWrapper
 		{
 		public:
-			ScrPatchWrapper(std::shared_ptr<ScriptPatches::Patch> patch) :
+			ScrPatchWrapper() = default;
+			explicit ScrPatchWrapper(std::shared_ptr<ScriptPatches::Patch> patch) :
 			    m_Patch(patch)
 			{
 			}
@@ -63,14 +64,14 @@ namespace Terminus::LuaJIT
 				LOG(FATAL) << "[RunAsScript]: Thread not found!";
 		}
 
-		static sol::object _AddScriptPatch(joaat_t hash, bool isMp, const std::string& pattern, int32_t offset, sol::table patchBytes, sol::this_state s)
+		static ScrPatchWrapper _AddScriptPatch(joaat_t hash, bool isMp, const std::string& pattern, int32_t offset, sol::table patchBytes, sol::this_state s)
 		{
 			sol::state_view Lua(s);
 			auto luaModule = GetModuleFromLuaState(s.lua_state());
 			if (!luaModule)
 			{
 				LOG(FATAL) << "Failed to add script patch! Owner module is null";
-				return sol::make_object(Lua, sol::nil);
+				return ScrPatchWrapper();
 			}
 
 			std::vector<uint8_t> bytes;
@@ -79,14 +80,14 @@ namespace Terminus::LuaJIT
 				if (!v.is<int>())
 				{
 					luaL_error(Lua, "Invalid table value!");
-					return sol::make_object(Lua, sol::nil);
+					return ScrPatchWrapper();
 				}
 
 				const int value = v.as<int>();
 				if (value < 0 || value > 255)
 				{
 					luaL_error(Lua, "Byte value out of range!");
-					return sol::make_object(Lua, sol::nil);
+					return ScrPatchWrapper();
 				}
 
 				bytes.push_back(static_cast<uint8_t>(value));
@@ -96,11 +97,11 @@ namespace Terminus::LuaJIT
 			if (!patch)
 			{
 				LOG(FATAL) << "Failed to add script patch!";
-				return sol::make_object(Lua, sol::nil);
+				return ScrPatchWrapper();
 			}
 
 			luaModule->m_ScriptPatches.push_back(patch);
-			return sol::make_object(Lua, ScrPatchWrapper(patch));
+			return ScrPatchWrapper(patch);
 		}
 	public:
 		void Register(sol::state& L) override
@@ -176,7 +177,7 @@ namespace Terminus::LuaJIT
 			* param pattern<string> IDA-style byte signature.
 			* param offset<integer> offset from function address.
 			* param patchBytes<{ [integer]: integer }> An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw.
-			* return ScriptPatch
+			* return ScriptPatch scrPatch A ScriptPatch instance. You can call `ScriptPatch:IsValid()` to check if your patch was successfully created.
 			
 			* function AddScriptPatch Creates a script patch.
 			* param scrHash<integer> JOAAT hash of the script, ex: `0xFD71B3B6`
@@ -184,7 +185,7 @@ namespace Terminus::LuaJIT
 			* param pattern<string> IDA-style byte signature.
 			* param offset<integer> offset from function address.
 			* param patchBytes<{ [integer]: integer }> An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw.
-			* return ScriptPatch
+			* return ScriptPatch scrPatch A ScriptPatch instance. You can call `ScriptPatch:IsValid()` to check if your patch was successfully created.
 			@*/
 			auto scrTable = L["Script"].get_or_create<sol::table>();
 
@@ -231,10 +232,10 @@ namespace Terminus::LuaJIT
 
 			scrTable["AddScriptPatch"] = sol::overload(
 				[](const std::string& scrName, bool isMp, const std::string& pattern, int32_t offset, sol::table patchBytes, sol::this_state s) {
-					_AddScriptPatch(Joaat(scrName), isMp, pattern, offset, patchBytes, s);
+					return _AddScriptPatch(Joaat(scrName), isMp, pattern, offset, patchBytes, s);
 				},
 			    [](int hash, bool isMp, const std::string& pattern, int32_t offset, sol::table patchBytes, sol::this_state s) {
-				    _AddScriptPatch(static_cast<joaat_t>(hash), isMp, pattern, offset, patchBytes, s);
+				    return _AddScriptPatch(static_cast<joaat_t>(hash), isMp, pattern, offset, patchBytes, s);
 			    });
 		}
 	};
