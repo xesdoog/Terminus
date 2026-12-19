@@ -1,5 +1,6 @@
 #include "core/commands/LoopedCommand.hpp"
 #include "game/backend/Self.hpp"
+#include "game/rdr/Natives.hpp"
 
 namespace Terminus::Features
 {
@@ -14,10 +15,29 @@ namespace Terminus::Features
 			if (!mount || mount.IsDead())
 				return;
 
-			auto agitation = mount.GetMotivation(MotivationState::AGITATION_STATE);
-
-			if (agitation > 0)
+			if (auto agitation = mount.GetMotivation(MotivationState::AGITATION_STATE); agitation > 0)
 				mount.SetMotivation(MotivationState::AGITATION_STATE, 0.0f);
+
+			if (auto fear = mount.GetMotivation(MotivationState::FEAR_STATE); fear > 0)
+				mount.SetMotivation(MotivationState::FEAR_STATE, 0.0f);
+
+			if (auto bravery = mount.GetMotivation(MotivationState::BRAVE_STATE); bravery < 1.0f)
+				mount.SetMotivation(MotivationState::BRAVE_STATE, 1.0f);
+
+			int handle = mount.GetHandle();
+			PED::SET_PED_RESET_FLAG(handle, 49, 1);
+			PED::SET_PED_RESET_FLAG(handle, 53, 1);
+			PED::SET_PED_RESET_FLAG(handle, 177, 1);
+			PLAYER::SET_MIN_TIME_BEFORE_HORSE_BUCKING(handle, 9e5);
+		}
+
+		virtual void OnDisable() override
+		{
+			auto mount = Self::GetMount();
+			if (!mount || mount.IsDead())
+				return;
+
+			PLAYER::SET_MIN_TIME_BEFORE_HORSE_BUCKING(mount.GetHandle(), 0);
 		}
 	};
 

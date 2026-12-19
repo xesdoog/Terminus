@@ -29,6 +29,7 @@ Refer to the [Contribution Guidelines](./CONTRIBUTING.md) document.
 
 ### TODO
 
+- [x] Embed LuaJIT.
 - [ ] Refactor and fix Renderer.
 - [ ] Add Lua tab bindings.
-- [ ] Add themes.
+- [x] Add themes.

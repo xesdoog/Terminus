@@ -142,9 +142,10 @@ namespace Terminus::Submenus
 		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("antilasso"_J));
 		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("antihogtie"_J));
 		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("antimelee"_J));
-		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("drunk"_J));
 		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("superpunch"_J));
 		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("quickskin"_J));
+		globalsGroup->AddItem(std::make_shared<BoolCommandItem>("drunk"_J));
+		globalsGroup->AddItem(std::make_shared<ConditionalItem>("drunk"_J, std::make_shared<IntCommandItem>("drunklevel"_J)));
 
 		toolsGroup->AddItem(std::make_shared<CommandItem>("suicide"_J));
 		toolsGroup->AddItem(std::make_shared<CommandItem>("clearcrimes"_J));
@@ -222,6 +223,8 @@ namespace Terminus::Submenus
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("keephorsecoresfilled"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("keephorseagitationlow"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("flaminghooves"_J));
+		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("horsemaskloop"_J));
+		horseGlobalsGroup->AddItem(std::make_shared<ConditionalItem>("horsemaskloop"_J, std::make_shared<ListCommandItem>("horsemask"_J)));
 
 		static float horseScale = 1;
 		horseGlobalsGroup->AddItem(std::make_shared<ImGuiItem>([] {

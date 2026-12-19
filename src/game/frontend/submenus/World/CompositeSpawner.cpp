@@ -103,8 +103,12 @@ namespace Terminus::Submenus
 					continue;
 
 				bool selected = (lotableComposite == selectedComposite);
-				if (ImGui::Selectable(lotableComposite.m_Name.c_str(), selected))
+				ImGui::Selectable(lotableComposite.m_Name.c_str(), selected);
+				if (ImGui::IsItemClicked())
+				{
 					selectedComposite = lotableComposite;
+					ImGui::CloseCurrentPopup();
+				}
 			}
 			ImGui::EndChild();
 			ImGui::PopStyleVar();

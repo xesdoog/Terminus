@@ -39,6 +39,8 @@ namespace Terminus
 			GetInstance().UpdateImpl();
 		}
 
+		static bool HasControl();
+
 	private:
 		Self();
 		void UpdateImpl();

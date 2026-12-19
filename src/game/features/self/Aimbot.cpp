@@ -28,8 +28,8 @@ namespace Terminus::Features
 	static BoolCommand _AimbotWildAnimals{"aimbotwildanimals", "Only Wild Animals", "Only aim at wild animals."};
 	static BoolCommand _AimbotIgnoreFriendlies{"aimbotignorefriendlies", "Exclude Friendlies", "Exclude friendly peds and player friends."};
 
-	static ListCommand _AimbotBone{"aimbotbone", "Bone", "Target body part to aim at.", 
-	{
+	// clang-format off
+	static ListCommand _AimbotBone{"aimbotbone", "Bone", "Target body part to aim at.", {
 		{21030, "Head"},
 		{14283, "Neck"},
 		{14410, "Torso"},
@@ -42,9 +42,10 @@ namespace Terminus::Features
 		{22173, "Left Knee"}, 
 		{45454, "Left Foot"}, 
 		{63133, "Right Knee"},
-		{33646, "Right Foot"}},
-	21030};
+		{33646, "Right Foot"}
+	}, 21030};
 
+	// clang-format on
 	static const bool IsZeroVector(const Vector3& vec)
 	{
 		return vec.x == 0.f && vec.y == 0.f && vec.z == 0.f;

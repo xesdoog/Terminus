@@ -12,6 +12,11 @@ namespace Terminus
 	{
 	}
 
+	bool Self::HasControl()
+	{
+		return PLAYER::IS_PLAYER_CONTROL_ON(PLAYER::PLAYER_ID());
+	}
+
 	void Self::UpdateImpl()
 	{
 		m_SelfPed = Ped(Pointers.GetLocalPed(), PLAYER::PLAYER_PED_ID());

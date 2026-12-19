@@ -12,21 +12,24 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			auto id = Terminus::Self::GetPlayer().GetId();
-			if (!PLAYER::_IS_SECONDARY_SPECIAL_ABILITY_ACTIVE(id)) // Checks if Eagle Eye is active before toggling it on
+			if (!Self::HasControl() || TASK::IS_PED_RUNNING_TASK_ITEM_INTERACTION(Self::GetPed().GetHandle()))
+				return;
+
+			auto id = Self::GetPlayer().GetId();
+			if (!PLAYER::_IS_SECONDARY_SPECIAL_ABILITY_ACTIVE(id))
 			{
-				PLAYER::_SECONDARY_SPECIAL_ABILITY_SET_ACTIVE(id);                   // Toggles Eagle Eye on
-				PLAYER::_EAGLE_EYE_SET_PLUS_FLAG_DISABLED(id, false); // Allows running while eagle eye is active	
+				PLAYER::_SECONDARY_SPECIAL_ABILITY_SET_ACTIVE(id);
+				PLAYER::_EAGLE_EYE_SET_PLUS_FLAG_DISABLED(id, false);
 			}
-			PLAYER::_MODIFY_INFINITE_TRAIL_VISION(id, 1); // Sets Eagle Eye to Infinite
+			PLAYER::_MODIFY_INFINITE_TRAIL_VISION(id, 1);
 		}
 
 		virtual void OnDisable() override
 		{
 			auto id = Terminus::Self::GetPlayer().GetId();
-			PLAYER::_SECONDARY_SPECIAL_ABILITY_SET_DISABLED(id, 1);             // Disables Eagle Eye
-			PLAYER::_MODIFY_INFINITE_TRAIL_VISION(id, 0);                       // Turns off Infinite Eagle Eye
-			PLAYER::_EAGLE_EYE_SET_PLUS_FLAG_DISABLED(id, false); // Setting to truee breaks it, leave it at false
+			PLAYER::_SECONDARY_SPECIAL_ABILITY_SET_DISABLED(id, 1);
+			PLAYER::_MODIFY_INFINITE_TRAIL_VISION(id, 0);
+			PLAYER::_EAGLE_EYE_SET_PLUS_FLAG_DISABLED(id, false);
 		}
 	};
 
