@@ -34,10 +34,8 @@ namespace Terminus::Features
 		virtual void OnDisable() override
 		{
 			auto mount = Self::GetMount();
-			if (!mount || mount.IsDead())
-				return;
-
-			PLAYER::SET_MIN_TIME_BEFORE_HORSE_BUCKING(mount.GetHandle(), 0);
+			if (mount && !mount.IsDead())
+				PLAYER::SET_MIN_TIME_BEFORE_HORSE_BUCKING(mount.GetHandle(), 0);
 		}
 	};
 

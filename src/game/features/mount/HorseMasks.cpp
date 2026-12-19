@@ -24,7 +24,7 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			if (Scripts::FindScriptThread("shop_horse_shop"_J))
+			if (Scripts::FindScriptThread("shop_horse_shop"_J) || !Self::HasControl())
 				return;
 
 			int mount       = PLAYER::GET_MOUNT_OWNED_BY_PLAYER(PLAYER::PLAYER_ID());
@@ -32,7 +32,7 @@ namespace Terminus::Features
 			if (!mount || !ENTITY::DOES_ENTITY_EXIST(mount) || ENTITY::IS_ENTITY_DEAD(mount))
 				return;
 
-			if (current != 0 && PED::IS_PED_READY_TO_RENDER(mount))
+			if (current && PED::IS_PED_READY_TO_RENDER(mount))
 			{
 				Hash model = ENTITY::GET_ENTITY_MODEL(mount);
 				if (PED::_DOES_META_PED_OUTFIT_EXIST_FOR_PED_MODEL(current, model) && !PED::_IS_META_PED_OUTFIT_EQUIPPED(mount, current))

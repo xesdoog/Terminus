@@ -134,7 +134,7 @@ namespace Terminus::Submenus
 
 					ImGui::Text("Spoofed IP Address:");
 					ImGui::SameLine();
-					if (ImGui::Button(spoofedIpStr.c_str()))
+					if (ImGui::Button(std::format("{}##spoofed", spoofedIpStr).c_str()))
 					{
 						ImGui::SetClipboardText(spoofedIpStr.c_str());
 					}

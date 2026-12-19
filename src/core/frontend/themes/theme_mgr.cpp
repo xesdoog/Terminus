@@ -34,7 +34,8 @@ namespace Terminus
 		bool isDefault    = m_SaveData.value("is_default", false);
 		fs::path filePath = m_SaveData.value("file_path", fs::path());
 
-		if (name.empty() || (!isDefault && !fs::exists(filePath)))
+		std::error_code ec{};
+		if (name.empty() || (!isDefault && !fs::exists(filePath, ec)))
 			name = "Rose Quartz";
 
 		ApplyTheme(name);
@@ -111,11 +112,11 @@ namespace Terminus
 
 		try
 		{
-			std::ifstream f(jsonPath / "current.json");
+			std::ifstream f(filePath);
 			if (!f.is_open())
 				return;
 
-			m_SaveData << f;
+			f >> m_SaveData;
 			f.close();
 		}
 		catch (...)
@@ -136,7 +137,7 @@ namespace Terminus
 			if (!f.is_open())
 				return;
 
-			f << m_SaveData;
+			m_SaveData >> f;
 			f.flush();
 			f.close();
 		}
@@ -155,10 +156,15 @@ namespace Terminus
 		if (!theme.Apply())
 			return false;
 
-		m_CurrentTheme           = &theme;
-		m_SaveData["name"]       = theme.m_Name;
-		m_SaveData["is_default"] = theme.m_IsDefault;
-		m_SaveData["file_path"]  = theme.m_FilePath;
+		m_CurrentTheme = &theme;
+
+		if (m_SaveData.value("name", "") != theme.m_Name)
+		{
+			m_SaveData["name"]       = theme.m_Name;
+			m_SaveData["is_default"] = theme.m_IsDefault;
+			m_SaveData["file_path"]  = theme.m_FilePath;
+			WriteSaveDataImpl();
+		}
 		return true;
 	}
 }

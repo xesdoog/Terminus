@@ -36,15 +36,11 @@ namespace Terminus
 		}
 	public:
 		ThemeManager()                                   = default;
+		~ThemeManager()                                  = default;
 		ThemeManager(const ThemeManager&)                = delete;
 		ThemeManager(ThemeManager&&) noexcept            = delete;
 		ThemeManager& operator=(const ThemeManager&)     = delete;
 		ThemeManager& operator=(ThemeManager&&) noexcept = delete;
-
-		~ThemeManager()
-		{
-			WriteSaveDataImpl();
-		}
 
 		static bool ApplyTheme(std::string_view name)
 		{

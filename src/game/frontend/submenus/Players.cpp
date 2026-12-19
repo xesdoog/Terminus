@@ -22,6 +22,7 @@ namespace Terminus::Submenus
 	struct Tag
 	{
 		const char* Name;
+		const char* m_Definition;
 		ImVec4 Color;
 	};
 
@@ -30,16 +31,16 @@ namespace Terminus::Submenus
 		std::vector<Tag> tags;
 
 		if (player.IsHost())
-			tags.push_back({ICON_LC_SQUARE_LETTER_H, ImGui::Colors::DeepSkyBlue});
+			tags.push_back({ICON_LC_SQUARE_LETTER_H, "Session Host", ImGui::Colors::DeepSkyBlue});
 
 		if (player.IsModder())
-			tags.push_back({ICON_LC_SQUARE_LETTER_M, ImGui::Colors::DeepPink});
+			tags.push_back({ICON_LC_SQUARE_LETTER_M, "Modder", ImGui::Colors::DeepPink});
 
 		if (player.GetPed() && player.GetPed().IsInvincible())
-			tags.push_back({ICON_LC_SHIELD, ImGui::Colors::Crimson});
+			tags.push_back({ICON_LC_SHIELD, "God Mode", ImGui::Colors::Crimson});
 
 		if (player.GetPed() && !player.GetPed().IsVisible())
-			tags.push_back({ICON_LC_EYE_OFF, ImGui::Colors::MediumPurple});
+			tags.push_back({ICON_LC_EYE_OFF, "Invisible", ImGui::Colors::MediumPurple});
 
 		return tags;
 	}
@@ -103,7 +104,11 @@ namespace Terminus::Submenus
 				{
 					ImGui::SameLine();
 					ImGui::PushStyleColor(ImGuiCol_Text, tag.Color);
+
 					ImGui::Text(tag.Name);
+					if (ImGui::IsItemHovered())
+						ImGui::SetTooltip(tag.m_Definition);
+
 					ImGui::PopStyleColor();
 					ImGui::GetStyle().ItemSpacing.x = 1;
 				}
@@ -123,9 +128,7 @@ namespace Terminus::Submenus
 						continue;
 
 					if (ImGui::Selectable(player.GetName(), (Terminus::Players::GetSelected() == player)))
-					{
 						Terminus::Players::SetSelected(id);
-					}
 				}
 				ImGui::EndCombo();
 			}

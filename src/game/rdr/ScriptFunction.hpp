@@ -74,10 +74,16 @@ namespace Terminus
 			CallImpl(params);
 		}
 
+		// Lua
 		void Invoke(const std::vector<std::uint64_t>& args, void* returnValue = nullptr, std::uint32_t returnSize = 0)
 		{
 			CallImpl(args, returnValue, returnSize);
 		}
+		void StaticInvoke(const std::vector<std::uint64_t>& args, void* returnValue = nullptr, std::uint32_t returnSize = 0)
+		{
+			StaticCallImpl(args, returnValue, returnSize);
+		}
+		//
 	};
 
 	namespace ScriptFunctions
