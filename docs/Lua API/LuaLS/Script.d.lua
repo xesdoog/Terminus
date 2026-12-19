@@ -17,9 +17,25 @@ function Script.Yield(ms) end
 ---@return boolean state
 function Script.IsActive(scrName) end
 
+---@param scrHash integer JOAAT hash of the game script to check. Ex: `0xB77D2F91`
+---@return boolean state
+function Script.IsActive(scrHash) end
+
+---@param scrName string Name of the game script to request. Ex: `"shop_horse_shop"`
+---@return boolean success
+function Script.RequesScript(scrName) end
+
+---@param scrHash integer JOAAT hash of the game script to request. Ex: `0x235ACA29`
+---@return boolean success
+function Script.RequesScript(scrHash) end
+
 ---@param scrName string Name of the game script. Ex: `"net_camp_manager"`
 ---@param fn function Callback to execute once in the script's thread context.
 function Script.RunAsScript(scrName, fn) end
+
+---@param scrHash integer JOAAT hash of the game script. Ex: `0x7369C18A`
+---@param fn function Callback to execute once in the script's thread context.
+function Script.RunAsScript(scrHash, fn) end
 
 -- Returns whether we're currently using multiplayer scripts.
 ---@return boolean 
@@ -29,20 +45,16 @@ function Script.IsUsingMPScripts() end
 ---@param scriptName string Name of the script, ex: `"net_camp_dog"`
 ---@param isMp boolean Is multiplayer
 ---@param pattern string IDA-style byte signature.
+---@param offset integer offset from function address.
 ---@param patchBytes { [integer]: integer } An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw.
 ---@return ScriptPatch 
-function Script.MakePatch(scriptName, isMp, pattern, patchBytes) end
+function Script.AddScriptPatch(scriptName, isMp, pattern, offset, patchBytes) end
 
----@overload fun(scrName: string, pattern: string, retType: 0, argsDefs: { [integer]: ScrFuncArgDescriptor }): nil
----@overload fun(scrName: string, pattern: string, retType: 1, argsDefs: { [integer]: ScrFuncArgDescriptor }): integer
----@overload fun(scrName: string, pattern: string, retType: 2, argsDefs: { [integer]: ScrFuncArgDescriptor }): number
----@overload fun(scrName: string, pattern: string, retType: 3, argsDefs: { [integer]: ScrFuncArgDescriptor }): boolean
----@overload fun(scrName: string, pattern: string, retType: 4, argsDefs: { [integer]: ScrFuncArgDescriptor }): string
----@overload fun(scrName: string, pattern: string, retType: 5, argsDefs: { [integer]: ScrFuncArgDescriptor }): Vector3
----@overload fun(scrName: string, pattern: string, retType: 6, argsDefs: { [integer]: ScrFuncArgDescriptor }): Pointer
----@param scrName string Name of the script, ex: `"net_camp_dog"`
+-- Creates a script patch.
+---@param scrHash integer JOAAT hash of the script, ex: `0xFD71B3B6`
+---@param isMp boolean Is multiplayer
 ---@param pattern string IDA-style byte signature.
----@param retType eScrValueType Return type enum.
----@param argsDefs { [integer]: ScrFuncArgDescriptor } An array of pairs (tables), each table must contain the type enum as the first value, and the value itself as the second. Example: `{ { eScrValueType.Float, 4.20 }, { eScrValueType.Bool, false } }`. This __MUST__ be a contiguous array of tables.
----@return any 
-function Script.CallScriptFunction(scrName, pattern, retType, argsDefs) end
+---@param offset integer offset from function address.
+---@param patchBytes { [integer]: integer } An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw.
+---@return ScriptPatch 
+function Script.AddScriptPatch(scrHash, isMp, pattern, offset, patchBytes) end

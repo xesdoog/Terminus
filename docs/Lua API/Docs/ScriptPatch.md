@@ -24,6 +24,12 @@ function ScriptPatch:Apply() end
 
 Applies the patch.
 
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
+
 ## `Restore`
 
 ```lua
@@ -31,6 +37,12 @@ function ScriptPatch:Restore() end
 ```
 
 Restores the patch.
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
 
 ## `IsApplied`
 

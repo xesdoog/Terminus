@@ -60,6 +60,60 @@ function Script.IsActive(scrName) end
 | --- | --- |
 | `boolean` | state |
 
+## `IsActive`
+
+```lua
+function Script.IsActive(scrHash) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `scrHash` | `integer` | JOAAT hash of the game script to check. Ex: `0xB77D2F91` |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` | state |
+
+## `RequesScript`
+
+```lua
+function Script.RequesScript(scrName) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `scrName` | `string` | Name of the game script to request. Ex: `"shop_horse_shop"` |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` | success |
+
+## `RequesScript`
+
+```lua
+function Script.RequesScript(scrHash) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `scrHash` | `integer` | JOAAT hash of the game script to request. Ex: `0x235ACA29` |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` | success |
+
 ## `RunAsScript`
 
 ```lua
@@ -71,6 +125,19 @@ function Script.RunAsScript(scrName, fn) end
 | Name | Type | Description |
 | --- | --- | --- |
 | `scrName` | `string` | Name of the game script. Ex: `"net_camp_manager"` |
+| `fn` | `function` | Callback to execute once in the script's thread context. |
+
+## `RunAsScript`
+
+```lua
+function Script.RunAsScript(scrHash, fn) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `scrHash` | `integer` | JOAAT hash of the game script. Ex: `0x7369C18A` |
 | `fn` | `function` | Callback to execute once in the script's thread context. |
 
 ## `IsUsingMPScripts`
@@ -87,10 +154,10 @@ Returns whether we're currently using multiplayer scripts.
 | --- | --- |
 | `boolean` |  |
 
-## `MakePatch`
+## `AddScriptPatch`
 
 ```lua
-function Script.MakePatch(scriptName, isMp, pattern, patchBytes) end
+function Script.AddScriptPatch(scriptName, isMp, pattern, offset, patchBytes) end
 ```
 
 Creates a script patch.
@@ -102,6 +169,7 @@ Creates a script patch.
 | `scriptName` | `string` | Name of the script, ex: `"net_camp_dog"` |
 | `isMp` | `boolean` | Is multiplayer |
 | `pattern` | `string` | IDA-style byte signature. |
+| `offset` | `integer` | offset from function address. |
 | `patchBytes` | `{ [integer]: integer }` | An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw. |
 
 ### Returns
@@ -110,23 +178,26 @@ Creates a script patch.
 | --- | --- |
 | `ScriptPatch` |  |
 
-## `CallScriptFunction`
+## `AddScriptPatch`
 
 ```lua
-function Script.CallScriptFunction(scrName, pattern, retType, argsDefs) end
+function Script.AddScriptPatch(scrHash, isMp, pattern, offset, patchBytes) end
 ```
+
+Creates a script patch.
 
 ### Parameters
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `scrName` | `string` | Name of the script, ex: `"net_camp_dog"` |
+| `scrHash` | `integer` | JOAAT hash of the script, ex: `0xFD71B3B6` |
+| `isMp` | `boolean` | Is multiplayer |
 | `pattern` | `string` | IDA-style byte signature. |
-| `retType` | `eScrValueType` | Return type enum. |
-| `argsDefs` | `{ [integer]: ScrFuncArgDescriptor }` | An array of pairs (tables), each table must contain the type enum as the first value, and the value itself as the second. Example: `{ { eScrValueType.Float, 4.20 }, { eScrValueType.Bool, false } }`. This __MUST__ be a contiguous array of tables. |
+| `offset` | `integer` | offset from function address. |
+| `patchBytes` | `{ [integer]: integer }` | An array of bytes. Example: `{ 0x90, 0x90, 0x90 }`. This __MUST__ be a contiguous int array, otherwise the method will thorw. |
 
 ### Returns
 
 | Type | Description |
 | --- | --- |
-| `any` |  |
+| `ScriptPatch` |  |
