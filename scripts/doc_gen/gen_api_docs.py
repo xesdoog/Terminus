@@ -666,7 +666,7 @@ def md_operator(operator: ApiMember) -> str:
 
     output = [
         f'<a id="{md_anchor(operator.name)}"></a>',
-        f"### `DIL1`",
+        f"### `{operator.name}`",
         "",
         "```lua",
         f"---@operator __{operator.name}({params}): {return_type}",

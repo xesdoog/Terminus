@@ -43,7 +43,7 @@ namespace Terminus::LuaJIT
 			auto menu = L["Menu"].get_or_create<sol::table>();
 
 			/*@terminus.function Menu.RegisterEventHandler
-			* param event<eMenuEvent> The event to handle.
+			* param event<eMenuEvent> The event to handle. See [eMenuEvent](lua://eMenuEvent)
 			* param callback<function> The function to execute.
 			* overload fun(event: 1, callback: fun(hWnd: integer, uMsg: integer, wParam: integer, lParam: integer))
 			* overload fun(event: 2, callback: fun(playerName: string, playerId: integer))
