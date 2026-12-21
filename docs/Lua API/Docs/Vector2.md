@@ -24,35 +24,35 @@ Vector2(x, y)
 ## Operators
 
 <a id="len"></a>
-### `DIL1`
+### `len`
 
 ```lua
 ---@operator __len(): number
 ```
 
 <a id="add"></a>
-### `DIL1`
+### `add`
 
 ```lua
 ---@operator __add(Vector2|number): Vector2
 ```
 
 <a id="sub"></a>
-### `DIL1`
+### `sub`
 
 ```lua
 ---@operator __sub(Vector2|number): Vector2
 ```
 
 <a id="mul"></a>
-### `DIL1`
+### `mul`
 
 ```lua
 ---@operator __mul(Vector2|number): Vector2
 ```
 
 <a id="div"></a>
-### `DIL1`
+### `div`
 
 ```lua
 ---@operator __div(Vector2|number): Vector2

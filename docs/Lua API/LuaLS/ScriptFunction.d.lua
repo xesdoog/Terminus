@@ -12,7 +12,7 @@ ScriptFunction = {}
 ---@overload fun(self: ScriptFunction, retType: 4, argsDefs: { [integer]: ScrFuncArgDescriptor }): string
 ---@overload fun(self: ScriptFunction, retType: 5, argsDefs: { [integer]: ScrFuncArgDescriptor }): Vector3
 ---@overload fun(self: ScriptFunction, retType: 6, argsDefs: { [integer]: ScrFuncArgDescriptor }): Pointer
----@param retType eScrValueType Return type enum.
+---@param retType eScrValueType Return type enum. See [eScrValueType](lua://eScrValueType)
 ---@param argsDefs { [integer]: ScrFuncArgDescriptor } An array of pairs (tables), each table must contain the type enum as the first value, and the value itself as the second. Example: `{ { eScrValueType.Float, 4.20 }, { eScrValueType.Bool, false } }`. This __MUST__ be a contiguous array of tables.
 ---@return any 
 function ScriptFunction:Call(retType, argsDefs) end
@@ -25,7 +25,7 @@ function ScriptFunction:Call(retType, argsDefs) end
 ---@overload fun(self: ScriptFunction, retType: 4, argsDefs: { [integer]: ScrFuncArgDescriptor }): string
 ---@overload fun(self: ScriptFunction, retType: 5, argsDefs: { [integer]: ScrFuncArgDescriptor }): Vector3
 ---@overload fun(self: ScriptFunction, retType: 6, argsDefs: { [integer]: ScrFuncArgDescriptor }): Pointer
----@param retType eScrValueType Return type enum.
+---@param retType eScrValueType Return type enum. See [eScrValueType](lua://eScrValueType)
 ---@param argsDefs { [integer]: ScrFuncArgDescriptor } An array of pairs (tables), each table must contain the type enum as the first value, and the value itself as the second. Example: `{ { eScrValueType.Float, 4.20 }, { eScrValueType.Bool, false } }`. This __MUST__ be a contiguous array of tables.
 ---@return any 
 function ScriptFunction:StaticCall(retType, argsDefs) end

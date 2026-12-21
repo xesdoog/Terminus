@@ -19,14 +19,14 @@ ScriptGlobal(index)
 ## Operators
 
 <a id="add"></a>
-### `DIL1`
+### `add`
 
 ```lua
 ---@operator __add(integer): ScriptGlobal
 ```
 
 <a id="sub"></a>
-### `DIL1`
+### `sub`
 
 ```lua
 ---@operator __sub(integer): ScriptGlobal

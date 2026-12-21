@@ -9,7 +9,7 @@ Menu = {}
 ---@overload fun(event: 3, callback: fun(playerName: string))
 ---@overload fun(event: 4, callback: fun(playerId: integer, eventArgs: { [integer]: integer }): boolean)
 ---@overload fun(event: 5, callback: fun(playerId: integer, chatMsg: string))
----@param event eMenuEvent The event to handle.
+---@param event eMenuEvent The event to handle. See [eMenuEvent](lua://eMenuEvent)
 ---@param callback function The function to execute.
 function Menu.RegisterEventHandler(event, callback) end
 

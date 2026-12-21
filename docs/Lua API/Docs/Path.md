@@ -19,7 +19,7 @@ Path(path)
 ## Operators
 
 <a id="div"></a>
-### `DIL1`
+### `div`
 
 ```lua
 ---@operator __div(string): Path

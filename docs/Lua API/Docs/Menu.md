@@ -17,7 +17,7 @@ function Menu.RegisterEventHandler(event, callback) end
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `event` | `eMenuEvent` | The event to handle. |
+| `event` | `eMenuEvent` | The event to handle. See [eMenuEvent](eMenuEvent.md) |
 | `callback` | `function` | The function to execute. |
 
 <a id="getselectedplayer"></a>

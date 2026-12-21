@@ -31,7 +31,7 @@ Calls the function. Script must be running.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `retType` | `eScrValueType` | Return type enum. |
+| `retType` | `eScrValueType` | Return type enum. See [eScrValueType](eScrValueType.md) |
 | `argsDefs` | `{ [integer]: ScrFuncArgDescriptor }` | An array of pairs (tables), each table must contain the type enum as the first value, and the value itself as the second. Example: `{ { eScrValueType.Float, 4.20 }, { eScrValueType.Bool, false } }`. This __MUST__ be a contiguous array of tables. |
 
 ### Returns
@@ -53,7 +53,7 @@ Statically calls the function. Does not require the script to be running.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `retType` | `eScrValueType` | Return type enum. |
+| `retType` | `eScrValueType` | Return type enum. See [eScrValueType](eScrValueType.md) |
 | `argsDefs` | `{ [integer]: ScrFuncArgDescriptor }` | An array of pairs (tables), each table must contain the type enum as the first value, and the value itself as the second. Example: `{ { eScrValueType.Float, 4.20 }, { eScrValueType.Bool, false } }`. This __MUST__ be a contiguous array of tables. |
 
 ### Returns
