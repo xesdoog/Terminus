@@ -72,7 +72,7 @@ namespace ImGui
 	{
 		if (font)
 			PushFont(font);
-		float regionX   = availWidth ? availWidth : GetContentRegionAvail().x;
+		float regionX   = availWidth > 0.f ? availWidth : GetContentRegionAvail().x;
 		float textWidth = CalcTextSize(text).x;
 		float textPosX  = (regionX - textWidth) * 0.5f;
 		SetCursorPosX(textPosX > 0 ? textPosX : 0);
@@ -84,8 +84,8 @@ namespace ImGui
 	bool SearchBar(const char* label, char* searchBuffer, ImGuiInputTextFlags flags)
 	{
 		Terminus::Helpers::CharToLower(searchBuffer);
-		PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(16, 8));
-		bool out = InputTextWithHint("##SearchBox", Terminus::ICON_LC_SEARCH, searchBuffer, sizeof(searchBuffer), flags);
+		PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(14, 6));
+		bool out = InputTextWithHint(label, Terminus::ICON_LC_SEARCH, searchBuffer, sizeof(searchBuffer), flags);
 		PopStyleVar();
 		return out;
 	}

@@ -1431,6 +1431,7 @@ namespace Terminus::Data
 	    {"ggrcez"_J, "ggrcez"},
 	    {"LegendaryPanther"_J, "LegendaryPanther"},
 	    {"MP_A_C_Alligator_01"_J, "MP_A_C_Alligator_01"},
+	    {"MP_A_C_Bear_01"_J, "MP_A_C_Bear_01"},
 	    {"MP_A_C_Beaver_01"_J, "MP_A_C_Beaver_01"},
 	    {"MP_A_C_BIGHORNRAM_01"_J, "MP_A_C_BIGHORNRAM_01"},
 	    {"MP_A_C_Boar_01"_J, "MP_A_C_Boar_01"},

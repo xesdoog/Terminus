@@ -32,7 +32,7 @@ namespace Terminus::Features
 				if (shouldUpdate)
 				{
 					AUDIO::SET_PED_IS_DRUNK(handle, true);
-					PED::_SET_PED_DRUNKNESS(handle, true, static_cast<float>(_DrunkLevel.GetState() / 4));
+					PED::_SET_PED_DRUNKNESS(handle, true, static_cast<float>(_DrunkLevel.GetState()) / 4.0f);
 					PED::FORCE_PED_AI_AND_ANIMATION_UPDATE(handle, true, true);
 					ped.SetMotivation(MotivationState::DRUNK_STATE, 1.0f);
 					shouldUpdate = false;

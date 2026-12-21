@@ -16,7 +16,7 @@
 # first and foremost, zero dependencies. More importantly, projects can expose
 # Lua APIs in a multitude of different ways, making a single C++ parsing strategy
 # highly impractical. This little gremlin has generated approximately 40k combined
-# lines of LuaLS stubs and Markdown documentation across 3 projects: 2 using
+# files of LuaLS stubs and Markdown documentations across 3 projects: 2 using
 # sol and one using Lua C API.
 #
 # [Supported API Types]:
@@ -24,7 +24,7 @@
 #   - Classes with constructors, operators, fields, and methods.
 #   - Enums.
 #   - Loose functions, which are treated as globals and collected in the
-#     Global Table documentation.
+#     Global Table documentation (Lua's _G).
 #
 # [Function Overloads]
 # Functions and methods can be overloaded in two ways:
@@ -109,9 +109,27 @@
 #
 
 
-import re, shutil
+import os, re, shutil
 from dataclasses import dataclass, field
 from pathlib import Path
+
+ANNOTATION_RE = re.compile(
+    r"/\*\s?@terminus\.(?P<header>.+?)[\r\n](?P<body>.*?)[\r\n]\s*@\*/",
+    re.DOTALL,
+)
+
+HEADER_RE = re.compile(
+    r"^(?P<kind>\w+)\s+(?P<name>\S+)(?:\s+?\:\s+(?P<baseclass>\w+))?(?:\s+(?P<description>.*))?.*$"
+)
+
+PARAM_RE = re.compile(
+    r"^(?P<name>[^<\s]+)<(?P<type>[^>]+)>(?:\s+(?P<description>.*))?$"
+)
+
+LUA_REF_RE = re.compile(r"(\]\()lua://([\w.]+)(\))")
+
+# place a [filename: dirname] here to move the generated docs for that file into a subfolder
+GROUPED_DEFS: dict[str, str] = {"LuaImGuiEnums": "ImGui/Enums"}
 
 
 @dataclass
@@ -142,51 +160,135 @@ class ApiMember:
 @dataclass
 class ApiLibrary:
     name: str
-    kind: str  # "class" | "table" | "enum"
-    base_class: str = None
+    kind: str
+    base_class: str | None = None
     description: str = ""
     is_typed_enum: bool = False
+    source_path: Path | None = None
     members: list[ApiMember] = field(default_factory=list)
 
 
 @dataclass
 class ApiModel:
     libraries: list[ApiLibrary] = field(default_factory=list)
+    unresolved_members: list[ApiMember] = field(default_factory=list)
+    global_table: ApiLibrary = field(
+        default_factory=lambda: ApiLibrary(
+            name="Global Table",
+            kind="table",
+        )
+    )
+
+    def add(self, item: ApiLibrary | ApiMember, source: Path):
+        if isinstance(item, ApiLibrary):
+            item.source_path = source
+            existing = next(
+                (lib for lib in self.libraries if lib.name == item.name),
+                None,
+            )
+
+            if existing:
+                raise ValueError(
+                    f"Duplicate API library '{item.name}' "
+                    f"in '{existing.source_path}' and '{source}'"
+                )
+
+            self.libraries.append(item)
+
+        else:
+            self.unresolved_members.append(item)
+
+    def resolve(self):
+        libraries = {lib.name: lib for lib in self.libraries}
+
+        for member in self.unresolved_members:
+            owner = libraries.get(member.owner)
+
+            if owner is None:
+                owner = self.global_table
+
+            owner.members.append(member)
+
+        self.unresolved_members.clear()
+
+    def all_libraries(self) -> list[ApiLibrary]:
+        return [*self.libraries, self.global_table]
 
 
-NAMESPACES: list[str] = []
-UNRESOLVED_MEMBERS: list[ApiMember] = []
-GLOBAL_TABLE: ApiLibrary = ApiLibrary(
-    name="Global Table", kind="table"
-)  # _G / _ENV we can define loose global functions in any file. see bindings/log.cpp for an example
-ANNOTATION_RE = re.compile(
-    r"/\*\s?@terminus\.(?P<header>.+?)[\r\n](?P<body>.*?)[\r\n]\s*@\*/",
-    re.DOTALL,
-)
-HEADER_RE = re.compile(
-    r"^(?P<kind>\w+)\s+(?P<name>\S+)(?:\s+?\:\s+(?P<baseclass>\w+))?(?:\s+(?P<description>.*))?.*$"
-)
-PARAM_RE = re.compile(
-    r"^(?P<name>[^<\s]+)<(?P<type>[^>]+)>(?:\s+(?P<description>.*))?$"
-)
-LUA_REF_RE = re.compile(r"(lua://(\w+))")
+def get_library_relative_path(lib: ApiLibrary) -> Path:
+    if lib.source_path is None:
+        return Path(f"{lib.name}.md")
 
-GROUPED_DEFS = {
-    "LuaImGui": "ImGui",
-    "LuaImDrawList": "ImGui",
-    "LuaImGuiStyle": "ImGui",
-    "ImGuiEnums": "ImGui/Enums",
-}
+    override = GROUPED_DEFS.get(lib.source_path.stem)
+
+    if override:
+        return Path(override) / f"{lib.name}.md"
+
+    return lib.source_path.parent / f"{lib.name}.md"
 
 
-def clear_dir(dir: Path, ignoreNames: tuple[str] = None):
+# LuaLS has a global symbol index so you can reference any symbol
+# using this simple annotation: [Example](lua://Example).
+#
+# We can't do that in Markdown so we have to make our own symbol resolution.
+class MarkdownSymbolResolver:
+    def __init__(self, model: ApiModel):
+        self.references: dict[str, tuple[Path, str | None]] = {}
+
+        for lib in model.all_libraries():
+            relative_path = get_library_relative_path(lib)
+            self.references[lib.name] = (relative_path, None)
+
+            for member in lib.members:
+                key = f"{lib.name}.{member.name}"
+
+                if key in self.references:
+                    continue  # duplicate = overloaded func. skip and use the firdt one
+
+                self.references[key] = (
+                    relative_path,
+                    md_anchor(member.name),
+                )
+
+                if lib.name == "Global Table":
+                    self.references[member.name] = (
+                        relative_path,
+                        md_anchor(member.name),
+                    )
+
+    def resolve(self, text: str, current_file: Path) -> str:
+        def replace(match: re.Match) -> str:
+            reference = match.group(2)
+            target = self.references.get(reference)
+            if target is None:
+                return match.group(0)
+
+            target_file, anchor = target
+
+            relative = Path(
+                os.path.relpath(target_file, current_file.parent)
+            ).as_posix()
+
+            if anchor:
+                relative += f"#{anchor}"
+
+            return f"{match.group(1)}{relative}{match.group(3)}"
+
+        return LUA_REF_RE.sub(replace, text)
+
+
+def clear_dir(dir: Path, ignoreNames: tuple[str, ...] = None):
+    if not dir.exists():
+        return
+
     for p in dir.iterdir():
         if ignoreNames and p.name in ignoreNames:
             continue
 
-        shutil.rmtree(
-            str(p), ignore_errors=True
-        )  # don't care, this is just to keep the docs clean on Github
+        if p.is_dir():
+            shutil.rmtree(p, ignore_errors=True)
+        else:
+            p.unlink(missing_ok=True)
 
 
 def clean_line(line: str) -> str:
@@ -197,11 +299,12 @@ def clean_line(line: str) -> str:
     return line
 
 
-def split_member_name(name: str) -> tuple[str | None, str, str | None]:
+def split_member_name(name: str) -> tuple[str | None, str]:
     if "." not in name:
         return None, name
 
     owner, member = name.rsplit(".", 1)
+
     if not owner or not member:
         raise ValueError(f"Invalid member name: {name!r}")
 
@@ -265,30 +368,42 @@ def parse_return(value: str) -> ReturnValue:
 
 def parse_annotation(header: str, body: str) -> ApiMember | ApiLibrary:
     header_match = HEADER_RE.match(header.strip())
+
     if not header_match:
         raise ValueError(f"Invalid annotation header: {header!r}")
 
-    kind = header_match.group("kind")
+    annotation_kind = header_match.group("kind")
     name = header_match.group("name")
     base = header_match.group("baseclass")
-    owner = None
+    description = header_match.group("description") or ""
 
-    if kind not in {"class", "table", "enum"}:
+    if annotation_kind not in {"class", "table", "enum"}:
         owner, name = split_member_name(name)
+
         result = ApiMember(
-            kind=kind,
+            kind=annotation_kind,
             name=name,
             owner=owner,
-            description=header_match.group("description"),
+            description=description,
         )
     else:
-        result = ApiLibrary(name=name, kind=kind, base_class=base)
+        result = ApiLibrary(
+            name=name,
+            kind=annotation_kind,
+            base_class=base,
+        )
 
     lines = [clean_line(line) for line in body.splitlines()]
     description_lines = []
+
     in_description = False
+
     current_owner = result if isinstance(result, ApiLibrary) else None
     current_member = result if isinstance(result, ApiMember) else None
+
+    member_kinds = (
+        "constructor|operator|method|function|table|class|field|param|return|type"
+    )
 
     for line in lines:
         if not line:
@@ -301,30 +416,33 @@ def parse_annotation(header: str, body: str) -> ApiMember | ApiLibrary:
             continue
 
         if in_description:
-            if re.match(
-                r"^(constructor|operator|method|function|table|class|field|param|return|type)\b",
-                line,
-            ):
+            if re.match(rf"^({member_kinds})\b", line):
                 in_description = False
             else:
                 description_lines.append(line)
                 continue
 
         member_match = re.match(
-            r"^(constructor|operator|method|function|field)\s+?(.*?)$", line
+            r"^(constructor|operator|method|function|field)\s+(.*?)$",
+            line,
         )
-        if member_match:
-            kind = member_match.group(1)
-            declaration = (member_match.group(2) or "").strip()
 
-            if kind == "field":
-                current_member = parse_field(declaration, current_owner)
+        if member_match:
+            member_kind = member_match.group(1)
+            declaration = member_match.group(2).strip()
+
+            if member_kind == "field":
+                current_member = parse_field(
+                    declaration,
+                    current_owner,
+                )
             else:
-                member_name, _, maybe_desc = declaration.partition(" ")
+                member_name, _, member_description = declaration.partition(" ")
+
                 current_member = ApiMember(
-                    kind=kind,
+                    kind=member_kind,
                     name=member_name,
-                    description=maybe_desc,
+                    description=member_description.strip(),
                 )
 
             result.members.append(current_member)
@@ -339,41 +457,27 @@ def parse_annotation(header: str, body: str) -> ApiMember | ApiLibrary:
                 current_member.returns.append(parse_return(line[7:]))
                 continue
 
-            if line.startswith("overload ") and kind in ("function", "method"):
+            if line.startswith("overload ") and current_member.kind in (
+                "function",
+                "method",
+            ):
                 current_member.overloads.append(line[9:])
                 continue
 
-    if kind in {"class", "table", "enum"}:
+    if isinstance(result, ApiLibrary):
         result.description = "\n".join(description_lines).strip()
+
     return result
 
 
-def resolve_members(model: ApiModel) -> None:
-    libraries = {lib.name: lib for lib in model.libraries}
-
-    for member in UNRESOLVED_MEMBERS:
-        library = libraries.get(member.owner) or GLOBAL_TABLE
-        library.members.append(member)
-
-    UNRESOLVED_MEMBERS.clear()
-
-
-def parse_source(source: str) -> ApiModel:
-    model = ApiModel()
-
+def parse_source(source: str, model: ApiModel, source_path: Path):
     for match in ANNOTATION_RE.finditer(source):
-        header = match.group("header")
-        body = match.group("body")
-        item = parse_annotation(header, body)
+        item = parse_annotation(
+            match.group("header"),
+            match.group("body"),
+        )
 
-        if isinstance(item, ApiLibrary):
-            model.libraries.append(item)
-
-        elif isinstance(item, ApiMember):
-            UNRESOLVED_MEMBERS.append(item)
-
-    resolve_members(model)
-    return model
+        model.add(item, source_path)
 
 
 def parse_typed_enum(lib: ApiLibrary):
@@ -462,23 +566,18 @@ def parse_lua(lib: ApiLibrary, write_path: Path):
         f.write(docstring.strip() + "\n")
 
 
-def gen_luals_stubs(model: ApiModel, docs_path: Path):
-    libs = model.libraries
-    if not libs:
+def gen_luals_stubs(libraries: list[ApiLibrary], docs_path: Path):
+    if not libraries:
         return
 
     docs_path.mkdir(parents=True, exist_ok=True)
 
-    for lib in libs:
+    for lib in libraries:
         parse_lua(lib, docs_path)
 
 
-def md_fix_ref(value: str) -> str:
-    return re.sub(LUA_REF_RE, r"./\2.md", value)
-
-
 def md_escape(value: str) -> str:
-    return md_fix_ref(value).replace("|", "\\|").replace("\n", " ")
+    return value.replace("|", "\\|").replace("\n", " ")
 
 
 def md_description(description: str) -> str:
@@ -488,7 +587,7 @@ def md_description(description: str) -> str:
     paragraphs = [
         paragraph.strip() for paragraph in description.split("~~") if paragraph.strip()
     ]
-    return md_fix_ref("\n\n".join(paragraphs))
+    return "\n\n".join(paragraphs)
 
 
 def md_type(type_name: str) -> str:
@@ -533,10 +632,12 @@ def md_returns(returns: list[ReturnValue]) -> str:
 
 def md_method(method: ApiMember, lib: ApiLibrary) -> str:
     index_char = ":" if lib.kind == "class" else "."
-    params = ", ".join(f"{param.name}" for param in method.parameters)
+    params = ", ".join(param.name for param in method.parameters)
     prefix = lib.name + index_char if lib.name != "Global Table" else ""
     signature = f"{prefix}{method.name}({params})"
+
     output = [
+        f'<a id="{md_anchor(method.name)}"></a>',
         f"## `{method.name}`",
         "",
         "```lua",
@@ -561,10 +662,11 @@ def md_method(method: ApiMember, lib: ApiLibrary) -> str:
 
 def md_operator(operator: ApiMember) -> str:
     params = " | ".join(param.type for param in operator.parameters)
-
     return_type = operator.returns[0].type if operator.returns else "any"
+
     output = [
-        f"### `{operator.name}`",
+        f'<a id="{md_anchor(operator.name)}"></a>',
+        f"### `DIL1`",
         "",
         "```lua",
         f"---@operator __{operator.name}({params}): {return_type}",
@@ -582,12 +684,24 @@ def md_field(field: ApiMember) -> str:
     field_type = field.type or "any"
 
     return (
-        f"| `{field.name}` | {md_type(field_type)} | "
+        f'| <a id="{md_anchor(field.name)}"></a>`{field.name}` | '
+        f"{md_type(field_type)} | "
         f"{md_escape(field.description)} |"
     )
 
 
-def parse_markdown(lib: ApiLibrary, write_path: Path):
+def md_anchor(name: str) -> str:
+    slug = name.lower()
+    slug = re.sub(r"[^\w-]+", "-", slug)
+    return slug.strip("-")
+
+
+def parse_markdown(
+    lib: ApiLibrary,
+    write_path: Path,
+    ref_index: MarkdownSymbolResolver,
+    relative_path: Path,
+):
     docstring = f"<!-- markdownlint-disable -->\n\n# {lib.name}\n\n"
     description = md_description(lib.description)
     if description:
@@ -613,7 +727,10 @@ def parse_markdown(lib: ApiLibrary, write_path: Path):
         for constructor in constructors:
             if constructor.name == "__call":
                 params = ", ".join(param.name for param in constructor.parameters)
-                docstring += "```lua\n" f"{lib.name}({params})\n" "```\n"
+                docstring += (
+                    f'<a id="{md_anchor(constructor.name)}"></a>\n'
+                    f"```lua\n{lib.name}({params})\n```\n"
+                )
             else:
                 docstring += md_method(constructor, lib) + "\n"
 
@@ -647,25 +764,75 @@ def parse_markdown(lib: ApiLibrary, write_path: Path):
             docstring += "\n\n"
 
     libpath = write_path / f"{lib.name}.md"
+    docstring = ref_index.resolve(docstring, relative_path)
+
     with libpath.open(mode="w", encoding="utf-8", newline="\n") as f:
         f.write(docstring.strip() + "\n")
 
 
-def gen_markdown_docs(model: ApiModel, docs_path: Path):
-    if not model.libraries:
-        return
+def gen_markdown_docs(
+    libraries: list[ApiLibrary], docs_path: Path, ref_index: MarkdownSymbolResolver
+):
+    for lib in libraries:
+        for lib in libraries:
+            relative_path = get_library_relative_path(lib)
+            write_path = docs_path / relative_path.parent
 
-    docs_path.mkdir(parents=True, exist_ok=True)
+            write_path.mkdir(parents=True, exist_ok=True)
+            parse_markdown(lib, write_path, ref_index, relative_path)
 
-    for lib in model.libraries:
-        parse_markdown(lib, docs_path)
+
+def collect_sources(root: Path, model: ApiModel):
+    for source in sorted(root.rglob("*.cpp")):
+        relative_path = source.relative_to(root)
+
+        parse_source(
+            source.read_text(encoding="utf-8"),
+            model,
+            relative_path,
+        )
+
+
+def get_output_directory(lib: ApiLibrary, root: Path) -> Path:
+    if lib.source_path is None:
+        return root
+
+    override = GROUPED_DEFS.get(lib.source_path.stem)
+
+    if override:
+        return root / override
+
+    return root / lib.source_path.parent
+
+
+def generate(root: Path, luals: Path, markdown: Path):
+    model = ApiModel()
+
+    collect_sources(root, model)
+    model.resolve()
+
+    resolver = MarkdownSymbolResolver(model)
+
+    for lib in model.all_libraries():
+        relative_path = get_library_relative_path(lib)
+
+        lua_out = luals / relative_path.parent
+        lua_out.mkdir(parents=True, exist_ok=True)
+
+        parse_lua(lib, lua_out)
+
+    gen_markdown_docs(
+        model.all_libraries(),
+        markdown,
+        resolver,
+    )
 
 
 if __name__ == "__main__":
     root = Path(__file__).parent.parent.parent.resolve()
-    headers = root / "src" / "Lua" / "bindings"
-    if not headers.exists() or not headers.is_dir():
-        print(f"Invaid headers path: '{headers}'")
+    libs = root / "src" / "Lua" / "bindings"
+    if not libs.exists() or not libs.is_dir():
+        print(f"Invaid bindings path: '{libs}'")
         exit(1)
 
     api_root = root / "docs" / "Lua API"
@@ -688,23 +855,4 @@ if __name__ == "__main__":
 
     clear_dir(luals_root, ignoreNames=("Natives"))
     clear_dir(md_root)
-
-    for p in headers.iterdir():
-        if not p.is_file() or p.suffix != ".cpp":
-            continue
-
-        lua_out = luals_root
-        md_out = md_root
-        sub = GROUPED_DEFS.get(p.stem)
-        if sub:
-            lua_out /= sub
-            md_out /= sub
-
-        api = parse_source(p.read_text())
-        gen_luals_stubs(api, lua_out)
-        gen_markdown_docs(api, md_out)
-
-    _G = ApiModel()
-    _G.libraries.append(GLOBAL_TABLE)
-    gen_luals_stubs(_G, luals_root)
-    gen_markdown_docs(_G, md_root)
+    generate(libs, luals_root, md_root)

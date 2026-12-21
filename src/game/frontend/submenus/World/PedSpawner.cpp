@@ -10,10 +10,28 @@
 #include "game/rdr/Enums.hpp"
 #include "game/rdr/Natives.hpp"
 #include "game/rdr/data/PedModels.hpp"
-
+#include "game/rdr/data/LegendaryAnimals.hpp"
 
 namespace Terminus::Submenus
 {
+	struct SpawnedPed
+	{
+		std::string m_Name;
+		Terminus::Ped m_Ped{0};
+		int m_NumOutfits{0};
+		bool m_IsLegendary{false};
+
+		explicit operator bool()
+		{
+			return m_Ped.IsValid();
+		}
+
+		bool operator==(SpawnedPed& rhs)
+		{
+			return m_Ped == rhs.m_Ped;
+		}
+	};
+
 	static rage::fvector3 GetForwardOffset(float headingDegrees, float distance)
 	{
 		float heading = headingDegrees * 3.14159265f / 180.0f;
@@ -41,6 +59,14 @@ namespace Terminus::Submenus
 	static bool IsPedModelInList(const std::string& model)
 	{
 		return Data::g_PedModels.contains(Joaat(model));
+	}
+
+	static std::optional<std::vector<Data::AnimalOutfitMeta>> GetAnimalLegendaryVars(const std::string& model)
+	{
+		if (auto it = Data::g_LegendaryAnimalMeta.find(model); it != Data::g_LegendaryAnimalMeta.end())
+			return it->second;
+
+		return std::nullopt;
 	}
 
 	static void RemovePed(Terminus::Ped& ped)
@@ -140,9 +166,7 @@ namespace Terminus::Submenus
 				std::string modelLower = model;
 				std::transform(modelLower.begin(), modelLower.end(), modelLower.begin(), ::tolower);
 				if (modelLower.find(inputLower) != std::string::npos)
-				{
 					newText = model;
-				}
 			}
 
 			if (!newText.empty())
@@ -166,33 +190,19 @@ namespace Terminus::Submenus
 			return true;
 		}());
 
-		struct SpawnedPed
-		{
-			std::string modelName;
-			Terminus::Ped ped{0};
-			int numOutfitPresets = 0;
-
-			explicit operator bool()
-			{
-				return ped.IsValid();
-			}
-
-			bool operator==(SpawnedPed& lhs)
-			{
-				return ped == lhs.ped;
-			}
-		};
-
 		static std::string pedModelBuffer;
-		static float scale   = 1.f;
 		static SpawnedPed selectedSpawnedPed;
-		static int formation;
+		static Data::AnimalOutfitMeta selectedLegendaryVar;
+		static std::optional<std::vector<Data::AnimalOutfitMeta>> legendaryVars{std::nullopt};
+		static float scale      = 1.f;
+		static int formation    = 0;
 		static int outfitPreset = 0;
 		static bool dead, invis, godmode, freeze, companion, enemy, sedated, armed;
 		static std::vector<SpawnedPed> spawnedPeds;
 		InputTextWithHint("##pedmodel", "Ped Model", &pedModelBuffer, ImGuiInputTextFlags_CallbackCompletion, nullptr, PedSpawnerInputCallback).Draw();
 		if (ImGui::IsItemHovered())
 			ImGui::SetTooltip("Press Tab to auto fill");
+
 		if (!pedModelBuffer.empty() && !IsPedModelInList(pedModelBuffer))
 		{
 			ImGui::BeginListBox("##pedmodels", ImVec2(250, 100));
@@ -204,7 +214,11 @@ namespace Terminus::Submenus
 				std::string pedModelLower = model;
 				std::transform(pedModelLower.begin(), pedModelLower.end(), pedModelLower.begin(), ::tolower);
 				if (pedModelLower.find(bufferLower) != std::string::npos && ImGui::Selectable(model))
-					pedModelBuffer = model;
+				{
+					pedModelBuffer       = model;
+					selectedLegendaryVar = {};
+					legendaryVars        = GetAnimalLegendaryVars(pedModelLower);
+				}
 			}
 
 			ImGui::EndListBox();
@@ -257,7 +271,28 @@ namespace Terminus::Submenus
 				ImGui::SetTooltip("What formation should spawned companion use?");
 		}
 
-		ImGui::SliderFloat("Scale", &scale, 0.1, 10);
+		if (!legendaryVars)
+			ImGui::SliderFloat("Scale", &scale, 0.1, 10.f);
+		else
+		{
+			ImGui::TextWrapped("This animal has one or more legendary variations.");
+
+			if (ImGui::BeginCombo("##legendaryVariations", selectedLegendaryVar ? selectedLegendaryVar.m_Name.c_str() : "None"))
+			{
+				if (ImGui::Selectable("None", !selectedLegendaryVar))
+					selectedLegendaryVar = {};
+
+				for (auto& meta : *legendaryVars)
+				{
+					bool selected = meta.m_Name == selectedLegendaryVar.m_Name;
+					if (ImGui::Selectable(meta.m_Name.c_str(), selected))
+						selectedLegendaryVar = meta;
+					if (selected)
+						ImGui::SetItemDefaultFocus();
+				}
+				ImGui::EndCombo();
+			}
+		}
 
 		if (ImGui::Button("Spawn"))
 		{
@@ -272,10 +307,6 @@ namespace Terminus::Submenus
 				if (!ped)
 					return;
 
-				int handle       = ped.GetHandle();
-				std::string name = std::format("{} [{}]", pedModelBuffer, handle);
-				spawnedPeds.push_back({name, ped, PED::GET_NUM_META_PED_OUTFITS(handle)});
-
 				ped.SetFrozen(freeze);
 				ped.SetConfigFlag(PedConfigFlag::IsTranquilized, sedated);
 				ped.SetInvincible(godmode);
@@ -288,9 +319,10 @@ namespace Terminus::Submenus
 						ped.SetQuality(2);
 				}
 
-				if (scale != 1.0f)
+				if (scale != 1.0f && !selectedLegendaryVar)
 					ped.SetScale(scale);
 
+				int handle = ped.GetHandle();
 				if (armed && !ped.IsAnimal())
 				{
 					joaat_t weaponHash = "WEAPON_REVOLVER_CATTLEMAN"_J;
@@ -302,6 +334,18 @@ namespace Terminus::Submenus
 					MakePedCompanion(ped, formation);
 				else if (enemy)
 					MakePedEnemy(ped);
+
+				if (selectedLegendaryVar)
+				{
+					std::string name = std::format("{} [{}]", selectedLegendaryVar.m_Name, handle);
+					PED::_EQUIP_META_PED_OUTFIT_PRESET(handle, selectedLegendaryVar.m_Index, 0);
+					spawnedPeds.push_back({name, ped, 0 /*unused if legendary*/, true});
+				}
+				else
+				{
+					std::string name = std::format("{} [{}]", pedModelBuffer, handle);
+					spawnedPeds.push_back({name, ped, PED::GET_NUM_META_PED_OUTFITS(handle), false});
+				}
 			});
 		}
 
@@ -333,19 +377,19 @@ namespace Terminus::Submenus
 				FiberPool::Push([] {
 					for (auto it = spawnedPeds.begin(); it != spawnedPeds.end();)
 					{
-						RemovePed(it->ped);
+						RemovePed(it->m_Ped);
 						it = spawnedPeds.erase(it);
 					}
 				});
 			}
 
-			if (ImGui::BeginCombo("##spawnedPeds", selectedSpawnedPed ? selectedSpawnedPed.modelName.c_str() : "None"))
+			if (ImGui::BeginCombo("##spawnedPeds", selectedSpawnedPed ? selectedSpawnedPed.m_Name.c_str() : "None"))
 			{
-				for (auto& ped : spawnedPeds)
+				for (auto& spawnedPed : spawnedPeds)
 				{
-					bool selected = (ped == selectedSpawnedPed);
-					if (ImGui::Selectable(ped.modelName.c_str(), selected))
-						selectedSpawnedPed = ped;
+					bool selected = (spawnedPed == selectedSpawnedPed);
+					if (ImGui::Selectable(spawnedPed.m_Name.c_str(), selected))
+						selectedSpawnedPed = spawnedPed;
 					if (selected)
 						ImGui::SetItemDefaultFocus();
 				}
@@ -354,17 +398,19 @@ namespace Terminus::Submenus
 
 			if (selectedSpawnedPed)
 			{
-				ImGui::SliderInt("Outfit Preset", &outfitPreset, 0, selectedSpawnedPed.numOutfitPresets);
-				if (ImGui::IsItemHovered())
-					ImGui::SetTooltip("Sets clothing for human peds and pelt variations for animals.\n[Note]: Some animal variations make the animal legendary.");
-				
-				ImGui::SameLine();
-				if (ImGui::Button("Apply Outfit"))
+				if (int maxOutfits = selectedSpawnedPed.m_NumOutfits; maxOutfits > 0 && !selectedSpawnedPed.m_IsLegendary)
 				{
-					auto ped = selectedSpawnedPed.ped;
-					FiberPool::Push([&ped] {
-						ped.SetVariation(outfitPreset);
-					});
+					ImGui::SliderInt("Outfit Preset", &outfitPreset, 1, maxOutfits);
+					if (ImGui::IsItemHovered())
+						ImGui::SetTooltip("Sets clothing for human peds and pelt variations for animals.\n[Note]: Some animal variations make the animal legendary.");
+
+					ImGui::SameLine();
+					if (ImGui::Button("Apply Outfit"))
+					{
+						FiberPool::Push([] {
+							PED::_EQUIP_META_PED_OUTFIT_PRESET(selectedSpawnedPed.m_Ped.GetHandle(), outfitPreset, 0);
+						});
+					}
 				}
 
 				if (ImGui::Button("Delete Ped"))
@@ -373,7 +419,7 @@ namespace Terminus::Submenus
 						std::erase_if(spawnedPeds, [](auto& spawnedPed) {
 							if (spawnedPed == selectedSpawnedPed)
 							{
-								RemovePed(spawnedPed.ped);
+								RemovePed(spawnedPed.m_Ped);
 								return true;
 							}
 							return false;

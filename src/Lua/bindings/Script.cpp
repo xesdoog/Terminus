@@ -152,11 +152,11 @@ namespace Terminus::LuaJIT
 			* param scrHash<integer> JOAAT hash of the game script to check. Ex: `0xB77D2F91`
 			* return boolean state
 			
-			* function RequesScript
+			* function RequestScript
 			* param scrName<string> Name of the game script to request. Ex: `"shop_horse_shop"`
 			* return boolean success
 			
-			* function RequesScript
+			* function RequestScript
 			* param scrHash<integer> JOAAT hash of the game script to request. Ex: `0x235ACA29`
 			* return boolean success
 			
@@ -210,7 +210,7 @@ namespace Terminus::LuaJIT
 				    return Scripts::FindScriptThread(static_cast<joaat_t>(hash)) != nullptr;
 			    });
 
-			scrTable["ResuestScript"] = sol::overload(
+			scrTable["RequestScript"] = sol::overload(
 			    [](const std::string& name) {
 				    return Scripts::RequestScript(Joaat(name));
 			    },

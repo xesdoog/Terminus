@@ -1,5 +1,5 @@
-#include "../LuaLibrary.hpp"
-#include "../LuaModule.hpp"
+#include "../../LuaLibrary.hpp"
+#include "../../LuaModule.hpp"
 
 
 namespace Terminus::LuaJIT
