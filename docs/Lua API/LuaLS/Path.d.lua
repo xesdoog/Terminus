@@ -1,5 +1,6 @@
 ---@meta
 
+-- A path object limited to the `scripts/` folder
 ---@class Path
 ---@overload fun(path: string): Path
 ---@operator div(string): Path

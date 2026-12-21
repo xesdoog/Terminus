@@ -2,8 +2,11 @@
 
 # Path
 
+A path object limited to the `scripts/` folder
+
 ## Constructors
 
+<a id="__call"></a>
 ```lua
 Path(path)
 ```
@@ -15,7 +18,8 @@ Path(path)
 | `path` | `string` |  |
 ## Operators
 
-### `div`
+<a id="div"></a>
+### `DIL1`
 
 ```lua
 ---@operator __div(string): Path
@@ -23,6 +27,7 @@ Path(path)
 
 ## Methods
 
+<a id="exists"></a>
 ## `Exists`
 
 ```lua
@@ -35,6 +40,7 @@ function Path:Exists() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isfile"></a>
 ## `IsFile`
 
 ```lua
@@ -47,6 +53,7 @@ function Path:IsFile() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isdir"></a>
 ## `IsDir`
 
 ```lua
@@ -59,6 +66,7 @@ function Path:IsDir() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="makedir"></a>
 ## `MakeDir`
 
 ```lua
@@ -67,6 +75,7 @@ function Path:MakeDir() end
 
 Creates a directory if it doesn't exist
 
+<a id="makedirs"></a>
 ## `MakeDirs`
 
 ```lua
@@ -75,6 +84,7 @@ function Path:MakeDirs() end
 
 Creates a directory and any missing parent directories
 
+<a id="getfilename"></a>
 ## `GetFilename`
 
 ```lua
@@ -87,6 +97,7 @@ function Path:GetFilename() end
 | --- | --- |
 | `string` |  |
 
+<a id="getstem"></a>
 ## `GetStem`
 
 ```lua
@@ -99,6 +110,7 @@ function Path:GetStem() end
 | --- | --- |
 | `string` | stem The file name without the extension. |
 
+<a id="getextension"></a>
 ## `GetExtension`
 
 ```lua
@@ -111,6 +123,7 @@ function Path:GetExtension() end
 | --- | --- |
 | `string` | ext The file extension including the leading dot. Ex: `.json`. Returns empty string for folders. |
 
+<a id="getfilesize"></a>
 ## `GetFileSize`
 
 ```lua
@@ -123,6 +136,7 @@ function Path:GetFileSize() end
 | --- | --- |
 | `integer` | filesz The file size in bytes. |
 
+<a id="getparent"></a>
 ## `GetParent`
 
 ```lua
@@ -135,6 +149,7 @@ function Path:GetParent() end
 | --- | --- |
 | `Path` | parentDir The parent directory. Note: This will throw if the path is outside the module's root directory. |
 
+<a id="join"></a>
 ## `Join`
 
 ```lua
@@ -155,6 +170,7 @@ Joins the path with a sub-path. Does the same thing as the division operator *(_
 | --- | --- |
 | `Path` |  |
 
+<a id="open"></a>
 ## `Open`
 
 ```lua
@@ -174,6 +190,7 @@ function Path:Open(mode) end
 | `file*?` | File handle or nil |
 | `string` | failReason An error message if the operation fails. |
 
+<a id="tostring"></a>
 ## `ToString`
 
 ```lua
@@ -188,6 +205,7 @@ Returns the string representation of the path. `myPath:ToString()`, `myPath:__to
 | --- | --- |
 | `string` | strPath |
 
+<a id="iterdir"></a>
 ## `IterDir`
 
 ```lua

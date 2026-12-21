@@ -2,15 +2,18 @@
 
 # LocalPlayer
 
+A simple Local Player wrapper.
+
 ## Methods
 
+<a id="getped"></a>
 ## `GetPed`
 
 ```lua
 function LocalPlayer.GetPed() end
 ```
 
-Returns the local player's [Ped](./Ped.md) class instance.
+Returns the local player's [Ped](Ped.md) class instance.
 
 ### Returns
 
@@ -18,13 +21,14 @@ Returns the local player's [Ped](./Ped.md) class instance.
 | --- | --- |
 | `Ped` | ped |
 
+<a id="getplayer"></a>
 ## `GetPlayer`
 
 ```lua
 function LocalPlayer.GetPlayer() end
 ```
 
-Returns the local player's [Player](./Player.md) class instance.
+Returns the local player's [Player](Player.md) class instance.
 
 ### Returns
 
@@ -32,6 +36,7 @@ Returns the local player's [Player](./Player.md) class instance.
 | --- | --- |
 | `Player` | player |
 
+<a id="getmount"></a>
 ## `GetMount`
 
 ```lua
@@ -46,6 +51,7 @@ Returns the local player's mount if any.
 | --- | --- |
 | `Ped` | mount |
 
+<a id="getvehicle"></a>
 ## `GetVehicle`
 
 ```lua
@@ -60,6 +66,7 @@ Returns the local player's vehicle if any.
 | --- | --- |
 | `Vehicle` | vehicle |
 
+<a id="getinventorylist"></a>
 ## `GetInventoryList`
 
 ```lua
@@ -80,6 +87,7 @@ Returns the local player's inventory list.
 | --- | --- |
 | `PlayerInventory` | list |
 
+<a id="teleport"></a>
 ## `Teleport`
 
 ```lua

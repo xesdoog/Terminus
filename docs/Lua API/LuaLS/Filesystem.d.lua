@@ -1,5 +1,6 @@
 ---@meta
 
+-- Provides file system functions. Paths are limited to the `scripts/` folder only.
 ---@class Filesystem
 Filesystem = {}
 

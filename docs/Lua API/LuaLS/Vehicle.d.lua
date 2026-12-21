@@ -1,5 +1,6 @@
 ---@meta
 
+-- A class representing a game vehicle.
 ---@class Vehicle : Entity
 ---@overload fun(handle: integer): Vehicle
 Vehicle = {}

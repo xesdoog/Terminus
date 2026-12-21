@@ -23,11 +23,11 @@ function Script.IsActive(scrHash) end
 
 ---@param scrName string Name of the game script to request. Ex: `"shop_horse_shop"`
 ---@return boolean success
-function Script.RequesScript(scrName) end
+function Script.RequestScript(scrName) end
 
 ---@param scrHash integer JOAAT hash of the game script to request. Ex: `0x235ACA29`
 ---@return boolean success
-function Script.RequesScript(scrHash) end
+function Script.RequestScript(scrHash) end
 
 ---@param scrName string Name of the game script. Ex: `"net_camp_manager"`
 ---@param fn function Callback to execute once in the script's thread context.

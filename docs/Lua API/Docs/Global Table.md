@@ -4,13 +4,14 @@
 
 ## Methods
 
+<a id="printf"></a>
 ## `printf`
 
 ```lua
 function printf(msg, ...) end
 ```
 
-Prints a formatted message. Formatting works the same as [string.format](./string.md.format)
+Prints a formatted message. Formatting works the same as [string.format](lua://string.format)
 
 ### Parameters
 

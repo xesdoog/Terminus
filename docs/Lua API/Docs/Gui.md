@@ -4,6 +4,7 @@
 
 ## Methods
 
+<a id="registerimgui"></a>
 ## `RegisterImGui`
 
 ```lua
@@ -20,6 +21,7 @@ NOTE: This is currently a work in progress and each script is only allowed one c
 | --- | --- | --- |
 | `callback` | `function` |  |
 
+<a id="registerindependentimgui"></a>
 ## `RegisterIndependentImGui`
 
 ```lua
@@ -28,9 +30,9 @@ function Gui.RegisterIndependentImGui(callback) end
 
 Registers an ImGui function to be drawn independently from the menu.
 
-NOTE: Your function __MUST__ start with [ImGui.Begin](./ImGui.md.Begin) and end with [ImGui.End](./ImGui.md.End).
+NOTE: Your function __MUST__ start with [ImGui.Begin](ImGui/ImGui.md#begin) and end with [ImGui.End](ImGui/ImGui.md#end).
 
-Please refer to the [ImGui](./ImGui.md) docs for more info.
+Please refer to the [ImGui](ImGui/ImGui.md) docs for more info.
 
 ### Parameters
 
@@ -38,6 +40,7 @@ Please refer to the [ImGui](./ImGui.md) docs for more info.
 | --- | --- | --- |
 | `callback` | `function` |  |
 
+<a id="toggle"></a>
 ## `Toggle`
 
 ```lua
@@ -46,6 +49,7 @@ function Gui.Toggle() end
 
 Opens and closes the menu.
 
+<a id="overridemouse"></a>
 ## `OverrideMouse`
 
 ```lua
@@ -60,6 +64,7 @@ Shows/hides the mouse cursor.
 | --- | --- | --- |
 | `state` | `boolean` |  |
 
+<a id="isopen"></a>
 ## `IsOpen`
 
 ```lua
@@ -74,6 +79,7 @@ Returns whether the UI is currently open.
 | --- | --- |
 | `boolean` |  |
 
+<a id="isusingkeyboard"></a>
 ## `IsUsingKeyboard`
 
 ```lua
@@ -88,6 +94,7 @@ Returns whether the UI has keyboard focus.
 | --- | --- |
 | `boolean` |  |
 
+<a id="ismouseoverridden"></a>
 ## `IsMouseOverridden`
 
 ```lua
@@ -102,6 +109,7 @@ Returns whether the mouse cursor is currently visible.
 | --- | --- |
 | `boolean` |  |
 
+<a id="showmessage"></a>
 ## `ShowMessage`
 
 ```lua
@@ -118,6 +126,7 @@ Shows an info toast message.
 | `msg` | `string` | Notification message. |
 | `duration` | `integer?` | Optional notification duration in millis. Defaults to 5000 (5 seconds). |
 
+<a id="showsuccess"></a>
 ## `ShowSuccess`
 
 ```lua
@@ -134,6 +143,7 @@ Shows a success toast message.
 | `msg` | `string` | Notification message. |
 | `duration` | `integer?` | Optional notification duration in millis. Defaults to 5000 (5 seconds). |
 
+<a id="showwarning"></a>
 ## `ShowWarning`
 
 ```lua
@@ -150,6 +160,7 @@ Shows a warning toast message.
 | `msg` | `string` | Notification message. |
 | `duration` | `integer?` | Optional notification duration in millis. Defaults to 5000 (5 seconds). |
 
+<a id="showerror"></a>
 ## `ShowError`
 
 ```lua

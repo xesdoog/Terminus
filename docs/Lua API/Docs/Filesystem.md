@@ -2,8 +2,11 @@
 
 # Filesystem
 
+Provides file system functions. Paths are limited to the `scripts/` folder only.
+
 ## Methods
 
+<a id="myroot"></a>
 ## `MyRoot`
 
 ```lua
@@ -18,6 +21,7 @@ Returns the module's root path.
 | --- | --- |
 | `Path` |  |
 
+<a id="iterdir"></a>
 ## `IterDir`
 
 ```lua
@@ -38,6 +42,7 @@ Recursive directory iterator.
 | --- | --- |
 | `fun():` | Path |
 
+<a id="rename"></a>
 ## `Rename`
 
 ```lua
@@ -58,6 +63,7 @@ function Filesystem.Rename(oldPath, newPath) end
 | `boolean` | successOrFailure |
 | `string` | failReason |
 
+<a id="remove"></a>
 ## `Remove`
 
 ```lua

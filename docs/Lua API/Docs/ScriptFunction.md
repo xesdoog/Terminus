@@ -4,6 +4,7 @@
 
 ## Constructors
 
+<a id="__call"></a>
 ```lua
 ScriptFunction(scriptName, pattern, funcName)
 ```
@@ -17,6 +18,7 @@ ScriptFunction(scriptName, pattern, funcName)
 | `funcName` | `string?` |  |
 ## Methods
 
+<a id="call"></a>
 ## `Call`
 
 ```lua
@@ -38,6 +40,7 @@ Calls the function. Script must be running.
 | --- | --- |
 | `any` |  |
 
+<a id="staticcall"></a>
 ## `StaticCall`
 
 ```lua

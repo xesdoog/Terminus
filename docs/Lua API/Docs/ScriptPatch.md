@@ -2,8 +2,11 @@
 
 # ScriptPatch
 
+A wrapper returned by `Script.AddScriptPatch`.
+
 ## Methods
 
+<a id="isvalid"></a>
 ## `IsValid`
 
 ```lua
@@ -16,6 +19,7 @@ function ScriptPatch:IsValid() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="apply"></a>
 ## `Apply`
 
 ```lua
@@ -30,6 +34,7 @@ Applies the patch.
 | --- | --- |
 | `boolean` |  |
 
+<a id="restore"></a>
 ## `Restore`
 
 ```lua
@@ -44,6 +49,7 @@ Restores the patch.
 | --- | --- |
 | `boolean` |  |
 
+<a id="isapplied"></a>
 ## `IsApplied`
 
 ```lua

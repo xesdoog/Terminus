@@ -2,8 +2,11 @@
 
 # Vehicle
 
+A class representing a game vehicle.
+
 ## Constructors
 
+<a id="__call"></a>
 ```lua
 Vehicle(handle)
 ```
@@ -15,6 +18,7 @@ Vehicle(handle)
 | `handle` | `integer` | The RAGE script handle of the vehicle. |
 ## Methods
 
+<a id="isdraft"></a>
 ## `IsDraft`
 
 ```lua
@@ -27,6 +31,7 @@ function Vehicle:IsDraft() end
 | --- | --- |
 | `boolean` | isDraft Whether this vehicle is a draft animal vehicle. |
 
+<a id="getnumdraftanimals"></a>
 ## `GetNumDraftAnimals`
 
 ```lua
@@ -39,6 +44,7 @@ function Vehicle:GetNumDraftAnimals() end
 | --- | --- |
 | `integer` | numDrafts Number of draft animals attached to this vehicle. |
 
+<a id="getpedinharness"></a>
 ## `GetPedInHarness`
 
 ```lua

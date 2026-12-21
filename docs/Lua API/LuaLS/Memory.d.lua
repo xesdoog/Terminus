@@ -1,5 +1,6 @@
 ---@meta
 
+-- Provides memory utilities.
 ---@class Memory
 Memory = {}
 

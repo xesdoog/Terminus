@@ -1,5 +1,6 @@
 ---@meta
 
+-- Reads / writes script locals
 ---@class ScriptLocal
 ---@overload fun(scriptName: string, index: integer): ScriptLocal
 ---@overload fun(scriptHash: integer, index: integer): ScriptLocal

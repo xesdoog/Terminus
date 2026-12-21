@@ -2,9 +2,11 @@
 
 # ScrFuncArgDescriptor
 
+LuaLS typedef used in `ScriptFunction:Call()`
+
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `[1]` | `eScrValueType` | Type enum |
-| `[2]` | `any` | Any value except `nil` |
+| <a id="1"></a>`[1]` | `eScrValueType` | Type enum |
+| <a id="2"></a>`[2]` | `any` | Any value except `nil` |

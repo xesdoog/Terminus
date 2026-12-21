@@ -2,8 +2,11 @@
 
 # Network
 
+Provides general network utilities.
+
 ## Methods
 
+<a id="issessionstarted"></a>
 ## `IsSessionStarted`
 
 ```lua
@@ -16,6 +19,7 @@ function Network.IsSessionStarted() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="forcescripthost"></a>
 ## `ForceScriptHost`
 
 ```lua
@@ -28,6 +32,7 @@ function Network.ForceScriptHost(scr) end
 | --- | --- | --- |
 | `scr` | `string|integer` | Script name or hash |
 
+<a id="triggerscriptevent"></a>
 ## `TriggerScriptEvent`
 
 ```lua

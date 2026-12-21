@@ -1,5 +1,6 @@
 ---@meta
 
+-- A class representing a network player.
 ---@class Player
 ---@overload fun(pid: integer): Player
 Player = {}

@@ -2,11 +2,15 @@
 
 # Vector3
 
+A 3D vector class.
+
 ## Constructors
 
+<a id="__call"></a>
 ```lua
 Vector3()
 ```
+<a id="__call"></a>
 ```lua
 Vector3(x, y, z)
 ```
@@ -20,31 +24,36 @@ Vector3(x, y, z)
 | `z` | `number` |  |
 ## Operators
 
-### `len`
+<a id="len"></a>
+### `DIL1`
 
 ```lua
 ---@operator __len(): number
 ```
 
-### `add`
+<a id="add"></a>
+### `DIL1`
 
 ```lua
 ---@operator __add(Vector3|number): Vector3
 ```
 
-### `sub`
+<a id="sub"></a>
+### `DIL1`
 
 ```lua
 ---@operator __sub(Vector3|number): Vector3
 ```
 
-### `mul`
+<a id="mul"></a>
+### `DIL1`
 
 ```lua
 ---@operator __mul(Vector3|number): Vector3
 ```
 
-### `div`
+<a id="div"></a>
+### `DIL1`
 
 ```lua
 ---@operator __div(Vector3|number): Vector3
@@ -54,12 +63,13 @@ Vector3(x, y, z)
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `x` | `number` | The X component of the vector. |
-| `y` | `number` | The Y component of the vector. |
-| `z` | `number` | The Z component of the vector. |
+| <a id="x"></a>`x` | `number` | The X component of the vector. |
+| <a id="y"></a>`y` | `number` | The Y component of the vector. |
+| <a id="z"></a>`z` | `number` | The Z component of the vector. |
 
 ## Methods
 
+<a id="iszero"></a>
 ## `IsZero`
 
 ```lua
@@ -74,6 +84,7 @@ Returns true if all components of the vector are zero.
 | --- | --- |
 | `boolean` |  |
 
+<a id="magnitude"></a>
 ## `Magnitude`
 
 ```lua
@@ -88,6 +99,7 @@ Returns the magnitude of the vector. The length operator (`#`) does the same thi
 | --- | --- |
 | `number` | mag The magnitude of the vector. |
 
+<a id="distance"></a>
 ## `Distance`
 
 ```lua
@@ -108,6 +120,7 @@ Returns the distance between this vector and another.
 | --- | --- |
 | `number` | dist The distance between the two vectors. |
 
+<a id="lerp"></a>
 ## `Lerp`
 
 ```lua

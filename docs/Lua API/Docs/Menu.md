@@ -6,6 +6,7 @@ The main bridge between Lua and the menu.
 
 ## Methods
 
+<a id="registereventhandler"></a>
 ## `RegisterEventHandler`
 
 ```lua
@@ -19,6 +20,7 @@ function Menu.RegisterEventHandler(event, callback) end
 | `event` | `eMenuEvent` | The event to handle. |
 | `callback` | `function` | The function to execute. |
 
+<a id="getselectedplayer"></a>
 ## `GetSelectedPlayer`
 
 ```lua
@@ -31,6 +33,7 @@ function Menu.GetSelectedPlayer() end
 | --- | --- |
 | `Player` | player The currently selected player in the menu's player list. |
 
+<a id="unloadthismodule"></a>
 ## `UnloadThisModule`
 
 ```lua

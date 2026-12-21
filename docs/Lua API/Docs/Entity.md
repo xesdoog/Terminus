@@ -2,8 +2,11 @@
 
 # Entity
 
+A class representing a game entity.
+
 ## Constructors
 
+<a id="__call"></a>
 ```lua
 Entity(handle)
 ```
@@ -15,6 +18,7 @@ Entity(handle)
 | `handle` | `integer` | The RAGE script handle of the entity. |
 ## Methods
 
+<a id="isvalid"></a>
 ## `IsValid`
 
 ```lua
@@ -27,6 +31,7 @@ function Entity:IsValid() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isdead"></a>
 ## `IsDead`
 
 ```lua
@@ -39,6 +44,7 @@ function Entity:IsDead() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isped"></a>
 ## `IsPed`
 
 ```lua
@@ -51,6 +57,7 @@ function Entity:IsPed() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isvehicle"></a>
 ## `IsVehicle`
 
 ```lua
@@ -63,6 +70,7 @@ function Entity:IsVehicle() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isobject"></a>
 ## `IsObject`
 
 ```lua
@@ -75,6 +83,7 @@ function Entity:IsObject() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isplayer"></a>
 ## `IsPlayer`
 
 ```lua
@@ -87,6 +96,7 @@ function Entity:IsPlayer() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isanimal"></a>
 ## `IsAnimal`
 
 ```lua
@@ -99,6 +109,7 @@ function Entity:IsAnimal() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="ismissionentity"></a>
 ## `IsMissionEntity`
 
 ```lua
@@ -111,6 +122,7 @@ function Entity:IsMissionEntity() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isnetworked"></a>
 ## `IsNetworked`
 
 ```lua
@@ -123,6 +135,7 @@ function Entity:IsNetworked() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isvisible"></a>
 ## `IsVisible`
 
 ```lua
@@ -135,6 +148,7 @@ function Entity:IsVisible() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="isinvincible"></a>
 ## `IsInvincible`
 
 ```lua
@@ -147,6 +161,7 @@ function Entity:IsInvincible() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="hasinterior"></a>
 ## `HasInterior`
 
 ```lua
@@ -159,6 +174,7 @@ function Entity:HasInterior() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="gethandle"></a>
 ## `GetHandle`
 
 ```lua
@@ -171,6 +187,7 @@ function Entity:GetHandle() end
 | --- | --- |
 | `integer` | handle RAGE script handle |
 
+<a id="getalpha"></a>
 ## `GetAlpha`
 
 ```lua
@@ -183,6 +200,7 @@ function Entity:GetAlpha() end
 | --- | --- |
 | `integer` | alpha Current transparency value (0-255) |
 
+<a id="setalpha"></a>
 ## `SetAlpha`
 
 ```lua
@@ -195,6 +213,7 @@ function Entity:SetAlpha(alpha) end
 | --- | --- | --- |
 | `alpha` | `integer` | Transparency value (0-255) |
 
+<a id="resetalpha"></a>
 ## `ResetAlpha`
 
 ```lua
@@ -203,6 +222,7 @@ function Entity:ResetAlpha() end
 
 Restores the entity's default alpha value.
 
+<a id="getposition"></a>
 ## `GetPosition`
 
 ```lua
@@ -215,6 +235,7 @@ function Entity:GetPosition() end
 | --- | --- |
 | `Vector3` | pos the entity's current coordinates. |
 
+<a id="setposition"></a>
 ## `SetPosition`
 
 ```lua
@@ -227,6 +248,7 @@ function Entity:SetPosition(pos) end
 | --- | --- | --- |
 | `pos` | `Vector3` |  |
 
+<a id="getrotation"></a>
 ## `GetRotation`
 
 ```lua
@@ -245,6 +267,7 @@ function Entity:GetRotation(order) end
 | --- | --- |
 | `Vector3` | rot the entity's current rotation vector. |
 
+<a id="setrotation"></a>
 ## `SetRotation`
 
 ```lua
@@ -258,6 +281,7 @@ function Entity:SetRotation(rot, order) end
 | `rot` | `Vector3` |  |
 | `order` | `integer?` | The order of rotation (0 = XYZ, 1 = XZY, 2 = YXZ, 3 = YZX, 4 = ZXY, 5 = ZYX). Defaults to 2 |
 
+<a id="getvelocity"></a>
 ## `GetVelocity`
 
 ```lua
@@ -270,6 +294,7 @@ function Entity:GetVelocity() end
 | --- | --- |
 | `Vector3` | velocity |
 
+<a id="setvelocity"></a>
 ## `SetVelocity`
 
 ```lua
@@ -282,6 +307,7 @@ function Entity:SetVelocity(vel) end
 | --- | --- | --- |
 | `vel` | `Vector3` |  |
 
+<a id="getmodel"></a>
 ## `GetModel`
 
 ```lua
@@ -294,6 +320,7 @@ function Entity:GetModel() end
 | --- | --- |
 | `integer` | hash Entity model hash. |
 
+<a id="getmaxhealth"></a>
 ## `GetMaxHealth`
 
 ```lua
@@ -306,6 +333,7 @@ function Entity:GetMaxHealth() end
 | --- | --- |
 | `number` | maxHp |
 
+<a id="gethealth"></a>
 ## `GetHealth`
 
 ```lua
@@ -318,6 +346,7 @@ function Entity:GetHealth() end
 | --- | --- |
 | `number` | hp |
 
+<a id="sethealth"></a>
 ## `SetHealth`
 
 ```lua
@@ -332,6 +361,7 @@ function Entity:SetHealth(hp) end
 | --- | --- | --- |
 | `hp` | `number` |  |
 
+<a id="setcollision"></a>
 ## `SetCollision`
 
 ```lua
@@ -346,6 +376,7 @@ function Entity:SetCollision(enabled) end
 | --- | --- | --- |
 | `enabled` | `boolean` |  |
 
+<a id="setfrozen"></a>
 ## `SetFrozen`
 
 ```lua
@@ -360,6 +391,7 @@ function Entity:SetFrozen(enabled) end
 | --- | --- | --- |
 | `enabled` | `boolean` |  |
 
+<a id="setinvincible"></a>
 ## `SetInvincible`
 
 ```lua
@@ -374,6 +406,7 @@ function Entity:SetInvincible(enabled) end
 | --- | --- | --- |
 | `enabled` | `boolean` |  |
 
+<a id="kill"></a>
 ## `Kill`
 
 ```lua
@@ -382,6 +415,7 @@ function Entity:Kill() end
 
 **WARNING:** Do not use this method on players.
 
+<a id="delete"></a>
 ## `Delete`
 
 ```lua

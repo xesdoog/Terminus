@@ -1,5 +1,6 @@
 ---@meta
 
+-- A wrapper returned by `Script.AddScriptPatch`.
 ---@class ScriptPatch
 ScriptPatch = {}
 

@@ -1,5 +1,6 @@
 ---@meta
 
+-- Represents an item in your inventory. Can not be constructed.
 ---@class PlayerInventoryItem
 PlayerInventoryItem = {}
 

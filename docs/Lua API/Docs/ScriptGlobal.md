@@ -2,8 +2,11 @@
 
 # ScriptGlobal
 
+Reads / writes script globals
+
 ## Constructors
 
+<a id="__call"></a>
 ```lua
 ScriptGlobal(index)
 ```
@@ -15,13 +18,15 @@ ScriptGlobal(index)
 | `index` | `integer` |  |
 ## Operators
 
-### `add`
+<a id="add"></a>
+### `DIL1`
 
 ```lua
 ---@operator __add(integer): ScriptGlobal
 ```
 
-### `sub`
+<a id="sub"></a>
+### `DIL1`
 
 ```lua
 ---@operator __sub(integer): ScriptGlobal
@@ -29,6 +34,7 @@ ScriptGlobal(index)
 
 ## Methods
 
+<a id="canaccess"></a>
 ## `CanAccess`
 
 ```lua
@@ -47,6 +53,7 @@ function ScriptGlobal:CanAccess(muliplayer) end
 | --- | --- |
 | `boolean` |  |
 
+<a id="at"></a>
 ## `At`
 
 ```lua
@@ -65,6 +72,7 @@ function ScriptGlobal:At(offset) end
 | --- | --- |
 | `ScriptGlobal` |  |
 
+<a id="at"></a>
 ## `At`
 
 ```lua
@@ -84,6 +92,7 @@ function ScriptGlobal:At(offset, size) end
 | --- | --- |
 | `ScriptGlobal` |  |
 
+<a id="getpointer"></a>
 ## `GetPointer`
 
 ```lua
@@ -96,6 +105,7 @@ function ScriptGlobal:GetPointer() end
 | --- | --- |
 | `Pointer` |  |
 
+<a id="readstring"></a>
 ## `ReadString`
 
 ```lua
@@ -108,6 +118,7 @@ function ScriptGlobal:ReadString() end
 | --- | --- |
 | `string` |  |
 
+<a id="readbool"></a>
 ## `ReadBool`
 
 ```lua
@@ -122,6 +133,7 @@ Returns false if the value interpreted as integer equals zero, otherwise true.
 | --- | --- |
 | `boolean` |  |
 
+<a id="readint"></a>
 ## `ReadInt`
 
 ```lua
@@ -134,6 +146,7 @@ function ScriptGlobal:ReadInt() end
 | --- | --- |
 | `integer` |  |
 
+<a id="readfloat"></a>
 ## `ReadFloat`
 
 ```lua
@@ -146,6 +159,7 @@ function ScriptGlobal:ReadFloat() end
 | --- | --- |
 | `number` |  |
 
+<a id="readvector3"></a>
 ## `ReadVector3`
 
 ```lua
@@ -158,6 +172,7 @@ function ScriptGlobal:ReadVector3() end
 | --- | --- |
 | `Vector3` |  |
 
+<a id="writestring"></a>
 ## `WriteString`
 
 ```lua
@@ -177,6 +192,7 @@ function ScriptGlobal:WriteString(value, maxLength) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="writeint"></a>
 ## `WriteInt`
 
 ```lua
@@ -195,6 +211,7 @@ function ScriptGlobal:WriteInt(value) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="writefloat"></a>
 ## `WriteFloat`
 
 ```lua
@@ -213,6 +230,7 @@ function ScriptGlobal:WriteFloat(value) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="writevector3"></a>
 ## `WriteVector3`
 
 ```lua

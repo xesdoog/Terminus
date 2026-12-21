@@ -2,8 +2,11 @@
 
 # PlayerInventory
 
+Represents the player's inventory list. Can not be constructed.
+
 ## Methods
 
+<a id="isvalid"></a>
 ## `IsValid`
 
 ```lua
@@ -16,6 +19,7 @@ function PlayerInventory:IsValid() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="getpointer"></a>
 ## `GetPointer`
 
 ```lua
@@ -28,6 +32,7 @@ function PlayerInventory:GetPointer() end
 | --- | --- |
 | `Pointer` |  |
 
+<a id="getitem"></a>
 ## `GetItem`
 
 ```lua

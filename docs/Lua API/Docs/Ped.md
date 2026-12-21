@@ -2,8 +2,11 @@
 
 # Ped
 
+A class representing a game ped.
+
 ## Constructors
 
+<a id="__call"></a>
 ```lua
 Ped(handle)
 ```
@@ -15,6 +18,7 @@ Ped(handle)
 | `handle` | `integer` | The RAGE script handle of the ped. |
 ## Methods
 
+<a id="isenemy"></a>
 ## `IsEnemy`
 
 ```lua
@@ -27,6 +31,7 @@ function Ped:IsEnemy() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="getmount"></a>
 ## `GetMount`
 
 ```lua
@@ -39,6 +44,7 @@ function Ped:GetMount() end
 | --- | --- |
 | `Ped` | mount The ped's current mount, if any. |
 
+<a id="getlastmount"></a>
 ## `GetLastMount`
 
 ```lua
@@ -51,6 +57,7 @@ function Ped:GetLastMount() end
 | --- | --- |
 | `Ped` | mount The ped's last mount, if any. |
 
+<a id="getvehicle"></a>
 ## `GetVehicle`
 
 ```lua
@@ -63,6 +70,7 @@ function Ped:GetVehicle() end
 | --- | --- |
 | `Vehicle` | vehicle The ped's current vehicle, if any. |
 
+<a id="getmaxstamina"></a>
 ## `GetMaxStamina`
 
 ```lua
@@ -75,6 +83,7 @@ function Ped:GetMaxStamina() end
 | --- | --- |
 | `number` |  |
 
+<a id="getstamina"></a>
 ## `GetStamina`
 
 ```lua
@@ -87,6 +96,7 @@ function Ped:GetStamina() end
 | --- | --- |
 | `number` |  |
 
+<a id="setstamina"></a>
 ## `SetStamina`
 
 ```lua
@@ -99,6 +109,7 @@ function Ped:SetStamina(value) end
 | --- | --- | --- |
 | `value` | `number` |  |
 
+<a id="getragdoll"></a>
 ## `GetRagdoll`
 
 ```lua
@@ -111,6 +122,7 @@ function Ped:GetRagdoll() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="setragdoll"></a>
 ## `SetRagdoll`
 
 ```lua
@@ -123,6 +135,7 @@ function Ped:SetRagdoll(enabled) end
 | --- | --- | --- |
 | `enabled` | `boolean` |  |
 
+<a id="getboneposition"></a>
 ## `GetBonePosition`
 
 ```lua

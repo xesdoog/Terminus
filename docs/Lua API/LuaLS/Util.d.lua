@@ -1,5 +1,6 @@
 ---@meta
 
+-- Provides general utility functions.
 ---@class Util
 Util = {}
 

@@ -1,5 +1,6 @@
 ---@meta
 
+-- A simple Local Player wrapper.
 ---@class LocalPlayer
 LocalPlayer = {}
 

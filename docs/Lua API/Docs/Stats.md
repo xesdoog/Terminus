@@ -4,6 +4,7 @@
 
 ## Methods
 
+<a id="isvalid"></a>
 ## `IsValid`
 
 ```lua
@@ -25,6 +26,7 @@ Returns whether the stat is valid.
 | --- | --- |
 | `boolean` |  |
 
+<a id="isvalid"></a>
 ## `IsValid`
 
 ```lua
@@ -46,6 +48,7 @@ Returns whether the stat is valid.
 | --- | --- |
 | `boolean` |  |
 
+<a id="getint"></a>
 ## `GetInt`
 
 ```lua
@@ -65,6 +68,7 @@ function Stats.GetInt(baseName, permutationName) end
 | --- | --- |
 | `integer` |  |
 
+<a id="getint"></a>
 ## `GetInt`
 
 ```lua
@@ -84,6 +88,7 @@ function Stats.GetInt(baseHash, permutationHash) end
 | --- | --- |
 | `integer` |  |
 
+<a id="getfloat"></a>
 ## `GetFloat`
 
 ```lua
@@ -103,6 +108,7 @@ function Stats.GetFloat(baseName, permutationName) end
 | --- | --- |
 | `number` |  |
 
+<a id="getfloat"></a>
 ## `GetFloat`
 
 ```lua
@@ -122,6 +128,7 @@ function Stats.GetFloat(baseHash, permutationHash) end
 | --- | --- |
 | `number` |  |
 
+<a id="getbool"></a>
 ## `GetBool`
 
 ```lua
@@ -141,6 +148,7 @@ function Stats.GetBool(baseName, permutationName) end
 | --- | --- |
 | `boolean` |  |
 
+<a id="getbool"></a>
 ## `GetBool`
 
 ```lua
@@ -160,6 +168,7 @@ function Stats.GetBool(baseHash, permutationHash) end
 | --- | --- |
 | `boolean` |  |
 
+<a id="setint"></a>
 ## `SetInt`
 
 ```lua
@@ -181,6 +190,7 @@ function Stats.SetInt(baseName, permutationName, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="setint"></a>
 ## `SetInt`
 
 ```lua
@@ -202,6 +212,7 @@ function Stats.SetInt(baseHash, permutationHash, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="setfloat"></a>
 ## `SetFloat`
 
 ```lua
@@ -223,6 +234,7 @@ function Stats.SetFloat(baseName, permutationName, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="setfloat"></a>
 ## `SetFloat`
 
 ```lua
@@ -244,6 +256,7 @@ function Stats.SetFloat(baseHash, permutationHash, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="setbool"></a>
 ## `SetBool`
 
 ```lua
@@ -265,6 +278,7 @@ function Stats.SetBool(baseName, permutationName, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="setbool"></a>
 ## `SetBool`
 
 ```lua
@@ -286,6 +300,7 @@ function Stats.SetBool(baseHash, permutationHash, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="setstring"></a>
 ## `SetString`
 
 ```lua
@@ -307,6 +322,7 @@ function Stats.SetString(baseName, permutationName, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="setstring"></a>
 ## `SetString`
 
 ```lua
@@ -328,6 +344,7 @@ function Stats.SetString(baseHash, permutationHash, value, save) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="decrementint"></a>
 ## `DecrementInt`
 
 ```lua
@@ -342,6 +359,7 @@ function Stats.DecrementInt(baseName, permutationName, value) end
 | `permutationName` | `string` |  |
 | `value` | `integer` |  |
 
+<a id="decrementint"></a>
 ## `DecrementInt`
 
 ```lua
@@ -356,6 +374,7 @@ function Stats.DecrementInt(baseHash, permutationHash, value) end
 | `permutationHash` | `integer` | JOAAT hash |
 | `value` | `integer` |  |
 
+<a id="incrementint"></a>
 ## `IncrementInt`
 
 ```lua
@@ -370,6 +389,7 @@ function Stats.IncrementInt(baseName, permutationName, value) end
 | `permutationName` | `string` |  |
 | `value` | `integer` |  |
 
+<a id="incrementint"></a>
 ## `IncrementInt`
 
 ```lua
@@ -384,6 +404,7 @@ function Stats.IncrementInt(baseHash, permutationHash, value) end
 | `permutationHash` | `integer` | JOAAT hash |
 | `value` | `integer` |  |
 
+<a id="incrementfloat"></a>
 ## `IncrementFloat`
 
 ```lua
@@ -398,6 +419,7 @@ function Stats.IncrementFloat(baseName, permutationName, value) end
 | `permutationName` | `string` |  |
 | `value` | `number` |  |
 
+<a id="incrementfloat"></a>
 ## `IncrementFloat`
 
 ```lua

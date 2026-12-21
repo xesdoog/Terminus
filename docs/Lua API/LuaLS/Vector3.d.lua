@@ -1,5 +1,6 @@
 ---@meta
 
+-- A 3D vector class.
 ---@class Vector3
 ---@overload fun(): Vector3
 ---@overload fun(x: number, y: number, z: number): Vector3

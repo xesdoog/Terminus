@@ -2,8 +2,11 @@
 
 # PlayerInventoryItem
 
+Represents an item in your inventory. Can not be constructed.
+
 ## Methods
 
+<a id="isvalid"></a>
 ## `IsValid`
 
 ```lua
@@ -16,6 +19,7 @@ function PlayerInventoryItem:IsValid() end
 | --- | --- |
 | `boolean` |  |
 
+<a id="getpointer"></a>
 ## `GetPointer`
 
 ```lua
@@ -28,6 +32,7 @@ function PlayerInventoryItem:GetPointer() end
 | --- | --- |
 | `Pointer` |  |
 
+<a id="gethash"></a>
 ## `GetHash`
 
 ```lua
@@ -42,6 +47,7 @@ RAGE JOAAT hash
 | --- | --- |
 | `integer` |  |
 
+<a id="getcategoryhash"></a>
 ## `GetCategoryHash`
 
 ```lua
@@ -56,6 +62,7 @@ RAGE JOAAT hash
 | --- | --- |
 | `integer` |  |
 
+<a id="getname"></a>
 ## `GetName`
 
 ```lua
@@ -68,6 +75,7 @@ function PlayerInventoryItem:GetName() end
 | --- | --- |
 | `string` |  |
 
+<a id="getamount"></a>
 ## `GetAmount`
 
 ```lua
@@ -82,6 +90,7 @@ Returns the current amount of this item.
 | --- | --- |
 | `integer` | amount |
 
+<a id="setamount"></a>
 ## `SetAmount`
 
 ```lua

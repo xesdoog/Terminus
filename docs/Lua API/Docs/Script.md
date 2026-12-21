@@ -4,6 +4,7 @@
 
 ## Methods
 
+<a id="runinfiber"></a>
 ## `RunInFiber`
 
 ```lua
@@ -18,6 +19,7 @@ Executes a callback in a fiber context
 | --- | --- | --- |
 | `callback` | `function` | The callback to execute |
 
+<a id="sleep"></a>
 ## `Sleep`
 
 ```lua
@@ -30,6 +32,7 @@ function Script.Sleep(ms) end
 | --- | --- | --- |
 | `ms` | `integer` | Sleep time in milliseconds |
 
+<a id="yield"></a>
 ## `Yield`
 
 ```lua
@@ -42,6 +45,7 @@ function Script.Yield(ms) end
 | --- | --- | --- |
 | `ms` | `integer?` | Optional yield time in milliseconds |
 
+<a id="isactive"></a>
 ## `IsActive`
 
 ```lua
@@ -60,6 +64,7 @@ function Script.IsActive(scrName) end
 | --- | --- |
 | `boolean` | state |
 
+<a id="isactive"></a>
 ## `IsActive`
 
 ```lua
@@ -78,10 +83,11 @@ function Script.IsActive(scrHash) end
 | --- | --- |
 | `boolean` | state |
 
-## `RequesScript`
+<a id="requestscript"></a>
+## `RequestScript`
 
 ```lua
-function Script.RequesScript(scrName) end
+function Script.RequestScript(scrName) end
 ```
 
 ### Parameters
@@ -96,10 +102,11 @@ function Script.RequesScript(scrName) end
 | --- | --- |
 | `boolean` | success |
 
-## `RequesScript`
+<a id="requestscript"></a>
+## `RequestScript`
 
 ```lua
-function Script.RequesScript(scrHash) end
+function Script.RequestScript(scrHash) end
 ```
 
 ### Parameters
@@ -114,6 +121,7 @@ function Script.RequesScript(scrHash) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="runasscript"></a>
 ## `RunAsScript`
 
 ```lua
@@ -127,6 +135,7 @@ function Script.RunAsScript(scrName, fn) end
 | `scrName` | `string` | Name of the game script. Ex: `"net_camp_manager"` |
 | `fn` | `function` | Callback to execute once in the script's thread context. |
 
+<a id="runasscript"></a>
 ## `RunAsScript`
 
 ```lua
@@ -140,6 +149,7 @@ function Script.RunAsScript(scrHash, fn) end
 | `scrHash` | `integer` | JOAAT hash of the game script. Ex: `0x7369C18A` |
 | `fn` | `function` | Callback to execute once in the script's thread context. |
 
+<a id="isusingmpscripts"></a>
 ## `IsUsingMPScripts`
 
 ```lua
@@ -154,6 +164,7 @@ Returns whether we're currently using multiplayer scripts.
 | --- | --- |
 | `boolean` |  |
 
+<a id="addscriptpatch"></a>
 ## `AddScriptPatch`
 
 ```lua
@@ -178,6 +189,7 @@ Creates a script patch.
 | --- | --- |
 | `ScriptPatch` | scrPatch A ScriptPatch instance. You can call `ScriptPatch:IsValid()` to check if your patch was successfully created. |
 
+<a id="addscriptpatch"></a>
 ## `AddScriptPatch`
 
 ```lua

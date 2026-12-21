@@ -1,5 +1,9 @@
 ---@meta
 
+-- provides access to ImGui primitives.
+-- 
+-- NOTE: You can not construct this class from Lua. You can get an instance by calling the appropriate
+-- ImGui function (GetWindowDrawList, GetBackgroundDrawList, GetForegroundDrawList).
 ---@class ImDrawList
 ImDrawList = {}
 

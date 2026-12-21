@@ -6,8 +6,8 @@
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `None` | `integer` |  |
-| `Left` | `integer` |  |
-| `Right` | `integer` |  |
-| `Up` | `integer` |  |
-| `Down` | `integer` |  |
+| <a id="none"></a>`None` | `integer` |  |
+| <a id="left"></a>`Left` | `integer` |  |
+| <a id="right"></a>`Right` | `integer` |  |
+| <a id="up"></a>`Up` | `integer` |  |
+| <a id="down"></a>`Down` | `integer` |  |

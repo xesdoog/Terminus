@@ -4,6 +4,7 @@
 
 ## Methods
 
+<a id="getallpedsashandles"></a>
 ## `GetAllPedsAsHandles`
 
 ```lua
@@ -16,6 +17,7 @@ function Entities.GetAllPedsAsHandles() end
 | --- | --- |
 | `table<integer,integer>` | peds Array of handles |
 
+<a id="getallvehiclesashandles"></a>
 ## `GetAllVehiclesAsHandles`
 
 ```lua
@@ -28,6 +30,7 @@ function Entities.GetAllVehiclesAsHandles() end
 | --- | --- |
 | `table<integer,integer>` | vehicles Array of handles |
 
+<a id="getallobjectsashandles"></a>
 ## `GetAllObjectsAsHandles`
 
 ```lua
@@ -40,6 +43,7 @@ function Entities.GetAllObjectsAsHandles() end
 | --- | --- |
 | `table<integer,integer>` | objects Array of handles |
 
+<a id="getallpickupsashandles"></a>
 ## `GetAllPickupsAsHandles`
 
 ```lua
@@ -52,6 +56,7 @@ function Entities.GetAllPickupsAsHandles() end
 | --- | --- |
 | `table<integer,integer>` | pickups Array of handles |
 
+<a id="getpedfromblip"></a>
 ## `GetPedFromBlip`
 
 ```lua
@@ -70,6 +75,7 @@ function Entities.GetPedFromBlip(blipIndex) end
 | --- | --- |
 | `integer` | ped entity handle or 0 |
 
+<a id="getvehiclefromblip"></a>
 ## `GetVehicleFromBlip`
 
 ```lua
@@ -88,6 +94,7 @@ function Entities.GetVehicleFromBlip(blipIndex) end
 | --- | --- |
 | `integer` | vehicle entity handle or 0 |
 
+<a id="getobjectfromblip"></a>
 ## `GetObjectFromBlip`
 
 ```lua

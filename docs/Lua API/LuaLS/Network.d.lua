@@ -1,5 +1,6 @@
 ---@meta
 
+-- Provides general network utilities.
 ---@class Network
 Network = {}
 

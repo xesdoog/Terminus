@@ -1,5 +1,6 @@
 ---@meta
 
+-- Provides memory read/write functions.
 ---@class Pointer
 ---@overload fun(address: integer): Pointer
 ---@operator add(integer): Pointer

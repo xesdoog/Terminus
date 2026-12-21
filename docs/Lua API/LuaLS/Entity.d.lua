@@ -1,5 +1,6 @@
 ---@meta
 
+-- A class representing a game entity.
 ---@class Entity
 ---@overload fun(handle: integer): Entity
 Entity = {}

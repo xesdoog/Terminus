@@ -2,8 +2,11 @@
 
 # Memory
 
+Provides memory utilities.
+
 ## Methods
 
+<a id="scanpattern"></a>
 ## `ScanPattern`
 
 ```lua
@@ -25,6 +28,7 @@ Scans a byte signature and returns a Pointer object. The function is synchronous
 | --- | --- |
 | `Pointer` | ptr A pointer at the found address or a null pointer if the scan fails. This is guaranteed to always return a Pointer object. |
 
+<a id="handletopointer"></a>
 ## `HandleToPointer`
 
 ```lua
@@ -43,6 +47,7 @@ function Memory.HandleToPointer(handle) end
 | --- | --- |
 | `Pointer` |  |
 
+<a id="pointertohandle"></a>
 ## `PointerToHandle`
 
 ```lua
@@ -61,6 +66,7 @@ function Memory.PointerToHandle(ptr) end
 | --- | --- |
 | `integer` | handle |
 
+<a id="allocate"></a>
 ## `Allocate`
 
 ```lua
@@ -81,6 +87,7 @@ Allocates a memory block and returns a Pointer to the allocated memory address.
 | --- | --- |
 | `Pointer` | ptr Pointer to the allocated memory address. |
 
+<a id="free"></a>
 ## `Free`
 
 ```lua

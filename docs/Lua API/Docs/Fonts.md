@@ -2,12 +2,14 @@
 
 # Fonts
 
+A readonly table that stores pointers to Terminus's fonts. Used in `ImGui.PushFont`
+
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Default` | `userdata` |  |
-| `Options` | `userdata` |  |
-| `ChildTitle` | `userdata` |  |
-| `Chat` | `userdata` |  |
-| `Overlay` | `userdata` | The biggest available font. |
+| <a id="default"></a>`Default` | `userdata` |  |
+| <a id="options"></a>`Options` | `userdata` |  |
+| <a id="childtitle"></a>`ChildTitle` | `userdata` |  |
+| <a id="chat"></a>`Chat` | `userdata` |  |
+| <a id="overlay"></a>`Overlay` | `userdata` | The biggest available font. |

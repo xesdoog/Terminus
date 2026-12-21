@@ -2,8 +2,11 @@
 
 # Util
 
+Provides general utility functions.
+
 ## Methods
 
+<a id="joaat"></a>
 ## `Joaat`
 
 ```lua
@@ -24,6 +27,7 @@ Computes the Jenkins one-at-a-time hash of a string.
 | --- | --- |
 | `integer` | hash |
 
+<a id="warpintovehicle"></a>
 ## `WarpIntoVehicle`
 
 ```lua
@@ -45,6 +49,7 @@ Warps the ped into the provided vehicle.
 | --- | --- |
 | `boolean` | success |
 
+<a id="loadgroundatcoords"></a>
 ## `LoadGroundAtCoords`
 
 ```lua
@@ -65,6 +70,7 @@ Loads ground at the provided coordinates.
 | --- | --- |
 | `boolean` | success |
 
+<a id="getwaypointcoords"></a>
 ## `GetWaypointCoords`
 
 ```lua
@@ -79,6 +85,7 @@ Returns the current waypoint coordinates. If no waypoint is set, returns a zero 
 | --- | --- |
 | `Vector3` | waypoint |
 
+<a id="teleportplayertocoords"></a>
 ## `TeleportPlayerToCoords`
 
 ```lua
@@ -98,6 +105,7 @@ function Util.TeleportPlayerToCoords(player, coords) end
 | --- | --- |
 | `boolean` | success |
 
+<a id="teleport"></a>
 ## `Teleport`
 
 ```lua
@@ -120,6 +128,7 @@ Teleports the entity to the desired coordinates.
 | --- | --- |
 | `boolean` | success |
 
+<a id="getscreenresolution"></a>
 ## `GetScreenResolution`
 
 ```lua

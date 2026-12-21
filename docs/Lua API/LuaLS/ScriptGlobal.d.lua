@@ -1,5 +1,6 @@
 ---@meta
 
+-- Reads / writes script globals
 ---@class ScriptGlobal
 ---@overload fun(index: integer): ScriptGlobal
 ---@operator add(integer): ScriptGlobal
