@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   generate:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -29,7 +29,8 @@ jobs:
         python-version: "3.12.x"
 
     - name: Generate Lua API Docs
-      run: scripts/doc_gen/run.bat
+      shell: powershell
+      run: scripts\doc_gen\run.bat
 
     - name: Commit Changes
       run: |
