@@ -26,7 +26,6 @@ namespace ImGui
 			return;
 
 
-		PushStyleVar(ImGuiStyleVar_WindowRounding, 8.f);
 		SetNextWindowBgAlpha(0.848f);
 		BeginTooltip();
 
@@ -39,7 +38,6 @@ namespace ImGui
 			PopFont();
 
 		EndTooltip();
-		PopStyleVar();
 	}
 
 	void TooltipIcon(const char* icon, const char* text, ImFont* font)

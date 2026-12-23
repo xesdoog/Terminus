@@ -10,9 +10,10 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			PED::SET_PED_RESET_FLAG(Self::GetPed().GetHandle(), 204, true);
+			if (auto ped = Self::GetPed())
+				ped.SetResetFlag(ePedResetFlags::_PRF_DisableSlidingOnSteepSlopes, true);
 		}
 	};
 
-	static ClimbSteepSlopes _ClimbSteepSlopes{"climbsteepslopes", "Can Climb Steep Slopes", "You can climb up/down steep slopes without sliding"};
+	static ClimbSteepSlopes _ClimbSteepSlopes{"climbsteepslopes", "Can Climb Steep Slopes", "You can climb up/down steep slopes without sliding."};
 }

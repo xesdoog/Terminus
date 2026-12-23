@@ -1,23 +1,25 @@
 # Copyright 2026 SAMURAI https://github.com/xesdoog
 # License: GPL-3.0. Do whatever you want with this code.
 
-
-# [[Summary]]
-# Parses annotated C++ Lua bindings to generate Lua Language Server (LuaLS) stubs
-# and Markdown documentation.
+# [Lua Doc Generator]
 #
-# The current configuration is project-specific. Change the paths below or add
-# command-line arguments to make the generator fully project-agnostic.
+# Parses annotated C/C++ Lua bindings to generate Lua Language Server (LuaLS) stubs
+# and Markdown documentations.
 #
-# Annotations must use multiline comments beginning with '/*@projectName' and
-# ending with '@*/'.
+# [Usage]
 #
-# Why parse comments instead of C++ itself using something like clang? Well,
+# python lua_doc_gen.py -p MyProject -s "PATH_TO_BINDINGS_SOURCE_CODE_FILES" --luals "PATH_TO_LUA_LS_OUTPUT" --markdown "PATH_TO_MARKDOWN_OUTPUT"
+#
+# [Summary]
+#
+# Annotations must use multiline comments beginning with '/*@ProjectName' and
+# ending with '@*/' where 'ProjectName' is your project's name as used in your
+# C/C++ comments and passed as the -p or --project agument to this program (case-sensitive).
+#
+# Why parse comments instead of C/C++ using something like clang? Well,
 # first and foremost, zero dependencies. More importantly, projects can expose
-# Lua APIs in a multitude of different ways, making a single C++ parsing strategy
-# highly impractical. This little gremlin has generated approximately 40k combined
-# files of LuaLS stubs and Markdown documentations across 3 projects: 2 using
-# sol and one using Lua C API.
+# Lua APIs in a multitude of different ways, making a single parsing strategy
+# highly impractical.
 #
 # [Supported API Types]:
 #   - Tables with fields and functions.
@@ -112,11 +114,7 @@
 import os, re, shutil
 from dataclasses import dataclass, field
 from pathlib import Path
-
-ANNOTATION_RE = re.compile(
-    r"/\*\s?@terminus\.(?P<header>.+?)[\r\n](?P<body>.*?)[\r\n]\s*@\*/",
-    re.DOTALL,
-)
+from argparse import ArgumentParser as ArgParser
 
 HEADER_RE = re.compile(
     r"^(?P<kind>\w+)\s+(?P<name>\S+)(?:\s+?\:\s+(?P<baseclass>\w+))?(?:\s+(?P<description>.*))?.*$"
@@ -130,6 +128,15 @@ LUA_REF_RE = re.compile(r"(\]\()lua://([\w.]+)(\))")
 
 # place a [filename: dirname] here to move the generated docs for that file into a subfolder
 GROUPED_DEFS: dict[str, str] = {"LuaImGuiEnums": "ImGui/Enums"}
+
+
+@dataclass
+class GeneratorConfig:
+    project_name: str
+    source_path: Path
+    luals_path: Path
+    markdown_path: Path
+    ignore_names: tuple[str, ...] = ()
 
 
 @dataclass
@@ -215,7 +222,7 @@ class ApiModel:
         return [*self.libraries, self.global_table]
 
 
-def get_library_relative_path(lib: ApiLibrary) -> Path:
+def get_library_relative_md_path(lib: ApiLibrary) -> Path:
     if lib.source_path is None:
         return Path(f"{lib.name}.md")
 
@@ -236,7 +243,7 @@ class MarkdownSymbolResolver:
         self.references: dict[str, tuple[Path, str | None]] = {}
 
         for lib in model.all_libraries():
-            relative_path = get_library_relative_path(lib)
+            relative_path = get_library_relative_md_path(lib)
             self.references[lib.name] = (relative_path, None)
 
             for member in lib.members:
@@ -275,6 +282,59 @@ class MarkdownSymbolResolver:
             return f"{match.group(1)}{relative}{match.group(3)}"
 
         return LUA_REF_RE.sub(replace, text)
+
+
+def parse_args() -> GeneratorConfig:
+    parser = ArgParser(
+        description="Generate LuaLS stubs and Markdown documentation from C/C++ annotations."
+    )
+
+    parser.add_argument(
+        "-p",
+        "--project",
+        required=True,
+        help="Project name used in annotation tags. Case-sensitive and must not have any spaces or special characters.",
+    )
+
+    parser.add_argument(
+        "-s",
+        "--source",
+        type=Path,
+        required=True,
+        help="Root directory containing C/C++ source files. (.c, .h, .cpp, .hpp)",
+    )
+
+    parser.add_argument(
+        "--luals",
+        type=Path,
+        required=True,
+        help="Output directory for LuaLS definitions.",
+    )
+
+    parser.add_argument(
+        "--markdown",
+        type=Path,
+        required=True,
+        help="Output directory for Markdown documentation.",
+    )
+
+    parser.add_argument(
+        "--ignore",
+        nargs="*",
+        default=(),
+        metavar="NAME",
+        help="Optional file or directory names to preserve when clearing output directories.",
+    )
+
+    args = parser.parse_args()
+
+    return GeneratorConfig(
+        project_name=args.project,
+        source_path=args.source,
+        luals_path=args.luals,
+        markdown_path=args.markdown,
+        ignore_names=tuple(args.ignore),
+    )
 
 
 def clear_dir(dir: Path, ignoreNames: tuple[str, ...] = None):
@@ -470,8 +530,16 @@ def parse_annotation(header: str, body: str) -> ApiMember | ApiLibrary:
     return result
 
 
-def parse_source(source: str, model: ApiModel, source_path: Path):
-    for match in ANNOTATION_RE.finditer(source):
+def make_annotation_regex(project_name: str) -> re.Pattern:
+    return re.compile(
+        rf"/\*\s?@{re.escape(project_name)}\.(?P<header>.+?)[\r\n](?P<body>.*?)[\r\n]\s*@\*/",
+        re.DOTALL,
+    )
+
+
+def parse_source(project_name: str, source: str, model: ApiModel, source_path: Path):
+    annotation = make_annotation_regex(project_name)
+    for match in annotation.finditer(source):
         item = parse_annotation(
             match.group("header"),
             match.group("body"),
@@ -775,18 +843,22 @@ def gen_markdown_docs(
 ):
     for lib in libraries:
         for lib in libraries:
-            relative_path = get_library_relative_path(lib)
+            relative_path = get_library_relative_md_path(lib)
             write_path = docs_path / relative_path.parent
 
             write_path.mkdir(parents=True, exist_ok=True)
             parse_markdown(lib, write_path, ref_index, relative_path)
 
 
-def collect_sources(root: Path, model: ApiModel):
-    for source in sorted(root.rglob("*.cpp")):
+def collect_sources(project_name: str, root: Path, model: ApiModel):
+    files = list(
+        filter(lambda p: p.suffix in [".c", ".cpp", ".h", ".hpp"], root.rglob("*"))
+    )
+    for source in sorted(files):
         relative_path = source.relative_to(root)
 
         parse_source(
+            project_name,
             source.read_text(encoding="utf-8"),
             model,
             relative_path,
@@ -805,16 +877,16 @@ def get_output_directory(lib: ApiLibrary, root: Path) -> Path:
     return root / lib.source_path.parent
 
 
-def generate(root: Path, luals: Path, markdown: Path):
+def generate(project_name: str, root: Path, luals: Path, markdown: Path):
     model = ApiModel()
 
-    collect_sources(root, model)
+    collect_sources(project_name, root, model)
     model.resolve()
 
     resolver = MarkdownSymbolResolver(model)
 
     for lib in model.all_libraries():
-        relative_path = get_library_relative_path(lib)
+        relative_path = get_library_relative_md_path(lib)
 
         lua_out = luals / relative_path.parent
         lua_out.mkdir(parents=True, exist_ok=True)
@@ -829,30 +901,41 @@ def generate(root: Path, luals: Path, markdown: Path):
 
 
 if __name__ == "__main__":
-    root = Path(__file__).parent.parent.parent.resolve()
-    libs = root / "src" / "Lua" / "bindings"
-    if not libs.exists() or not libs.is_dir():
-        print(f"Invaid bindings path: '{libs}'")
-        exit(1)
+    cfg = parse_args()
+    src = cfg.source_path.resolve()
+    if not src.is_dir():
+        FileNotFoundError(f"Invaid source code path: '{src}'")
 
-    api_root = root / "docs" / "Lua API"
-    luals_root = api_root / "LuaLS"
-    md_root = api_root / "Docs"
+    luals_root = cfg.luals_path.resolve()
+    md_root = cfg.markdown_path.resolve()
 
-    if not luals_root.exists() or not luals_root.is_dir():
+    if luals_root == md_root:
+        raise ValueError("LuaLS and Markdown output directories must be different.")
+
+    if luals_root == src or src.parent == luals_root:
+        raise ValueError(
+            "LuaLS output directory should not be the same or a parent of the source code!"
+        )
+
+    if md_root == src or src.parent == md_root:
+        raise ValueError(
+            "Markdown output directory should not be the same or a parent of the source code!"
+        )
+
+    if not luals_root.is_dir():
         try:
             luals_root.mkdir(parents=True, exist_ok=True)
         except Exception as e:
-            print(f"Failed to create language definitions folder: {e}")
+            print(f"Failed to create language server definitions folder: {e}")
             exit(1)
 
-    if not md_root.exists() or not md_root.is_dir():
+    if not md_root.is_dir():
         try:
             md_root.mkdir(parents=True, exist_ok=True)
         except Exception as e:
             print(f"Failed to create markdown docs folder: {e}")
             exit(1)
 
-    clear_dir(luals_root, ignoreNames=("Natives"))
+    clear_dir(luals_root, ignoreNames=cfg.ignore_names)
     clear_dir(md_root)
-    generate(libs, luals_root, md_root)
+    generate(cfg.project_name, src, luals_root, md_root)

@@ -11,14 +11,14 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			if (Self::GetMount())
-				Self::GetMount().SetRagdoll(false);
+			if (auto mount = Self::GetMount())
+				mount.SetRagdoll(false);
 		}
 
         virtual void OnDisable() override
         {
-			if (Self::GetMount())
-				Self::GetMount().SetRagdoll(true);
+			if (auto mount = Self::GetMount())
+				mount.SetRagdoll(true);
         }
 	};
 

@@ -11,14 +11,14 @@ namespace Terminus
 		virtual void OnTick() override
 		{
 			// TODO: cleanup when player leaves horse?
-			if (Self::GetMount())
-				Self::GetMount().SetConfigFlag(PedConfigFlag::FlamingHoovesActive, true);
+			if (auto mount = Self::GetMount())
+				mount.SetConfigFlag(PedConfigFlag::FlamingHoovesActive, true);
 		}
 
 		virtual void OnDisable() override
 		{
-			if (Self::GetMount())
-				Self::GetMount().SetConfigFlag(PedConfigFlag::FlamingHoovesActive, false);
+			if (auto mount = Self::GetMount())
+				mount.SetConfigFlag(PedConfigFlag::FlamingHoovesActive, false);
 		}
 	};
 

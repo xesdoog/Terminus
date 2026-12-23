@@ -11,6 +11,9 @@
 #include "game/rdr/Natives.hpp"
 #include "game/rdr/data/PedModels.hpp"
 #include "game/rdr/data/LegendaryAnimals.hpp"
+#include "core/frontend/widgets/toggle/imgui_toggle.hpp"
+#include "core/frontend/widgets/misc.hpp"
+#include "core/frontend/widgets/imgui_colors.h"
 
 namespace Terminus::Submenus
 {
@@ -31,6 +34,16 @@ namespace Terminus::Submenus
 			return m_Ped == rhs.m_Ped;
 		}
 	};
+
+	static std::string pedModelBuffer;
+	static SpawnedPed selectedSpawnedPed;
+	static Data::AnimalOutfitMeta selectedLegendaryVar;
+	static std::optional<std::vector<Data::AnimalOutfitMeta>> legendaryVars{std::nullopt};
+	static float scale      = 1.f;
+	static int formation    = 0;
+	static int outfitPreset = 0;
+	static bool dead, invis, godmode, freeze, companion, enemy, sedated, armed, autocleanup;
+	static std::vector<SpawnedPed> spawnedPeds;
 
 	static rage::fvector3 GetForwardOffset(float headingDegrees, float distance)
 	{
@@ -69,13 +82,15 @@ namespace Terminus::Submenus
 		return std::nullopt;
 	}
 
-	static void RemovePed(Terminus::Ped& ped)
+	static void DeletePed(Terminus::Ped& ped)
 	{
+		if (ped == selectedSpawnedPed.m_Ped)
+			selectedSpawnedPed = {};
+
 		if (!ped.IsValid())
 			return;
 
-		auto mount = ped.GetMount();
-		if (mount.IsValid())
+		if (auto mount = ped.GetMount())
 		{
 			mount.ForceControl();
 			mount.Delete();
@@ -85,8 +100,26 @@ namespace Terminus::Submenus
 		ped.Delete();
 	}
 
+	static void RemovePed(Terminus::Ped& ped)
+	{
+		DeletePed(ped);
+		std::erase_if(spawnedPeds, [&ped](auto& spawnedPed) {
+			return spawnedPed.m_Ped == ped;
+		});
+	}
+
 	static void MakePedCompanion(Terminus::Ped& ped, int groupFormation)
 	{
+		if (!ped)
+		{
+			LOG(WARNING) << "Entity [" << ped.GetHandle() << "] no longer exists!";
+			RemovePed(ped);
+			return;
+		}
+
+		if (ped.IsDead())
+			return;
+
 		int playerHandle = PLAYER::PLAYER_PED_ID();
 		int pedHandle    = ped.GetHandle();
 		int playerGroup  = PED::GET_PED_GROUP_INDEX(playerHandle);
@@ -96,17 +129,26 @@ namespace Terminus::Submenus
 			PED::SET_PED_AS_GROUP_LEADER(playerHandle, playerGroup, true);
 		}
 
+		if (PED::IS_PED_GROUP_MEMBER(pedHandle, playerGroup, false))
+			return;
+
+		int playerGroupHash = PED::GET_PED_RELATIONSHIP_GROUP_HASH(playerHandle);
+		int pedGroupHash    = PED::GET_PED_RELATIONSHIP_GROUP_HASH(pedHandle);
+
+		TASK::CLEAR_PED_TASKS_IMMEDIATELY(pedHandle, true, true);
 		ENTITY::SET_ENTITY_AS_MISSION_ENTITY(pedHandle, false, false);
 		PED::SET_PED_AS_GROUP_MEMBER(pedHandle, playerGroup);
 		PED::SET_PED_CAN_BE_TARGETTED_BY_PLAYER(pedHandle, PLAYER::PLAYER_ID(), false);
-		PED::SET_PED_RELATIONSHIP_GROUP_HASH(pedHandle, PED::GET_PED_RELATIONSHIP_GROUP_HASH(playerHandle));
-
+		PED::SET_PED_RELATIONSHIP_GROUP_HASH(pedHandle, playerGroupHash);
+		PED::SET_RELATIONSHIP_BETWEEN_GROUPS(0, playerGroupHash, pedGroupHash);
+		PED::SET_RELATIONSHIP_BETWEEN_GROUPS(0, pedGroupHash, playerGroupHash);
 		PED::SET_GROUP_FORMATION(PED::GET_PED_GROUP_INDEX(pedHandle), groupFormation);
-
+		PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(pedHandle, true);
 		DECORATOR::DECOR_SET_INT(pedHandle, "SH_CMP_companion", 1);
 
 		if (ped.IsAnimal())
 		{
+			PED::SET_PED_OWNS_ANIMAL(playerHandle, pedHandle, 1);
 			FLOCK::SET_ANIMAL_TUNING_FLOAT_PARAM(pedHandle, 104, 0.0);
 			FLOCK::SET_ANIMAL_TUNING_FLOAT_PARAM(pedHandle, 105, 0.0);
 			FLOCK::SET_ANIMAL_TUNING_FLOAT_PARAM(pedHandle, 10, 0.0);
@@ -121,7 +163,6 @@ namespace Terminus::Submenus
 			FLOCK::SET_ANIMAL_TUNING_FLOAT_PARAM(pedHandle, 111, 0.0);
 			FLOCK::SET_ANIMAL_TUNING_FLOAT_PARAM(pedHandle, 107, 0.0);
 		}
-		PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(pedHandle, true);
 
 		ped.SetConfigFlag(PedConfigFlag::_0x16A14D9A, true);
 		ped.SetConfigFlag(PedConfigFlag::_DisableHorseFleeILO, true);
@@ -135,15 +176,28 @@ namespace Terminus::Submenus
 
 		auto blip = MAP::BLIP_ADD_FOR_ENTITY("BLIP_STYLE_COMPANION"_J, pedHandle);
 		MAP::BLIP_ADD_MODIFIER(blip, "BLIP_MODIFIER_COMPANION_DOG"_J);
-		ENTITY::PLACE_ENTITY_ON_GROUND_PROPERLY(pedHandle, false);
 	}
 
 	static void MakePedEnemy(Terminus::Ped& ped)
 	{
+		if (!ped)
+		{
+			LOG(WARNING) << "Entity [" << ped.GetHandle() << "] no longer exists!";
+			RemovePed(ped);
+			return;
+		}
+
+		if (ped.IsDead() || ped.IsEnemy())
+			return;
+
+
 		int playerHandle = Terminus::Self::GetPed().GetHandle();
 		int pedHandle    = ped.GetHandle();
 		int playerGroup  = PED::GET_PED_RELATIONSHIP_GROUP_HASH(playerHandle);
 		int pedGroup     = PED::GET_PED_RELATIONSHIP_GROUP_HASH(pedHandle);
+
+		if (ped.IsAnimal())
+			PED::SET_PED_OWNS_ANIMAL(playerHandle, pedHandle, 0);
 
 		PED::SET_RELATIONSHIP_BETWEEN_GROUPS(5, playerGroup, pedGroup);
 		PED::SET_RELATIONSHIP_BETWEEN_GROUPS(5, pedGroup, playerGroup);
@@ -190,18 +244,8 @@ namespace Terminus::Submenus
 			return true;
 		}());
 
-		static std::string pedModelBuffer;
-		static SpawnedPed selectedSpawnedPed;
-		static Data::AnimalOutfitMeta selectedLegendaryVar;
-		static std::optional<std::vector<Data::AnimalOutfitMeta>> legendaryVars{std::nullopt};
-		static float scale      = 1.f;
-		static int formation    = 0;
-		static int outfitPreset = 0;
-		static bool dead, invis, godmode, freeze, companion, enemy, sedated, armed;
-		static std::vector<SpawnedPed> spawnedPeds;
 		InputTextWithHint("##pedmodel", "Ped Model", &pedModelBuffer, ImGuiInputTextFlags_CallbackCompletion, nullptr, PedSpawnerInputCallback).Draw();
-		if (ImGui::IsItemHovered())
-			ImGui::SetTooltip("Press Tab to auto fill");
+		ImGui::Tooltip("Press Tab to auto fill");
 
 		if (!pedModelBuffer.empty() && !IsPedModelInList(pedModelBuffer))
 		{
@@ -216,6 +260,7 @@ namespace Terminus::Submenus
 				if (pedModelLower.find(bufferLower) != std::string::npos && ImGui::Selectable(model))
 				{
 					pedModelBuffer       = model;
+					outfitPreset         = 0;
 					selectedLegendaryVar = {};
 					legendaryVars        = GetAnimalLegendaryVars(pedModelLower);
 				}
@@ -250,7 +295,7 @@ namespace Terminus::Submenus
 
 		ImGui::SameLine();
 		if (ImGui::Checkbox("Enemy", &enemy))
-			companion = false;
+			companion = dead = sedated = freeze = false;
 
 		if (companion)
 		{
@@ -271,11 +316,15 @@ namespace Terminus::Submenus
 				ImGui::SetTooltip("What formation should spawned companion use?");
 		}
 
-		if (!legendaryVars)
-			ImGui::SliderFloat("Scale", &scale, 0.1, 10.f);
-		else
+		ImGui::SliderFloat("Scale", &scale, 0.1, 10.f);
+
+		if (legendaryVars)
 		{
-			ImGui::TextWrapped("This animal has one or more legendary variations.");
+			ImGui::Separator();
+			ImGui::Spacing();
+			ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.f, 0.502f, 0.019f, 1.f));
+			ImGui::TextWrapped("%s This animal has one or more legendary variations you can choose from.", ICON_LC_BOOK_OPEN_CHECK);
+			ImGui::PopStyleColor();
 
 			if (ImGui::BeginCombo("##legendaryVariations", selectedLegendaryVar ? selectedLegendaryVar.m_Name.c_str() : "None"))
 			{
@@ -284,7 +333,7 @@ namespace Terminus::Submenus
 
 				for (auto& meta : *legendaryVars)
 				{
-					bool selected = meta.m_Name == selectedLegendaryVar.m_Name;
+					bool selected = (meta.m_Name == selectedLegendaryVar.m_Name);
 					if (ImGui::Selectable(meta.m_Name.c_str(), selected))
 						selectedLegendaryVar = meta;
 					if (selected)
@@ -292,17 +341,25 @@ namespace Terminus::Submenus
 				}
 				ImGui::EndCombo();
 			}
+			ImGui::HelpMarker("Choose 'None' if you want to spawn the default variation.");
 		}
+
+		ImGui::Separator();
+		ImGui::Spacing();
+
+		ImGui::Toggle("Auto-Cleanup", &autocleanup);
+		ImGui::HelpMarker("Marks the ped to be automatically removed by the game. Must be toggled before pressing the spawn button.");
 
 		if (ImGui::Button("Spawn"))
 		{
 			FiberPool::Push([] {
+				auto model    = Joaat(pedModelBuffer);
 				auto selfPed  = Self::GetPed();
 				auto coords   = selfPed.GetPosition();
 				float heading = selfPed.GetRotation().z;
-				auto forward  = GetForwardOffset(heading, 2.0f); // closer than vehicles
+				auto forward  = GetForwardOffset(heading, 2.0f);
 				auto spawnPos = coords + forward;
-				auto ped      = Ped::Create(Joaat(pedModelBuffer), spawnPos);
+				auto ped      = Ped::Create(model, spawnPos);
 
 				if (!ped)
 					return;
@@ -319,7 +376,7 @@ namespace Terminus::Submenus
 						ped.SetQuality(2);
 				}
 
-				if (scale != 1.0f && !selectedLegendaryVar)
+				if (scale != 1.0f)
 					ped.SetScale(scale);
 
 				int handle = ped.GetHandle();
@@ -346,42 +403,28 @@ namespace Terminus::Submenus
 					std::string name = std::format("{} [{}]", pedModelBuffer, handle);
 					spawnedPeds.push_back({name, ped, PED::GET_NUM_META_PED_OUTFITS(handle), false});
 				}
-			});
-		}
 
-		ImGui::SameLine();
-		if (ImGui::Button("Set As Player Model"))
-		{
-			FiberPool::Push([] {
-				auto model = Joaat(pedModelBuffer);
-
-				for (int i = 0; i < 30 && !STREAMING::HAS_MODEL_LOADED(model); i++)
-				{
-					STREAMING::REQUEST_MODEL(model, false);
-					ScriptMgr::Yield();
-				}
-
-				PLAYER::SET_PLAYER_MODEL(Self::GetPlayer().GetId(), model, false);
-				Self::Update();
-				PED::_SET_RANDOM_OUTFIT_VARIATION(Self::GetPed().GetHandle(), true);
-				STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED(model);
+				if (autocleanup)
+					ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED(&handle);
 			});
 		}
 
 		if (!spawnedPeds.empty())
 		{
-			ImGui::SeparatorText("Spawned Peds:");
+			ImGui::SeparatorText("Spawned Peds");
 
 			if (ImGui::Button("Delete All##peds"))
 			{
 				FiberPool::Push([] {
 					for (auto it = spawnedPeds.begin(); it != spawnedPeds.end();)
 					{
-						RemovePed(it->m_Ped);
+						DeletePed(it->m_Ped);
 						it = spawnedPeds.erase(it);
 					}
 				});
 			}
+
+			ImGui::Spacing();
 
 			if (ImGui::BeginCombo("##spawnedPeds", selectedSpawnedPed ? selectedSpawnedPed.m_Name.c_str() : "None"))
 			{
@@ -401,11 +444,9 @@ namespace Terminus::Submenus
 				if (int maxOutfits = selectedSpawnedPed.m_NumOutfits; maxOutfits > 0 && !selectedSpawnedPed.m_IsLegendary)
 				{
 					ImGui::SliderInt("Outfit Preset", &outfitPreset, 1, maxOutfits);
-					if (ImGui::IsItemHovered())
-						ImGui::SetTooltip("Sets clothing for human peds and pelt variations for animals.\n[Note]: Some animal variations make the animal legendary.");
+					ImGui::HelpMarker("Sets clothing for human peds and variations for animals.\n\n[Note]: Variations change pelt colors as well as the animal itself to a completely different type (Example: Rocky Mountain Bull Elk -> Rocky Mountain Cow Elk -> Legendary Elk).\nKeep changing outfits to figure out which preset corresponds to which animal variation.");
 
-					ImGui::SameLine();
-					if (ImGui::Button("Apply Outfit"))
+					if (ImGui::Button("Equip Outfit Preset"))
 					{
 						FiberPool::Push([] {
 							PED::_EQUIP_META_PED_OUTFIT_PRESET(selectedSpawnedPed.m_Ped.GetHandle(), outfitPreset, 0);
@@ -413,17 +454,24 @@ namespace Terminus::Submenus
 					}
 				}
 
-				if (ImGui::Button("Delete Ped"))
+				if (ImGui::Button("Make Companion##selectedSpawnedPed"))
 				{
 					FiberPool::Push([] {
-						std::erase_if(spawnedPeds, [](auto& spawnedPed) {
-							if (spawnedPed == selectedSpawnedPed)
-							{
-								RemovePed(spawnedPed.m_Ped);
-								return true;
-							}
-							return false;
-						});
+						MakePedCompanion(selectedSpawnedPed.m_Ped, formation);
+					});
+				}
+
+				if (ImGui::Button("Make Enemy##selectedSpawnedPed"))
+				{
+					FiberPool::Push([] {
+						MakePedEnemy(selectedSpawnedPed.m_Ped);
+					});
+				}
+
+				if (ImGui::Button("Delete##selectedSpawnedPed"))
+				{
+					FiberPool::Push([] {
+						RemovePed(selectedSpawnedPed.m_Ped);
 					});
 				}
 			}

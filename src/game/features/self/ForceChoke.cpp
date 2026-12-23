@@ -18,23 +18,20 @@ namespace Terminus::Features
 	{
 		using LoopedCommand::LoopedCommand;
 
-		Entity m_HeldEntity = 0;
-		bool m_WasShooting = false;
+		Entity m_HeldEntity         = 0;
+		bool m_WasShooting          = false;
 		bool m_HasShownNotification = false;
-		bool m_SoundLoaded = false;
-		std::string m_SoundSetRef = "";
+		bool m_SoundLoaded          = false;
+		std::string m_SoundSetRef   = "";
 
 		static constexpr float HOLD_DISTANCE = 5.0f;
 
 		Vector3 getCameraDirection()
 		{
 			Vector3 cameraRotation = CAMERA::GET_GAMEPLAY_CAM_ROT(0);
-
-			float pitch = cameraRotation.x * 0.0174532924f;
-			float yaw = cameraRotation.z * 0.0174532924f;
-
-			float cosPitch = std::cos(pitch);
-
+			float pitch            = cameraRotation.x * 0.0174532924f;
+			float yaw              = cameraRotation.z * 0.0174532924f;
+			float cosPitch         = std::cos(pitch);
 			Vector3 direction{-std::sin(yaw) * cosPitch, std::cos(yaw) * cosPitch, std::sin(pitch)};
 
 			return direction;
@@ -42,16 +39,15 @@ namespace Terminus::Features
 
 		Vector3 getCrosshairCoords(float distance)
 		{
-			Vector3 cameraCoords = CAMERA::GET_GAMEPLAY_CAM_COORD();
+			Vector3 cameraCoords   = CAMERA::GET_GAMEPLAY_CAM_COORD();
 			Vector3 cameraRotation = CAMERA::GET_GAMEPLAY_CAM_ROT(0);
 
-			float pitch = cameraRotation.x * 0.0174532924f;
-			float yaw = cameraRotation.z * 0.0174532924f;
-
+			float pitch    = cameraRotation.x * 0.0174532924f;
+			float yaw      = cameraRotation.z * 0.0174532924f;
 			float cosPitch = std::cos(pitch);
 			float sinPitch = std::sin(pitch);
-			float cosYaw = std::cos(yaw);
-			float sinYaw = std::sin(yaw);
+			float cosYaw   = std::cos(yaw);
+			float sinYaw   = std::sin(yaw);
 
 			Vector3 direction;
 			direction.x = -sinYaw * cosPitch;
@@ -65,31 +61,14 @@ namespace Terminus::Features
 			return targetPos;
 		}
 
-		Vector3 getThrowDirection()
-		{
-			return getCameraDirection();
-
-			Vector3 rotation = CAMERA::GET_GAMEPLAY_CAM_ROT(0);
-
-			float pitch = rotation.x * 0.0174532924f;
-
-			float yaw = rotation.z * 0.0174532924f;
-
-			float cosPitch = std::cos(pitch);
-
-			return {-std::sin(yaw) * cosPitch, std::cos(yaw) * cosPitch, std::sin(pitch)};
-		}
-
 		void setPedFacingCamera(Entity target)
 		{
-			Ped npc = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(target.GetHandle());
-
+			Ped npc           = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(target.GetHandle());
 			Vector3 playerPos = Self::GetPed().GetPosition();
-			Vector3 npcPos = ENTITY::GET_ENTITY_COORDS(npc.GetHandle(), true, true);
+			Vector3 npcPos    = ENTITY::GET_ENTITY_COORDS(npc.GetHandle(), true, true);
 
-			float dx = playerPos.x - npcPos.x;
-			float dy = playerPos.y - npcPos.y;
-
+			float dx      = playerPos.x - npcPos.x;
+			float dy      = playerPos.y - npcPos.y;
 			float heading = (std::atan2(dy, dx) * 57.2957795f) - 90.0f;
 
 			if (heading < 0.0f)
@@ -102,31 +81,28 @@ namespace Terminus::Features
 
 		void playAnimation(Entity target)
 		{
-			if (target.GetHandle() == 0 || !ENTITY::DOES_ENTITY_EXIST(target.GetHandle()))
-			{
+			int targetHandle = target.GetHandle();
+			if (targetHandle == 0 || !ENTITY::DOES_ENTITY_EXIST(targetHandle))
 				return;
-			}
 
-			Ped npc = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(target.GetHandle());
-
-			if (npc.GetHandle() == 0 || !PED::IS_PED_HUMAN(npc.GetHandle()))
-			{
+			Ped npc       = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(targetHandle);
+			int npcHandle = npcHandle;
+			if (npcHandle == 0 || !PED::IS_PED_HUMAN(npcHandle))
 				return;
-			}
 
 			target.ForceControl();
 			npc.ForceControl();
 
-			ENTITY::FREEZE_ENTITY_POSITION(npc.GetHandle(), true);
-			PED::SET_PED_KEEP_TASK(npc.GetHandle(), true);
-			PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(npc.GetHandle(), true);
-			PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(npc.GetHandle(), false);
-			PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(npc.GetHandle(), false);
-			WEAPON::REMOVE_ALL_PED_WEAPONS(npc.GetHandle(), true, true);
-			PED::SET_PED_MAX_MOVE_BLEND_RATIO(npc.GetHandle(), 0.0f);
-			PED::SET_PED_MOVE_RATE_OVERRIDE(npc.GetHandle(), 0.0f);
-			PED::SET_PED_CAN_RAGDOLL(npc.GetHandle(), false);
-			TASK::CLEAR_PED_TASKS_IMMEDIATELY(npc.GetHandle(), true, true);
+			ENTITY::FREEZE_ENTITY_POSITION(npcHandle, true);
+			PED::SET_PED_KEEP_TASK(npcHandle, true);
+			PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(npcHandle, true);
+			PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(npcHandle, false);
+			PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(npcHandle, false);
+			WEAPON::REMOVE_ALL_PED_WEAPONS(npcHandle, true, true);
+			PED::SET_PED_MAX_MOVE_BLEND_RATIO(npcHandle, 0.0f);
+			PED::SET_PED_MOVE_RATE_OVERRIDE(npcHandle, 0.0f);
+			PED::SET_PED_CAN_RAGDOLL(npcHandle, false);
+			TASK::CLEAR_PED_TASKS_IMMEDIATELY(npcHandle, true, true);
 
 			const char* animDict = "script_story@tre2@ig@ig2_dutch_v_hunter";
 			const char* animName = "choke_loop_alt_dutch";
@@ -142,12 +118,10 @@ namespace Terminus::Features
 
 			if (STREAMING::HAS_ANIM_DICT_LOADED(animDict))
 			{
-				TASK::CLEAR_PED_TASKS_IMMEDIATELY(npc.GetHandle(), true, true);
-
-				TASK::TASK_PLAY_ANIM(npc.GetHandle(), animDict, animName, 8.0f, -8.0f, -1, 1, 0.0f, false, 0, false, "Default", false);
-
-				PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(npc.GetHandle(), false);
-				PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(npc.GetHandle(), false);
+				TASK::CLEAR_PED_TASKS_IMMEDIATELY(npcHandle, true, true);
+				TASK::TASK_PLAY_ANIM(npcHandle, animDict, animName, 8.0f, -8.0f, -1, 1, 0.0f, false, 0, false, "Default", false);
+				PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(npcHandle, false);
+				PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(npcHandle, false);
 			}
 		}
 
@@ -159,13 +133,9 @@ namespace Terminus::Features
 			}
 
 			target.ForceControl();
-
 			Vector3 coords = getCrosshairCoords(HOLD_DISTANCE);
-
 			coords.z -= 1.3f;
-
 			Ped npc = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(target.GetHandle());
-
 			ENTITY::SET_ENTITY_COORDS(target.GetHandle(), coords.x, coords.y, coords.z, false, true, false, false);
 		}
 
@@ -176,55 +146,44 @@ namespace Terminus::Features
 				return;
 			}
 
-			Ped npc = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(target.GetHandle());
-
-			if (npc.GetHandle() == 0)
-			{
+			Ped npc       = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(target.GetHandle());
+			int npcHandle = npc.GetHandle();
+			if (npcHandle == 0)
 				return;
-			}
 
-			ENTITY::FREEZE_ENTITY_POSITION(npc.GetHandle(), false);
-			PED::SET_PED_KEEP_TASK(npc.GetHandle(), false);
-			PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(npc.GetHandle(), false);
-			PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(npc.GetHandle(), true);
-			PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(npc.GetHandle(), true);
-			PED::SET_PED_MAX_MOVE_BLEND_RATIO(npc.GetHandle(), 1.0f);
-			PED::SET_PED_MOVE_RATE_OVERRIDE(npc.GetHandle(), 1.0f);
-			TASK::CLEAR_PED_TASKS_IMMEDIATELY(npc.GetHandle(), true, true);
-			PED::SET_PED_CAN_RAGDOLL(npc.GetHandle(), true);
+			ENTITY::FREEZE_ENTITY_POSITION(npcHandle, false);
+			PED::SET_PED_KEEP_TASK(npcHandle, false);
+			PED::SET_BLOCKING_OF_NON_TEMPORARY_EVENTS(npcHandle, false);
+			PED::SET_PED_CAN_PLAY_AMBIENT_ANIMS(npcHandle, true);
+			PED::SET_PED_CAN_PLAY_AMBIENT_BASE_ANIMS(npcHandle, true);
+			PED::SET_PED_MAX_MOVE_BLEND_RATIO(npcHandle, 1.0f);
+			PED::SET_PED_MOVE_RATE_OVERRIDE(npcHandle, 1.0f);
+			TASK::CLEAR_PED_TASKS_IMMEDIATELY(npcHandle, true, true);
+			PED::SET_PED_CAN_RAGDOLL(npcHandle, true);
 		}
 
 		void applyForceToTarget(Entity target, float scale)
 		{
 			if (target.GetHandle() == 0 || !ENTITY::DOES_ENTITY_EXIST(target.GetHandle()))
-			{
 				return;
-			}
 
 			Ped npc = ENTITY::GET_PED_INDEX_FROM_ENTITY_INDEX(target.GetHandle());
-
 			resetPedState(target);
-
 			target.ForceControl();
 
-			Vector3 direction = getThrowDirection();
-
-			float forceScale = scale * 2.5f;
+			Vector3 direction = getCameraDirection();
+			float forceScale  = scale * 2.5f;
 			Vector3 scaledDir = {direction.x * forceScale, direction.y * forceScale, direction.z * forceScale};
 
 			PED::SET_PED_TO_RAGDOLL(npc.GetHandle(), 1, 1, 0, false, false, "DraggedByCart");
-
 			ENTITY::SET_ENTITY_VELOCITY(target.GetHandle(), scaledDir.x, scaledDir.y, scaledDir.z);
-
 			ENTITY::APPLY_FORCE_TO_ENTITY(target.GetHandle(), 1, 0.0f, 0.0f, 2500.0f, 0.0f, 0.0f, 0.0f, 0, false, true, false, false, false);
 		}
 
 		void releaseHeldEntity()
 		{
 			if (m_HeldEntity.GetHandle() == 0)
-			{
 				return;
-			}
 
 			if (!ENTITY::DOES_ENTITY_EXIST(m_HeldEntity.GetHandle()))
 			{
@@ -233,9 +192,7 @@ namespace Terminus::Features
 			}
 
 			ENTITY::DETACH_ENTITY(m_HeldEntity.GetHandle(), true, true);
-
 			applyForceToTarget(m_HeldEntity, 100000.0f);
-
 			m_HeldEntity = 0;
 		}
 
@@ -244,19 +201,15 @@ namespace Terminus::Features
 				auto playerPed = Self::GetPed().GetHandle();
 
 				PLAYER::DISABLE_PLAYER_FIRING(Self::GetPlayer().GetId(), true);
+				PAD::DISABLE_CONTROL_ACTION(0, static_cast<int>(NativeInputs::INPUT_ATTACK), true);
 
-				PAD::DISABLE_CONTROL_ACTION(0, (int)NativeInputs::INPUT_ATTACK, true);
-
-				bool isAimingHeld = PAD::IS_CONTROL_PRESSED(0, (int)NativeInputs::INPUT_AIM);
-
-				bool isShootingHeld = PAD::IS_DISABLED_CONTROL_PRESSED(0, (int)NativeInputs::INPUT_ATTACK);
-
-				bool isShootingReleased = PAD::IS_DISABLED_CONTROL_JUST_RELEASED(0, (int)NativeInputs::INPUT_ATTACK);
+				bool isAimingHeld   = PAD::IS_CONTROL_PRESSED(0, (int)NativeInputs::INPUT_AIM);
+			    bool isShootingHeld = PAD::IS_DISABLED_CONTROL_PRESSED(0, static_cast<int>(NativeInputs::INPUT_ATTACK));
+			    bool isShootingReleased = PAD::IS_DISABLED_CONTROL_JUST_RELEASED(0, static_cast<int>(NativeInputs::INPUT_ATTACK));
 
 				if (m_WasShooting && isShootingReleased)
 				{
 					releaseHeldEntity();
-
 					m_HasShownNotification = false;
 				}
 
@@ -281,7 +234,6 @@ namespace Terminus::Features
 							if (!m_HasShownNotification)
 							{
 								Notifications::Show("Force Push", "Force Push grabbed entity: " + std::to_string(entityID), NotificationType::Success, 2000);
-
 								m_HasShownNotification = true;
 							}
 						}
@@ -306,16 +258,11 @@ namespace Terminus::Features
 		virtual void OnDisable() override
 		{
 			if (m_HeldEntity.GetHandle() != 0)
-			{
 				releaseHeldEntity();
-			}
 
-			m_HeldEntity = 0;
-			m_WasShooting = false;
+			m_HeldEntity           = 0;
+			m_WasShooting          = false;
 			m_HasShownNotification = false;
-
-			PAD::DISABLE_CONTROL_ACTION(0, (int)NativeInputs::INPUT_AIM, false);
-			PAD::DISABLE_CONTROL_ACTION(0, (int)NativeInputs::INPUT_ATTACK, false);
 		}
 	};
 

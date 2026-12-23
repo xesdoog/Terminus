@@ -12,23 +12,21 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			if (Self::GetPed())
+			if (auto ped = Self::GetPed())
 			{
+				int handle = ped.GetHandle();
 				for (int i = 0; i < 35; i++)
-				{
-					PED::_SET_PED_TARGET_ACTION_DISABLE_FLAG(Self::GetPed().GetHandle(), i);
-				}
+					PED::_SET_PED_TARGET_ACTION_DISABLE_FLAG(handle, i);
 			}
 		}
 
 		virtual void OnDisable() override
 		{
-			if (Self::GetPed())
+			if (auto ped = Self::GetPed())
 			{
+				int handle = ped.GetHandle();
 				for (int i = 0; i < 35; i++)
-				{
-					PED::_CLEAR_PED_TARGET_ACTION_DISABLE_FLAG(Self::GetPed().GetHandle(), i);
-				}
+					PED::_CLEAR_PED_TARGET_ACTION_DISABLE_FLAG(handle, i);
 			}
 		}
 	};

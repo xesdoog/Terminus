@@ -41,6 +41,13 @@ namespace Terminus
 		void SetConfigFlag(PedConfigFlag flag, bool value);
 		void SetTargetActionDisableFlag(int flag, bool enabled);
 
+		// reset flags
+		bool GetResetFlag(ePedResetFlags flag);
+		void SetResetFlag(ePedResetFlags flag, bool doReset);
+
+		// combat attributes
+		void SetCombatAttributes(ePedCombatBehaviorFlags id, bool enabled);
+
 		// relationships
 		bool IsEnemy();
 		bool IsFriendly();

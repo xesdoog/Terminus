@@ -9,6 +9,7 @@ namespace Terminus::Data
 	    {"A_C_Cougar_03"_J, "A_C_Cougar_03"},
 	    {"A_C_Horse_Gang_Lenny"_J, "A_C_Horse_Gang_Lenny"},
 	    {"A_C_Horse_Gang_Sadie_EndlessSummer"_J, "A_C_Horse_Gang_Sadie_EndlessSummer"},
+	    {"A_C_Javelina_01"_J, "A_C_Javelina_01"},
 	    {"A_F_M_ARMCHOLERACORPSE_01"_J, "A_F_M_ARMCHOLERACORPSE_01"},
 	    {"A_F_M_ARMTOWNFOLK_01"_J, "A_F_M_ARMTOWNFOLK_01"},
 	    {"A_F_M_ArmTownfolk_02"_J, "A_F_M_ArmTownfolk_02"},

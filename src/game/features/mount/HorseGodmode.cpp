@@ -9,14 +9,14 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			if (Self::GetMount())
-				Self::GetMount().SetInvincible(true);
+			if (auto mount = Self::GetMount())
+				mount.SetInvincible(true);
 		}
 
         virtual void OnDisable() override
         {
-			if (Self::GetMount())
-				Self::GetMount().SetInvincible(false);
+			if (auto mount = Self::GetMount())
+				mount.SetInvincible(false);
         }
 	};
 

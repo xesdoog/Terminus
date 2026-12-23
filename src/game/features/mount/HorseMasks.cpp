@@ -10,10 +10,10 @@ namespace Terminus::Features
 	// clang-format off
 	static ListCommand _HorseMask{"horsemask", "Mask", "Choose a mask for your horse.", {
 		{0, "None"},
-		{0x35AB3F38, "Mask 1"},
-		{0x79DBC798, "Mask 2"},
-		{0x881A6415, "Mask 3"},
-		{0x5A510883, "Mask 4"} // missing halloween masks. can't find shit with OpenIV
+		{0x35AB3F38, "Painted Stag Mask"},
+		{0x79DBC798, "Wild Buffalo Mask"},
+		{0x881A6415, "Death Ram Mask"},
+		{0x5A510883, "Caged Viper Mask"} // missing 2 more outlaw pass masks and 3 halloween masks. can't find shit with OpenIV
 	}, 0}; // clang-format on
 
 	class HorseMasksLoop : public LoopedCommand
@@ -27,6 +27,8 @@ namespace Terminus::Features
 			if (Scripts::FindScriptThread("shop_horse_shop"_J) || !Self::HasControl())
 				return;
 
+			 // we're not using Self::GetMount() because we want our currently active **owned** horse
+			// regardless of whether we're currently riding it or not.
 			int mount       = PLAYER::GET_MOUNT_OWNED_BY_PLAYER(PLAYER::PLAYER_ID());
 			joaat_t current = _HorseMask.GetState();
 			if (!mount || !ENTITY::DOES_ENTITY_EXIST(mount) || ENTITY::IS_ENTITY_DEAD(mount))
@@ -52,8 +54,15 @@ namespace Terminus::Features
 
 		virtual void OnDisable() override
 		{
+			int mount = PLAYER::GET_MOUNT_OWNED_BY_PLAYER(PLAYER::PLAYER_ID());
+			if (ENTITY::DOES_ENTITY_EXIST(mount) && PED::_IS_META_PED_USING_COMPONENT(mount, 0xD3500E5D))
+			{
+				PED::REMOVE_TAG_FROM_META_PED(mount, 0xD3500E5D, 1);
+				PED::_UPDATE_PED_VARIATION(mount, false, true, true, true, false);
+				PED::_SET_ACTIVE_META_PED_COMPONENTS_UPDATED(mount, true);
+			}
 		}
 	};
 
-	static HorseMasksLoop _HorseMasksLoop{"horsemaskloop", "Horse Mask", "Automatically equips your selected horse mask.\nYou can remove a mask by disabling this toggle and dismissing or switching your horse."};
+	static HorseMasksLoop _HorseMasksLoop{"horsemaskloop", "Horse Mask", "Automatically equips your selected horse mask."};
 }

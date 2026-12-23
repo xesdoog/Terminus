@@ -9,12 +9,14 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			Self::GetPed().SetRagdoll(false);
+			if (auto ped = Self::GetPed())
+				ped.SetRagdoll(false);
 		}
 
         virtual void OnDisable() override
         {
-			Self::GetPed().SetRagdoll(true);
+			if (auto ped = Self::GetPed())
+				ped.SetRagdoll(true);
         }
 	};
 

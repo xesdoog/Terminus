@@ -28,7 +28,7 @@ namespace Terminus::Submenus
 		std::string name{};
 	} selectedIventoryItem;
 
-	static int inventoryType = 2;
+	static int inventoryType = 2; // 1 = SP 2 = MP 3 is valid but don't know what it's for // same arg passed as inventoryID in all INVENTORY::* natives
 	static int inventoryItemHashBuff;
 
 	static CInventoryItem* GetInventoryItem(CInventoryItemList* list, uint32_t hash)
@@ -44,6 +44,12 @@ namespace Terminus::Submenus
 
 		return nullptr;
 	};
+
+	static std::string GetInventoryItemNameFromHash(joaat_t hash)
+	{
+		std::string name = HUD::GET_STRING_FROM_HASH_KEY(hash);
+		return name.empty() ? std::to_string(hash) : name;
+	}
 
 	Debug::Debug() :
 	    Submenu::Submenu("Debug", ICON_LC_BUG_PLAY)
@@ -141,10 +147,12 @@ namespace Terminus::Submenus
 						return;
 					}
 
-					LOG(VERBOSE) << "Inventory: " << inventoryType << " | Item count : " << list->m_items.count();
+					LOG(VERBOSE) << "Inventory ID: " << inventoryType << " | Item count : " << list->m_items.count();
 
 					for (auto& item : list->m_items)
-						LOG(VERBOSE) << "Hash: " << item->m_info->m_hash << " | Amount: " << item->m_amount;
+						LOG(VERBOSE) << "Hash: " << item->m_info->m_hash
+						    << " | Name: " << GetInventoryItemNameFromHash(item->m_info->m_hash)
+							<< " | Amount: " << item->m_amount;
 				});
 			}
 			
@@ -175,8 +183,7 @@ namespace Terminus::Submenus
 						uint32_t currentCount = selectedIventoryItem.pItem->m_amount;
 
 						selectedIventoryItem.maxStack = maxCount > currentCount ? maxCount : currentCount;
-						std::string name              = HUD::GET_STRING_FROM_HASH_KEY(inventoryItemHashBuff);
-						selectedIventoryItem.name     = name.empty() ? std::to_string(inventoryItemHashBuff) : name;
+						selectedIventoryItem.name     = GetInventoryItemNameFromHash(inventoryItemHashBuff);
 					});
 				}
 			}

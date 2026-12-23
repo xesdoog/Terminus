@@ -11,20 +11,28 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_CAN_BE_LASSOED, false);
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_AI, false);
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_PLAYERS, false);
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_DISABLE_IN_MP, true);
+			if (auto ped = Self::GetPed())
+			{
+				int handle = ped.GetHandle();
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_CAN_BE_LASSOED), false);
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_AI), false);
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_PLAYERS), false);
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_DISABLE_IN_MP), true);
+			}
 		}
 
 		virtual void OnDisable() override
 		{
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_CAN_BE_LASSOED, true);
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_AI, true);
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_PLAYERS, true);
-			PED::SET_PED_LASSO_HOGTIE_FLAG(Self::GetPed().GetHandle(), (int)LassoFlags::LHF_DISABLE_IN_MP, false);
+			if (auto ped = Self::GetPed())
+			{
+				int handle = ped.GetHandle();
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_CAN_BE_LASSOED), true);
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_AI), true);
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_CAN_BE_LASSOED_BY_FRIENDLY_PLAYERS), true);
+				PED::SET_PED_LASSO_HOGTIE_FLAG(handle, static_cast<int>(LassoFlags::LHF_DISABLE_IN_MP), false);
+			}
 		}
 	};
 
-	static AntiLasso _AntiLasso{"antilasso", "Anti Lasso", "Disable getting lasso'd by other players"};
+	static AntiLasso _AntiLasso{"antilasso", "Anti Lasso", "Disable getting lasso'd by other players."};
 }

@@ -46,7 +46,7 @@ namespace Terminus
 				m_SelectedItem = "";
 
 			auto size = ImGui::CalcTextSize(largest_string);
-			m_ItemWidth = static_cast<int>(size.x + 25.0f);
+			m_ItemWidth = static_cast<int>(size.x + 25.f + ImGui::GetFrameHeight() /*size shoulf account for the combo's arrow button as well*/);
 		}
 
 		ImGui::SetNextItemWidth(m_ItemWidth.value());

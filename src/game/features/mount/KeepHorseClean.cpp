@@ -13,11 +13,12 @@ namespace Terminus::Features
 		{
 			if (auto mount = Self::GetMount())
 			{
-				PED::_SET_PED_DAMAGE_CLEANLINESS(mount.GetHandle(), (int)PedDamageCleanliness::PED_DAMAGE_CLEANLINESS_PERFECT);
-				PED::CLEAR_PED_WETNESS(mount.GetHandle());
-				PED::CLEAR_PED_ENV_DIRT(mount.GetHandle());
-				PED::CLEAR_PED_BLOOD_DAMAGE(mount.GetHandle());
-				PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE(mount.GetHandle(), 10, "ALL");
+				int handle = mount.GetHandle();
+				PED::_SET_PED_DAMAGE_CLEANLINESS(handle, static_cast<int>(PedDamageCleanliness::PED_DAMAGE_CLEANLINESS_PERFECT));
+				PED::CLEAR_PED_WETNESS(handle);
+				PED::CLEAR_PED_ENV_DIRT(handle);
+				PED::CLEAR_PED_BLOOD_DAMAGE(handle);
+				PED::CLEAR_PED_DAMAGE_DECAL_BY_ZONE(handle, 10, "ALL");
 			}
 		}
 	};

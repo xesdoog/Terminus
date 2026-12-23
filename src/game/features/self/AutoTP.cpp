@@ -10,16 +10,14 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			if (MAP::IS_WAYPOINT_ACTIVE() && Self::GetPed())
+			if (auto ped = Self::GetPed(); ped && MAP::IS_WAYPOINT_ACTIVE())
 			{
 				Vector3 coords = Teleport::GetWaypointCoords();
 				if (coords != Vector3{0, 0, 0})
-				{
-					Teleport::TeleportEntity(Self::GetPed().GetHandle(), rage::fvector3{coords.x, coords.y, coords.z}, true);
-				}
+					Teleport::TeleportEntity(ped.GetHandle(), rage::fvector3{coords.x, coords.y, coords.z}, true);
 			}
 		}
 	};
 
-	static AutoTP _AutoTP{"autotp", "Auto TP to Waypoint", "Automatically teleports you when you place a waypoint"};
+	static AutoTP _AutoTP{"autotp", "Auto TP to Waypoint", "Automatically teleports you when you place a waypoint."};
 }

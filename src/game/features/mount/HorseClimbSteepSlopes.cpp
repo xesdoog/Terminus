@@ -10,12 +10,10 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			if (Self::GetMount())
-			{
-				PED::SET_PED_RESET_FLAG(Self::GetMount().GetHandle(), 204, true);
-			}
+			if (auto mount = Self::GetMount())
+				mount.SetResetFlag(ePedResetFlags::_PRF_DisableSlidingOnSteepSlopes, true);
 		}
 	};
 
-	static HorseClimbSteepSlopes _HorseClimbSteepSlopes{"horseclimbsteepslopes", "Can Climb Steep Slopes", "Your horse can climb up/down steep slopes without sliding"};
+	static HorseClimbSteepSlopes _HorseClimbSteepSlopes{"horseclimbsteepslopes", "Can Climb Steep Slopes", "Your horse can climb up/down steep slopes without sliding."};
 }

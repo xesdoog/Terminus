@@ -28,10 +28,9 @@ jobs:
       with:
         python-version: "3.12.x"
 
-    - name: Run Generators
-      run: |
-        cd ./scripts/doc_gen
-        python gen_api_docs.py && python gen_native_docs.py
+    - name: Generate Lua API Docs
+      shell: cmd
+      run: .\scripts\doc_gen\run.bat
 
     - name: Commit Changes
       run: |

@@ -14,5 +14,5 @@ namespace Terminus::Features
 		}
 	};
 
-	static ClearCrimes _ClearCrimes{"clearcrimes", "Remove Bounties", "Removes all active bounties"};
+	static ClearCrimes _ClearCrimes{"clearcrimes", "Remove Bounties", "Removes all active bounties."};
 }

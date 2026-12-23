@@ -106,14 +106,14 @@ namespace Terminus
 	float Ped::GetMotivation(MotivationState state)
 	{
 		ENTITY_ASSERT_VALID();
-		return PED::_GET_PED_MOTIVATION(GetHandle(), (int)state, 0);
+		return PED::_GET_PED_MOTIVATION(GetHandle(), static_cast<int>(state), 0);
 	}
 
 	void Ped::SetMotivation(MotivationState state, float value)
 	{
 		ENTITY_ASSERT_VALID();
 		// control not required
-		PED::_SET_PED_MOTIVATION(GetHandle(), (int)state, value, 0);
+		PED::_SET_PED_MOTIVATION(GetHandle(), static_cast<int>(state), value, 0);
 	}
 
 	void Ped::SetInMount(Ped mount, int seat)
@@ -133,14 +133,34 @@ namespace Terminus
 	bool Ped::GetConfigFlag(PedConfigFlag flag)
 	{
 		ENTITY_ASSERT_VALID();
-		return PED::GET_PED_CONFIG_FLAG(GetHandle(), (int)flag, false);
+		return PED::GET_PED_CONFIG_FLAG(GetHandle(), static_cast<int>(flag), false);
 	}
 
 	void Ped::SetConfigFlag(PedConfigFlag flag, bool value)
 	{
 		ENTITY_ASSERT_VALID();
 		ENTITY_ASSERT_CONTROL();
-		PED::SET_PED_CONFIG_FLAG(GetHandle(), (int)flag, value);
+		PED::SET_PED_CONFIG_FLAG(GetHandle(), static_cast<int>(flag), value);
+	}
+
+	bool Ped::GetResetFlag(ePedResetFlags flag)
+	{
+		ENTITY_ASSERT_VALID();
+		return PED::GET_PED_RESET_FLAG(GetHandle(), static_cast<int>(flag));
+	}
+
+	void Ped::SetResetFlag(ePedResetFlags flag, bool doReset)
+	{
+		ENTITY_ASSERT_VALID();
+		ENTITY_ASSERT_CONTROL();
+		PED::SET_PED_RESET_FLAG(GetHandle(), static_cast<int>(flag), doReset);
+	}
+
+	void Ped::SetCombatAttributes(ePedCombatBehaviorFlags id, bool enabled)
+	{
+		ENTITY_ASSERT_VALID();
+		// control isn't needed
+		PED::SET_PED_COMBAT_ATTRIBUTES(GetHandle(), static_cast<int>(id), enabled);
 	}
 
 	void Ped::SetTargetActionDisableFlag(int flag, bool enabled)

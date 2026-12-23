@@ -10,10 +10,10 @@ namespace Terminus::Features
 
 		virtual void OnTick() override
 		{
-			if (Self::GetPed())
-				WEAPON::_SET_FORCE_CURRENT_WEAPON_INTO_COCKED_STATE(Self::GetPed().GetHandle(), 0);
+			if (auto ped = Self::GetPed())
+				WEAPON::_SET_FORCE_CURRENT_WEAPON_INTO_COCKED_STATE(ped.GetHandle(), 0);
 		}
 	};
 
-	static AutoCock _AutoCock{"autocock", "Auto Cock", "Automatically cock your weapon"};
+	static AutoCock _AutoCock{"autocock", "Auto Cock", "Automatically cock your weapon."};
 }

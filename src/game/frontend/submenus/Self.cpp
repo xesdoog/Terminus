@@ -221,7 +221,7 @@ namespace Terminus::Submenus
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("horseclimbsteepslopes"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("keephorsebarsfilled"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("keephorsecoresfilled"_J));
-		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("keephorseagitationlow"_J));
+		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("braveheart"_J)); // previously "keephorseagitationlow" which did not work
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("flaminghooves"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<BoolCommandItem>("horsemaskloop"_J));
 		horseGlobalsGroup->AddItem(std::make_shared<ConditionalItem>("horsemaskloop"_J, std::make_shared<ListCommandItem>("horsemask"_J)));

@@ -40,7 +40,7 @@ namespace Terminus::LuaJIT
 			* param coords<Vector3>
 			* return boolean success
 
-			* function Teleport Teleports the entity to the desired coordinates.
+			* function Teleport Teleports the entity to the desired coordinates. Must be called in a fiber.
 			* param entity<integer> entity handle
 			* param coords<Vector3>
 			* param loadGround<boolean?> Load ground at the destination before teleporting the entity. Prevents falling through the map.
