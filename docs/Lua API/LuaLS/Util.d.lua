@@ -29,7 +29,7 @@ function Util.GetWaypointCoords() end
 ---@return boolean success
 function Util.TeleportPlayerToCoords(player, coords) end
 
--- Teleports the entity to the desired coordinates.
+-- Teleports the entity to the desired coordinates. Must be called in a fiber.
 ---@param entity integer entity handle
 ---@param coords Vector3 
 ---@param loadGround boolean? Load ground at the destination before teleporting the entity. Prevents falling through the map.

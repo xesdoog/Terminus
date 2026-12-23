@@ -94,6 +94,8 @@ Returns the local player's inventory list.
 function LocalPlayer.Teleport(coords, loadGround) end
 ```
 
+Teleports you to the coordinates. Must be called in a fiber.
+
 ### Parameters
 
 | Name | Type | Description |

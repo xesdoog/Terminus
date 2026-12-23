@@ -112,7 +112,7 @@ function Util.TeleportPlayerToCoords(player, coords) end
 function Util.Teleport(entity, coords, loadGround) end
 ```
 
-Teleports the entity to the desired coordinates.
+Teleports the entity to the desired coordinates. Must be called in a fiber.
 
 ### Parameters
 

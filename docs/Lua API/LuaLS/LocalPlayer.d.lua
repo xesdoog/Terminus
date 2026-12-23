@@ -25,6 +25,7 @@ function LocalPlayer.GetVehicle() end
 ---@return PlayerInventory list
 function LocalPlayer.GetInventoryList(inventoryType) end
 
+-- Teleports you to the coordinates. Must be called in a fiber.
 ---@param coords Vector3 
 ---@param loadGround boolean? Optional: load ground at the coordinates before teleporting. Defaults to `true`
 function LocalPlayer.Teleport(coords, loadGround) end
