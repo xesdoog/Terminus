@@ -29,7 +29,6 @@ jobs:
         python-version: "3.12.x"
 
     - name: Generate Lua API Docs
-      shell: cmd
       run: scripts\doc_gen\run.bat
 
     - name: Commit Changes
