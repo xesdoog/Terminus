@@ -104,26 +104,92 @@ namespace Terminus::LuaJIT
 				return ImGui::IsAnyItemFocused();
 			};
 
-			/*@terminus.function ImGui.GetItemRectMin
-			* return Vector2 rectMin
+			/*@terminus.function ImGui.IsKeyDown
+			* param key<integer> [ImGuiKey](lua://ImGuiKey)
+			* return boolean
 			@*/
-			imguiTable["GetItemRectMin"] = []() {
-				return ImGui::GetItemRectMin();
+			imguiTable["IsKeyDown"] = [](int key) {
+				return ImGui::IsKeyDown(static_cast<ImGuiKey>(key));
 			};
 
-			/*@terminus.function ImGui.GetItemRectMax
-			* return Vector2 rectMax
+			/*@terminus.function ImGui.IsKeyReleased
+			* param key<integer> [ImGuiKey](lua://ImGuiKey)
+			* return boolean
 			@*/
-			imguiTable["GetItemRectMax"] = []() {
-				return ImGui::GetItemRectMax();
+			imguiTable["IsKeyReleased"] = [](int key) {
+				return ImGui::IsKeyReleased(static_cast<ImGuiKey>(key));
 			};
 
-			/*@terminus.function ImGui.GetItemRectSize
-			* return Vector2 size
+			/*@terminus.function ImGui.IsKeyPressed
+			* param key<integer> [ImGuiKey](lua://ImGuiKey)
+			* param repeat<boolean?> Defaults to true
+			* return boolean
 			@*/
-			imguiTable["GetItemRectSize"] = []() {
-				return ImGui::GetItemRectSize();
+			imguiTable["IsKeyPressed"] = [](int key, sol::optional<bool> repeat) {
+				return ImGui::IsKeyPressed(static_cast<ImGuiKey>(key), repeat.value_or(true));
 			};
+
+			/*@terminus.function ImGui.IsMouseHoveringRect
+			* param min<Vector2> Rect min
+			* param max<Vector2> Rect max
+			* param clip<boolean?>
+			* return boolean
+			@*/
+			imguiTable["IsMouseHoveringRect"] = [](const ImVec2& min, const ImVec2& max, sol::optional<bool> clip) {
+				return ImGui::IsMouseHoveringRect(min, max, clip.value_or(true));
+			};
+
+			/*@terminus.function ImGui.IsMouseClicked
+			* param button<integer> [ImGuiMouseButton](lua://ImGuiMouseButton)
+			* param repeat<boolean?> Defaults to true
+			* return boolean
+
+			/*@terminus.function ImGui.IsMouseClicked
+			* param button<integer> [ImGuiMouseButton](lua://ImGuiMouseButton)
+			* param flags<integer> [ImGuiInputFlags](lua://ImGuiInputFlags)
+			* return boolean
+			@*/
+			imguiTable["IsMouseClicked"] = sol::overload(
+				[](int btn, sol::optional<bool> repeat) {
+				return ImGui::IsMouseClicked(static_cast<ImGuiMouseButton>(btn), repeat.value_or(true));
+				},
+			    [](int btn, int flags) {
+				    return ImGui::IsMouseClicked(static_cast<ImGuiMouseButton>(btn), static_cast<ImGuiInputFlags>(flags));
+			    });
+
+			/*@terminus.function ImGui.IsMouseReleased
+			* param button<integer> [ImGuiMouseButton](lua://ImGuiMouseButton)
+			* return boolean
+			@*/
+			imguiTable["IsMouseReleased"] = [](int key) {
+				return ImGui::IsKeyReleased(static_cast<ImGuiKey>(key));
+			};
+
+			/*@terminus.function ImGui.IsMouseReleasedWithDelay
+			* param button<integer> [ImGuiMouseButton](lua://ImGuiMouseButton)
+			* param delay<number>
+			* return boolean
+			@*/
+			imguiTable["IsMouseReleasedWithDelay"] = [](int key, float delay) {
+				return ImGui::IsMouseReleasedWithDelay(static_cast<ImGuiKey>(key), delay);
+			};
+
+			/*@terminus.function ImGui.IsMouseDoubleClicked
+			* param button<integer> [ImGuiMouseButton](lua://ImGuiMouseButton)
+			* return boolean
+			@*/
+			imguiTable["IsMouseDoubleClicked"] = [](int key) {
+				return ImGui::IsMouseDoubleClicked(static_cast<ImGuiKey>(key));
+			};
+
+			/*@terminus.function ImGui.GetMouseClickedCount
+			* param button<integer> [ImGuiMouseButton](lua://ImGuiMouseButton)
+			* return integer
+			@*/
+			imguiTable["GetMouseClickedCount"] = [](int key) {
+				return ImGui::GetMouseClickedCount(static_cast<ImGuiKey>(key));
+			};
+
 
 			/*@terminus.function ImGui.SetTooltip
 			* param text<string>

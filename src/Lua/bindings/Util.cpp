@@ -48,6 +48,9 @@ namespace Terminus::LuaJIT
 			
 			* function GetScreenResolution Returns the game's screen resolution or a zero vector on failure.
 			* return Vector2
+			
+			* function IsWindowFocused Returns whether RDR2's window is currently focused.
+			* return boolean
 			@*/
 			auto util                  = L["Util"].get_or_create<sol::table>();
 			util["Joaat"]              = &Joaat;
@@ -64,13 +67,27 @@ namespace Terminus::LuaJIT
 			};
 
 			util["GetScreenResolution"] = []() {
-				auto x = Pointers.ScreenResX;
-				auto y = Pointers.ScreenResY;
+				auto* x = Pointers.ScreenResX;
+				auto* y = Pointers.ScreenResY;
 				if (!x || !y)
 					return ImVec2();
 
 				return ImVec2(*x, *y);
 			};
+
+			util["IsWindowFocused"] = []() {
+				return Pointers.Hwnd ? (GetForegroundWindow() == *Pointers.Hwnd) : false;
+			};
+
+			/* using ffi is faster than these bindings
+			util["GetKeyState"] = [](int vKey) {
+				return GetKeyState(vKey);
+			};
+
+			util["GetAsyncKeyState"] = [](int vKey) {
+				return GetAsyncKeyState(vKey);
+			};
+			*/
 		}
 	};
 

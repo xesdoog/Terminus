@@ -14,6 +14,7 @@
 #include "game/pointers/Pointers.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
 #include "game/frontend/fonts/IconDefs.hpp"
+#include "core/frontend/widgets/misc.hpp"
 
 
 namespace Terminus::Features
@@ -184,8 +185,7 @@ namespace Terminus::Submenus
 				else if (infiniteItemsPatch)
 					infiniteItemsPatch->Restore();
 			}
-			if (ImGui::IsItemHovered())
-				ImGui::SetTooltip("Items in your inventory become infinite, including treasure maps and trader goods.\n\n[Note]: This toggle will not be saved because it can break missions.");
+			ImGui::Tooltip("Items in your inventory become infinite, including treasure maps and trader goods.\n\n[Note]: This toggle will not be saved because it can break missions.");
 		}));
 
 		storyMode->AddItem(std::make_shared<CommandItem>("givestorycash"_J));

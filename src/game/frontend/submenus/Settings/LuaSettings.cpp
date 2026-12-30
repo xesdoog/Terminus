@@ -4,6 +4,8 @@
 #include "game/frontend/fonts/Fonts.hpp"
 #include "game/frontend/fonts/IconDefs.hpp"
 
+#include <shellapi.h>
+
 namespace Terminus::Submenus
 {
 	using namespace Terminus::LuaJIT;
@@ -20,13 +22,22 @@ namespace Terminus::Submenus
 		auto& modules         = LuaManager::GetModules();
 		auto& disabledModules = LuaManager::GetDisabledModules();
 
-		if (ImGui::Button(std::format("{} Reload All", ICON_LC_ROTATE_CW).c_str()))
+		if (ImGui::Button(ICON_LC_ROTATE_CW))
 			LuaManager::ReloadAllModules();
+		ImGui::SameLine();
+		ImGui::Text("Relad All");
+
+		ImGui::SameLine();
+
+		if (ImGui::Button(ICON_LC_FOLDER_OPEN))
+			ShellExecuteA(nullptr, "open", FileMgr::GetProjectFolder("scripts").Path().string().c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+		ImGui::SameLine();
+		ImGui::Text("Open Folder");
+
 		ImGui::Spacing();
 
-		auto region = ImGui::GetContentRegionAvail();
-
-		ImGui::BeginChild("##enabledScripts", ImVec2(region.x * 0.5, 0), ImGuiChildFlags_Borders);
+		const float childWidth = (ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ItemSpacing.x) * 0.5f;
+		ImGui::BeginChild("##enabledScripts", ImVec2(childWidth, 0), ImGuiChildFlags_Borders);
 		ImGui::Text("Enabled Scripts");
 		ImGui::Separator();
 
@@ -82,13 +93,16 @@ namespace Terminus::Submenus
 
 			if (ImGui::BeginPopup(pathName.c_str()))
 			{
-				if (ImGui::MenuItem("Reload"))
+				if (ImGui::MenuItem(std::format("{} Reload", ICON_LC_REFRESH_CW).c_str()))
 					m->Reload();
 
-				if (ImGui::MenuItem("Disable"))
+				if (ImGui::MenuItem(std::format("{} Disable", ICON_LC_SQUARE_OFF).c_str()))
 					m->Disable();
 
-				if (ImGui::MenuItem("Properties"))
+				if (ImGui::MenuItem(std::format("{} Browse", ICON_LC_FOLDER_OPEN).c_str()))
+					ShellExecuteA(nullptr, "open", pathName.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+
+				if (ImGui::MenuItem(std::format("{} Properties", ICON_LC_BADGE_INFO).c_str()))
 					shouldDrawProperties = true;
 
 				ImGui::EndPopup();
@@ -100,41 +114,6 @@ namespace Terminus::Submenus
 		{
 			shouldDrawProperties = false;
 			ImGui::OpenPopup(selectedModule->GetName().data());
-		}
-
-		bool isOpen = true;
-		ImGui::SetNextWindowSizeConstraints(ImVec2(200, 100), ImVec2(400, 800));
-		if (selectedModule && ImGui::BeginPopupModal(selectedModule->GetName().data(), &isOpen, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize))
-		{
-			if (ImGui::BeginTable("##scriptInfo", 2, ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersInner | ImGuiTableFlags_RowBg))
-			{
-				auto meta = selectedModule->GetMetadata();
-				ImGui::TableSetupColumn("#k", ImGuiTableColumnFlags_WidthFixed);
-				ImGui::TableSetupColumn("#v", ImGuiTableColumnFlags_WidthStretch);
-				ImGui::PushFont(Fonts::g_OptionsFont);
-
-				ImGui::TableNextRow();
-				ImGui::TableSetColumnIndex(0);
-				ImGui::Text("Author");
-				ImGui::TableSetColumnIndex(1);
-				ImGui::TextWrapped(meta.m_Author.c_str());
-
-				ImGui::TableNextRow();
-				ImGui::TableSetColumnIndex(0);
-				ImGui::Text("Version");
-				ImGui::TableSetColumnIndex(1);
-				ImGui::TextWrapped(meta.m_Version.c_str());
-
-				ImGui::TableNextRow();
-				ImGui::TableSetColumnIndex(0);
-				ImGui::Text("Description");
-				ImGui::TableSetColumnIndex(1);
-				ImGui::TextWrapped(meta.m_Description.c_str());
-
-				ImGui::PopFont();
-				ImGui::EndTable();
-			}
-			ImGui::EndPopup();
 		}
 
 		if (ImGui::BeginDragDropTarget())
@@ -199,6 +178,41 @@ namespace Terminus::Submenus
 				dragSourcePtr = nullptr;
 			}
 			ImGui::EndDragDropTarget();
+		}
+
+		bool isOpen = true;
+		ImGui::SetNextWindowSizeConstraints(ImVec2(400, 100), ImVec2(400, 400));
+		if (selectedModule && ImGui::BeginPopupModal(selectedModule->GetName().data(), &isOpen, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize))
+		{
+			if (ImGui::BeginTable("##scriptInfo", 2, ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersInner | ImGuiTableFlags_RowBg))
+			{
+				auto meta = selectedModule->GetMetadata();
+				ImGui::TableSetupColumn("#k", ImGuiTableColumnFlags_WidthFixed);
+				ImGui::TableSetupColumn("#v", ImGuiTableColumnFlags_WidthStretch);
+				ImGui::PushFont(Fonts::g_OptionsFont);
+
+				ImGui::TableNextRow();
+				ImGui::TableSetColumnIndex(0);
+				ImGui::Text("Author");
+				ImGui::TableSetColumnIndex(1);
+				ImGui::TextWrapped(meta.m_Author.c_str());
+
+				ImGui::TableNextRow();
+				ImGui::TableSetColumnIndex(0);
+				ImGui::Text("Version");
+				ImGui::TableSetColumnIndex(1);
+				ImGui::TextWrapped(meta.m_Version.c_str());
+
+				ImGui::TableNextRow();
+				ImGui::TableSetColumnIndex(0);
+				ImGui::Text("Description");
+				ImGui::TableSetColumnIndex(1);
+				ImGui::TextWrapped(meta.m_Description.c_str());
+
+				ImGui::PopFont();
+				ImGui::EndTable();
+			}
+			ImGui::EndPopup();
 		}
 	}
 }

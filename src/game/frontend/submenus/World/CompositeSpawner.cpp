@@ -11,6 +11,7 @@ namespace Terminus::Submenus
 {
 	static int spawnedComposite = -1;
 	static int vegModifierHandle = -1;
+	static bool collectiblesOnly = false;
 	static LootableComposite selectedComposite{"COMPOSITE_LOOTABLE_AGARITA_DEF", "Agarita"};
 	static char searchBuffer[128];
 
@@ -33,38 +34,38 @@ namespace Terminus::Submenus
 		}
 	}
 
+	static void Cleanup()
+	{
+		if (spawnedComposite != -1)
+			TASK::_DELETE_PATCH_OBJECTS_FROM_HERB_COMPOSITES(spawnedComposite, 0);
+
+		if (vegModifierHandle != -1)
+			GRAPHICS::REMOVE_VEG_MODIFIER_SPHERE(vegModifierHandle, 1);
+
+		spawnedComposite  = -1;
+		vegModifierHandle = -1;
+	}
+
 	static int SpawnComposite(joaat_t hash)
 	{
-		auto ped = Self::GetPed();
+		Cleanup();
 
+		auto ped = Self::GetPed();
 		if (!ped.IsValid())
 			return 0;
 
 		int tick = 0;
 		TASK::_REQUEST_HERB_COMPOSITE_ASSET(hash);
-		if (!TASK::ARE_COMPOSITE_LOOTABLE_ENTITY_DEF_ASSETS_LOADED(hash))
+		while (!TASK::ARE_COMPOSITE_LOOTABLE_ENTITY_DEF_ASSETS_LOADED(hash) && tick < 25)
 		{
-			while (!TASK::ARE_COMPOSITE_LOOTABLE_ENTITY_DEF_ASSETS_LOADED(hash) && tick < 25)
-			{
-				tick++;
-				ScriptMgr::Yield(10ms);
-			}
+			tick++;
+			ScriptMgr::Yield(10ms);
 		}
 
 		if (!TASK::ARE_COMPOSITE_LOOTABLE_ENTITY_DEF_ASSETS_LOADED(hash))
 		{
 			LOG(WARNING) << "Failed to load composite!";
 			return 0;
-		}
-
-		if (spawnedComposite != -1)
-		{
-			TASK::_DELETE_PATCH_OBJECTS_FROM_HERB_COMPOSITES(spawnedComposite, 0);
-			if (vegModifierHandle != -1)
-			{
-				GRAPHICS::REMOVE_VEG_MODIFIER_SPHERE(vegModifierHandle, 1);
-				vegModifierHandle = -1;
-			}
 		}
 
 		Any panParam6     = 0;
@@ -88,6 +89,8 @@ namespace Terminus::Submenus
 
 	void RenderCompositeSpawnerMenu()
 	{
+		ImGui::Checkbox("Show Collectibles Only", &collectiblesOnly);
+
 		ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 0.f);
 		if (ImGui::BeginCombo("Lootable Composites", selectedComposite.m_Name.c_str(), ImGuiComboFlags_HeightLargest))
 		{
@@ -97,16 +100,19 @@ namespace Terminus::Submenus
 
 			ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 8.f);
 			ImGui::BeginChild("##composComboScroll", ImVec2(0.f, 200.f), ImGuiChildFlags_None, ImGuiWindowFlags_AlwaysUseWindowPadding);
-			for (auto& lotableComposite : composites)
+			for (auto& comp : composites)
 			{
-				if (searchBuffer[0] != '\0' && Terminus::Helpers::StringToLower(lotableComposite.m_Name).find(searchBuffer) == std::string::npos)
+				if (collectiblesOnly && !comp.m_IsCollectible)
 					continue;
 
-				bool selected = (lotableComposite == selectedComposite);
-				ImGui::Selectable(lotableComposite.m_Name.c_str(), selected);
+				if (searchBuffer[0] != '\0' && Terminus::Helpers::StringToLower(comp.m_Name).find(searchBuffer) == std::string::npos)
+					continue;
+
+				bool selected = (comp == selectedComposite);
+				ImGui::Selectable(comp.m_Name.c_str(), selected);
 				if (ImGui::IsItemClicked())
 				{
-					selectedComposite = lotableComposite;
+					selectedComposite = comp;
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -128,18 +134,8 @@ namespace Terminus::Submenus
 		ImGui::SameLine();
 		ImGui::BeginDisabled(spawnedComposite == -1);
 		if (ImGui::Button("Delete##composite"))
-		{
-			FiberPool::Push([&] {
-				TASK::_DELETE_PATCH_OBJECTS_FROM_HERB_COMPOSITES(spawnedComposite, 0);
-				spawnedComposite  = -1;
+			FiberPool::Push([&] { Cleanup(); });
 
-				if (vegModifierHandle != -1)
-				{
-					GRAPHICS::REMOVE_VEG_MODIFIER_SPHERE(vegModifierHandle, 1);
-					vegModifierHandle = -1;
-				}
-			});
-		}
 		ImGui::EndDisabled();
 	}
 }

@@ -30,7 +30,8 @@ namespace Terminus::Features
 
 		virtual void OnDisable()
 		{
-			m_Hook->Disable();
+			if (m_Hook)
+				m_Hook->Disable();
 		}
 	};
 

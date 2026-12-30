@@ -27,13 +27,10 @@ namespace Terminus::Submenus
 		for (auto& [Hash, Command] : Commands::GetCommands())
 		{
 			ImGui::PushID(Hash);
-
-			if (g_HotkeySystem.m_CommandHotkeys.find(Hash) != g_HotkeySystem.m_CommandHotkeys.end())
+			if (g_HotkeySystem.m_CommandHotkeys.contains(Hash))
 				HotkeySetter(Hash).Draw();
-
-			ImGui::Spacing();
-
 			ImGui::PopID();
+			ImGui::Spacing();
 		}
 	};
 

@@ -83,6 +83,16 @@ namespace Terminus::LuaJIT
 			    "Up", ImGuiDir_Up,
 			    "Down", ImGuiDir_Down);
 
+			/*@terminus.enum ImGuiMouseButton
+			* field Left<integer> 
+			* field Right<integer> 
+			* field Middle<integer> 
+			@*/
+			L.new_enum("ImGuiMouseButton",
+				"Left", ImGuiMouseButton_Left,
+				"Right", ImGuiMouseButton_Right,
+				"Middle", ImGuiMouseButton_Middle);
+
 			/*@terminus.enum ImGuiComboFlags
 			* field None<integer>
 			* field PopupAlignLeft<integer> Align the popup toward the left by default
@@ -429,6 +439,32 @@ namespace Terminus::LuaJIT
 			    "AllowOverlap", ImGuiSelectableFlags_AllowOverlap,
 			    "Highlight", ImGuiSelectableFlags_Highlight,
 			    "SelectOnNav", ImGuiSelectableFlags_SelectOnNav);
+
+			/*@terminus.enum ImGuiInputFlags
+			* field None<integer> 
+			* field Repeat<integer> Enable repeat. Return true on successive repeats. Default for legacy IsKeyPressed(). NOT Default for legacy IsMouseClicked(). MUST BE == 1.
+			* field RouteActive<integer> Route to active item only.
+			* field RouteFocused<integer> Route to windows in the focus stack (DEFAULT). Deep-most focused window takes inputs. Active item takes inputs over deep-most focused window.
+			* field RouteGlobal<integer> Global route (unless a focused window or active item registered the route).
+			* field RouteAlways<integer> Do not register route, poll keys directly.
+			* field RouteOverFocused<integer> Option: global route: higher priority than focused route (unless active item in focused route).
+			* field RouteOverActive<integer> Option: global route: higher priority than active item. Unlikely you need to use that: will interfere with every active items, e.g. CTRL+A registered by InputText will be overridden by this. May not be fully honored as user/internal code is likely to always assume they can access keys when active.
+			* field RouteUnlessBgFocused<integer> Option: global route: will not be applied if underlying background/void is focused (== no Dear ImGui windows are focused). Useful for overlay applications.
+			* field RouteFromRootWindow<integer> Option: route evaluated from the point of view of root window rather than current window.
+			* field Tooltip<integer> 
+			@*/
+			L.new_enum("ImGuiInputFlags",
+				"None", ImGuiInputFlags_None,
+				"Repeat", ImGuiInputFlags_Repeat,
+				"RouteActive", ImGuiInputFlags_RouteActive,
+				"RouteFocused", ImGuiInputFlags_RouteFocused,
+				"RouteGlobal", ImGuiInputFlags_RouteGlobal,
+				"RouteAlways", ImGuiInputFlags_RouteAlways,
+				"RouteOverFocused", ImGuiInputFlags_RouteOverFocused,
+				"RouteOverActive", ImGuiInputFlags_RouteOverActive,
+				"RouteUnlessBgFocused", ImGuiInputFlags_RouteUnlessBgFocused,
+				"RouteFromRootWindow", ImGuiInputFlags_RouteFromRootWindow,
+				"Tooltip", ImGuiInputFlags_Tooltip);
 
 			/*@terminus.enum ImGuiInputTextFlags
 			* field None<integer>
@@ -859,6 +895,190 @@ namespace Terminus::LuaJIT
 				"RoundCornersAll", ImDrawFlags_RoundCornersAll,
 				"RoundCornersDefault_", ImDrawFlags_RoundCornersDefault_,
 				"RoundCornersMask_", ImDrawFlags_RoundCornersMask_);
+
+			/*@terminus.enum ImGuiKey
+			* field None<integer> 0
+			* field BEGIN<integer> First valid key value (other than 0)
+			* field Tab<integer> == ImGuiKey_NamedKey_BEGIN
+			* field LeftArrow<integer> 
+			* field RightArrow<integer> 
+			* field UpArrow<integer> 
+			* field DownArrow<integer> 
+			* field PageUp<integer> 
+			* field PageDown<integer> 
+			* field Home<integer> 
+			* field End<integer> 
+			* field Insert<integer> 
+			* field Delete<integer> 
+			* field Backspace<integer> 
+			* field Space<integer> 
+			* field Enter<integer> 
+			* field Escape<integer> 
+			* field LeftCtrl<integer> Also see ImGuiMod_Ctrl, ImGuiMod_Shift, ImGuiMod_Alt, ImGuiMod_Super below!
+			* field RightCtrl<integer> 
+			* field Menu<integer> 
+			* field 0<integer> 
+			* field A<integer> 
+			* field K<integer> 
+			* field U<integer> 
+			* field F1<integer> 
+			* field F7<integer> 
+			* field F13<integer> 
+			* field F19<integer> 
+			* field Apostrophe<integer> '
+			* field Comma<integer> ,
+			* field Minus<integer> -
+			* field Period<integer> .
+			* field Slash<integer> /
+			* field Semicolon<integer> ;
+			* field Equal<integer> =
+			* field LeftBracket<integer> [
+			* field Backslash<integer> \ (this text inhibit multiline comment caused by backslash)
+			* field RightBracket<integer> ]
+			* field GraveAccent<integer> `
+			* field CapsLock<integer> 
+			* field ScrollLock<integer> 
+			* field NumLock<integer> 
+			* field PrintScreen<integer> 
+			* field Pause<integer> 
+			* field Keypad0<integer> 
+			* field Keypad5<integer> 
+			* field KeypadDecimal<integer> 
+			* field KeypadDivide<integer> 
+			* field KeypadMultiply<integer> 
+			* field KeypadSubtract<integer> 
+			* field KeypadAdd<integer> 
+			* field KeypadEnter<integer> 
+			* field KeypadEqual<integer> 
+			* field AppBack<integer> Available on some keyboard/mouses. Often referred as "Browser Back"
+			* field AppForward<integer> 
+			* field Oem102<integer> Non-US backslash.
+			* field GamepadStart<integer> Menu        | +       | Options  |
+			* field GamepadBack<integer> View        | -       | Share    |
+			* field GamepadFaceLeft<integer> X           | Y       | Square   | Tap: Toggle Menu. Hold: Windowing mode (Focus/Move/Resize windows)
+			* field GamepadFaceRight<integer> B           | A       | Circle   | Cancel / Close / Exit
+			* field GamepadFaceUp<integer> Y           | X       | Triangle | Text Input / On-screen Keyboard
+			* field GamepadFaceDown<integer> A           | B       | Cross    | Activate / Open / Toggle / Tweak
+			* field GamepadDpadLeft<integer> D-pad Left  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+			* field GamepadDpadRight<integer> D-pad Right | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+			* field GamepadDpadUp<integer> D-pad Up    | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+			* field GamepadDpadDown<integer> D-pad Down  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+			* field GamepadL1<integer> L Bumper    | L       | L1       | Tweak Slower / Focus Previous (in Windowing mode)
+			* field GamepadR1<integer> R Bumper    | R       | R1       | Tweak Faster / Focus Next (in Windowing mode)
+			* field GamepadL2<integer> L Trigger   | ZL      | L2       | [Analog]
+			* field GamepadR2<integer> R Trigger   | ZR      | R2       | [Analog]
+			* field GamepadL3<integer> L Stick     | L3      | L3       |
+			* field GamepadR3<integer> R Stick     | R3      | R3       |
+			* field GamepadLStickLeft<integer> |         |          | [Analog] Move Window (in Windowing mode)
+			* field GamepadLStickRight<integer> |         |          | [Analog] Move Window (in Windowing mode)
+			* field GamepadLStickUp<integer> |         |          | [Analog] Move Window (in Windowing mode)
+			* field GamepadLStickDown<integer> |         |          | [Analog] Move Window (in Windowing mode)
+			* field GamepadRStickLeft<integer> |         |          | [Analog]
+			* field GamepadRStickRight<integer> |         |          | [Analog]
+			* field GamepadRStickUp<integer> |         |          | [Analog]
+			* field GamepadRStickDown<integer> |         |          | [Analog]
+			* field MouseLeft<integer> 
+			* field ReservedForModCtrl<integer> 
+			* field END<integer> 
+			* field COUNT<integer> 
+			* field ModNone<integer>
+			* field ModCtrl<integer> Ctrl (non-macOS), Cmd (macOS)
+			* field ModShift<integer> Shift
+			* field ModAlt<integer> Option/Menu
+			* field ModSuper<integer> Windows/Super (non-macOS), Ctrl (macOS)
+			* field ModMask_<integer> 4-bits
+			@*/
+			L.new_enum("ImGuiKey",
+				"None", ImGuiKey_None,
+				"BEGIN", ImGuiKey_NamedKey_BEGIN,
+				"Tab", ImGuiKey_Tab,
+				"LeftArrow", ImGuiKey_LeftArrow,
+				"RightArrow", ImGuiKey_RightArrow,
+				"UpArrow", ImGuiKey_UpArrow,
+				"DownArrow", ImGuiKey_DownArrow,
+				"PageUp", ImGuiKey_PageUp,
+				"PageDown", ImGuiKey_PageDown,
+				"Home", ImGuiKey_Home,
+				"End", ImGuiKey_End,
+				"Insert", ImGuiKey_Insert,
+				"Delete", ImGuiKey_Delete,
+				"Backspace", ImGuiKey_Backspace,
+				"Space", ImGuiKey_Space,
+				"Enter", ImGuiKey_Enter,
+				"Escape", ImGuiKey_Escape,
+				"LeftCtrl", ImGuiKey_LeftCtrl,
+				"RightCtrl", ImGuiKey_RightCtrl,
+				"Menu", ImGuiKey_Menu,
+				"0", ImGuiKey_0,
+				"A", ImGuiKey_A,
+				"K", ImGuiKey_K,
+				"U", ImGuiKey_U,
+				"F1", ImGuiKey_F1,
+				"F7", ImGuiKey_F7,
+				"F13", ImGuiKey_F13,
+				"F19", ImGuiKey_F19,
+				"Apostrophe", ImGuiKey_Apostrophe,
+				"Comma", ImGuiKey_Comma,
+				"Minus", ImGuiKey_Minus,
+				"Period", ImGuiKey_Period,
+				"Slash", ImGuiKey_Slash,
+				"Semicolon", ImGuiKey_Semicolon,
+				"Equal", ImGuiKey_Equal,
+				"LeftBracket", ImGuiKey_LeftBracket,
+				"Backslash", ImGuiKey_Backslash,
+				"RightBracket", ImGuiKey_RightBracket,
+				"GraveAccent", ImGuiKey_GraveAccent,
+				"CapsLock", ImGuiKey_CapsLock,
+				"ScrollLock", ImGuiKey_ScrollLock,
+				"NumLock", ImGuiKey_NumLock,
+				"PrintScreen", ImGuiKey_PrintScreen,
+				"Pause", ImGuiKey_Pause,
+				"Keypad0", ImGuiKey_Keypad0,
+				"Keypad5", ImGuiKey_Keypad5,
+				"KeypadDecimal", ImGuiKey_KeypadDecimal,
+				"KeypadDivide", ImGuiKey_KeypadDivide,
+				"KeypadMultiply", ImGuiKey_KeypadMultiply,
+				"KeypadSubtract", ImGuiKey_KeypadSubtract,
+				"KeypadAdd", ImGuiKey_KeypadAdd,
+				"KeypadEnter", ImGuiKey_KeypadEnter,
+				"KeypadEqual", ImGuiKey_KeypadEqual,
+				"AppBack", ImGuiKey_AppBack,
+				"AppForward", ImGuiKey_AppForward,
+				"Oem102", ImGuiKey_Oem102,
+				"GamepadStart", ImGuiKey_GamepadStart,
+				"GamepadBack", ImGuiKey_GamepadBack,
+				"GamepadFaceLeft", ImGuiKey_GamepadFaceLeft,
+				"GamepadFaceRight", ImGuiKey_GamepadFaceRight,
+				"GamepadFaceUp", ImGuiKey_GamepadFaceUp,
+				"GamepadFaceDown", ImGuiKey_GamepadFaceDown,
+				"GamepadDpadLeft", ImGuiKey_GamepadDpadLeft,
+				"GamepadDpadRight", ImGuiKey_GamepadDpadRight,
+				"GamepadDpadUp", ImGuiKey_GamepadDpadUp,
+				"GamepadDpadDown", ImGuiKey_GamepadDpadDown,
+				"GamepadL1", ImGuiKey_GamepadL1,
+				"GamepadR1", ImGuiKey_GamepadR1,
+				"GamepadL2", ImGuiKey_GamepadL2,
+				"GamepadR2", ImGuiKey_GamepadR2,
+				"GamepadL3", ImGuiKey_GamepadL3,
+				"GamepadR3", ImGuiKey_GamepadR3,
+				"GamepadLStickLeft", ImGuiKey_GamepadLStickLeft,
+				"GamepadLStickRight", ImGuiKey_GamepadLStickRight,
+				"GamepadLStickUp", ImGuiKey_GamepadLStickUp,
+				"GamepadLStickDown", ImGuiKey_GamepadLStickDown,
+				"GamepadRStickLeft", ImGuiKey_GamepadRStickLeft,
+				"GamepadRStickRight", ImGuiKey_GamepadRStickRight,
+				"GamepadRStickUp", ImGuiKey_GamepadRStickUp,
+				"GamepadRStickDown", ImGuiKey_GamepadRStickDown,
+				"MouseLeft", ImGuiKey_MouseLeft,
+				"ReservedForModCtrl", ImGuiKey_ReservedForModCtrl,
+				"END", ImGuiKey_NamedKey_END,
+				"COUNT", ImGuiKey_NamedKey_COUNT,
+				"ModNone", ImGuiMod_None, // modifier
+				"ModCtrl", ImGuiMod_Ctrl, // modifier
+				"ModShift", ImGuiMod_Shift, // modifier
+				"ModAlt", ImGuiMod_Alt, // modifier
+				"ModSuper", ImGuiMod_Super, // modifier
+				"ModMask_", ImGuiMod_Mask_); // modifier
 		}
 	};
 

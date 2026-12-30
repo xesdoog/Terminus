@@ -168,7 +168,7 @@ namespace Terminus::LuaJIT
 			* param scrHash<integer> JOAAT hash of the game script. Ex: `0x7369C18A`
 			* param fn<function> Callback to execute once in the script's thread context.
 			
-			* function IsUsingMPScripts Returns whether we're currently using multiplayer scripts.
+			* function IsUsingMpScripts Returns whether we're currently using multiplayer scripts.
 			* return boolean
 			
 			* function AddScriptPatch Creates a script patch.

@@ -48,4 +48,15 @@ namespace Terminus::Helpers
 		std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
 		return lower;
 	}
+
+	// case insenistive
+	static bool StrContains(std::string_view text, std::string_view query)
+	{
+		if (query.empty())
+			return true;
+
+		return std::search(text.begin(), text.end(), query.begin(), query.end(), [](unsigned char a, unsigned char b) {
+			return std::tolower(a) == std::tolower(b);
+		}) != text.end();
+	}
 }

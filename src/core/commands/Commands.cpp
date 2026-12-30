@@ -42,6 +42,7 @@ namespace Terminus
 	{
 		if (auto it = m_Commands.find(hash); it != m_Commands.end())
 			return it->second;
+
 		return nullptr;
 	}
 

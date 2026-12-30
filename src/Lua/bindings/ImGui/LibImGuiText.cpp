@@ -59,7 +59,7 @@ namespace Terminus::LuaJIT
 				    return ImGui::CalcTextSize(text.c_str(), nullptr, hideTextAfterDoubleHash, wrapWidth.value_or(-1.0f));
 			    });
 
-			/*@terminus.function ImGui.GetItemRectMin
+			/*@terminus.function ImGui.SetWindowFontScale
 			* param scale<number>
 			@*/
 			imguiTable["SetWindowFontScale"] = [](const float& scale) {

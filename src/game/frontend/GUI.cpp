@@ -3,6 +3,7 @@
 #include "ESP.hpp"
 #include "ContextMenu.hpp"
 #include "Overlay.hpp"
+#include "CommandsWindow.hpp"
 #include "core/renderer/Renderer.hpp"
 #include "core/frontend/Notifications.hpp"
 #include "game/frontend/ChatDisplay.hpp"
@@ -45,11 +46,16 @@ namespace Terminus
 		    -6);
 		Renderer::AddRendererCallBack(
 		    [&] {
+			    CommandsWindow::Draw();
+		    },
+		    -7);
+		Renderer::AddRendererCallBack(
+		    [&] {
 			    LuaJIT::LuaManager::ForEach([](std::shared_ptr<LuaJIT::LuaModule>& m) {
 				    m->DrawIndependentGuis();
 			    });
 		    },
-		    -7);
+		    -8);
 	}
 
 	GUI::~GUI()

@@ -1,4 +1,5 @@
 #include "misc.hpp"
+
 #include "game/frontend/fonts/Fonts.hpp"
 #include "game/frontend/fonts/IconDefs.hpp"
 #include "util/Helpers.hpp"
@@ -87,5 +88,46 @@ namespace ImGui
 		PopStyleVar();
 		return out;
 	}
-}
 
+	bool SelectableMultiline(const char* title, const char* text, bool selected, ImGuiSelectableFlags flags)
+	{
+		ImGuiStyle& style     = ImGui::GetStyle();
+		ImDrawList* pDrawList = ImGui::GetWindowDrawList();
+		float width           = ImGui::GetContentRegionAvail().x;
+
+		ImGui::PushFont(Terminus::Fonts::g_ChatFont);
+		float titleHeight = ImGui::GetTextLineHeight();
+		ImGui::PopFont();
+
+		ImGui::PushFont(Terminus::Fonts::g_ChildTitleFont);
+		float tetHeight = ImGui::CalcTextSize(text, nullptr, false, width).y;
+		ImGui::PopFont();
+
+		float spacing     = 2.0f;
+		float paddingY    = style.FramePadding.y;
+		float totalHeight = paddingY + titleHeight + spacing + tetHeight + paddingY;
+		ImVec2 pos        = ImGui::GetCursorScreenPos();
+
+		bool clicked = ImGui::Selectable(std::format("##{}", title).c_str(), selected, flags, ImVec2(width, totalHeight));
+		ImVec2 titlePos1(pos.x + style.FramePadding.x, pos.y + paddingY);
+		ImVec2 titlePos2(pos.x + style.FramePadding.x, titlePos1.y + titleHeight + spacing);
+
+		pDrawList->PushClipRect(pos, ImVec2(pos.x + width, pos.y + totalHeight), true);
+		pDrawList->AddText(Terminus::Fonts::g_ChatFont,
+			Terminus::Fonts::g_ChatFontSize,
+			titlePos1,
+			ImGui::GetColorU32(ImGuiCol_Text), title
+		);
+		pDrawList->AddText(Terminus::Fonts::g_ChildTitleFont,
+			Terminus::Fonts::g_ChildTitleFontSize,
+			titlePos2,
+			ImGui::GetColorU32(ImGuiCol_TextDisabled),
+			text,
+			nullptr,
+			width
+		);
+		pDrawList->PopClipRect();
+
+		return clicked;
+	}
+}

@@ -1,5 +1,6 @@
 #include "core/commands/Command.hpp"
 #include "game/backend/Self.hpp"
+#include "game/pointers/Pointers.hpp"
 #include "game/rdr/Natives.hpp"
 
 namespace Terminus::Features
@@ -10,7 +11,9 @@ namespace Terminus::Features
 
 		virtual void OnCall() override
 		{
-			// Give the player $10,000, the added 0's are cents.  Ex: 1000000 = $10,000.00
+			if (Pointers.IsSessionStarted && *Pointers.IsSessionStarted)
+				return;
+
 			MONEY::_MONEY_INCREMENT_CASH_BALANCE(1000000, 0);
 		}
 	};

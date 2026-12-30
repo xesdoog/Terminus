@@ -85,6 +85,28 @@ namespace Terminus::LuaJIT
 				ImGui::Dummy(size);
 			};
 
+			/*@terminus.function ImGui.GetMousePos
+			* return Vector2 cursorPos
+			@*/
+			imguiTable["GetMousePos"] = []() {
+				return ImGui::GetMousePos();
+			};
+
+			/*@terminus.function ImGui.TeleportMousePos
+			* param pos<Vector2>
+			@*/
+			imguiTable["TeleportMousePos"] = [](const ImVec2& pos) {
+				ImGui::TeleportMousePos(pos);
+			};
+
+			/*@terminus.function ImGui.IsMousePosValid
+			* param pos<Vector2>
+			* return boolean
+			@*/
+			imguiTable["IsMousePosValid"] = [](const ImVec2& pos) {
+				return ImGui::IsMousePosValid(&pos);
+			};
+
 			/*@terminus.function ImGui.GetCursorPos
 			* return Vector2 cursorPos
 			@*/
@@ -132,6 +154,27 @@ namespace Terminus::LuaJIT
 			@*/
 			imguiTable["GetContentRegionAvail"] = []() {
 				return ImGui::GetContentRegionAvail();
+			};
+
+			/*@terminus.function ImGui.GetItemRectMin
+			* return Vector2
+			@*/
+			imguiTable["GetItemRectMin"] = []() {
+				return ImGui::GetItemRectMin();
+			};
+
+			/*@terminus.function ImGui.GetItemRectMax
+			* return Vector2
+			@*/
+			imguiTable["GetItemRectMax"] = []() {
+				return ImGui::GetItemRectMax();
+			};
+
+			/*@terminus.function ImGui.GetItemRectSize
+			* return Vector2 size
+			@*/
+			imguiTable["GetItemRectSize"] = []() {
+				return ImGui::GetItemRectSize();
 			};
 
 			/*@terminus.function ImGui.GetWindowWidth
@@ -249,6 +292,20 @@ namespace Terminus::LuaJIT
 			@*/
 			imguiTable["SetItemDefaultFocus"] = []() {
 				ImGui::SetItemDefaultFocus();
+			};
+
+			/*@terminus.function ImGui.GetTextLineHeight
+			* return number
+			@*/
+			imguiTable["GetTextLineHeight"] = []() {
+				ImGui::GetTextLineHeight();
+			};
+
+			/*@terminus.function ImGui.GetTextLineHeightWithSpacing
+			* return number
+			@*/
+			imguiTable["GetTextLineHeightWithSpacing"] = []() {
+				ImGui::GetTextLineHeightWithSpacing();
 			};
 
 			/*@terminus.function ImGui.GetFrameHeight
