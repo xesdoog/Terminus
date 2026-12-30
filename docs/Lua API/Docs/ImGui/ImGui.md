@@ -779,6 +779,51 @@ function ImGui.Dummy(size) end
 | --- | --- | --- |
 | `size` | `Vector2` |  |
 
+<a id="getmousepos"></a>
+## `GetMousePos`
+
+```lua
+function ImGui.GetMousePos() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `Vector2` | cursorPos |
+
+<a id="teleportmousepos"></a>
+## `TeleportMousePos`
+
+```lua
+function ImGui.TeleportMousePos(pos) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `pos` | `Vector2` |  |
+
+<a id="ismouseposvalid"></a>
+## `IsMousePosValid`
+
+```lua
+function ImGui.IsMousePosValid(pos) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `pos` | `Vector2` |  |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
+
 <a id="getcursorpos"></a>
 ## `GetCursorPos`
 
@@ -869,6 +914,45 @@ function ImGui.GetContentRegionAvail() end
 | Type | Description |
 | --- | --- |
 | `Vector2` | avail Available content region. |
+
+<a id="getitemrectmin"></a>
+## `GetItemRectMin`
+
+```lua
+function ImGui.GetItemRectMin() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `Vector2` |  |
+
+<a id="getitemrectmax"></a>
+## `GetItemRectMax`
+
+```lua
+function ImGui.GetItemRectMax() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `Vector2` |  |
+
+<a id="getitemrectsize"></a>
+## `GetItemRectSize`
+
+```lua
+function ImGui.GetItemRectSize() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `Vector2` | size |
 
 <a id="getwindowwidth"></a>
 ## `GetWindowWidth`
@@ -1061,6 +1145,32 @@ function ImGui.SetNextItemWidth(width) end
 ```lua
 function ImGui.SetItemDefaultFocus() end
 ```
+
+<a id="gettextlineheight"></a>
+## `GetTextLineHeight`
+
+```lua
+function ImGui.GetTextLineHeight() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `number` |  |
+
+<a id="gettextlineheightwithspacing"></a>
+## `GetTextLineHeightWithSpacing`
+
+```lua
+function ImGui.GetTextLineHeightWithSpacing() end
+```
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `number` |  |
 
 <a id="getframeheight"></a>
 ## `GetFrameHeight`
@@ -1507,11 +1617,11 @@ function ImGui.CalcTextSize(text, hideTextAfterDoubleHash, wrapWidth) end
 | --- | --- |
 | `Vector2` | size |
 
-<a id="getitemrectmin"></a>
-## `GetItemRectMin`
+<a id="setwindowfontscale"></a>
+## `SetWindowFontScale`
 
 ```lua
-function ImGui.GetItemRectMin(scale) end
+function ImGui.SetWindowFontScale(scale) end
 ```
 
 ### Parameters
@@ -1812,44 +1922,184 @@ function ImGui.IsAnyItemFocused() end
 | --- | --- |
 | `boolean` |  |
 
-<a id="getitemrectmin"></a>
-## `GetItemRectMin`
+<a id="iskeydown"></a>
+## `IsKeyDown`
 
 ```lua
-function ImGui.GetItemRectMin() end
+function ImGui.IsKeyDown(key) end
 ```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `key` | `integer` | [ImGuiKey](Enums/ImGuiKey.md) |
 
 ### Returns
 
 | Type | Description |
 | --- | --- |
-| `Vector2` | rectMin |
+| `boolean` |  |
 
-<a id="getitemrectmax"></a>
-## `GetItemRectMax`
+<a id="iskeyreleased"></a>
+## `IsKeyReleased`
 
 ```lua
-function ImGui.GetItemRectMax() end
+function ImGui.IsKeyReleased(key) end
 ```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `key` | `integer` | [ImGuiKey](Enums/ImGuiKey.md) |
 
 ### Returns
 
 | Type | Description |
 | --- | --- |
-| `Vector2` | rectMax |
+| `boolean` |  |
 
-<a id="getitemrectsize"></a>
-## `GetItemRectSize`
+<a id="iskeypressed"></a>
+## `IsKeyPressed`
 
 ```lua
-function ImGui.GetItemRectSize() end
+function ImGui.IsKeyPressed(key, repeat) end
 ```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `key` | `integer` | [ImGuiKey](Enums/ImGuiKey.md) |
+| `repeat` | `boolean?` | Defaults to true |
 
 ### Returns
 
 | Type | Description |
 | --- | --- |
-| `Vector2` | size |
+| `boolean` |  |
+
+<a id="ismousehoveringrect"></a>
+## `IsMouseHoveringRect`
+
+```lua
+function ImGui.IsMouseHoveringRect(min, max, clip) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `min` | `Vector2` | Rect min |
+| `max` | `Vector2` | Rect max |
+| `clip` | `boolean?` |  |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
+
+<a id="ismouseclicked"></a>
+## `IsMouseClicked`
+
+```lua
+function ImGui.IsMouseClicked(button, repeat, button, flags) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `button` | `integer` | [ImGuiMouseButton](Enums/ImGuiMouseButton.md) |
+| `repeat` | `boolean?` | Defaults to true |
+| `button` | `integer` | [ImGuiMouseButton](Enums/ImGuiMouseButton.md) |
+| `flags` | `integer` | [ImGuiInputFlags](Enums/ImGuiInputFlags.md) |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
+| `boolean` |  |
+
+<a id="ismousereleased"></a>
+## `IsMouseReleased`
+
+```lua
+function ImGui.IsMouseReleased(button) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `button` | `integer` | [ImGuiMouseButton](Enums/ImGuiMouseButton.md) |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
+
+<a id="ismousereleasedwithdelay"></a>
+## `IsMouseReleasedWithDelay`
+
+```lua
+function ImGui.IsMouseReleasedWithDelay(button, delay) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `button` | `integer` | [ImGuiMouseButton](Enums/ImGuiMouseButton.md) |
+| `delay` | `number` |  |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
+
+<a id="ismousedoubleclicked"></a>
+## `IsMouseDoubleClicked`
+
+```lua
+function ImGui.IsMouseDoubleClicked(button) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `button` | `integer` | [ImGuiMouseButton](Enums/ImGuiMouseButton.md) |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |
+
+<a id="getmouseclickedcount"></a>
+## `GetMouseClickedCount`
+
+```lua
+function ImGui.GetMouseClickedCount(button) end
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `button` | `integer` | [ImGuiMouseButton](Enums/ImGuiMouseButton.md) |
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `integer` |  |
 
 <a id="settooltip"></a>
 ## `SetTooltip`

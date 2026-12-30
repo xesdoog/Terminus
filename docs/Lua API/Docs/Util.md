@@ -142,3 +142,18 @@ Returns the game's screen resolution or a zero vector on failure.
 | Type | Description |
 | --- | --- |
 | `Vector2` |  |
+
+<a id="iswindowfocused"></a>
+## `IsWindowFocused`
+
+```lua
+function Util.IsWindowFocused() end
+```
+
+Returns whether RDR2's window is currently focused.
+
+### Returns
+
+| Type | Description |
+| --- | --- |
+| `boolean` |  |

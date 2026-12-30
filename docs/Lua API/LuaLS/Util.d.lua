@@ -39,3 +39,7 @@ function Util.Teleport(entity, coords, loadGround) end
 -- Returns the game's screen resolution or a zero vector on failure.
 ---@return Vector2 
 function Util.GetScreenResolution() end
+
+-- Returns whether RDR2's window is currently focused.
+---@return boolean 
+function Util.IsWindowFocused() end

@@ -1,0 +1,94 @@
+---@meta
+
+---@class ImGuiKey : integer
+---@field None integer 0
+---@field BEGIN integer First valid key value (other than 0)
+---@field Tab integer == ImGuiKey_NamedKey_BEGIN
+---@field LeftArrow integer 
+---@field RightArrow integer 
+---@field UpArrow integer 
+---@field DownArrow integer 
+---@field PageUp integer 
+---@field PageDown integer 
+---@field Home integer 
+---@field End integer 
+---@field Insert integer 
+---@field Delete integer 
+---@field Backspace integer 
+---@field Space integer 
+---@field Enter integer 
+---@field Escape integer 
+---@field LeftCtrl integer Also see ImGuiMod_Ctrl, ImGuiMod_Shift, ImGuiMod_Alt, ImGuiMod_Super below!
+---@field RightCtrl integer 
+---@field Menu integer 
+---@field 0 integer 
+---@field A integer 
+---@field K integer 
+---@field U integer 
+---@field F1 integer 
+---@field F7 integer 
+---@field F13 integer 
+---@field F19 integer 
+---@field Apostrophe integer '
+---@field Comma integer ,
+---@field Minus integer -
+---@field Period integer .
+---@field Slash integer /
+---@field Semicolon integer ;
+---@field Equal integer =
+---@field LeftBracket integer [
+---@field Backslash integer \ (this text inhibit multiline comment caused by backslash)
+---@field RightBracket integer ]
+---@field GraveAccent integer `
+---@field CapsLock integer 
+---@field ScrollLock integer 
+---@field NumLock integer 
+---@field PrintScreen integer 
+---@field Pause integer 
+---@field Keypad0 integer 
+---@field Keypad5 integer 
+---@field KeypadDecimal integer 
+---@field KeypadDivide integer 
+---@field KeypadMultiply integer 
+---@field KeypadSubtract integer 
+---@field KeypadAdd integer 
+---@field KeypadEnter integer 
+---@field KeypadEqual integer 
+---@field AppBack integer Available on some keyboard/mouses. Often referred as "Browser Back"
+---@field AppForward integer 
+---@field Oem102 integer Non-US backslash.
+---@field GamepadStart integer Menu        | +       | Options  |
+---@field GamepadBack integer View        | -       | Share    |
+---@field GamepadFaceLeft integer X           | Y       | Square   | Tap: Toggle Menu. Hold: Windowing mode (Focus/Move/Resize windows)
+---@field GamepadFaceRight integer B           | A       | Circle   | Cancel / Close / Exit
+---@field GamepadFaceUp integer Y           | X       | Triangle | Text Input / On-screen Keyboard
+---@field GamepadFaceDown integer A           | B       | Cross    | Activate / Open / Toggle / Tweak
+---@field GamepadDpadLeft integer D-pad Left  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+---@field GamepadDpadRight integer D-pad Right | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+---@field GamepadDpadUp integer D-pad Up    | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+---@field GamepadDpadDown integer D-pad Down  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+---@field GamepadL1 integer L Bumper    | L       | L1       | Tweak Slower / Focus Previous (in Windowing mode)
+---@field GamepadR1 integer R Bumper    | R       | R1       | Tweak Faster / Focus Next (in Windowing mode)
+---@field GamepadL2 integer L Trigger   | ZL      | L2       | [Analog]
+---@field GamepadR2 integer R Trigger   | ZR      | R2       | [Analog]
+---@field GamepadL3 integer L Stick     | L3      | L3       |
+---@field GamepadR3 integer R Stick     | R3      | R3       |
+---@field GamepadLStickLeft integer |         |          | [Analog] Move Window (in Windowing mode)
+---@field GamepadLStickRight integer |         |          | [Analog] Move Window (in Windowing mode)
+---@field GamepadLStickUp integer |         |          | [Analog] Move Window (in Windowing mode)
+---@field GamepadLStickDown integer |         |          | [Analog] Move Window (in Windowing mode)
+---@field GamepadRStickLeft integer |         |          | [Analog]
+---@field GamepadRStickRight integer |         |          | [Analog]
+---@field GamepadRStickUp integer |         |          | [Analog]
+---@field GamepadRStickDown integer |         |          | [Analog]
+---@field MouseLeft integer 
+---@field ReservedForModCtrl integer 
+---@field END integer 
+---@field COUNT integer 
+---@field ModNone integer 
+---@field ModCtrl integer Ctrl (non-macOS), Cmd (macOS)
+---@field ModShift integer Shift
+---@field ModAlt integer Option/Menu
+---@field ModSuper integer Windows/Super (non-macOS), Ctrl (macOS)
+---@field ModMask_ integer 4-bits
+ImGuiKey = {}

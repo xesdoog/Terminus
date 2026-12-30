@@ -243,6 +243,16 @@ function ImGui.EndDisabled() end
 function ImGui.Dummy(size) end
 
 ---@return Vector2 cursorPos
+function ImGui.GetMousePos() end
+
+---@param pos Vector2 
+function ImGui.TeleportMousePos(pos) end
+
+---@param pos Vector2 
+---@return boolean 
+function ImGui.IsMousePosValid(pos) end
+
+---@return Vector2 cursorPos
 function ImGui.GetCursorPos() end
 
 ---@return number x Current X position relative to the current window.
@@ -262,6 +272,15 @@ function ImGui.SetCursorPosY(y) end
 
 ---@return Vector2 avail Available content region.
 function ImGui.GetContentRegionAvail() end
+
+---@return Vector2 
+function ImGui.GetItemRectMin() end
+
+---@return Vector2 
+function ImGui.GetItemRectMax() end
+
+---@return Vector2 size
+function ImGui.GetItemRectSize() end
 
 ---@return number width
 function ImGui.GetWindowWidth() end
@@ -314,6 +333,12 @@ function ImGui.PopItemWidth() end
 function ImGui.SetNextItemWidth(width) end
 
 function ImGui.SetItemDefaultFocus() end
+
+---@return number 
+function ImGui.GetTextLineHeight() end
+
+---@return number 
+function ImGui.GetTextLineHeightWithSpacing() end
 
 ---@return number frameHeight
 function ImGui.GetFrameHeight() end
@@ -434,7 +459,7 @@ function ImGui.CalcTextSize(text, wrapWidth) end
 function ImGui.CalcTextSize(text, hideTextAfterDoubleHash, wrapWidth) end
 
 ---@param scale number 
-function ImGui.GetItemRectMin(scale) end
+function ImGui.SetWindowFontScale(scale) end
 
 ---@param text string 
 ---@param ... any Optional string format arguments
@@ -508,14 +533,49 @@ function ImGui.IsAnyItemActive() end
 ---@return boolean 
 function ImGui.IsAnyItemFocused() end
 
----@return Vector2 rectMin
-function ImGui.GetItemRectMin() end
+---@param key integer [ImGuiKey](lua://ImGuiKey)
+---@return boolean 
+function ImGui.IsKeyDown(key) end
 
----@return Vector2 rectMax
-function ImGui.GetItemRectMax() end
+---@param key integer [ImGuiKey](lua://ImGuiKey)
+---@return boolean 
+function ImGui.IsKeyReleased(key) end
 
----@return Vector2 size
-function ImGui.GetItemRectSize() end
+---@param key integer [ImGuiKey](lua://ImGuiKey)
+---@param repeat boolean? Defaults to true
+---@return boolean 
+function ImGui.IsKeyPressed(key, repeat) end
+
+---@param min Vector2 Rect min
+---@param max Vector2 Rect max
+---@param clip boolean? 
+---@return boolean 
+function ImGui.IsMouseHoveringRect(min, max, clip) end
+
+---@param button integer [ImGuiMouseButton](lua://ImGuiMouseButton)
+---@param repeat boolean? Defaults to true
+---@param button integer [ImGuiMouseButton](lua://ImGuiMouseButton)
+---@param flags integer [ImGuiInputFlags](lua://ImGuiInputFlags)
+---@return boolean 
+---@return boolean 
+function ImGui.IsMouseClicked(button, repeat, button, flags) end
+
+---@param button integer [ImGuiMouseButton](lua://ImGuiMouseButton)
+---@return boolean 
+function ImGui.IsMouseReleased(button) end
+
+---@param button integer [ImGuiMouseButton](lua://ImGuiMouseButton)
+---@param delay number 
+---@return boolean 
+function ImGui.IsMouseReleasedWithDelay(button, delay) end
+
+---@param button integer [ImGuiMouseButton](lua://ImGuiMouseButton)
+---@return boolean 
+function ImGui.IsMouseDoubleClicked(button) end
+
+---@param button integer [ImGuiMouseButton](lua://ImGuiMouseButton)
+---@return integer 
+function ImGui.GetMouseClickedCount(button) end
 
 ---@param text string 
 ---@param ... any Optional format args

@@ -150,10 +150,10 @@ function Script.RunAsScript(scrHash, fn) end
 | `fn` | `function` | Callback to execute once in the script's thread context. |
 
 <a id="isusingmpscripts"></a>
-## `IsUsingMPScripts`
+## `IsUsingMpScripts`
 
 ```lua
-function Script.IsUsingMPScripts() end
+function Script.IsUsingMpScripts() end
 ```
 
 Returns whether we're currently using multiplayer scripts.

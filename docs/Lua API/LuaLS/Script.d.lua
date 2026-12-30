@@ -39,7 +39,7 @@ function Script.RunAsScript(scrHash, fn) end
 
 -- Returns whether we're currently using multiplayer scripts.
 ---@return boolean 
-function Script.IsUsingMPScripts() end
+function Script.IsUsingMpScripts() end
 
 -- Creates a script patch.
 ---@param scriptName string Name of the script, ex: `"net_camp_dog"`
