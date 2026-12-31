@@ -61,7 +61,7 @@ def parse(p: Path):
 def write_markdown():
     docstring = "<!-- markdownlint-disable -->\n\n"
     docstring += (
-        "# Commands\n\nA list of all menu commands that can be invoked from Lua."
+        "# Commands\n\nA list of all menu commands that can be invoked from Lua.\n\n"
     )
     docstring += "## Usage:\n\n"
     docstring += "```Lua\n"

@@ -6,20 +6,22 @@
 
 namespace Terminus
 {
-	ConditionalItem::ConditionalItem(joaat_t bool_cmd_id, std::shared_ptr<UIItem> to_draw) :
+	ConditionalItem::ConditionalItem(joaat_t bool_cmd_id, std::shared_ptr<UIItem> to_draw, bool inverse) :
 	    m_Condition(Commands::GetCommand<BoolCommand>(bool_cmd_id)),
-	    m_Item(to_draw)
+	    m_Item(to_draw),
+	    m_Inverse(inverse)
 	{
 	}
 
 	void ConditionalItem::Draw()
 	{
 		if (!m_Condition)
-		{
 			return;
-		}
 
-		if (m_Condition->GetState())
+		bool condState = m_Condition->GetState();
+		if (condState && !m_Inverse)
+			m_Item->Draw();
+		else if (m_Inverse && !condState)
 			m_Item->Draw();
 	}
 }

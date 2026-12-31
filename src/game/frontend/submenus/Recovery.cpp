@@ -7,6 +7,7 @@
 #include "game/backend/Self.hpp"
 #include "game/features/Features.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "game/rdr/data/RewardData.hpp"
 #include "game/rdr/ScriptFunction.hpp"
 #include "game/rdr/Scripts.hpp"
 #include "util/Rewards.hpp"
@@ -19,133 +20,54 @@
 
 namespace Terminus::Features
 {
-	BoolCommand _RcoveryEnabled("recoveryenabled", "Enable Recovery Features", "Toggle the online recovery feature on/off.");
+	BoolCommand _RcoveryEnabled("recoveryenabled", "Enable Recovery Features", "Toggle the online recovery feature on/off.\n\n[WARNING]: Online recovery features may get you banned! Use at your own risk.");
 }
 
 namespace Terminus::Submenus
 {
-	static int lootTableRewardsAmount = 1;
-	static bool infiniteItems;
-	static std::unique_ptr<BytePatch> infiniteItemsPatch{nullptr};
-	static Rewards::eRewardType selectedReward{Rewards::eRewardType::HEIRLOOMS};
-	static std::string selectedHerb{"HERB_LOOT_ALASKAN_GINSENG"};
-
-	static std::map<Rewards::eRewardType, const char*> rewardsMap = {
-	    {Rewards::eRewardType::HEIRLOOMS, "Heirlooms"},
-	    {Rewards::eRewardType::COINS, "Coins"},
-	    {Rewards::eRewardType::ALCBOTTLES, "Alcohol Bottles"},
-	    {Rewards::eRewardType::ARROWHEADS, "Arrowheads"},
-	    {Rewards::eRewardType::BRACELETS, "Bracelets"},
-	    {Rewards::eRewardType::EARRINGS, "Earrings"},
-	    {Rewards::eRewardType::NECKLACES, "Necklaces"},
-	    {Rewards::eRewardType::RINGS, "Rings"},
-	    {Rewards::eRewardType::TAROTCARDS_CUPS, "Tarot Cards - Cups"},
-	    {Rewards::eRewardType::TAROTCARDS_PENTACLES, "Tarot Cards - Pentacles"},
-	    {Rewards::eRewardType::TAROTCARDS_SWORDS, "Tarot Cards - Swords"},
-	    {Rewards::eRewardType::TAROTCARDS_WANDS, "Tarot Cards - Wands"},
-	    {Rewards::eRewardType::FOSSILS, "Fossils"},
-	    {Rewards::eRewardType::EGGS, "Eggs"},
-	    {Rewards::eRewardType::TREASURE, "Treasure Reward"},
-	    {Rewards::eRewardType::CAPITALE, "Capitale"},
-	    {Rewards::eRewardType::XP, "25K XP"},
-	    {Rewards::eRewardType::MOONSHINERXP, "200 Moonshiner XP"},
-	    {Rewards::eRewardType::TRADERXP, "200 Trader XP"},
-	    {Rewards::eRewardType::COLLECTORXP, "200 Collector XP"},
-	    {Rewards::eRewardType::NATURALISTXP, "300 Naturalist XP"},
-	    {Rewards::eRewardType::BOUNTYHUNTERXP, "200 Bounty Hunter XP"},
-	    {Rewards::eRewardType::TRADERGOODS, "Max Trader Goods"},
-	};
-
-	std::map<std::string, const char*> herbsMap = {
-	    {"HERB_LOOT_ALASKAN_GINSENG", "Alaskan Ginseng"},
-	    {"HERB_LOOT_AMERICAN_GINSENG", "American Ginseng"},
-	    {"HERB_LOOT_BAY_BOLETE", "Bay Bolete"},
-	    {"HERB_LOOT_BLACK_BERRY", "Black Berry"},
-	    {"HERB_LOOT_BLACK_CURRANT", "Black Currant"},
-	    {"HERB_LOOT_BURDOCK_ROOT", "Burdock Root"},
-	    {"HERB_LOOT_CHANTERELLES", "Chanterelles"},
-	    {"HERB_LOOT_COMMON_BULRUSH", "Common Bulrush"},
-	    {"HERB_LOOT_CREEPING_THYME", "Creeping Thyme"},
-	    {"HERB_LOOT_DESERT_SAGE", "Desert Sage"},
-	    {"HERB_LOOT_ENGLISH_MACE", "English Mace"},
-	    {"HERB_LOOT_EVERGREEN_HUCKLEBERRY", "Evergreen Huckleberry"},
-	    {"HERB_LOOT_GOLDEN_CURRANT", "Golden Currant"},
-	    {"HERB_LOOT_HUMMINGBIRD_SAGE", "Hummingbird Sage"},
-	    {"HERB_LOOT_INDIAN_TOBACCO", "Indian Tobacco"},
-	    {"HERB_LOOT_MILKWEED", "Milkweed"},
-	    {"HERB_LOOT_OLEANDER_SAGE", "Oleander Sage"},
-	    {"HERB_LOOT_OREGANO", "Oregano"},
-	    {"HERB_LOOT_PARASOL_MUSHROOM", "Parasol Mushroom"},
-	    {"HERB_LOOT_PRAIRIE_POPPY", "Prairie Poppy"},
-	    {"HERB_LOOT_RAMS_HEAD", "Rams Head"},
-	    {"HERB_LOOT_RED_RASPBERRY", "Red Raspberry"},
-	    {"HERB_LOOT_RED_SAGE", "Red Sage"},
-	    {"HERB_LOOT_VANILLA_FLOWER", "Vanilla Flower"},
-	    {"HERB_LOOT_VIOLET_SNOWDROP", "Violet Snowdrop"},
-	    {"HERB_LOOT_WILD_CARROTS", "Wild Carrots"},
-	    {"HERB_LOOT_WILD_FEVERFEW", "Wild Feverfew"},
-	    {"HERB_LOOT_WILD_MINT", "Wild Mint"},
-	    {"HERB_LOOT_WINTERGREEN_BERRY", "Wintergreen Berry"},
-	    {"HERB_LOOT_YARROW", "Yarrow"},
-	    {"HERB_LOOT_AGARITA", "Agarita"},
-	    {"HERB_LOOT_BITTERWEED", "Bitterweed"},
-	    {"HERB_LOOT_BLUE_BONNET", "Blue Bonnet"},
-	    {"HERB_LOOT_BLOOD_FLOWER", "Blood Flower"},
-	    {"HERB_LOOT_CARDINAL_FLOWER", "Cardinal Flower"},
-	    {"HERB_LOOT_CHOCOLATE_DAISY", "Chocolate Daisy"},
-	    {"HERB_LOOT_CREEK_PLUM", "Creek Plum"},
-	    {"HERB_LOOT_RHUBARB", "Rhubarb"},
-	    {"HERB_LOOT_WISTERIA", "Wisteria"},
-	    {"HERB_LOOT_HARRIETUM", "Harrietum"},
-	};
-
 	Recovery::Recovery() :
 	    Submenu::Submenu("Recovery", ICON_LC_HAND_COINS)
 	{
-		auto onlineMode = std::make_shared<Category>("Online", ICON_LC_GLOBE);
-		auto storyMode  = std::make_shared<Category>("Story Mode", ICON_LC_SCROLL_TEXT /*weird icon but whatever*/);
 
-		static auto& recoveryCommand = Terminus::Features::_RcoveryEnabled;
-		onlineMode->AddItem(std::make_shared<BoolCommandItem>("recoveryenabled"_J));
-		onlineMode->AddItem(std::make_shared<ImGuiItem>([=] {
-			if (!recoveryCommand.GetState())
-			{
-				ImGui::Spacing();
-				ImGui::TextWrapped("The online recovery feature is risky and you might get banned for using it. Enable it at your own risk.");
-				return;
-			}
-			
+		static int herbsAmount{1};
+		static bool infiniteItems{false};
+		static std::unique_ptr<BytePatch> infiniteItemsPatch{nullptr};
+		static Data::RewardMeta selectedReward = Data::g_Rewards.front();
+		static std::string selectedHerb{"HERB_LOOT_ALASKAN_GINSENG"};
+
+		auto loopGroup = std::make_shared<Group>("Money & Gold Loop", ICON_LC_BADGE_DOLLAR_SIGN);
+		loopGroup->AddItem(std::make_shared<IntCommandItem>("moneyloopmpinterval"_J));
+		loopGroup->AddItem(std::make_shared<ConditionalItem>("moneyloopmp"_J, std::make_shared<IntCommandItem>("moneyloopmpcount"_J), true));
+		loopGroup->AddItem(std::make_shared<BoolCommandItem>("moneyloopmp"_J));
+
+		auto inventoryGroup = std::make_shared<Group>("Inventory", ICON_LC_BACKPACK);
+		inventoryGroup->AddItem(std::make_shared<ImGuiItem>([=] {
 			ImGui::SeparatorText("Rewards");
-			if (ImGui::BeginCombo("##Rewards", rewardsMap[selectedReward]))
+			if (ImGui::BeginCombo("##Rewards", selectedReward.m_Name))
 			{
-				for (auto& [type, name] : rewardsMap)
-				{
-					if (ImGui::Selectable(name, type == selectedReward))
-						selectedReward = type;
-				}
+				for (const auto& reward : Data::g_Rewards)
+					if (ImGui::Selectable(reward.m_Name, reward == selectedReward))
+						selectedReward = reward;
+
 				ImGui::EndCombo();
 			}
 
 			if (ImGui::Button("Claim##rewards"))
-			{
 				FiberPool::Push([] {
-					Rewards::GiveRequestedRewards({selectedReward});
+					Rewards::GiveRequestedRewards({selectedReward.m_Type});
 				});
-			}
 
 			ImGui::SeparatorText("Herbs");
 
-			if (ImGui::BeginCombo("##Herbs", herbsMap[selectedHerb]))
+			if (ImGui::BeginCombo("##Herbs", Data::g_HerbRewards.at(selectedHerb)))
 			{
-				for (auto& [herb, name] : herbsMap)
-				{
+				for (auto& [herb, name] : Data::g_HerbRewards)
 					if (ImGui::Selectable(name, herb == selectedHerb))
 						selectedHerb = herb;
-				}
 				ImGui::EndCombo();
 			}
 
-			ImGui::SliderInt("Amount", &lootTableRewardsAmount, 1, 10);
+			ImGui::SliderInt("Amount", &herbsAmount, 1, 10);
 
 			if (ImGui::Button("Claim##herbs"))
 			{
@@ -156,7 +78,7 @@ namespace Terminus::Submenus
 						return;
 					}
 
-					for (int i = 0; i < lootTableRewardsAmount; i++)
+					for (int i = 0; i < herbsAmount; i++)
 						ScriptFunctions::GiveLootTableAward.StaticCall(Joaat(selectedHerb), 0);
 				});
 			}
@@ -171,28 +93,25 @@ namespace Terminus::Submenus
 					return;
 				}
 
-				if (infiniteItems)
-				{
-					if (infiniteItemsPatch)
-						infiniteItemsPatch->Apply();
-					else
-					{
-						// shoudl've stored it as a BytePatch in Pointers instead of this whole bs
-						infiniteItemsPatch = std::make_unique<BytePatch>(Pointers.InfiniteItems, std::to_array<uint8_t>({0x90, 0x90, 0x90}));
-						infiniteItemsPatch->Apply();
-					}
-				}
-				else if (infiniteItemsPatch)
-					infiniteItemsPatch->Restore();
+				infiniteItems ? Pointers.InfiniteItems->Apply() : Pointers.InfiniteItems->Restore();
 			}
 			ImGui::Tooltip("Items in your inventory become infinite, including treasure maps and trader goods.\n\n[Note]: This toggle will not be saved because it can break missions.");
 		}));
 
-		storyMode->AddItem(std::make_shared<CommandItem>("givestorycash"_J));
-		storyMode->AddItem(std::make_shared<CommandItem>("giveallweapons"_J));
-		storyMode->AddItem(std::make_shared<CommandItem>("giveallitems"_J));
-		storyMode->AddItem(std::make_shared<CommandItem>("maxsphonor"_J));
-		storyMode->AddItem(std::make_shared<CommandItem>("minsphonor"_J));
+		auto onlineMode = std::make_shared<Category>("Online", ICON_LC_GLOBE);
+		onlineMode->AddItem(std::make_shared<BoolCommandItem>("recoveryenabled"_J));
+		onlineMode->AddItem(std::make_shared<ConditionalItem>("recoveryenabled"_J, loopGroup));
+		onlineMode->AddItem(std::make_shared<ConditionalItem>("recoveryenabled"_J, inventoryGroup));
+
+		auto storyGroup = std::make_shared<Group>("", ICON_LC_TENT_TREE, 2); // we need a group to have same-size buttons
+		storyGroup->AddItem(std::make_shared<CommandItem>("giveallweapons"_J));
+		storyGroup->AddItem(std::make_shared<CommandItem>("giveallitems"_J));
+		storyGroup->AddItem(std::make_shared<CommandItem>("maxsphonor"_J));
+		storyGroup->AddItem(std::make_shared<CommandItem>("minsphonor"_J));
+		storyGroup->AddItem(std::make_shared<IntCommandItem>("storycashamt"_J));
+		storyGroup->AddItem(std::make_shared<CommandItem>("givestorycash"_J));
+		auto storyMode = std::make_shared<Category>("Story Mode", ICON_LC_SCROLL_TEXT /*weird icon but whatever*/);
+		storyMode->AddItem(storyGroup);
 
 		AddCategory(std::move(onlineMode));
 		AddCategory(std::move(storyMode));

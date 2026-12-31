@@ -3,6 +3,7 @@
 #include "util/Joaat.hpp"
 #include "game/frontend/GUI.hpp"
 #include "game/frontend/fonts/IconDefs.hpp"
+#include "core/frontend/widgets/misc.hpp"
 
 namespace Terminus
 {
@@ -129,10 +130,11 @@ namespace Terminus
 	class ConditionalItem : public UIItem
 	{
 	public:
-		explicit ConditionalItem(joaat_t bool_cmd_id, std::shared_ptr<UIItem> to_draw);
+		explicit ConditionalItem(joaat_t bool_cmd_id, std::shared_ptr<UIItem> to_draw, bool inverse = false);
 		void Draw() override;
 
 	private:
+		bool m_Inverse;
 		BoolCommand* m_Condition;
 		std::shared_ptr<UIItem> m_Item;
 	};

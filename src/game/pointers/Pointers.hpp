@@ -2,6 +2,7 @@
 #include "game/rdr/GraphicsOptions.hpp"
 #include "game/rdr/RenderingInfo.hpp"
 #include "game/rdr/Inventory.hpp"
+#include "core/memory/BytePatch.hpp"
 
 #include <d3d12.h>
 #include <dxgi1_4.h>
@@ -244,7 +245,7 @@ namespace Terminus
 
 		//Patches
 		bool* ExplosionBypass;
-		void* InfiniteItems;
+		std::unique_ptr<BytePatch> InfiniteItems;
 	};
 
 	struct Pointers : PointerData

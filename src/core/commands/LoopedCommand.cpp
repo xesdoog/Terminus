@@ -3,8 +3,8 @@
 
 namespace Terminus
 {
-	LoopedCommand::LoopedCommand(std::string name, std::string label, std::string description) : 
-		BoolCommand(name, label, description)
+	LoopedCommand::LoopedCommand(std::string name, std::string label, std::string description, bool nosave) : 
+		BoolCommand(name, label, description, false, nosave)
 	{
 		Commands::AddLoopedCommand(this);
 	}

@@ -21,22 +21,15 @@ namespace Terminus
 		}
 
 		if (ImGui::Button(m_Name.data(), m_Size))
-		{
-			FiberPool::Push([this] {
-				m_Command->Call();
-			});
-		}
+			FiberPool::Push([this] { m_Command->Call(); });
+		ImGui::Tooltip(m_Command->GetDescription().c_str());
 
 		// TODO: refactor this
 
 		auto windowLabel = std::format("{} Hotkey", m_Command->GetLabel());
 
-		if (ImGui::IsItemHovered())
-		{
-			ImGui::SetTooltip(m_Command->GetDescription().data());
-			if (GetAsyncKeyState(VK_SHIFT) & 0x8000)
-				ImGui::OpenPopup(std::format("{} Hotkey", m_Command->GetLabel()).data());
-		}
+		if (ImGui::IsItemHovered() && (GetAsyncKeyState(VK_SHIFT) & 0x8000))
+			ImGui::OpenPopup(std::format("{} Hotkey", m_Command->GetLabel()).data());
 
 		ImGui::SetNextWindowSize(ImVec2(500, 120));
 		if (ImGui::BeginPopupModal(windowLabel.data(), nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar))

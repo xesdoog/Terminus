@@ -28,11 +28,8 @@ namespace Terminus
 					m_Command->Call(Players::GetSelected());
 			});
 		}
-
-		if (ImGui::IsItemHovered())
-		{
-			ImGui::SetTooltip(m_Command->GetDescription().data());
-		}
+		if (const auto& desc = m_Command->GetDescription(); !desc.empty())
+			ImGui::Tooltip(desc.c_str());
 	}
 
 	void PlayerCommandItem::SetWidth(float width)

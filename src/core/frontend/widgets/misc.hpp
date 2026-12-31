@@ -2,7 +2,7 @@
 
 namespace ImGui
 {
-	void SameLineIfAvail(float itemwidth, float region);
+	void SameLineIfAvail(float itemwidth, float region = 0.f);
 	void Tooltip(const char* text, ImFont* font = nullptr, bool delayed = false, float textWrapWidth = -1);
 	void TooltipIcon(const char* icon, const char* text, ImFont* font = nullptr);
 	void HelpMarker(const char* text, ImFont* font = nullptr);

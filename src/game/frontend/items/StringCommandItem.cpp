@@ -26,8 +26,8 @@ namespace Terminus
 
 		ImGui::SetNextItemWidth(300.0f);
 		if (ImGui::InputText(m_LabelOverride.value_or(m_Command->GetLabel()).c_str(), buffer, sizeof(buffer)))
-		{
 			m_Command->SetStringValue(buffer);
-		}
+		if (const auto& desc = m_Command->GetDescription(); !desc.empty())
+			ImGui::Tooltip(desc.c_str());
 	}
 }

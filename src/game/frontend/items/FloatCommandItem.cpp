@@ -16,27 +16,29 @@ namespace Terminus
 	{
 		if (!m_Command)
 		{
-			ImGui::Text("Unknown!");
+			ImGui::Text("Unknown float command!");
 			return;
 		}
 
-		auto value  = m_Command->GetState();
+		auto value = m_Command->GetState();
 		auto label = m_LabelOverride.has_value() ? m_LabelOverride.value().c_str() : m_Command->GetLabel().c_str();
+		const auto& desc = m_Command->GetDescription();
+
 		if (!m_Command->GetMinimum().has_value() || !m_Command->GetMaximum().has_value())
 		{
 			ImGui::SetNextItemWidth(150);
 			if (ImGui::InputFloat(label, &value))
-			{
 				m_Command->SetState(value);
-			}
+			if (!desc.empty())
+				ImGui::Tooltip(desc.c_str());
 		}
 		else
 		{
 			ImGui::SetNextItemWidth(150);
 			if (ImGui::SliderFloat(label, &value, m_Command->GetMinimum().value(), m_Command->GetMaximum().value()))
-			{
 				m_Command->SetState(value);
-			}
+			if (!desc.empty())
+				ImGui::Tooltip(desc.c_str());
 		}
 	}
 }

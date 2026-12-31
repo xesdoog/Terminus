@@ -17,47 +17,56 @@ namespace Terminus
 	Group::Group(const std::string& name, const std::string& icon, int items_per_row) :
 	    m_ItemsPerRow(items_per_row)
 	{
-		m_Name = icon + " " + name;
+		if (name.empty())
+			m_Name = "";
+		else
+			m_Name = icon + " " + name;
 	}
 
 	void Group::Draw()
 	{
-		if (!m_Name.empty())
+		if (ImGui::BeginChild((m_Name + "##groupScroll").c_str(), ImVec2(), ImGuiChildFlags_Borders | ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeY))
 		{
-			ImGui::TextCentered(m_Name.c_str(), Fonts::g_ChildTitleFont);
-			ImGui::Separator();
-			ImGui::Spacing();
-		}
-
-		if (!m_MaxSeenWidth)
-		{
-			for (const auto& item : m_Items)
+			if (!m_Name.empty())
 			{
-				if (!item->WantsSameWidth())
-					continue;
-
-				if (auto width = item->GetRealWidth(); width > m_MaxSeenWidth)
-					m_MaxSeenWidth = std::clamp(0.f, width, 180.f);
+				ImGui::TextCentered(m_Name.c_str(), Fonts::g_ChildTitleFont);
+				ImGui::Separator();
+				ImGui::Spacing();
 			}
-		}
 
-		int item_count = 0;
-		ImGui::BeginGroup();
-		for (auto& item : m_Items)
-		{
-			if (item->WantsSameWidth() && m_MaxSeenWidth)
-				item->SetWidth(m_MaxSeenWidth);
-
-			item->Draw();
-			item_count++;
-
-			if (m_ItemsPerRow != -1 && item_count % m_ItemsPerRow == 0)
+			if (!m_MaxSeenWidth)
 			{
-				ImGui::EndGroup();
-				ImGui::SameLine();
-				ImGui::BeginGroup();
+				for (const auto& item : m_Items)
+				{
+					if (!item->WantsSameWidth())
+						continue;
+
+					if (auto width = item->GetRealWidth(); width > m_MaxSeenWidth)
+						m_MaxSeenWidth = std::clamp(0.f, width, 180.f);
+				}
 			}
+
+			const float groupSize = m_MaxSeenWidth + ImGui::GetStyle().ItemSpacing.x;
+			int item_count        = 0;
+
+			ImGui::BeginGroup();
+			for (auto& item : m_Items)
+			{
+				if (item->WantsSameWidth() && m_MaxSeenWidth)
+					item->SetWidth(m_MaxSeenWidth);
+
+				item->Draw();
+				item_count++;
+
+				if (m_ItemsPerRow != -1 && item_count % m_ItemsPerRow == 0)
+				{
+					ImGui::EndGroup();
+					ImGui::SameLineIfAvail(groupSize);
+					ImGui::BeginGroup();
+				}
+			}
+			ImGui::EndGroup();
+			ImGui::EndChild();
 		}
-		ImGui::EndGroup();
 	}
 }

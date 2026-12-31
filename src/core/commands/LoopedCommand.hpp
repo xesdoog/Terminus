@@ -10,7 +10,7 @@ namespace Terminus
 		virtual void OnTick() = 0;
 
 	public:
-		LoopedCommand(std::string name, std::string label, std::string description);
+		LoopedCommand(std::string name, std::string label, std::string description, bool nosave = false);
 		void Tick();
 	};
 }

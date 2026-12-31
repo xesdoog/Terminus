@@ -13,15 +13,10 @@ namespace Terminus
 
 	void Button::Draw()
 	{
-		if (ImGui::Button(m_Name.data(), m_Size))
-		{
-			if (m_OnClick != nullptr)
-			{
-				FiberPool::Push([&] {
-					m_OnClick();
-				});
-			}
-		}
+		if (ImGui::Button(m_Name.data(), m_Size) && m_OnClick != nullptr)
+			FiberPool::Push([&] { m_OnClick(); });
+		if (!m_Information.empty())
+			ImGui::Tooltip(m_Information.data());
 	}
 
 	void Button::SetWidth(float width)

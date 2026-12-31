@@ -14,10 +14,13 @@ namespace Terminus
 
 		bool m_State = false;
 	public:
-		BoolCommand(std::string name, std::string label, std::string description, bool def_value = false);
+		BoolCommand(std::string name, std::string label, std::string description, bool def_value = false, bool no_save = false);
 		bool GetState();
 		void SetState(bool state);
 		void Initialize();
 		void Shutdown();
+
+	private:
+		bool m_NoSave;
 	};
 }

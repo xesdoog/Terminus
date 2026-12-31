@@ -23,17 +23,14 @@ namespace Terminus
 		bool enabled = m_Command->GetState();
 		if (ImGui::Toggle(m_LabelOverride.has_value() ? m_LabelOverride.value().data() : m_Command->GetLabel().data(), &enabled))
 			m_Command->SetState(enabled);
+		ImGui::Tooltip(m_Command->GetDescription().c_str());
 
 		// TODO: refactor this
 
 		auto windowLabel = std::format("{} Hotkey", m_Command->GetLabel());
 
-		if (ImGui::IsItemHovered())
-		{
-			ImGui::SetTooltip(m_Command->GetDescription().data());
-			if (GetAsyncKeyState(VK_OEM_3) & 0x8000)
-				ImGui::OpenPopup(std::format("{} Hotkey", m_Command->GetLabel()).data());
-		}
+		if (ImGui::IsItemHovered() && (GetAsyncKeyState(VK_OEM_3) & 0x8000))
+			ImGui::OpenPopup(std::format("{} Hotkey", m_Command->GetLabel()).data());
 
 		ImGui::SetNextWindowSize(ImVec2(500, 120));
 		if (ImGui::BeginPopupModal(windowLabel.data(), nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar))

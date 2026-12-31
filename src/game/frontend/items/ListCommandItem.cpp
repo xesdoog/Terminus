@@ -20,9 +20,9 @@ namespace Terminus
 			return;
 		}
 
-		int current_val = m_Command->GetState();
-		auto& list      = m_Command->GetList();
-		const char* largest_string = "";
+		int current_val                = m_Command->GetState();
+		auto& list                     = m_Command->GetList();
+		const char* largest_string     = "";
 		std::size_t largest_string_len = 0;
 
 		if (!m_SelectedItem.has_value() || !m_ItemWidth.has_value())
@@ -46,7 +46,7 @@ namespace Terminus
 				m_SelectedItem = "";
 
 			auto size = ImGui::CalcTextSize(largest_string);
-			m_ItemWidth = static_cast<int>(size.x + 25.f + ImGui::GetFrameHeight() /*size shoulf account for the combo's arrow button as well*/);
+			m_ItemWidth = static_cast<int>(size.x + 20.f + ImGui::GetFrameHeight() /*size shoulf account for the combo's arrow button as well*/);
 		}
 
 		ImGui::SetNextItemWidth(m_ItemWidth.value());
@@ -70,5 +70,7 @@ namespace Terminus
 			}
 			ImGui::EndCombo();
 		}
+		if (const auto& desc = m_Command->GetDescription(); !desc.empty())
+			ImGui::Tooltip(desc.c_str());
 	}
 }

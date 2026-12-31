@@ -11,14 +11,7 @@ namespace Terminus
 				continue;
 
 			ImGui::PushID(&item);
-			if (typeid(*item) != typeid(Terminus::Group))
-				item->Draw();
-			else
-			{
-				ImGui::BeginChild("##groupScroll", ImVec2(), ImGuiChildFlags_Borders | ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeY);
-				item->Draw();
-				ImGui::EndChild();
-			}
+			item->Draw();
 			ImGui::PopID();
 		}
 	}

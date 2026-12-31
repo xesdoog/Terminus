@@ -22,21 +22,18 @@ namespace Terminus
 
 		auto color = m_Command->GetState();
 		auto label = m_LabelOverride.has_value() ? m_LabelOverride.value().c_str() : m_Command->GetLabel().c_str();
-
-		ImGui::SameLine();
+		const auto& desc = m_Command->GetDescription();
 
 		ImGui::SetNextItemWidth(150);
 		if (ImGui::ColorButton(label, color))
-		{
 			ImGui::OpenPopup(label);
-		}
+		if (!desc.empty())
+			ImGui::Tooltip(desc.c_str());
 
 		if (ImGui::BeginPopup(label))
 		{
 			if (ImGui::ColorPicker4("##picker", (float*)&color))
-			{
 				m_Command->SetState(color);
-			}
 			ImGui::EndPopup();
 		}
 	}

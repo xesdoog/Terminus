@@ -4,9 +4,10 @@
 
 namespace Terminus
 {
-	BoolCommand::BoolCommand(std::string name, std::string label, std::string description, bool def_value) :
+	BoolCommand::BoolCommand(std::string name, std::string label, std::string description, bool def_value, bool no_save) :
 	    Command(name, label, description, 0),
-	    m_State(def_value)
+	    m_State(def_value),
+	    m_NoSave(no_save)
 	{
 		Commands::AddBoolCommand(this);
 	}
@@ -18,12 +19,14 @@ namespace Terminus
 
 	void BoolCommand::SaveState(nlohmann::json& value)
 	{
-		value = m_State;
+		if (!m_NoSave)
+			value = m_State;
 	}
 
 	void BoolCommand::LoadState(nlohmann::json& value)
 	{
-		m_State = value;
+		if (!m_NoSave)
+			m_State = value;
 	}
 
 	bool BoolCommand::GetState()
