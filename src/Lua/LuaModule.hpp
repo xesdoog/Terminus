@@ -46,6 +46,7 @@ namespace Terminus::LuaJIT
 		void Tick();
 		void PostTick();
 		void OnFileEdit();
+		void OnResourceStopped();
 		void RegisterTask(sol::protected_function func, sol::this_state s);
 		void SandboxAPI(const fs::path& pluginsPath);
 		void DrawGuiCallback(const sol::protected_function& callback);

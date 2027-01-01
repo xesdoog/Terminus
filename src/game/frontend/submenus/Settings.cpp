@@ -58,7 +58,6 @@ namespace Terminus::Submenus
 	{
 		auto hotkeys           = std::make_shared<Category>("Hotkeys", ICON_LC_KEYBOARD);
 		auto gui               = std::make_shared<Category>("GUI", ICON_LC_MONITOR_COG);
-		auto protections       = std::make_shared<Category>("Protection", ICON_LC_SHIELD);
 		auto luaScripts        = std::make_shared<Category>("Lua Scripts", ICON_LC_FILE_CODE);
 
 		auto mainGroup         = std::make_shared<Group>("Main", ICON_LC_LAYOUT_GRID);
@@ -66,9 +65,6 @@ namespace Terminus::Submenus
 		auto pedEsp            = std::make_shared<Group>("Ped ESP", ICON_LC_RADAR, 10);
 		auto overlay           = std::make_shared<Group>("Overlay");
 		auto context           = std::make_shared<Group>("Context Menu");
-		auto syncGroup         = std::make_shared<Group>("Sync");
-		auto networkEventGroup = std::make_shared<Group>("Network Events");
-		auto scriptEventGroup  = std::make_shared<Group>("Script Events");
 
 		mainGroup->AddItem(std::make_shared<BoolCommandItem>("moveablewindow"_J));
 		mainGroup->AddItem(std::make_shared<BoolCommandItem>("resizeablewindow"_J));
@@ -118,40 +114,14 @@ namespace Terminus::Submenus
 		context->AddItem(std::make_shared<ConditionalItem>("ctxmenu"_J, std::make_shared<BoolCommandItem>("ctxmenuvehicles"_J, "Vehicles")));
 		context->AddItem(std::make_shared<ConditionalItem>("ctxmenu"_J, std::make_shared<BoolCommandItem>("ctxmenuobjects"_J, "Objects")));
 
-		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockspectate"_J));
-		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockspectatesession"_J));
-		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockattach"_J));
-		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockvehflood"_J));
-
-		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockexplosions"_J));
-		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockptfx"_J));
-		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockclearpedtasks"_J));
-		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockscriptcommand"_J));
-		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("userelaycxns"_J));
-
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockhonormanipulation"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockdefensive"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockoffensive"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockpresscharges"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockstartparlay"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockendparlay"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blocktickerspam"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockstableevents"_J));
-		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockkickfrommissionlobby"_J));
-
 		gui->AddItem(mainGroup);
 		gui->AddItem(playerEsp);
 		gui->AddItem(pedEsp);
 		gui->AddItem(overlay);
 		gui->AddItem(context);
 
-		protections->AddItem(syncGroup);
-		protections->AddItem(networkEventGroup);
-		protections->AddItem(scriptEventGroup);
-
 		AddCategory(std::move(hotkeys));
 		AddCategory(std::move(gui));
-		AddCategory(std::move(protections));
 		AddCategory(std::move(luaScripts));
 	}
 }

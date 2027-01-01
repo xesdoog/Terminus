@@ -21,5 +21,5 @@ namespace Terminus::Features
 		}
 	};
 
-	static SuperRun _Superrun{"superrun", "Super Run", "Run faster than normal"};
+	static SuperRun _SuperRun{"superrun", "Super Run", "Run faster than normal"};
 }

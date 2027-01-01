@@ -11,6 +11,7 @@ namespace Terminus
 		PlayerLeave,
 		ScriptedGameEventReceived,
 		ChatMessageReceived,
+		ResourceStopped,
 		MenuUnloaded
 	};
 }

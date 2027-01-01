@@ -91,20 +91,26 @@ namespace Terminus::Submenus
 	{
 		// TODO: this needs a rework
 		auto session              = std::make_shared<Category>("Session", ICON_LC_SERVER_COG);
+		auto protections          = std::make_shared<Category>("Protection", ICON_LC_SHIELD);
 		auto spoofing             = std::make_shared<Category>("Spoofing", ICON_LC_HAT_GLASSES);
 		auto database             = std::make_shared<Category>("Player Database", ICON_LC_DATABASE);
+
+		auto syncGroup            = std::make_shared<Group>("Sync", ICON_LC_CLOUD_SYNC);
+		auto networkEventGroup    = std::make_shared<Group>("Network Events", ICON_LC_CALENDAR_RSS);
+		auto scriptEventGroup     = std::make_shared<Group>("Script Events", ICON_LC_CALENDAR_SYNC);
 		auto sessionSwitcherGroup = std::make_shared<Group>("Session Switcher", ICON_LC_ARROW_LEFT_RIGHT);
 		auto teleportGroup        = std::make_shared<Group>("Teleport", ICON_LC_PERSON_ELLIPSE);
 		auto toxicGroup           = std::make_shared<Group>("Toxic", ICON_LC_FLASK_CONICAL_OFF);
 		auto miscGroup            = std::make_shared<Group>("Misc", ICON_LC_ELLIPSIS);
-		auto infoSpoofingGroup    = std::make_shared<Group>("Info Spoofing");
-		auto blipSpoofingGroup    = std::make_shared<Group>("Blip Spoofing");
-		auto sessionSpoofingGroup = std::make_shared<Group>("Session Spoofing");
+		auto infoSpoofingGroup    = std::make_shared<Group>("Info Spoofing", ICON_LC_ID_CARD);
+		auto blipSpoofingGroup    = std::make_shared<Group>("Blip Spoofing", ICON_LC_MAP_PIN_PEN);
+		auto sessionSpoofingGroup = std::make_shared<Group>("Session Spoofing", ICON_LC_WIFI_PEN);
 
 		sessionSwitcherGroup->AddItem(std::make_shared<Vector3CommandItem>("newsessionpos"_J));
 		sessionSwitcherGroup->AddItem(std::make_shared<BoolCommandItem>("newsessionposse"_J));
 		sessionSwitcherGroup->AddItem(std::make_shared<BoolCommandItem>("newsessionprivate"_J));
 		sessionSwitcherGroup->AddItem(std::make_shared<CommandItem>("newsession"_J));
+		sessionSwitcherGroup->AddItem(std::make_shared<CommandItem>("leavesession"_J));
 
 		teleportGroup->AddItem(std::make_shared<CommandItem>("bringall"_J, "Bring All"));
 		teleportGroup->AddItem(std::make_shared<CommandItem>("tpalltowaypoint"_J));
@@ -131,6 +137,31 @@ namespace Terminus::Submenus
 		session->AddItem(teleportGroup);
 		session->AddItem(toxicGroup);
 		session->AddItem(miscGroup);
+
+		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockspectate"_J));
+		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockspectatesession"_J));
+		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockattach"_J));
+		syncGroup->AddItem(std::make_shared<BoolCommandItem>("blockvehflood"_J));
+
+		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockexplosions"_J));
+		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockptfx"_J));
+		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockclearpedtasks"_J));
+		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockscriptcommand"_J));
+		networkEventGroup->AddItem(std::make_shared<BoolCommandItem>("userelaycxns"_J));
+
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockhonormanipulation"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockdefensive"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockoffensive"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockpresscharges"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockstartparlay"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockendparlay"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blocktickerspam"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockstableevents"_J));
+		scriptEventGroup->AddItem(std::make_shared<BoolCommandItem>("blockkickfrommissionlobby"_J));
+
+		protections->AddItem(syncGroup);
+		protections->AddItem(networkEventGroup);
+		protections->AddItem(scriptEventGroup);
 
 		spoofing->AddItem(std::make_shared<BoolCommandItem>("hidegod"_J));
 		spoofing->AddItem(std::make_shared<BoolCommandItem>("hidespectate"_J));
@@ -228,6 +259,7 @@ namespace Terminus::Submenus
 				}
 			}
 		}));
+
 		static std::string nameBuf, colorBuf = "";
 		static const char* iconBuf = "";
 		infoSpoofingGroup->AddItem(std::make_shared<ImGuiItem>([=] {
@@ -306,6 +338,7 @@ namespace Terminus::Submenus
 		spoofing->AddItem(sessionSpoofingGroup);
 
 		AddCategory(std::move(session));
+		AddCategory(std::move(protections));
 		AddCategory(std::move(spoofing));
 		AddCategory(std::move(BuildVoiceMenu()));
 		AddCategory(std::move(database));

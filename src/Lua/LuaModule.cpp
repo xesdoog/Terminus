@@ -102,6 +102,8 @@ namespace Terminus::LuaJIT
 	LuaModule::~LuaModule()
 	{
 		std::unique_lock lock(m_TaskMutex);
+		OnResourceStopped();
+
 		m_Tasks.clear();
 		m_MenuEventCallbacks.clear();
 		m_IndependentGuiCallbacks.clear();
@@ -183,6 +185,7 @@ namespace Terminus::LuaJIT
 	{
 		m_LoadState = SUSPENDED;
 		m_LastError = errorMsg.value_or("");
+		OnResourceStopped();
 	}
 
 	void LuaModule::Disable()
@@ -370,6 +373,13 @@ namespace Terminus::LuaJIT
 
 			m_LastAutoReload = now;
 		}
+	}
+
+	void LuaModule::OnResourceStopped()
+	{
+		if (auto vec = m_MenuEventCallbacks.find(eMenuEvent::ResourceStopped); vec != m_MenuEventCallbacks.end())
+			for (auto& cb : vec->second)
+				cb();
 	}
 
 	const bool LuaModule::IsRunningTasks() const noexcept

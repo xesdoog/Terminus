@@ -17,13 +17,14 @@ namespace Terminus::LuaJIT
 
 
 			/*@terminus.enum eMenuEvent
-			* field ScriptsReloaded<0> Event that triggers when all Lua scripts are reloaded.
+			* field ScriptsReloaded<0> Event that triggers when __all__ Lua modules are reloaded.
 			* field HwndProc<1> Event that triggers when a window procedure is called. Refer to [WNDPROC Win32 Apps](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc) for more information.
 			* field PlayerJoin<2> Event that triggers when a player joins the session.
 			* field PlayerLeave<3> Event that triggers when a player leaves the session.
 			* field ScriptedGameEventReceived<4> Event that triggers when we receive a scripted game event over the network.
 			* field ChatMessageReceived<5> Event that triggers when we receive a chat message over the network.
-			* field MenuUnloaded<6> Event that triggers when the menu is unloaded.
+			* field ResourceStopped<6> Event that triggers when this Lua module's destructor is called _(unloaded, reloaded, suspended, etc.)_.
+			* field MenuUnloaded<7> Event that triggers when the menu is unloaded.
 			@*/
 			L.new_enum("eMenuEvent",
 				"ScriptsReloaded", eMenuEvent::ScriptsReloaded,
@@ -32,6 +33,7 @@ namespace Terminus::LuaJIT
 				"PlayerLeave", eMenuEvent::PlayerLeave,
 				"ScriptedGameEventReceived", eMenuEvent::ScriptedGameEventReceived,
 				"ChatMessageReceived", eMenuEvent::ChatMessageReceived,
+				"ResourceStopped", eMenuEvent::ResourceStopped,
 				"MenuUnloaded", eMenuEvent::MenuUnloaded
 			);
 

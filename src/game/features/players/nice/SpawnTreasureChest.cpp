@@ -13,6 +13,16 @@ namespace Terminus::Features
 
 		virtual void OnCall(Player player) override
 		{
+			if (!NETWORK::NETWORK_IS_GAME_IN_PROGRESS())
+				return;
+
+			auto ped = player.GetPed();
+			if (!ped)
+			{
+				Notifications::Show("Treasure Spawner", "Invalid player ped!", NotificationType::Error);
+				return;
+			}
+
 			auto forward     = ENTITY::GET_ENTITY_FORWARD_VECTOR(player.GetPed().GetHandle());
 			auto pos         = player.GetPed().GetPosition();
 			float distance   = 1.75f;

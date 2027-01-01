@@ -16,38 +16,43 @@
 namespace Terminus
 {
 	static std::vector<Hash> controlsToDisable{
-	    (Hash)NativeInputs::INPUT_LOOK_LR,
-	    (Hash)NativeInputs::INPUT_LOOK_UD,
-	    (Hash)NativeInputs::INPUT_AIM,
-	    (Hash)NativeInputs::INPUT_MELEE_ATTACK,
-	    (Hash)NativeInputs::INPUT_VEH_DRIVE_LOOK,
-	    (Hash)NativeInputs::INPUT_VEH_AIM,
-	    (Hash)NativeInputs::INPUT_VEH_ATTACK,
-	    (Hash)NativeInputs::INPUT_VEH_ATTACK2,
-	    (Hash)NativeInputs::INPUT_VEH_PASSENGER_AIM,
-	    (Hash)NativeInputs::INPUT_VEH_PASSENGER_ATTACK,
-	    (Hash)NativeInputs::INPUT_HORSE_AIM,
-	    (Hash)NativeInputs::INPUT_HORSE_ATTACK,
-	    (Hash)NativeInputs::INPUT_HORSE_ATTACK2,
-	    (Hash)NativeInputs::INPUT_HORSE_GUN_LR,
-	    (Hash)NativeInputs::INPUT_HORSE_GUN_UD,
-	    (Hash)NativeInputs::INPUT_VEH_DRIVE_LOOK2,
-	    (Hash)NativeInputs::INPUT_ATTACK,
-	    (Hash)NativeInputs::INPUT_ATTACK2,
-	    (Hash)NativeInputs::INPUT_NEXT_WEAPON,
-	    (Hash)NativeInputs::INPUT_PREV_WEAPON,
-	    (Hash)NativeInputs::INPUT_VEH_CAR_AIM,
-	    (Hash)NativeInputs::INPUT_VEH_CAR_ATTACK,
-	    (Hash)NativeInputs::INPUT_VEH_CAR_ATTACK2,
-	    (Hash)NativeInputs::INPUT_VEH_CAR_ATTACK2,
-	    (Hash)NativeInputs::INPUT_VEH_BOAT_AIM,
-	    (Hash)NativeInputs::INPUT_VEH_BOAT_ATTACK,
-	    (Hash)NativeInputs::INPUT_VEH_BOAT_ATTACK2,
-	    (Hash)NativeInputs::INPUT_VEH_FLY_ATTACK,
-	    (Hash)NativeInputs::INPUT_VEH_FLY_ATTACK2,
-	    (Hash)NativeInputs::INPUT_VEH_FLY_ATTACK_CAMERA,
-	    (Hash)NativeInputs::INPUT_VEH_DRAFT_ATTACK,
-	    (Hash)NativeInputs::INPUT_VEH_DRAFT_ATTACK2,
+	    static_cast<Hash>(NativeInputs::INPUT_LOOK_LR),
+	    static_cast<Hash>(NativeInputs::INPUT_LOOK_UD),
+	    static_cast<Hash>(NativeInputs::INPUT_AIM),
+	    static_cast<Hash>(NativeInputs::INPUT_MELEE_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_DRIVE_LOOK),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_AIM),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_PASSENGER_AIM),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_PASSENGER_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_HORSE_AIM),
+	    static_cast<Hash>(NativeInputs::INPUT_HORSE_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_HORSE_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_HORSE_GUN_LR),
+	    static_cast<Hash>(NativeInputs::INPUT_HORSE_GUN_UD),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_DRIVE_LOOK2),
+	    static_cast<Hash>(NativeInputs::INPUT_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_NEXT_WEAPON),
+	    static_cast<Hash>(NativeInputs::INPUT_PREV_WEAPON),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_CAR_AIM),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_CAR_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_CAR_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_CAR_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_BOAT_AIM),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_BOAT_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_BOAT_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_FLY_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_FLY_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_FLY_ATTACK_CAMERA),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_DRAFT_ATTACK),
+	    static_cast<Hash>(NativeInputs::INPUT_VEH_DRAFT_ATTACK2),
+	    static_cast<Hash>(NativeInputs::INPUT_CONTEXT),
+	    static_cast<Hash>(NativeInputs::INPUT_CONTEXT_SECONDARY),
+	    static_cast<Hash>(NativeInputs::INPUT_CONTEXT_ACTION),
+	    static_cast<Hash>(NativeInputs::INPUT_INTERACT_LOCKON),
+	    static_cast<Hash>(NativeInputs::INPUT_INTERACT_LOCKON_ANIMAL),
 	};
 
 	void SpectateTick()
@@ -119,14 +124,10 @@ namespace Terminus
 			if (GUI::IsOpen() || GUI::IsMouseOverridden() /* for Lua mouse overrides */)
 			{
 				if (GUI::IsUsingKeyboard())
-				{
 					PAD::DISABLE_ALL_CONTROL_ACTIONS(0);
-				}
 				else
-				{
 					for (const auto& control : controlsToDisable)
 						PAD::DISABLE_CONTROL_ACTION(0, control, 1);
-				}
 			}
 
 			ScriptMgr::Yield();

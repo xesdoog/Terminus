@@ -23,10 +23,7 @@ namespace Terminus::Submenus
 	std::shared_ptr<Category> BuildInfoMenu()
 	{
 		auto menu = std::make_shared<Category>("Info", ICON_LC_BADGE_INFO);
-
-		auto teleportGroup      = std::make_shared<Group>("Teleport");
 		auto playerOptionsGroup = std::make_shared<Group>("Info");
-
 		playerOptionsGroup->AddItem(std::make_shared<ImGuiItem>([] {
 			if (Players::GetSelected().IsValid())
 			{
@@ -251,6 +248,7 @@ namespace Terminus::Submenus
 			}
 		}));
 
+		auto teleportGroup = std::make_shared<Group>("Teleport", ICON_LC_PERSON_ELLIPSE, 4);
 		teleportGroup->AddItem(std::make_shared<PlayerCommandItem>("tptoplayer"_J));
 		teleportGroup->AddItem(std::make_shared<PlayerCommandItem>("tptoplayercamp"_J));
 		teleportGroup->AddItem(std::make_shared<PlayerCommandItem>("tpbehindplayer"_J));

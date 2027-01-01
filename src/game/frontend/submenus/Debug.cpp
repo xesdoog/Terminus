@@ -21,29 +21,8 @@ namespace Terminus::Features
 
 namespace Terminus::Submenus
 {
-	struct
-	{
-		CInventoryItem* pItem{};
-		int maxStack{};
-		std::string name{};
-	} selectedIventoryItem;
 
-	static int inventoryType = 2; // 1 = SP 2 = MP 3 is valid but don't know what it's for // same arg passed as inventoryID in all INVENTORY::* natives
-	static int inventoryItemHashBuff;
-
-	static CInventoryItem* GetInventoryItem(CInventoryItemList* list, uint32_t hash)
-	{
-		if (!list)
-			return nullptr;
-
-		for (auto* item : list->m_items)
-		{
-			if (item && item->m_info && item->m_info->m_hash == hash)
-				return item;
-		}
-
-		return nullptr;
-	};
+	static int inventoryType = 2; // 0 = invalid 1 = SP 2 = MP 3 is valid but don't know what it's for // same arg passed as inventoryID in all INVENTORY::* natives
 
 	static std::string GetInventoryItemNameFromHash(joaat_t hash)
 	{
@@ -79,13 +58,6 @@ namespace Terminus::Submenus
 		debug->AddItem(std::make_shared<CommandItem>("chathelper"_J));
 		debug->AddItem(std::make_shared<CommandItem>("clearchat"_J));
 		debug->AddItem(std::make_shared<ImGuiItem>([] {
-			if (ImGui::Button("Bail to Loading Screen"))
-			{
-				FiberPool::Push([] {
-					SCRIPT::BAIL_TO_LANDING_PAGE(0);
-				});
-			}
-
 			static char object_model[255]{};
 			ImGui::InputText("Object Model", object_model, sizeof(object_model));
 			if (ImGui::Button("Create"))
@@ -94,6 +66,7 @@ namespace Terminus::Submenus
 					Object::Create(Joaat(object_model), Self::GetPed().GetPosition());
 				});
 			}
+
 			static char music_event[255]{};
 			ImGui::InputText("Music", music_event, sizeof(music_event));
 			if (ImGui::Button("Play"))
@@ -128,7 +101,7 @@ namespace Terminus::Submenus
 				});
 			}
 
-			ImGui::SeparatorText("Inventory Stuff");
+			ImGui::SeparatorText("Inventory Dumper");
 			ImGui::InputInt("Inventory Type", &inventoryType);
 
 			if (ImGui::Button("Dump"))
@@ -154,53 +127,6 @@ namespace Terminus::Submenus
 						    << " | Name: " << GetInventoryItemNameFromHash(item->m_info->m_hash)
 							<< " | Amount: " << item->m_amount;
 				});
-			}
-			
-			ImGui::Spacing();
-			ImGui::InputInt("Item Hash", &inventoryItemHashBuff, 0, 0);
-			if (inventoryItemHashBuff)
-			{
-				ImGui::SameLine();
-				if (ImGui::Button("Get"))
-				{
-					FiberPool::Push([]() {
-						auto list = Pointers.GetInventoryList(*reinterpret_cast<uint64_t*>(Pointers.InventoryPool), inventoryType);
-						if (!list)
-						{
-							LOG(FATAL) << "GetInventoryList returned garbage data!";
-							return;
-						}
-
-						selectedIventoryItem.pItem = GetInventoryItem(list, inventoryItemHashBuff);
-						if (!selectedIventoryItem.pItem)
-						{
-							LOG(WARNING) << "Inventory item not found!";
-							return;
-						}
-
-						int slotID            = INVENTORY::_GET_DEFAULT_ITEM_SLOT_INFO(inventoryItemHashBuff, "CHARACTER"_J /*TODO*/);
-						int maxCount          = INVENTORY::_GET_ITEM_SLOT_MAX_COUNT(inventoryItemHashBuff, slotID);
-						uint32_t currentCount = selectedIventoryItem.pItem->m_amount;
-
-						selectedIventoryItem.maxStack = maxCount > currentCount ? maxCount : currentCount;
-						selectedIventoryItem.name     = GetInventoryItemNameFromHash(inventoryItemHashBuff);
-					});
-				}
-			}
-
-			if (selectedIventoryItem.pItem)
-			{
-				ImGui::Text("Selected Item: %s", selectedIventoryItem.name.data());
-
-				int amt = static_cast<int>(selectedIventoryItem.pItem->m_amount);
-				if (ImGui::SliderInt("Amount", &amt, 0, selectedIventoryItem.maxStack))
-					selectedIventoryItem.pItem->m_amount = static_cast<uint32_t>(amt);
-
-				if (ImGui::Button("Log Address"))
-					LOGF(VERBOSE,
-					    "{} at 0x{:X}",
-					    selectedIventoryItem.name,
-					    reinterpret_cast<uintptr_t>(selectedIventoryItem.pItem));
 			}
 		}));
 		AddCategory(std::move(debug));

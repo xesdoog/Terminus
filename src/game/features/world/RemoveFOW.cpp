@@ -14,5 +14,5 @@ namespace Terminus::Features
 		}
 	};
 
-	static RemoveFOW _removeFOW{"removefow", "Remove FOW", "Removes the Fog of War from the minimap."};
+	static RemoveFOW _RemoveFOW{"removefow", "Remove FOW", "Removes the Fog of War from the minimap."};
 }

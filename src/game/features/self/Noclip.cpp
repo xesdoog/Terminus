@@ -104,5 +104,5 @@ namespace Terminus::Features
 		}
 	};
 
-	static Noclip _NoClip{"noclip", "No Clip", "Allows you to fly through the map"};
+	static Noclip _Noclip{"noclip", "No Clip", "Allows you to fly through the map"};
 }

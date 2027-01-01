@@ -189,11 +189,15 @@ namespace Terminus
 
 		ImGui::SetNextWindowSize(m_WindowSize, ImGuiCond_Always);
 		ImGui::SetNextWindowPos(vp->GetCenter(), ImGuiCond_Always, {.5f, .5f});
-		ImGui::Begin("##terminus_cmd", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove);
+		ImGui::Begin("##terminus_cmd", nullptr,
+			ImGuiWindowFlags_NoDecoration
+			| ImGuiWindowFlags_NoMove
+			| ImGuiWindowFlags_NoScrollbar
+			| ImGuiWindowFlags_NoScrollWithMouse);
 
 		ImGui::TextCentered("Commands Console", Fonts::g_ChatFont);
 		ImGui::Separator();
-		ImGui::Dummy({0, 20});
+		ImGui::Dummy({0, 25});
 
 		auto flags = ImGuiInputTextFlags_CallbackCompletion | ImGuiInputTextFlags_CallbackHistory | ImGuiInputTextFlags_EnterReturnsTrue;
 		ImGui::SetNextItemWidth(-1);
@@ -218,14 +222,7 @@ namespace Terminus
 				const std::string desc   = name + ": " + command->GetDescription();
 				const bool selected      = (i == m_MatchPos);
 
-				if (ImGui::SelectableMultiline(label.c_str(), desc.c_str(), selected))
-				{
-					m_MatchPos        = i;
-					m_SelectedCommand = command;
-					size_t len = name.copy(m_SearchBuffer, sizeof(m_SearchBuffer));
-					m_SearchBuffer[len] = '\0';
-				}
-
+				ImGui::SelectableMultiline(label.c_str(), desc.c_str(), selected);
 				if (selected && m_ShouldUpdateScrollY)
 				{
 					m_ShouldUpdateScrollY = false;
@@ -241,7 +238,7 @@ namespace Terminus
 
 		if (!IsSearching() && !m_SelectedCommand)
 		{
-			ImGui::Dummy({0, 20});
+			ImGui::Dummy({0, 25});
 			ImGui::Separator();
 
 			ImGui::BeginDisabled();
@@ -261,6 +258,10 @@ namespace Terminus
 			ImGui::Bullet();
 			ImGui::SameLine();
 			ImGui::TextWrapped("Press [ENTER] to execute the filled-in command.");
+
+			ImGui::Bullet();
+			ImGui::SameLine();
+			ImGui::TextWrapped("You can also use your mouse to navigate command matches and double-click to execute.");
 
 			ImGui::EndDisabled();
 		}
